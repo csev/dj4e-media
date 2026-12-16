@@ -1,0 +1,529 @@
+ Welcome to yet another Samples Walkthrough for Django for Everybody.
+ So by now I hope you have access to the samples GitHub repo either checked out onto your computer
+ or checked out into Python Anywhere and I have it here sitting on my computer.
+ I'm in the folder django-dj4e-samples-favwc, let me just go up a bit, ls -l, there's all my folders
+ and the one we're going to be talking about right now is the one called favwc.
+ Okay, so that's also right here, wc stands for Web Components.
+ Okay, recovery codes, I don't need to hear that.
+ Okay, so let's just take a look at the code that we're going to walk through.
+ It's from the samples and it is the Web Components favorites.
+ And basically this is very similar to something you looked at before which is the articles.
+ And this has got the owner pattern, I just made three articles as the same user.
+ We can do crud on this, create, read, update and delete.
+ And so it's kind of like this and so a lot of the stuff in the code is similar to the myarts example.
+ But what we're adding this time is this little ability to mark something as a favorite,
+ but we're going to mark it in a way that is using Ajax.
+ So probably the most important lesson here, it's a review of money to many,
+ it's a review of owner pattern and it's a review of JavaScript
+ and we're going to talk a little bit about Web Components.
+ But really it's about Ajax.
+ So I'm going to show you the network here, I'm going to clear the network page.
+ And so I'm going to hit reload on this page.
+ And so what's going to happen here is it's going to do a get request to the URL that's in the browser
+ and then it's going to load Bootstrap and then the CSS and Font Awesome,
+ this little fabstar.js which I'll talk about in a bit.
+ More stuff and then the favicon, so I've got my favicon here that comes out
+ and then there is some fonts, okay?
+ And so that is a whole page, right?
+ And so it starts with the HTML, you know, let's look at the raw HTML here.
+ This HTML comes back and then that HTML has things in it like Bootstrap
+ and that causes Bootstraps to be gone.
+ And so that's a full request response cycle.
+ And if I do add a new thing, bright colored packages, oops,
+ maybe mittens, I save it, right?
+ I hit the submit button and that's a full request response cycle.
+ In that particular one, we do a post to the create URL
+ and then we get a redirect from that back to the main URL, okay?
+ And then if I'm going to delete something, it's going to go to a whole delete page with like seven requests
+ and then I'm going to hit yes delete which is going to post and then redirect.
+ It's going to post, it's going to redirect and then it's going to have like 15 total requests, okay?
+ And so that's a full request response cycle.
+ Now watch when he hit the asterisk.
+ When I say that I would like to favorite raindrops on roses, there is only a post request.
+ And as to this toggle URL, we take a look, we look at the headers.
+ It is posting to saying that we would like to indicate that we, the current logged in user,
+ have taken thing number two and we want to toggle it so that it's favorited.
+ Now, interestingly, if we check the database, let's just go in here to admin
+ and we'll talk about all this stuff in a bit.
+ I don't need my thing here.
+ So if I go into FAVs, you see that there is, oh wait, it's not that FAV one.
+ I got a couple of FAVs going on here.
+ This one.
+ So dj4esamples likes raindrops.
+ So there's a record in there, okay?
+ And so the fact that I hit this star, called a view, updated a record.
+ So now if I hit refresh, the status of these stars is actually going to come from the database.
+ And so this stays and that was a whole request response cycle.
+ And so that's actually one of the things you do to test these things is you can change the color
+ of the star pretty easily in JavaScript, but will this toggle work?
+ And you can see you'll get errors in here at some point if you're doing this Ajax.
+ And this is the Ajax stuff that's going on here.
+ JavaScript is making post requests to a view, okay?
+ So now if I go back, you'll see that I should have two favorites.
+ And this is a many-to-many.
+ So if I refresh here, you'll see that this is many-to-many.
+ If you look into it, it just has two pieces.
+ One is a thing.
+ That's the thing that's being favorited and who is doing the favoriting.
+ Now I can actually just delete this.
+ So brown paper packages and DJ4E samples, I'm going to delete it.
+ Boom, it's gone.
+ So now there's only one favorite, but of course the user interface won't update until I hit reload.
+ But you see that one went away.
+ So this data is being persisted in a database by a URL that is getting called when I'm pressing the button.
+ Now I can also toggle it back off.
+ So I can toggle it on and I can toggle it off.
+ And see this one's toggling it off, meaning it deleted that particular connection.
+ This one added it.
+ This one deleted it.
+ But the key thing is it's not redisplaying the whole page.
+ It's also reacting, reactive, it's reacting to the change in the state as well.
+ And so these stars are changing their color.
+ And I'm also changing the database.
+ Got to make sure I get the right fuzz, right?
+ It's updating the database.
+ And so that's the JSON.
+ So that's kind of a big thing here.
+ So let's do a little bit of walking through of the source code.
+ Okay, so let's take a look.
+ Let's start by looking at the models.
+ So one of the things that we see in the models is we see that there's this thing.
+ And it's got a title and text.
+ And we've got this owner.
+ The owner is a one to many between a thing object and a particular owner.
+ And this off model is a model just like fav is a model or thing is a model.
+ It's just not one that we get to choose the name of.
+ That's Django's model that is used for the user objects.
+ So we have a foreign key.
+ And this is just a review of the owner stuff we've already done before.
+ And that's all taken care of in that owner.py.
+ And again, I don't want to review all that.
+ We introduced that concept of owner.py in myarts.
+ And the idea is that we built a series of overrides in here to create our owner
+ create view where we automatically take the current logged in user.
+ And just before we save it, we are going to stash the current logged in user
+ in the owner field.
+ And so that's why we're, you will see in the views in a second.
+ That's why we are going to use owner create view rather than just create view.
+ It's a create view for a model that also has an owner field.
+ Okay, so here's our model.
+ Now this, if you were to look at this,
+ this is exactly the same as what was in the article code.
+ It just had an owner.
+ So what's new in this one is this FAV.
+ And so the FAV is a new model and it has two fields.
+ One is a foreign key.
+ This is kind of like you're looking from the middle outward on a many-to-many
+ relationship.
+ The thing is one side of the foreign key and the user is the other side of the
+ foreign key.
+ And if you recall, a foreign key is two one-to-many keys.
+ So that looks exactly like a one-to-many key.
+ One is a one-to-many key to the thing model and the other side is a one-to-many key
+ to the user model.
+ And so the favorites here is inside of things we can see that we have a many-to-many
+ field and we have it going through the FAV model and then the related name,
+ which is what we're going to use in the view called FAVWC_favorite_things.
+ You can make this name anything you want, but you'll see how we'll use that in the
+ view in a minute, okay?
+ And so let's take a quick look at how this page, this page right here with its
+ stars and with all that stuff, how the views and the templates work together.
+ So let me go in here, views.py.
+ Okay, and then we're going to edit the templates, FAVWC_list_template.
+ Okay, so here is the template for this list page.
+ I guess I'll hide all that stuff just so you're not seeing it, right?
+ So basically we've seen this a lot.
+ We've got a variable called thing_list coming in from the view.
+ We're going to iterate through the thing list.
+ We're going to show the title.
+ We're going to add a link to the detail page with the ID, the primary key of the
+ thing.
+ That's what generates this raindrops on roses, right?
+ Let me go back.
+ If the thing, their current object, is the same as the current logged in user,
+ well, then we're going to put edit and delete buttons up.
+ And those are going to be URLs to the thing update view and the thing delete
+ view.
+ And we're going to pass the primary key of the current thing.
+ So that's if then else.
+ Now, this if user is authenticated, you can favorite things that don't belong to
+ you.
+ So this is you can edit and delete things that belong to you, but you can
+ favorite anything.
+ But you do have to be logged in to favorite them.
+ So this is user authenticated, okay?
+ And we have, I'll talk about this in a second, we have invented our own HTML
+ tag.
+ And we have built a FavStar tag.
+ And that FavStar tag captures everything UI related to this star, including when
+ it's orange and when it's not orange.
+ And we have, it's like a macro or a function, but it's really just in the form
+ of a tag.
+ It's a web component.
+ So we've got an onClick method.
+ And that onClick method is called FavToggle.
+ And we're going to pass in the URL to the toggle view and pass in the ID of the
+ thing.
+ Then what we're going to do, and this is kind of the trickiest part of all this,
+ is if the current thing's primary key is in the context variable favorites, we're
+ going to emit Fav, which is an attribute.
+ This is a tag from here to here.
+ Fav is an attribute only if it's in the favorites.
+ And that's how we, so let's take a quick look at the inspect here.
+ Let's inspect this one, and so what we'll see is the FavStar has Fav.
+ So if it is favorited, Fav is present.
+ And if it's not favorited, look at a not favorited one, we look at the FavStar,
+ there is no Fav attribute here.
+ So this is a star that we've invented.
+ I'll look at that in a second.
+ It's got a click.
+ That's the click that's going to call the Ajax and JavaScript to toggle that we
+ want to switch from favorite to unfavorite.
+ And we'll get down to that in a second.
+ And so that's how it's generating this.
+ You can look at this as generate a star icon, add an onClick method to that star
+ icon, and if it's currently in the favorites, add the Fav attribute.
+ And that means that it's going to be orange, okay?
+ So let's take a look at the views how this happens.
+ It's all pretty straightforward.
+ The thing list is all the thing objects.
+ Now the favorites is a empty list.
+ But if the user is authenticated, we want to actually look it up.
+ We can't go look up the request user and then favorite things.
+ That's the favorite things for this particular user and then give me the values
+ of the ID, and that's what gives me rows.
+ So rows will be the favorite things for the current logged in user.
+ It's a list of the key, primary keys of the favorite things in the logged in user, okay?
+ And so if we look at this, we see a print statement.
+ Now you don't get to see a print statement, but I printed that out.
+ So that's what you get from that.
+ Look up all the favorites for the current user, but you get a list of objects,
+ key value pairs where the ID is 2, because we were only asking for the ID,
+ and so that's all we get in it.
+ So we want something that's like a list that basically says,
+ hey, which are the favorites?
+ Well, they're 2 and 4.
+ So we do a tiny little list comprehension here.
+ It says, okay, we're going to go all the way through the rows and pull out rows
+ of ID, and that's going to pull the 2 and the 4 out, and then it prints out the
+ favorites, and that's how you see that.
+ And again, I'm running this locally, so I have the advantage of being able to do
+ print statements.
+ So you see that favorites is just a list of integers.
+ And so in the view, in the template, favorite is a list of integer.
+ Thing ID is a small integer.
+ If 3 is in favorites, then output fav.
+ If 2 is in favorites, don't -- I mean, if 2 is in favorite, output fav.
+ If 3 is not in favorite, don't do it.
+ So that's how this one is turned on and that one is not turned on.
+ Okay?
+ And then we have that we finish the for loop to go through all the things.
+ Okay.
+ Then we have the create.
+ We have the login and logout code.
+ Then we get down to this JavaScript code.
+ So if you recall, this is the on click.
+ It calls fav toggle.
+ And this becomes the actual fav star element.
+ And then this is the URL to call the thing toggle view passing in thing.id.
+ So I guess it's probably time to take a look at the urls.py.
+ So most of these urls.py will look pretty much the same, right?
+ And so we got an app name and then we got the list view, the detail view,
+ the create, update, and delete.
+ So these views are not that different.
+ This is the new one.
+ Okay.
+ And so what we've got here is we're creating a view that we named thing_toggle.
+ And we say this view is under the path thing slash a number like four slash toggle.
+ And then call toggle favorite view.
+ These other views like detail view and thing create view and thing update view
+ and thing delete view, these are pretty basic.
+ They just are stuff we've done before.
+ All the work is done by owner delete view.
+ And all we got to do is give it a good template.
+ And those templates are pretty similar to the stuff that we've written before.
+ The interesting thing starts happening when we get to the toggle favorite view.
+ Okay.
+ And so the toggle favorite view, the main work here is in the post.
+ Okay.
+ And so I'll come back to the get in a second.
+ But very importantly, we were saying with this method decorator,
+ we're saying this is CSRF example.
+ Let me go back up and show you the imports there.
+ Okay.
+ Got this CSRF exempt import method decorator.
+ And we're basically saying and name equals dispatch means everything, get, post.
+ So that means that we don't demand CSRF.
+ And that's necessary.
+ We could make it so it uses CSRF, but that would be more work.
+ So we're trying to keep it simple now to make it as easy to understand.
+ So just understand that that means that this get method in this view
+ and this post method in this view do not demand CSRF.
+ Otherwise, what we're doing wouldn't work.
+ Okay.
+ So let's go back and take a look at the code, right?
+ So I'm going to go back to the network now.
+ And I am going to favorite something, and that's going to call toggle.
+ FavWC thing three toggle.
+ That is a post request.
+ It's a post request.
+ So that's going to come into here.
+ And this is going to be three.
+ The primary key is going to be three.
+ And then we're going to do something we do all the time.
+ That's get object or 404, object of type thing.
+ And we're going to use the PK as the ID.
+ So in this case, it's going to be three.
+ So that's either going to work or blow up.
+ Okay.
+ And then what we're going to do is we're going to create a fav.
+ So the fav, if you remember the models.
+ Oops.
+ Where am I got models at?
+ So the fav is just a two item model, both of which are foreign keys.
+ It's a foreign key between thing and the user model.
+ And by the way, we have kind of a primary key, a uniqueness clause that basically
+ said every combination of thing and user, there's only one of them in this table.
+ Which means we try to add the same thing user combination twice.
+ It's going to blow up with basically a duplicate key.
+ Okay.
+ So let's go back to views.py.
+ Okay.
+ And so this code is going to toggle it.
+ So we create a fav, not in the database.
+ We just have the current logged in user and the current thing that we're going to favor it.
+ And we create that fav.
+ And then because we're going to toggle this, we're first going to try this.
+ And we're going to try to save it.
+ So if we created this connection between a particular user and a thing, and then we save it,
+ and it saves, then we're just going to say to return our HTTP response, it says favorite added 42.
+ If it's already there, that's okay.
+ We'll get this integrity error.
+ And then we're going to delete it.
+ So we're going to say five objects, get the current logged in user and the thing,
+ the current thing that we have, and then delete it.
+ So that deletes that record.
+ And then we'll return the HTTP response that says favorite deleted 42.
+ Now, we won't be able to cause something to go wrong, but just in case none of that worked,
+ it's going to say something went wrong.
+ Okay.
+ So let's watch a bit as that happens.
+ So let's do refresh.
+ Let's turn some things off to kind of get an unknown state.
+ Do a refresh.
+ Clear it.
+ Okay.
+ So we're looking at the network console.
+ Let's click the one, let's go, let's go into our FAVs.
+ Ah, ah, ah.
+ There are no FAVs, and that's correct.
+ So we're seeing none.
+ So now we're going to hit an asterisk, and it's going to come into this post method.
+ So it's going to call toggle on thing two, and we're going to toggle it.
+ Now, forget about that orange, that is another problem we're going to solve in a bit.
+ And so it comes in here.
+ It goes and loads up thing two, creates a favorite record for it,
+ connecting the current logged in user to thing two, and it tries to save it.
+ And in this case, the save works.
+ So it returns the favorite added, and we can see that in the response.
+ Okay.
+ So then, let's do it again, except let's unfavor it.
+ So now what we're going to do is we're going to unfavor it.
+ We're going to hit this button, and it's going to call toggle again.
+ So toggle is, we're going to go to toggle number two.
+ And so, let's take a look here.
+ Oh, where am I, where am I?
+ Okay, I'm not seeing that top, the favorite.
+ Hang on a sec, that is not looking right.
+ Oh, I unfavor it.
+ That's why it's gone.
+ Sorry.
+ I wanted to show you that coming and going in the admin.
+ Okay, let's do that.
+ See, there's nothing in there, which is exactly right.
+ None of these are starred.
+ I'm going to star it, so that toggled it to be true.
+ And now I go over here in the admin, and it's there.
+ Okay.
+ So now, I want to click this again, and it's going to call toggle, to toggle.
+ And this time, it's going to grab item number two, thing two.
+ Then it's going to create an in memory fab object, connecting the current logged in user with thing number two.
+ And then it's going to try to save it.
+ And because it's already there, it's already there, it's going to blow up with integrity error.
+ Because it is violating the unique together rule.
+ One thing user combination is all that's allowed.
+ But that's okay, because we go into the accept clause, and then we go log in,
+ grab the user thing combination, and delete it.
+ And then we say favorite deleted 42.
+ So let's take a look at that one.
+ So, favorite deleted 42.
+ So, either saves it, and now it's there, or I hit the button and it deletes it.
+ And it's not there.
+ Okay.
+ And so that is how this works.
+ Now this get request, the get request is so that I can debug it.
+ So what I can do, let's see if I can cause that to happen.
+ It doesn't actually toggle it.
+ Because remember, gets are not supposed to change anything.
+ So it just checks to see if there is or is not a favorite, right?
+ It's either going to find the favorite or not find the favorite.
+ So I'm going to go and I'm going to do a get request.
+ And the key to a get request is I can, if I can get my hands on this URL.
+ Yeah, can I get that?
+ Yes, I can.
+ So that's a post to make the change.
+ But when I go over here, I just paste it in and hit enter.
+ I'm going to get developer tools to work.
+ Yes, and look at network, okay.
+ So I'm going to go in here and press enter.
+ And so what's going to happen is that is going to cause a get request.
+ It doesn't cause a post request, it causes a get request.
+ So there you go.
+ So in that particular case, DJ4E Samples did not have a favorite for raindrops on roses.
+ And that was the request.
+ It was a get request to that toggle.
+ And the response was favorite not present.
+ Now if I go over here and I favorite it.
+ Now it's favorited and I can go over here and I can refresh it.
+ And it will load it up and show me there is a favorite.
+ So this get request is my debugging mechanism.
+ Although when you do this JSON stuff, you do have get requests that give the data back.
+ And you have post requests that change the data back.
+ So that's pretty much covering the Ajax.
+ The sending of these requests in the background that are doing things in the database.
+ Now again, it's important when you're debugging your code that you go in here and you look at this.
+ And you see what the response is.
+ Because you could easily get an error.
+ Let me see if I can make an error.
+ Without making it so bad it blows up.
+ Let's see this.
+ Okay.
+ Let's say fav equals null.
+ I think that's not a syntax error.
+ Let's see if that blows up.
+ Nope, that runs. That runs.
+ Okay.
+ So now what I did is I put something really horrible in there.
+ Fav equals null.
+ That means this fav save is going to blow up.
+ And it won't be an integrity error.
+ It'll be something else.
+ So let's blow it up.
+ And so let's clear this.
+ Let's hit the button.
+ Boom.
+ Got a 500 error.
+ Right?
+ So I got a 500 error.
+ Now, I mean, I should have showed you that it didn't.
+ The 500 error, you don't see it on the screen, but you do see it in the browser.
+ And if you look at it, it's like, oh, yeah, okay.
+ I get that.
+ It is a name error and null not defined.
+ Let's see where we're at here.
+ Views.py line 66.
+ Son of a gun.
+ Okay.
+ I'll take that back out.
+ So just the point is to debug these things.
+ You often need to see your AJAX requests in the console so that you can look at them.
+ Okay?
+ So now what I want to talk about, last thing I want to talk about, is how this FAV, I mean,
+ the DJ4E star, let's take a look at him.
+ So this is a star, right?
+ And so this is an HTML tag of our own making.
+ And when this has an attribute of FAV, then the star is filled in.
+ So watch this.
+ I'm going to modify the DOM and delete this.
+ And you see the star stopped.
+ And then if I go in here into the DOM again and I edit this DOM, I add FAV and the star comes back.
+ So this is like, this is a thing of our own making.
+ Now it's showing us this is the actual generated HTML, and I'll show you where that HTML comes from in a second.
+ But basically you can watch this as I am deleting and undeleting this stuff.
+ Watch how this changes.
+ So this had to display a style of none.
+ So this is code that's like code we wrote, the span, the I, the I, and the span is code we wrote that is
+ responding to stuff we're doing to the tag.
+ Okay.
+ And so then let's take a quick look at the on click code.
+ So when you click on it, it calls FAV toggle.
+ Now in FAV toggle, we have console log, and then we're going to post to the URL that we've been given.
+ And when that success happens, we're going to say success, and then we're going to toggle the attribute FAV,
+ add it if it's not there, delete it if it's there.
+ And if there's some kind of an error, it says some little error.
+ So let's watch this code run.
+ This is the actual code that does the AJAX.
+ It sends it to the server and then waits because it's asynchronous.
+ So let's take a look, watch how that works.
+ Let's go back to the console and let's click here.
+ So it said I'm posting and I got a success.
+ So that's I'm posting, I got a success.
+ And the fetch is the thing that actually did the post.
+ Okay.
+ And so that is how the JavaScript works.
+ So now let's go back and take a look at how the DJ4E, where am I?
+ Inspect, inspect.
+ Okay.
+ So let's figure out how this works.
+ So if we look in the list, there is this code here that is script type module,
+ sitewcDJ4Efavstar.js.
+ And so let's go here and take a look at this code right here.
+ So this is JavaScript code.
+ And this is the code that basically creates this line right here at the bottom,
+ custom elements defined, says I have created a new,
+ I want to create a new HTML tag called DJ4Efavstar.
+ And then use this class DJ4Efavstar, which is right up here.
+ And that's what is supposed to kind of respond when there is a tag in the document.
+ And so this is a thing called the LitElement.
+ And you can kind of learn a bit about LitElement.
+ We actually read a bit of library code for this LitElement.
+ Custom elements is not a library, but LitElement is, which makes writing these
+ things a little easier.
+ So what we're telling it here is we're saying, well, up on this tag,
+ there's going to be a fab.
+ It's a boolean, it's either there or it's not there.
+ There's this concept called shadow DOM, which has to do with whether or not the
+ CSS of the enclosing document affects the markup that this tag has or not.
+ And we want the enclosing document CSS and fun awesome and all that to work.
+ And so what we are doing is it's a template.
+ So this HTML is a special thing and this back tick is a special thing.
+ And this is a template.
+ It's not that different than a Django template.
+ It has a slightly different syntax, but most of this template is just stock HTML.
+ It's just HTML until we get to the dollar curly brace.
+ It's a little bit different, right?
+ [BLANK_AUDIO]
+ Dollar curly brace is kind of like curly brace percent.
+ And this dot fab is that boolean.
+ This is whether or not there's the fab attribute on the tag.
+ Fab attribute on the tag, right?
+ So that's this fab attribute on the tag.
+ And so we're deep in our thing.
+ We're asking, now we're in the DOM, right?
+ That DOM is that DJ4E fab star is out there in the DOM.
+ And we're in the DOM too.
+ And we are generating the HTML for this tag.
+ And so it's whether or not this renders display none or not.
+ If this fab is on, it renders nothing because it's a ternary operator.
+ That's a question mark, ternary.
+ It renders nothing.
+ If fab is off, then say display none, right?
+ If there's no fab, display none.
+ And so that's where when you see, right?
+ When you see here, let me make this a little bigger.
+ So fab here is there, right?
+ It says fab, and so this middle thing, which is the orange one,
+ all these three lines came from that JavaScript definition of fab star.
+ But then when we change this, it does what's called reactive,
+ meaning it reacts to changes in this tag.
+ So if we delete fab out of here, watch this line right here.
+ And so what it did, I got hit Enter here, so it adds display none.
+ So what happens is every time it notices that something's changed on this tag,
+ it goes back in to that JavaScript code and re-renders it.
+ And this time it's re-rendered it with this dot fab equals false.
+ And so display none came up.
+ All the stuff for web components, we're not going to make you do web components,
+ but I think it's an interesting way to basically have your HTML tag
+ of your own that you can define.
+ Okay, so I hope you found this useful, the favorites using web components.
+ Cheers.

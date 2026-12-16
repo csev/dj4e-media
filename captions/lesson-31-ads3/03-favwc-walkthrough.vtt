@@ -1,0 +1,1589 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+ Welcome to yet another Samples Walkthrough for Django for Everybody.
+
+00:00:05.000 --> 00:00:15.000
+ So by now I hope you have access to the samples GitHub repo either checked out onto your computer
+
+00:00:15.000 --> 00:00:22.000
+ or checked out into Python Anywhere and I have it here sitting on my computer.
+
+00:00:22.000 --> 00:00:31.000
+ I'm in the folder django-dj4e-samples-favwc, let me just go up a bit, ls -l, there's all my folders
+
+00:00:31.000 --> 00:00:37.000
+ and the one we're going to be talking about right now is the one called favwc.
+
+00:00:37.000 --> 00:00:43.000
+ Okay, so that's also right here, wc stands for Web Components.
+
+00:00:43.000 --> 00:00:46.000
+ Okay, recovery codes, I don't need to hear that.
+
+00:00:46.000 --> 00:00:50.000
+ Okay, so let's just take a look at the code that we're going to walk through.
+
+00:00:50.000 --> 00:00:57.000
+ It's from the samples and it is the Web Components favorites.
+
+00:00:57.000 --> 00:01:03.000
+ And basically this is very similar to something you looked at before which is the articles.
+
+00:01:03.000 --> 00:01:08.000
+ And this has got the owner pattern, I just made three articles as the same user.
+
+00:01:08.000 --> 00:01:17.000
+ We can do crud on this, create, read, update and delete.
+
+00:01:17.000 --> 00:01:24.000
+ And so it's kind of like this and so a lot of the stuff in the code is similar to the myarts example.
+
+00:01:24.000 --> 00:01:30.000
+ But what we're adding this time is this little ability to mark something as a favorite,
+
+00:01:30.000 --> 00:01:35.000
+ but we're going to mark it in a way that is using Ajax.
+
+00:01:35.000 --> 00:01:40.000
+ So probably the most important lesson here, it's a review of money to many,
+
+00:01:40.000 --> 00:01:44.000
+ it's a review of owner pattern and it's a review of JavaScript
+
+00:01:44.000 --> 00:01:46.000
+ and we're going to talk a little bit about Web Components.
+
+00:01:46.000 --> 00:01:49.000
+ But really it's about Ajax.
+
+00:01:49.000 --> 00:01:52.000
+ So I'm going to show you the network here, I'm going to clear the network page.
+
+00:01:52.000 --> 00:01:56.000
+ And so I'm going to hit reload on this page.
+
+00:01:56.000 --> 00:02:02.000
+ And so what's going to happen here is it's going to do a get request to the URL that's in the browser
+
+00:02:02.000 --> 00:02:08.000
+ and then it's going to load Bootstrap and then the CSS and Font Awesome,
+
+00:02:08.000 --> 00:02:12.000
+ this little fabstar.js which I'll talk about in a bit.
+
+00:02:12.000 --> 00:02:18.000
+ More stuff and then the favicon, so I've got my favicon here that comes out
+
+00:02:18.000 --> 00:02:20.000
+ and then there is some fonts, okay?
+
+00:02:20.000 --> 00:02:22.000
+ And so that is a whole page, right?
+
+00:02:22.000 --> 00:02:28.000
+ And so it starts with the HTML, you know, let's look at the raw HTML here.
+
+00:02:28.000 --> 00:02:34.000
+ This HTML comes back and then that HTML has things in it like Bootstrap
+
+00:02:34.000 --> 00:02:36.000
+ and that causes Bootstraps to be gone.
+
+00:02:36.000 --> 00:02:40.000
+ And so that's a full request response cycle.
+
+00:02:40.000 --> 00:02:55.000
+ And if I do add a new thing, bright colored packages, oops,
+
+00:02:55.000 --> 00:03:02.000
+ maybe mittens, I save it, right?
+
+00:03:02.000 --> 00:03:06.000
+ I hit the submit button and that's a full request response cycle.
+
+00:03:06.000 --> 00:03:10.000
+ In that particular one, we do a post to the create URL
+
+00:03:10.000 --> 00:03:15.000
+ and then we get a redirect from that back to the main URL, okay?
+
+00:03:15.000 --> 00:03:23.000
+ And then if I'm going to delete something, it's going to go to a whole delete page with like seven requests
+
+00:03:23.000 --> 00:03:27.000
+ and then I'm going to hit yes delete which is going to post and then redirect.
+
+00:03:27.000 --> 00:03:34.000
+ It's going to post, it's going to redirect and then it's going to have like 15 total requests, okay?
+
+00:03:34.000 --> 00:03:37.000
+ And so that's a full request response cycle.
+
+00:03:37.000 --> 00:03:40.000
+ Now watch when he hit the asterisk.
+
+00:03:40.000 --> 00:03:48.000
+ When I say that I would like to favorite raindrops on roses, there is only a post request.
+
+00:03:48.000 --> 00:03:52.000
+ And as to this toggle URL, we take a look, we look at the headers.
+
+00:03:52.000 --> 00:03:58.000
+ It is posting to saying that we would like to indicate that we, the current logged in user,
+
+00:03:58.000 --> 00:04:03.000
+ have taken thing number two and we want to toggle it so that it's favorited.
+
+00:04:03.000 --> 00:04:11.000
+ Now, interestingly, if we check the database, let's just go in here to admin
+
+00:04:11.000 --> 00:04:14.000
+ and we'll talk about all this stuff in a bit.
+
+00:04:14.000 --> 00:04:16.000
+ I don't need my thing here.
+
+00:04:16.000 --> 00:04:22.000
+ So if I go into FAVs, you see that there is, oh wait, it's not that FAV one.
+
+00:04:22.000 --> 00:04:24.000
+ I got a couple of FAVs going on here.
+
+00:04:24.000 --> 00:04:26.000
+ This one.
+
+00:04:26.000 --> 00:04:29.000
+ So dj4esamples likes raindrops.
+
+00:04:29.000 --> 00:04:31.000
+ So there's a record in there, okay?
+
+00:04:31.000 --> 00:04:38.000
+ And so the fact that I hit this star, called a view, updated a record.
+
+00:04:38.000 --> 00:04:45.000
+ So now if I hit refresh, the status of these stars is actually going to come from the database.
+
+00:04:45.000 --> 00:04:50.000
+ And so this stays and that was a whole request response cycle.
+
+00:04:50.000 --> 00:04:54.000
+ And so that's actually one of the things you do to test these things is you can change the color
+
+00:04:54.000 --> 00:04:58.000
+ of the star pretty easily in JavaScript, but will this toggle work?
+
+00:04:58.000 --> 00:05:04.000
+ And you can see you'll get errors in here at some point if you're doing this Ajax.
+
+00:05:04.000 --> 00:05:07.000
+ And this is the Ajax stuff that's going on here.
+
+00:05:07.000 --> 00:05:12.000
+ JavaScript is making post requests to a view, okay?
+
+00:05:12.000 --> 00:05:15.000
+ So now if I go back, you'll see that I should have two favorites.
+
+00:05:15.000 --> 00:05:17.000
+ And this is a many-to-many.
+
+00:05:17.000 --> 00:05:21.000
+ So if I refresh here, you'll see that this is many-to-many.
+
+00:05:21.000 --> 00:05:23.000
+ If you look into it, it just has two pieces.
+
+00:05:23.000 --> 00:05:26.000
+ One is a thing.
+
+00:05:26.000 --> 00:05:30.000
+ That's the thing that's being favorited and who is doing the favoriting.
+
+00:05:30.000 --> 00:05:32.000
+ Now I can actually just delete this.
+
+00:05:32.000 --> 00:05:36.000
+ So brown paper packages and DJ4E samples, I'm going to delete it.
+
+00:05:36.000 --> 00:05:37.000
+ Boom, it's gone.
+
+00:05:37.000 --> 00:05:44.000
+ So now there's only one favorite, but of course the user interface won't update until I hit reload.
+
+00:05:44.000 --> 00:05:46.000
+ But you see that one went away.
+
+00:05:46.000 --> 00:05:56.000
+ So this data is being persisted in a database by a URL that is getting called when I'm pressing the button.
+
+00:05:56.000 --> 00:05:58.000
+ Now I can also toggle it back off.
+
+00:05:58.000 --> 00:06:01.000
+ So I can toggle it on and I can toggle it off.
+
+00:06:01.000 --> 00:06:06.000
+ And see this one's toggling it off, meaning it deleted that particular connection.
+
+00:06:06.000 --> 00:06:07.000
+ This one added it.
+
+00:06:07.000 --> 00:06:09.000
+ This one deleted it.
+
+00:06:09.000 --> 00:06:12.000
+ But the key thing is it's not redisplaying the whole page.
+
+00:06:12.000 --> 00:06:19.000
+ It's also reacting, reactive, it's reacting to the change in the state as well.
+
+00:06:19.000 --> 00:06:21.000
+ And so these stars are changing their color.
+
+00:06:21.000 --> 00:06:28.000
+ And I'm also changing the database.
+
+00:06:28.000 --> 00:06:31.000
+ Got to make sure I get the right fuzz, right?
+
+00:06:31.000 --> 00:06:32.000
+ It's updating the database.
+
+00:06:32.000 --> 00:06:33.000
+ And so that's the JSON.
+
+00:06:33.000 --> 00:06:37.000
+ So that's kind of a big thing here.
+
+00:06:37.000 --> 00:06:44.000
+ So let's do a little bit of walking through of the source code.
+
+00:06:44.000 --> 00:06:48.000
+ Okay, so let's take a look.
+
+00:06:48.000 --> 00:06:55.000
+ Let's start by looking at the models.
+
+00:06:55.000 --> 00:07:01.000
+ So one of the things that we see in the models is we see that there's this thing.
+
+00:07:01.000 --> 00:07:02.000
+ And it's got a title and text.
+
+00:07:02.000 --> 00:07:04.000
+ And we've got this owner.
+
+00:07:04.000 --> 00:07:11.000
+ The owner is a one to many between a thing object and a particular owner.
+
+00:07:11.000 --> 00:07:19.000
+ And this off model is a model just like fav is a model or thing is a model.
+
+00:07:19.000 --> 00:07:22.000
+ It's just not one that we get to choose the name of.
+
+00:07:22.000 --> 00:07:29.000
+ That's Django's model that is used for the user objects.
+
+00:07:29.000 --> 00:07:30.000
+ So we have a foreign key.
+
+00:07:30.000 --> 00:07:33.000
+ And this is just a review of the owner stuff we've already done before.
+
+00:07:33.000 --> 00:07:38.000
+ And that's all taken care of in that owner.py.
+
+00:07:38.000 --> 00:07:40.000
+ And again, I don't want to review all that.
+
+00:07:40.000 --> 00:07:46.000
+ We introduced that concept of owner.py in myarts.
+
+00:07:46.000 --> 00:07:54.000
+ And the idea is that we built a series of overrides in here to create our owner
+
+00:07:54.000 --> 00:07:58.000
+ create view where we automatically take the current logged in user.
+
+00:07:58.000 --> 00:08:07.000
+ And just before we save it, we are going to stash the current logged in user
+
+00:08:07.000 --> 00:08:10.000
+ in the owner field.
+
+00:08:10.000 --> 00:08:13.000
+ And so that's why we're, you will see in the views in a second.
+
+00:08:13.000 --> 00:08:18.000
+ That's why we are going to use owner create view rather than just create view.
+
+00:08:18.000 --> 00:08:25.000
+ It's a create view for a model that also has an owner field.
+
+00:08:25.000 --> 00:08:29.000
+ Okay, so here's our model.
+
+00:08:29.000 --> 00:08:31.000
+ Now this, if you were to look at this,
+
+00:08:31.000 --> 00:08:34.000
+ this is exactly the same as what was in the article code.
+
+00:08:34.000 --> 00:08:35.000
+ It just had an owner.
+
+00:08:35.000 --> 00:08:39.000
+ So what's new in this one is this FAV.
+
+00:08:39.000 --> 00:08:45.000
+ And so the FAV is a new model and it has two fields.
+
+00:08:45.000 --> 00:08:47.000
+ One is a foreign key.
+
+00:08:47.000 --> 00:08:50.000
+ This is kind of like you're looking from the middle outward on a many-to-many
+
+00:08:50.000 --> 00:08:51.000
+ relationship.
+
+00:08:51.000 --> 00:08:56.000
+ The thing is one side of the foreign key and the user is the other side of the
+
+00:08:56.000 --> 00:08:57.000
+ foreign key.
+
+00:08:57.000 --> 00:09:01.000
+ And if you recall, a foreign key is two one-to-many keys.
+
+00:09:01.000 --> 00:09:04.000
+ So that looks exactly like a one-to-many key.
+
+00:09:04.000 --> 00:09:09.000
+ One is a one-to-many key to the thing model and the other side is a one-to-many key
+
+00:09:09.000 --> 00:09:11.000
+ to the user model.
+
+00:09:11.000 --> 00:09:19.000
+ And so the favorites here is inside of things we can see that we have a many-to-many
+
+00:09:19.000 --> 00:09:24.000
+ field and we have it going through the FAV model and then the related name,
+
+00:09:24.000 --> 00:09:29.000
+ which is what we're going to use in the view called FAVWC_favorite_things.
+
+00:09:29.000 --> 00:09:33.000
+ You can make this name anything you want, but you'll see how we'll use that in the
+
+00:09:33.000 --> 00:09:36.000
+ view in a minute, okay?
+
+00:09:36.000 --> 00:09:44.000
+ And so let's take a quick look at how this page, this page right here with its
+
+00:09:44.000 --> 00:09:49.000
+ stars and with all that stuff, how the views and the templates work together.
+
+00:09:49.000 --> 00:09:56.000
+ So let me go in here, views.py.
+
+00:09:56.000 --> 00:10:05.000
+ Okay, and then we're going to edit the templates, FAVWC_list_template.
+
+00:10:05.000 --> 00:10:12.000
+ Okay, so here is the template for this list page.
+
+00:10:12.000 --> 00:10:15.000
+ I guess I'll hide all that stuff just so you're not seeing it, right?
+
+00:10:15.000 --> 00:10:18.000
+ So basically we've seen this a lot.
+
+00:10:18.000 --> 00:10:21.000
+ We've got a variable called thing_list coming in from the view.
+
+00:10:21.000 --> 00:10:23.000
+ We're going to iterate through the thing list.
+
+00:10:23.000 --> 00:10:25.000
+ We're going to show the title.
+
+00:10:25.000 --> 00:10:30.000
+ We're going to add a link to the detail page with the ID, the primary key of the
+
+00:10:30.000 --> 00:10:31.000
+ thing.
+
+00:10:31.000 --> 00:10:35.000
+ That's what generates this raindrops on roses, right?
+
+00:10:35.000 --> 00:10:37.000
+ Let me go back.
+
+00:10:37.000 --> 00:10:42.000
+ If the thing, their current object, is the same as the current logged in user,
+
+00:10:42.000 --> 00:10:45.000
+ well, then we're going to put edit and delete buttons up.
+
+00:10:45.000 --> 00:10:50.000
+ And those are going to be URLs to the thing update view and the thing delete
+
+00:10:50.000 --> 00:10:51.000
+ view.
+
+00:10:51.000 --> 00:10:54.000
+ And we're going to pass the primary key of the current thing.
+
+00:10:54.000 --> 00:10:56.000
+ So that's if then else.
+
+00:10:56.000 --> 00:11:02.000
+ Now, this if user is authenticated, you can favorite things that don't belong to
+
+00:11:02.000 --> 00:11:03.000
+ you.
+
+00:11:03.000 --> 00:11:07.000
+ So this is you can edit and delete things that belong to you, but you can
+
+00:11:07.000 --> 00:11:08.000
+ favorite anything.
+
+00:11:08.000 --> 00:11:11.000
+ But you do have to be logged in to favorite them.
+
+00:11:11.000 --> 00:11:14.000
+ So this is user authenticated, okay?
+
+00:11:14.000 --> 00:11:20.000
+ And we have, I'll talk about this in a second, we have invented our own HTML
+
+00:11:20.000 --> 00:11:21.000
+ tag.
+
+00:11:21.000 --> 00:11:24.000
+ And we have built a FavStar tag.
+
+00:11:24.000 --> 00:11:31.000
+ And that FavStar tag captures everything UI related to this star, including when
+
+00:11:31.000 --> 00:11:33.000
+ it's orange and when it's not orange.
+
+00:11:33.000 --> 00:11:38.000
+ And we have, it's like a macro or a function, but it's really just in the form
+
+00:11:38.000 --> 00:11:39.000
+ of a tag.
+
+00:11:39.000 --> 00:11:41.000
+ It's a web component.
+
+00:11:41.000 --> 00:11:43.000
+ So we've got an onClick method.
+
+00:11:43.000 --> 00:11:47.000
+ And that onClick method is called FavToggle.
+
+00:11:47.000 --> 00:11:52.000
+ And we're going to pass in the URL to the toggle view and pass in the ID of the
+
+00:11:52.000 --> 00:11:53.000
+ thing.
+
+00:11:53.000 --> 00:11:56.000
+ Then what we're going to do, and this is kind of the trickiest part of all this,
+
+00:11:56.000 --> 00:12:03.000
+ is if the current thing's primary key is in the context variable favorites, we're
+
+00:12:03.000 --> 00:12:07.000
+ going to emit Fav, which is an attribute.
+
+00:12:07.000 --> 00:12:09.000
+ This is a tag from here to here.
+
+00:12:09.000 --> 00:12:13.000
+ Fav is an attribute only if it's in the favorites.
+
+00:12:13.000 --> 00:12:17.000
+ And that's how we, so let's take a quick look at the inspect here.
+
+00:12:17.000 --> 00:12:26.000
+ Let's inspect this one, and so what we'll see is the FavStar has Fav.
+
+00:12:26.000 --> 00:12:31.000
+ So if it is favorited, Fav is present.
+
+00:12:31.000 --> 00:12:37.000
+ And if it's not favorited, look at a not favorited one, we look at the FavStar,
+
+00:12:37.000 --> 00:12:39.000
+ there is no Fav attribute here.
+
+00:12:39.000 --> 00:12:42.000
+ So this is a star that we've invented.
+
+00:12:42.000 --> 00:12:44.000
+ I'll look at that in a second.
+
+00:12:44.000 --> 00:12:45.000
+ It's got a click.
+
+00:12:45.000 --> 00:12:53.000
+ That's the click that's going to call the Ajax and JavaScript to toggle that we
+
+00:12:53.000 --> 00:12:56.000
+ want to switch from favorite to unfavorite.
+
+00:12:56.000 --> 00:12:59.000
+ And we'll get down to that in a second.
+
+00:12:59.000 --> 00:13:02.000
+ And so that's how it's generating this.
+
+00:13:02.000 --> 00:13:08.000
+ You can look at this as generate a star icon, add an onClick method to that star
+
+00:13:08.000 --> 00:13:13.000
+ icon, and if it's currently in the favorites, add the Fav attribute.
+
+00:13:13.000 --> 00:13:18.000
+ And that means that it's going to be orange, okay?
+
+00:13:18.000 --> 00:13:22.000
+ So let's take a look at the views how this happens.
+
+00:13:22.000 --> 00:13:25.000
+ It's all pretty straightforward.
+
+00:13:25.000 --> 00:13:28.000
+ The thing list is all the thing objects.
+
+00:13:28.000 --> 00:13:32.000
+ Now the favorites is a empty list.
+
+00:13:32.000 --> 00:13:35.000
+ But if the user is authenticated, we want to actually look it up.
+
+00:13:35.000 --> 00:13:41.000
+ We can't go look up the request user and then favorite things.
+
+00:13:41.000 --> 00:13:46.000
+ That's the favorite things for this particular user and then give me the values
+
+00:13:46.000 --> 00:13:49.000
+ of the ID, and that's what gives me rows.
+
+00:13:49.000 --> 00:13:54.000
+ So rows will be the favorite things for the current logged in user.
+
+00:13:54.000 --> 00:14:02.000
+ It's a list of the key, primary keys of the favorite things in the logged in user, okay?
+
+00:14:02.000 --> 00:14:05.000
+ And so if we look at this, we see a print statement.
+
+00:14:05.000 --> 00:14:08.000
+ Now you don't get to see a print statement, but I printed that out.
+
+00:14:08.000 --> 00:14:10.000
+ So that's what you get from that.
+
+00:14:10.000 --> 00:14:16.000
+ Look up all the favorites for the current user, but you get a list of objects,
+
+00:14:16.000 --> 00:14:21.000
+ key value pairs where the ID is 2, because we were only asking for the ID,
+
+00:14:21.000 --> 00:14:24.000
+ and so that's all we get in it.
+
+00:14:24.000 --> 00:14:27.000
+ So we want something that's like a list that basically says,
+
+00:14:27.000 --> 00:14:28.000
+ hey, which are the favorites?
+
+00:14:28.000 --> 00:14:30.000
+ Well, they're 2 and 4.
+
+00:14:30.000 --> 00:14:32.000
+ So we do a tiny little list comprehension here.
+
+00:14:32.000 --> 00:14:38.000
+ It says, okay, we're going to go all the way through the rows and pull out rows
+
+00:14:38.000 --> 00:14:43.000
+ of ID, and that's going to pull the 2 and the 4 out, and then it prints out the
+
+00:14:43.000 --> 00:14:45.000
+ favorites, and that's how you see that.
+
+00:14:45.000 --> 00:14:49.000
+ And again, I'm running this locally, so I have the advantage of being able to do
+
+00:14:49.000 --> 00:14:50.000
+ print statements.
+
+00:14:50.000 --> 00:14:55.000
+ So you see that favorites is just a list of integers.
+
+00:14:55.000 --> 00:15:00.000
+ And so in the view, in the template, favorite is a list of integer.
+
+00:15:00.000 --> 00:15:02.000
+ Thing ID is a small integer.
+
+00:15:02.000 --> 00:15:06.000
+ If 3 is in favorites, then output fav.
+
+00:15:06.000 --> 00:15:11.000
+ If 2 is in favorites, don't -- I mean, if 2 is in favorite, output fav.
+
+00:15:11.000 --> 00:15:13.000
+ If 3 is not in favorite, don't do it.
+
+00:15:13.000 --> 00:15:19.000
+ So that's how this one is turned on and that one is not turned on.
+
+00:15:19.000 --> 00:15:20.000
+ Okay?
+
+00:15:20.000 --> 00:15:25.000
+ And then we have that we finish the for loop to go through all the things.
+
+00:15:25.000 --> 00:15:27.000
+ Okay.
+
+00:15:27.000 --> 00:15:29.000
+ Then we have the create.
+
+00:15:29.000 --> 00:15:31.000
+ We have the login and logout code.
+
+00:15:31.000 --> 00:15:35.000
+ Then we get down to this JavaScript code.
+
+00:15:35.000 --> 00:15:40.000
+ So if you recall, this is the on click.
+
+00:15:40.000 --> 00:15:42.000
+ It calls fav toggle.
+
+00:15:42.000 --> 00:15:46.000
+ And this becomes the actual fav star element.
+
+00:15:46.000 --> 00:15:52.000
+ And then this is the URL to call the thing toggle view passing in thing.id.
+
+00:15:52.000 --> 00:15:58.000
+ So I guess it's probably time to take a look at the urls.py.
+
+00:15:58.000 --> 00:16:02.000
+ So most of these urls.py will look pretty much the same, right?
+
+00:16:02.000 --> 00:16:08.000
+ And so we got an app name and then we got the list view, the detail view,
+
+00:16:08.000 --> 00:16:11.000
+ the create, update, and delete.
+
+00:16:11.000 --> 00:16:15.000
+ So these views are not that different.
+
+00:16:15.000 --> 00:16:17.000
+ This is the new one.
+
+00:16:17.000 --> 00:16:18.000
+ Okay.
+
+00:16:18.000 --> 00:16:24.000
+ And so what we've got here is we're creating a view that we named thing_toggle.
+
+00:16:24.000 --> 00:16:31.000
+ And we say this view is under the path thing slash a number like four slash toggle.
+
+00:16:31.000 --> 00:16:34.000
+ And then call toggle favorite view.
+
+00:16:34.000 --> 00:16:39.000
+ These other views like detail view and thing create view and thing update view
+
+00:16:39.000 --> 00:16:42.000
+ and thing delete view, these are pretty basic.
+
+00:16:42.000 --> 00:16:44.000
+ They just are stuff we've done before.
+
+00:16:44.000 --> 00:16:46.000
+ All the work is done by owner delete view.
+
+00:16:46.000 --> 00:16:48.000
+ And all we got to do is give it a good template.
+
+00:16:48.000 --> 00:16:52.000
+ And those templates are pretty similar to the stuff that we've written before.
+
+00:16:52.000 --> 00:16:58.000
+ The interesting thing starts happening when we get to the toggle favorite view.
+
+00:16:58.000 --> 00:16:59.000
+ Okay.
+
+00:16:59.000 --> 00:17:05.000
+ And so the toggle favorite view, the main work here is in the post.
+
+00:17:05.000 --> 00:17:06.000
+ Okay.
+
+00:17:06.000 --> 00:17:10.000
+ And so I'll come back to the get in a second.
+
+00:17:10.000 --> 00:17:14.000
+ But very importantly, we were saying with this method decorator,
+
+00:17:14.000 --> 00:17:16.000
+ we're saying this is CSRF example.
+
+00:17:16.000 --> 00:17:20.000
+ Let me go back up and show you the imports there.
+
+00:17:20.000 --> 00:17:21.000
+ Okay.
+
+00:17:21.000 --> 00:17:24.000
+ Got this CSRF exempt import method decorator.
+
+00:17:24.000 --> 00:17:28.000
+ And we're basically saying and name equals dispatch means everything, get, post.
+
+00:17:28.000 --> 00:17:31.000
+ So that means that we don't demand CSRF.
+
+00:17:31.000 --> 00:17:33.000
+ And that's necessary.
+
+00:17:33.000 --> 00:17:37.000
+ We could make it so it uses CSRF, but that would be more work.
+
+00:17:37.000 --> 00:17:40.000
+ So we're trying to keep it simple now to make it as easy to understand.
+
+00:17:40.000 --> 00:17:44.000
+ So just understand that that means that this get method in this view
+
+00:17:44.000 --> 00:17:48.000
+ and this post method in this view do not demand CSRF.
+
+00:17:48.000 --> 00:17:50.000
+ Otherwise, what we're doing wouldn't work.
+
+00:17:50.000 --> 00:17:51.000
+ Okay.
+
+00:17:51.000 --> 00:17:54.000
+ So let's go back and take a look at the code, right?
+
+00:17:54.000 --> 00:17:57.000
+ So I'm going to go back to the network now.
+
+00:17:57.000 --> 00:18:04.000
+ And I am going to favorite something, and that's going to call toggle.
+
+00:18:04.000 --> 00:18:07.000
+ FavWC thing three toggle.
+
+00:18:07.000 --> 00:18:09.000
+ That is a post request.
+
+00:18:09.000 --> 00:18:10.000
+ It's a post request.
+
+00:18:10.000 --> 00:18:12.000
+ So that's going to come into here.
+
+00:18:12.000 --> 00:18:14.000
+ And this is going to be three.
+
+00:18:14.000 --> 00:18:16.000
+ The primary key is going to be three.
+
+00:18:16.000 --> 00:18:18.000
+ And then we're going to do something we do all the time.
+
+00:18:18.000 --> 00:18:22.000
+ That's get object or 404, object of type thing.
+
+00:18:22.000 --> 00:18:25.000
+ And we're going to use the PK as the ID.
+
+00:18:25.000 --> 00:18:29.000
+ So in this case, it's going to be three.
+
+00:18:29.000 --> 00:18:31.000
+ So that's either going to work or blow up.
+
+00:18:31.000 --> 00:18:32.000
+ Okay.
+
+00:18:32.000 --> 00:18:35.000
+ And then what we're going to do is we're going to create a fav.
+
+00:18:35.000 --> 00:18:41.000
+ So the fav, if you remember the models.
+
+00:18:41.000 --> 00:18:43.000
+ Oops.
+
+00:18:43.000 --> 00:18:48.000
+ Where am I got models at?
+
+00:18:48.000 --> 00:18:56.000
+ So the fav is just a two item model, both of which are foreign keys.
+
+00:18:56.000 --> 00:18:59.000
+ It's a foreign key between thing and the user model.
+
+00:18:59.000 --> 00:19:04.000
+ And by the way, we have kind of a primary key, a uniqueness clause that basically
+
+00:19:04.000 --> 00:19:10.000
+ said every combination of thing and user, there's only one of them in this table.
+
+00:19:10.000 --> 00:19:14.000
+ Which means we try to add the same thing user combination twice.
+
+00:19:14.000 --> 00:19:19.000
+ It's going to blow up with basically a duplicate key.
+
+00:19:19.000 --> 00:19:20.000
+ Okay.
+
+00:19:20.000 --> 00:19:22.000
+ So let's go back to views.py.
+
+00:19:22.000 --> 00:19:23.000
+ Okay.
+
+00:19:23.000 --> 00:19:27.000
+ And so this code is going to toggle it.
+
+00:19:27.000 --> 00:19:30.000
+ So we create a fav, not in the database.
+
+00:19:30.000 --> 00:19:36.000
+ We just have the current logged in user and the current thing that we're going to favor it.
+
+00:19:36.000 --> 00:19:38.000
+ And we create that fav.
+
+00:19:38.000 --> 00:19:42.000
+ And then because we're going to toggle this, we're first going to try this.
+
+00:19:42.000 --> 00:19:43.000
+ And we're going to try to save it.
+
+00:19:43.000 --> 00:19:49.000
+ So if we created this connection between a particular user and a thing, and then we save it,
+
+00:19:49.000 --> 00:19:57.000
+ and it saves, then we're just going to say to return our HTTP response, it says favorite added 42.
+
+00:19:57.000 --> 00:20:00.000
+ If it's already there, that's okay.
+
+00:20:00.000 --> 00:20:02.000
+ We'll get this integrity error.
+
+00:20:02.000 --> 00:20:03.000
+ And then we're going to delete it.
+
+00:20:03.000 --> 00:20:08.000
+ So we're going to say five objects, get the current logged in user and the thing,
+
+00:20:08.000 --> 00:20:11.000
+ the current thing that we have, and then delete it.
+
+00:20:11.000 --> 00:20:13.000
+ So that deletes that record.
+
+00:20:13.000 --> 00:20:17.000
+ And then we'll return the HTTP response that says favorite deleted 42.
+
+00:20:17.000 --> 00:20:22.000
+ Now, we won't be able to cause something to go wrong, but just in case none of that worked,
+
+00:20:22.000 --> 00:20:24.000
+ it's going to say something went wrong.
+
+00:20:24.000 --> 00:20:25.000
+ Okay.
+
+00:20:25.000 --> 00:20:27.000
+ So let's watch a bit as that happens.
+
+00:20:27.000 --> 00:20:30.000
+ So let's do refresh.
+
+00:20:30.000 --> 00:20:33.000
+ Let's turn some things off to kind of get an unknown state.
+
+00:20:33.000 --> 00:20:34.000
+ Do a refresh.
+
+00:20:34.000 --> 00:20:35.000
+ Clear it.
+
+00:20:35.000 --> 00:20:36.000
+ Okay.
+
+00:20:36.000 --> 00:20:38.000
+ So we're looking at the network console.
+
+00:20:38.000 --> 00:20:45.000
+ Let's click the one, let's go, let's go into our FAVs.
+
+00:20:45.000 --> 00:20:48.000
+ Ah, ah, ah.
+
+00:20:48.000 --> 00:20:51.000
+ There are no FAVs, and that's correct.
+
+00:20:51.000 --> 00:20:52.000
+ So we're seeing none.
+
+00:20:52.000 --> 00:20:58.000
+ So now we're going to hit an asterisk, and it's going to come into this post method.
+
+00:20:58.000 --> 00:21:04.000
+ So it's going to call toggle on thing two, and we're going to toggle it.
+
+00:21:04.000 --> 00:21:08.000
+ Now, forget about that orange, that is another problem we're going to solve in a bit.
+
+00:21:08.000 --> 00:21:10.000
+ And so it comes in here.
+
+00:21:10.000 --> 00:21:15.000
+ It goes and loads up thing two, creates a favorite record for it,
+
+00:21:15.000 --> 00:21:20.000
+ connecting the current logged in user to thing two, and it tries to save it.
+
+00:21:20.000 --> 00:21:22.000
+ And in this case, the save works.
+
+00:21:22.000 --> 00:21:28.000
+ So it returns the favorite added, and we can see that in the response.
+
+00:21:28.000 --> 00:21:30.000
+ Okay.
+
+00:21:30.000 --> 00:21:37.000
+ So then, let's do it again, except let's unfavor it.
+
+00:21:37.000 --> 00:21:40.000
+ So now what we're going to do is we're going to unfavor it.
+
+00:21:40.000 --> 00:21:44.000
+ We're going to hit this button, and it's going to call toggle again.
+
+00:21:44.000 --> 00:21:49.000
+ So toggle is, we're going to go to toggle number two.
+
+00:21:49.000 --> 00:21:54.000
+ And so, let's take a look here.
+
+00:21:54.000 --> 00:22:02.000
+ Oh, where am I, where am I?
+
+00:22:02.000 --> 00:22:05.000
+ Okay, I'm not seeing that top, the favorite.
+
+00:22:05.000 --> 00:22:08.000
+ Hang on a sec, that is not looking right.
+
+00:22:08.000 --> 00:22:09.000
+ Oh, I unfavor it.
+
+00:22:09.000 --> 00:22:10.000
+ That's why it's gone.
+
+00:22:10.000 --> 00:22:12.000
+ Sorry.
+
+00:22:12.000 --> 00:22:16.000
+ I wanted to show you that coming and going in the admin.
+
+00:22:16.000 --> 00:22:18.000
+ Okay, let's do that.
+
+00:22:18.000 --> 00:22:20.000
+ See, there's nothing in there, which is exactly right.
+
+00:22:20.000 --> 00:22:22.000
+ None of these are starred.
+
+00:22:22.000 --> 00:22:25.000
+ I'm going to star it, so that toggled it to be true.
+
+00:22:25.000 --> 00:22:28.000
+ And now I go over here in the admin, and it's there.
+
+00:22:28.000 --> 00:22:29.000
+ Okay.
+
+00:22:29.000 --> 00:22:37.000
+ So now, I want to click this again, and it's going to call toggle, to toggle.
+
+00:22:37.000 --> 00:22:41.000
+ And this time, it's going to grab item number two, thing two.
+
+00:22:41.000 --> 00:22:47.000
+ Then it's going to create an in memory fab object, connecting the current logged in user with thing number two.
+
+00:22:47.000 --> 00:22:49.000
+ And then it's going to try to save it.
+
+00:22:49.000 --> 00:22:57.000
+ And because it's already there, it's already there, it's going to blow up with integrity error.
+
+00:22:57.000 --> 00:23:00.000
+ Because it is violating the unique together rule.
+
+00:23:00.000 --> 00:23:04.000
+ One thing user combination is all that's allowed.
+
+00:23:04.000 --> 00:23:10.000
+ But that's okay, because we go into the accept clause, and then we go log in,
+
+00:23:10.000 --> 00:23:13.000
+ grab the user thing combination, and delete it.
+
+00:23:13.000 --> 00:23:16.000
+ And then we say favorite deleted 42.
+
+00:23:16.000 --> 00:23:18.000
+ So let's take a look at that one.
+
+00:23:18.000 --> 00:23:24.000
+ So, favorite deleted 42.
+
+00:23:24.000 --> 00:23:35.000
+ So, either saves it, and now it's there, or I hit the button and it deletes it.
+
+00:23:35.000 --> 00:23:38.000
+ And it's not there.
+
+00:23:38.000 --> 00:23:39.000
+ Okay.
+
+00:23:39.000 --> 00:23:41.000
+ And so that is how this works.
+
+00:23:41.000 --> 00:23:46.000
+ Now this get request, the get request is so that I can debug it.
+
+00:23:46.000 --> 00:23:50.000
+ So what I can do, let's see if I can cause that to happen.
+
+00:23:50.000 --> 00:23:52.000
+ It doesn't actually toggle it.
+
+00:23:52.000 --> 00:23:55.000
+ Because remember, gets are not supposed to change anything.
+
+00:23:55.000 --> 00:24:01.000
+ So it just checks to see if there is or is not a favorite, right?
+
+00:24:01.000 --> 00:24:05.000
+ It's either going to find the favorite or not find the favorite.
+
+00:24:05.000 --> 00:24:07.000
+ So I'm going to go and I'm going to do a get request.
+
+00:24:07.000 --> 00:24:12.000
+ And the key to a get request is I can, if I can get my hands on this URL.
+
+00:24:12.000 --> 00:24:14.000
+ Yeah, can I get that?
+
+00:24:14.000 --> 00:24:15.000
+ Yes, I can.
+
+00:24:15.000 --> 00:24:17.000
+ So that's a post to make the change.
+
+00:24:17.000 --> 00:24:21.000
+ But when I go over here, I just paste it in and hit enter.
+
+00:24:21.000 --> 00:24:25.000
+ I'm going to get developer tools to work.
+
+00:24:25.000 --> 00:24:27.000
+ Yes, and look at network, okay.
+
+00:24:27.000 --> 00:24:29.000
+ So I'm going to go in here and press enter.
+
+00:24:29.000 --> 00:24:32.000
+ And so what's going to happen is that is going to cause a get request.
+
+00:24:32.000 --> 00:24:35.000
+ It doesn't cause a post request, it causes a get request.
+
+00:24:35.000 --> 00:24:36.000
+ So there you go.
+
+00:24:36.000 --> 00:24:43.000
+ So in that particular case, DJ4E Samples did not have a favorite for raindrops on roses.
+
+00:24:43.000 --> 00:24:45.000
+ And that was the request.
+
+00:24:45.000 --> 00:24:48.000
+ It was a get request to that toggle.
+
+00:24:48.000 --> 00:24:50.000
+ And the response was favorite not present.
+
+00:24:50.000 --> 00:24:55.000
+ Now if I go over here and I favorite it.
+
+00:24:55.000 --> 00:24:59.000
+ Now it's favorited and I can go over here and I can refresh it.
+
+00:24:59.000 --> 00:25:02.000
+ And it will load it up and show me there is a favorite.
+
+00:25:02.000 --> 00:25:05.000
+ So this get request is my debugging mechanism.
+
+00:25:05.000 --> 00:25:10.000
+ Although when you do this JSON stuff, you do have get requests that give the data back.
+
+00:25:10.000 --> 00:25:15.000
+ And you have post requests that change the data back.
+
+00:25:15.000 --> 00:25:22.000
+ So that's pretty much covering the Ajax.
+
+00:25:22.000 --> 00:25:27.000
+ The sending of these requests in the background that are doing things in the database.
+
+00:25:27.000 --> 00:25:33.000
+ Now again, it's important when you're debugging your code that you go in here and you look at this.
+
+00:25:33.000 --> 00:25:35.000
+ And you see what the response is.
+
+00:25:35.000 --> 00:25:39.000
+ Because you could easily get an error.
+
+00:25:39.000 --> 00:25:41.000
+ Let me see if I can make an error.
+
+00:25:41.000 --> 00:25:47.000
+ Without making it so bad it blows up.
+
+00:25:47.000 --> 00:25:48.000
+ Let's see this.
+
+00:25:48.000 --> 00:25:49.000
+ Okay.
+
+00:25:49.000 --> 00:25:55.000
+ Let's say fav equals null.
+
+00:25:55.000 --> 00:25:58.000
+ I think that's not a syntax error.
+
+00:25:58.000 --> 00:26:01.000
+ Let's see if that blows up.
+
+00:26:01.000 --> 00:26:02.000
+ Nope, that runs. That runs.
+
+00:26:02.000 --> 00:26:03.000
+ Okay.
+
+00:26:03.000 --> 00:26:05.000
+ So now what I did is I put something really horrible in there.
+
+00:26:05.000 --> 00:26:07.000
+ Fav equals null.
+
+00:26:07.000 --> 00:26:12.000
+ That means this fav save is going to blow up.
+
+00:26:12.000 --> 00:26:14.000
+ And it won't be an integrity error.
+
+00:26:14.000 --> 00:26:15.000
+ It'll be something else.
+
+00:26:15.000 --> 00:26:17.000
+ So let's blow it up.
+
+00:26:17.000 --> 00:26:19.000
+ And so let's clear this.
+
+00:26:19.000 --> 00:26:21.000
+ Let's hit the button.
+
+00:26:21.000 --> 00:26:22.000
+ Boom.
+
+00:26:22.000 --> 00:26:24.000
+ Got a 500 error.
+
+00:26:24.000 --> 00:26:25.000
+ Right?
+
+00:26:25.000 --> 00:26:26.000
+ So I got a 500 error.
+
+00:26:26.000 --> 00:26:33.000
+ Now, I mean, I should have showed you that it didn't.
+
+00:26:33.000 --> 00:26:37.000
+ The 500 error, you don't see it on the screen, but you do see it in the browser.
+
+00:26:37.000 --> 00:26:39.000
+ And if you look at it, it's like, oh, yeah, okay.
+
+00:26:39.000 --> 00:26:40.000
+ I get that.
+
+00:26:40.000 --> 00:26:44.000
+ It is a name error and null not defined.
+
+00:26:44.000 --> 00:26:46.000
+ Let's see where we're at here.
+
+00:26:46.000 --> 00:26:48.000
+ Views.py line 66.
+
+00:26:48.000 --> 00:26:49.000
+ Son of a gun.
+
+00:26:49.000 --> 00:26:50.000
+ Okay.
+
+00:26:50.000 --> 00:26:51.000
+ I'll take that back out.
+
+00:26:51.000 --> 00:26:53.000
+ So just the point is to debug these things.
+
+00:26:53.000 --> 00:26:59.000
+ You often need to see your AJAX requests in the console so that you can look at them.
+
+00:26:59.000 --> 00:27:01.000
+ Okay?
+
+00:27:01.000 --> 00:27:10.000
+ So now what I want to talk about, last thing I want to talk about, is how this FAV, I mean,
+
+00:27:10.000 --> 00:27:14.000
+ the DJ4E star, let's take a look at him.
+
+00:27:14.000 --> 00:27:20.000
+ So this is a star, right?
+
+00:27:20.000 --> 00:27:26.000
+ And so this is an HTML tag of our own making.
+
+00:27:26.000 --> 00:27:31.000
+ And when this has an attribute of FAV, then the star is filled in.
+
+00:27:31.000 --> 00:27:33.000
+ So watch this.
+
+00:27:33.000 --> 00:27:38.000
+ I'm going to modify the DOM and delete this.
+
+00:27:38.000 --> 00:27:40.000
+ And you see the star stopped.
+
+00:27:40.000 --> 00:27:48.000
+ And then if I go in here into the DOM again and I edit this DOM, I add FAV and the star comes back.
+
+00:27:48.000 --> 00:27:51.000
+ So this is like, this is a thing of our own making.
+
+00:27:51.000 --> 00:27:59.000
+ Now it's showing us this is the actual generated HTML, and I'll show you where that HTML comes from in a second.
+
+00:27:59.000 --> 00:28:06.000
+ But basically you can watch this as I am deleting and undeleting this stuff.
+
+00:28:06.000 --> 00:28:10.000
+ Watch how this changes.
+
+00:28:10.000 --> 00:28:13.000
+ So this had to display a style of none.
+
+00:28:13.000 --> 00:28:20.000
+ So this is code that's like code we wrote, the span, the I, the I, and the span is code we wrote that is
+
+00:28:20.000 --> 00:28:25.000
+ responding to stuff we're doing to the tag.
+
+00:28:25.000 --> 00:28:26.000
+ Okay.
+
+00:28:26.000 --> 00:28:31.000
+ And so then let's take a quick look at the on click code.
+
+00:28:31.000 --> 00:28:37.000
+ So when you click on it, it calls FAV toggle.
+
+00:28:37.000 --> 00:28:47.000
+ Now in FAV toggle, we have console log, and then we're going to post to the URL that we've been given.
+
+00:28:47.000 --> 00:28:54.000
+ And when that success happens, we're going to say success, and then we're going to toggle the attribute FAV,
+
+00:28:54.000 --> 00:28:56.000
+ add it if it's not there, delete it if it's there.
+
+00:28:56.000 --> 00:29:00.000
+ And if there's some kind of an error, it says some little error.
+
+00:29:00.000 --> 00:29:04.000
+ So let's watch this code run.
+
+00:29:04.000 --> 00:29:07.000
+ This is the actual code that does the AJAX.
+
+00:29:07.000 --> 00:29:13.000
+ It sends it to the server and then waits because it's asynchronous.
+
+00:29:13.000 --> 00:29:19.000
+ So let's take a look, watch how that works.
+
+00:29:19.000 --> 00:29:25.000
+ Let's go back to the console and let's click here.
+
+00:29:25.000 --> 00:29:30.000
+ So it said I'm posting and I got a success.
+
+00:29:30.000 --> 00:29:34.000
+ So that's I'm posting, I got a success.
+
+00:29:34.000 --> 00:29:37.000
+ And the fetch is the thing that actually did the post.
+
+00:29:37.000 --> 00:29:38.000
+ Okay.
+
+00:29:38.000 --> 00:29:41.000
+ And so that is how the JavaScript works.
+
+00:29:41.000 --> 00:29:52.000
+ So now let's go back and take a look at how the DJ4E, where am I?
+
+00:29:52.000 --> 00:29:53.000
+ Inspect, inspect.
+
+00:29:53.000 --> 00:29:54.000
+ Okay.
+
+00:29:54.000 --> 00:29:56.000
+ So let's figure out how this works.
+
+00:29:56.000 --> 00:30:05.000
+ So if we look in the list, there is this code here that is script type module,
+
+00:30:05.000 --> 00:30:11.000
+ sitewcDJ4Efavstar.js.
+
+00:30:11.000 --> 00:30:16.000
+ And so let's go here and take a look at this code right here.
+
+00:30:16.000 --> 00:30:19.000
+ So this is JavaScript code.
+
+00:30:19.000 --> 00:30:24.000
+ And this is the code that basically creates this line right here at the bottom,
+
+00:30:24.000 --> 00:30:28.000
+ custom elements defined, says I have created a new,
+
+00:30:28.000 --> 00:30:32.000
+ I want to create a new HTML tag called DJ4Efavstar.
+
+00:30:32.000 --> 00:30:38.000
+ And then use this class DJ4Efavstar, which is right up here.
+
+00:30:38.000 --> 00:30:45.000
+ And that's what is supposed to kind of respond when there is a tag in the document.
+
+00:30:45.000 --> 00:30:49.000
+ And so this is a thing called the LitElement.
+
+00:30:49.000 --> 00:30:52.000
+ And you can kind of learn a bit about LitElement.
+
+00:30:52.000 --> 00:30:57.000
+ We actually read a bit of library code for this LitElement.
+
+00:30:57.000 --> 00:31:02.000
+ Custom elements is not a library, but LitElement is, which makes writing these
+
+00:31:02.000 --> 00:31:04.000
+ things a little easier.
+
+00:31:04.000 --> 00:31:08.000
+ So what we're telling it here is we're saying, well, up on this tag,
+
+00:31:08.000 --> 00:31:09.000
+ there's going to be a fab.
+
+00:31:09.000 --> 00:31:12.000
+ It's a boolean, it's either there or it's not there.
+
+00:31:12.000 --> 00:31:16.000
+ There's this concept called shadow DOM, which has to do with whether or not the
+
+00:31:16.000 --> 00:31:22.000
+ CSS of the enclosing document affects the markup that this tag has or not.
+
+00:31:22.000 --> 00:31:29.000
+ And we want the enclosing document CSS and fun awesome and all that to work.
+
+00:31:29.000 --> 00:31:32.000
+ And so what we are doing is it's a template.
+
+00:31:32.000 --> 00:31:37.000
+ So this HTML is a special thing and this back tick is a special thing.
+
+00:31:37.000 --> 00:31:39.000
+ And this is a template.
+
+00:31:39.000 --> 00:31:41.000
+ It's not that different than a Django template.
+
+00:31:41.000 --> 00:31:48.000
+ It has a slightly different syntax, but most of this template is just stock HTML.
+
+00:31:48.000 --> 00:31:54.000
+ It's just HTML until we get to the dollar curly brace.
+
+00:31:54.000 --> 00:31:57.000
+ It's a little bit different, right?
+
+00:31:57.000 --> 00:32:01.000
+ [BLANK_AUDIO]
+
+00:32:01.000 --> 00:32:07.000
+ Dollar curly brace is kind of like curly brace percent.
+
+00:32:07.000 --> 00:32:10.000
+ And this dot fab is that boolean.
+
+00:32:10.000 --> 00:32:15.000
+ This is whether or not there's the fab attribute on the tag.
+
+00:32:15.000 --> 00:32:18.000
+ Fab attribute on the tag, right?
+
+00:32:18.000 --> 00:32:20.000
+ So that's this fab attribute on the tag.
+
+00:32:20.000 --> 00:32:22.000
+ And so we're deep in our thing.
+
+00:32:22.000 --> 00:32:25.000
+ We're asking, now we're in the DOM, right?
+
+00:32:25.000 --> 00:32:30.000
+ That DOM is that DJ4E fab star is out there in the DOM.
+
+00:32:30.000 --> 00:32:31.000
+ And we're in the DOM too.
+
+00:32:31.000 --> 00:32:36.000
+ And we are generating the HTML for this tag.
+
+00:32:36.000 --> 00:32:42.000
+ And so it's whether or not this renders display none or not.
+
+00:32:42.000 --> 00:32:47.000
+ If this fab is on, it renders nothing because it's a ternary operator.
+
+00:32:47.000 --> 00:32:49.000
+ That's a question mark, ternary.
+
+00:32:49.000 --> 00:32:50.000
+ It renders nothing.
+
+00:32:50.000 --> 00:32:53.000
+ If fab is off, then say display none, right?
+
+00:32:53.000 --> 00:32:55.000
+ If there's no fab, display none.
+
+00:32:55.000 --> 00:33:01.000
+ And so that's where when you see, right?
+
+00:33:01.000 --> 00:33:06.000
+ When you see here, let me make this a little bigger.
+
+00:33:06.000 --> 00:33:08.000
+ So fab here is there, right?
+
+00:33:08.000 --> 00:33:14.000
+ It says fab, and so this middle thing, which is the orange one,
+
+00:33:14.000 --> 00:33:21.000
+ all these three lines came from that JavaScript definition of fab star.
+
+00:33:21.000 --> 00:33:25.000
+ But then when we change this, it does what's called reactive,
+
+00:33:25.000 --> 00:33:29.000
+ meaning it reacts to changes in this tag.
+
+00:33:29.000 --> 00:33:35.000
+ So if we delete fab out of here, watch this line right here.
+
+00:33:35.000 --> 00:33:39.000
+ And so what it did, I got hit Enter here, so it adds display none.
+
+00:33:39.000 --> 00:33:45.000
+ So what happens is every time it notices that something's changed on this tag,
+
+00:33:45.000 --> 00:33:50.000
+ it goes back in to that JavaScript code and re-renders it.
+
+00:33:50.000 --> 00:33:55.000
+ And this time it's re-rendered it with this dot fab equals false.
+
+00:33:55.000 --> 00:33:57.000
+ And so display none came up.
+
+00:33:57.000 --> 00:34:01.000
+ All the stuff for web components, we're not going to make you do web components,
+
+00:34:01.000 --> 00:34:06.000
+ but I think it's an interesting way to basically have your HTML tag
+
+00:34:06.000 --> 00:34:09.000
+ of your own that you can define.
+
+00:34:09.000 --> 00:34:15.000
+ Okay, so I hope you found this useful, the favorites using web components.
+
+00:34:15.000 --> 00:34:17.000
+ Cheers.
+
