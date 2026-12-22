@@ -15,6 +15,5 @@ whisper/ holds the vocabulary and replacement files. Titles and descriptions liv
 Source media.env in this folder before running tv. Course tools still use
 /Users/csev/htdocs/dj4e/media.env.
 
-archive/
-  Retired / superseded masters (formerly dj4e-media-old). media-util
-  scans of this tree ignore archive/ completely.
+Retired / superseded masters live in ../media-archive/dj4e-archive/.
+MEDIA_ARCHIVE in media.env points there.
