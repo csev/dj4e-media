@@ -1,0 +1,691 @@
+1
+00:00:00,000 --> 00:00:02,500
+>> So now we're going to talk
+about JavaScript functions
+
+2
+00:00:02,500 --> 00:00:04,700
+and JavaScript arrays.
+
+3
+00:00:04,700 --> 00:00:08,980
+So functions use the
+function keyword.
+
+4
+00:00:08,980 --> 00:00:13,380
+This would be like
+def in Python.
+
+5
+00:00:13,380 --> 00:00:16,920
+And so we basically say
+
+6
+00:00:16,920 --> 00:00:19,800
+function and then give
+
+7
+00:00:19,800 --> 00:00:21,040
+the name of a function and
+
+8
+00:00:21,040 --> 00:00:22,845
+then the parameters
+to the function.
+
+9
+00:00:22,845 --> 00:00:24,740
+And then you have a curly brace
+
+10
+00:00:24,740 --> 00:00:26,360
+to start the function
+and then end
+
+11
+00:00:26,360 --> 00:00:30,950
+the function. Move
+this over here.
+
+12
+00:00:30,950 --> 00:00:34,420
+And then you have return to
+return the resulting value
+
+13
+00:00:34,420 --> 00:00:38,040
+that return defines
+the return value
+
+14
+00:00:38,040 --> 00:00:39,780
+that's going to be used
+in some expression.
+
+15
+00:00:39,780 --> 00:00:41,360
+So you're cruising along,
+
+16
+00:00:41,360 --> 00:00:42,940
+you're in the middle
+of an expression,
+
+17
+00:00:42,940 --> 00:00:45,340
+you encounter a function,
+it calls the function,
+
+18
+00:00:45,340 --> 00:00:48,080
+runs the call, and then the
+return value is what is
+
+19
+00:00:48,080 --> 00:00:50,950
+the residual that's
+placed in that plus.
+
+20
+00:00:50,950 --> 00:00:53,620
+So whatever that value
+is, in this case,
+
+21
+00:00:53,620 --> 00:00:57,480
+it's going to add four and five
+
+22
+00:00:57,480 --> 00:01:02,230
+and end up with nine as the
+result and prod equals nine.
+
+23
+00:01:04,490 --> 00:01:08,530
+So the functions,
+other than that,
+
+24
+00:01:08,530 --> 00:01:11,610
+are like most
+programming languages,
+
+25
+00:01:13,690 --> 00:01:16,570
+except when it comes
+to global variables.
+
+26
+00:01:16,570 --> 00:01:18,090
+And so most of
+
+27
+00:01:18,090 --> 00:01:20,350
+the time when you're
+working with a function,
+
+28
+00:01:20,350 --> 00:01:23,770
+every variable that
+you define inside
+
+29
+00:01:23,770 --> 00:01:27,350
+the function is local
+to that function.
+
+30
+00:01:27,350 --> 00:01:29,890
+And so if you use the same
+variable outside the function,
+
+31
+00:01:29,890 --> 00:01:31,450
+now I'm doing these
+two lines away,
+
+32
+00:01:31,450 --> 00:01:33,970
+but really often this
+functions inside of
+
+33
+00:01:33,970 --> 00:01:35,550
+a library and it
+doesn't even know
+
+34
+00:01:35,550 --> 00:01:37,610
+what variables are being
+used outside of it.
+
+35
+00:01:37,610 --> 00:01:40,390
+And so by default,
+
+36
+00:01:40,390 --> 00:01:41,985
+these two are the same.
+
+37
+00:01:41,985 --> 00:01:45,850
+I'm not really
+familiar with a lot of
+
+38
+00:01:45,850 --> 00:01:48,250
+other programming languages
+where the default is that
+
+39
+00:01:48,250 --> 00:01:51,390
+that's a global variable if
+you don't make it worse.
+
+40
+00:01:51,390 --> 00:01:53,130
+It depends on whether
+this global variable is
+
+41
+00:01:53,130 --> 00:01:55,190
+defined before or after too.
+
+42
+00:01:55,190 --> 00:01:57,830
+In this case, I'm defining
+the global variable before,
+
+43
+00:01:57,830 --> 00:02:02,770
+and I say nothing special
+about gl, and so it's global.
+
+44
+00:02:02,770 --> 00:02:05,010
+And so I set it to 123,
+
+45
+00:02:05,010 --> 00:02:08,750
+then I call this function
+and it sets it to 456.
+
+46
+00:02:08,750 --> 00:02:12,720
+And when we come back from
+the function, it's 456.
+
+47
+00:02:12,720 --> 00:02:14,510
+So that's weird.
+
+48
+00:02:14,510 --> 00:02:18,490
+It's this weird
+superglobal by default,
+
+49
+00:02:18,490 --> 00:02:22,330
+which is not the way we
+usually like to run functions.
+
+50
+00:02:22,330 --> 00:02:25,510
+So what we do, and
+it's really weird.
+
+51
+00:02:25,510 --> 00:02:27,870
+There's no other
+programming language
+
+52
+00:02:27,870 --> 00:02:30,670
+that makes you say,
+"Don't be global."
+
+53
+00:02:30,670 --> 00:02:31,990
+Most other programming
+languages,
+
+54
+00:02:31,990 --> 00:02:34,690
+if they have a global capability
+and not all of them do,
+
+55
+00:02:34,690 --> 00:02:36,470
+this is the weird one
+
+56
+00:02:36,470 --> 00:02:38,690
+that's global and
+everything else is local.
+
+57
+00:02:38,690 --> 00:02:40,410
+What you do is if you don't
+
+58
+00:02:40,410 --> 00:02:42,480
+say it's local, it's
+going to be global.
+
+59
+00:02:42,480 --> 00:02:48,390
+So the var keyword
+basically says it's local.
+
+60
+00:02:48,690 --> 00:02:52,030
+It's just, this is a
+variable and it's local.
+
+61
+00:02:52,030 --> 00:02:56,970
+And so I can say
+var gl equals 456.
+
+62
+00:02:56,970 --> 00:02:59,670
+That means that variable has
+
+63
+00:02:59,670 --> 00:03:03,250
+no effect outside
+the function, ie,
+
+64
+00:03:03,250 --> 00:03:05,350
+the function lives in
+its own little silo,
+
+65
+00:03:05,350 --> 00:03:08,070
+which is the way most
+functions usually work unless
+
+66
+00:03:08,070 --> 00:03:11,165
+we explicitly bust out
+of the little silo.
+
+67
+00:03:11,165 --> 00:03:14,130
+So in this case, if
+we do gl equals 123,
+
+68
+00:03:14,130 --> 00:03:16,690
+then we call a function
+check and we look at gl,
+
+69
+00:03:16,690 --> 00:03:19,870
+even though inside a function
+there's a gl that's 456,
+
+70
+00:03:19,870 --> 00:03:21,785
+not the same gl,
+
+71
+00:03:21,785 --> 00:03:25,710
+and so we get 123 when
+it's all said and done.
+
+72
+00:03:25,710 --> 00:03:28,060
+So that's really quite nice.
+
+73
+00:03:28,060 --> 00:03:30,060
+But you do put a lot of vars in.
+
+74
+00:03:30,060 --> 00:03:32,470
+And one of my biggest bugs
+
+75
+00:03:32,470 --> 00:03:35,330
+when I write JavaScript is
+to forget to put the var in.
+
+76
+00:03:35,330 --> 00:03:36,790
+So I now just been
+
+77
+00:03:36,790 --> 00:03:39,130
+punished enough to know
+always put the var
+
+78
+00:03:39,130 --> 00:03:41,270
+in so you get what you
+
+79
+00:03:41,270 --> 00:03:45,475
+expect as a default in most
+other programming languages.
+
+80
+00:03:45,475 --> 00:03:48,930
+Variables that are defined
+inside of a function are
+
+81
+00:03:48,930 --> 00:03:52,555
+local unless you're very
+explicitly doing otherwise.
+
+82
+00:03:52,555 --> 00:03:54,750
+JavaScript has arrays.
+
+83
+00:03:54,750 --> 00:03:58,350
+They look a lot
+like Python lists.
+
+84
+00:03:58,600 --> 00:04:03,290
+Here we have an array
+that's three strings.
+
+85
+00:04:03,520 --> 00:04:06,680
+JavaScript has an
+associative structure,
+
+86
+00:04:06,680 --> 00:04:08,850
+but it's not an
+associative array and
+
+87
+00:04:08,850 --> 00:04:11,280
+it's more like a dictionary,
+
+88
+00:04:11,280 --> 00:04:13,800
+but it's not, it's an object.
+
+89
+00:04:13,800 --> 00:04:17,700
+Objects can be many things,
+and we'll talk a bunch.
+
+90
+00:04:17,700 --> 00:04:19,620
+We'll have a whole lecture
+on nothing but objects.
+
+91
+00:04:19,620 --> 00:04:22,030
+But right now they look
+like a dictionary,
+
+92
+00:04:22,030 --> 00:04:24,230
+key-value pair, key-value pair.
+
+93
+00:04:24,230 --> 00:04:26,440
+Key is name, value is chuck.
+
+94
+00:04:26,440 --> 00:04:28,550
+Key is class, value is dj4e.
+
+95
+00:04:28,550 --> 00:04:31,700
+And so when you print
+that out, away you go.
+
+96
+00:04:31,700 --> 00:04:33,750
+Now, you can say a_0,
+
+97
+00:04:33,750 --> 00:04:35,320
+which gives you x,
+
+98
+00:04:35,320 --> 00:04:36,920
+which is that first
+element, and you can
+
+99
+00:04:36,920 --> 00:04:40,880
+say b_'name'. You can do that.
+
+100
+00:04:40,880 --> 00:04:43,840
+Another way to say
+that is b.name.
+
+101
+00:04:44,360 --> 00:04:47,860
+Those two syntaxes,
+and this confused
+
+102
+00:04:47,860 --> 00:04:51,015
+the heck out of me when I was
+first learning JavaScript,
+
+103
+00:04:51,015 --> 00:04:54,200
+those two syntaxes
+mean the same thing.
+
+104
+00:04:54,200 --> 00:04:55,800
+They both are saying,
+
+105
+00:04:55,800 --> 00:05:02,505
+look up an attribute of the
+object b that's named name.
+
+106
+00:05:02,505 --> 00:05:06,500
+And again, equivalent,
+they are the same thing,
+
+107
+00:05:06,500 --> 00:05:09,620
+even though for every other
+language you ever look at,
+
+108
+00:05:09,620 --> 00:05:12,140
+you think those are very
+different creatures,
+
+109
+00:05:12,140 --> 00:05:13,910
+but not so in JavaScript.
+
+110
+00:05:13,910 --> 00:05:15,420
+And it has to do with
+the fact that b is
+
+111
+00:05:15,420 --> 00:05:17,780
+an object. It is an object.
+
+112
+00:05:17,780 --> 00:05:20,460
+And so objects are the
+associative structures,
+
+113
+00:05:20,460 --> 00:05:23,880
+but they're even more powerful
+than associative arrays
+
+114
+00:05:23,880 --> 00:05:29,640
+are in some languages
+like directories.
+
+115
+00:05:30,100 --> 00:05:32,940
+Linear arrays. You can
+make linear arrays.
+
+116
+00:05:32,940 --> 00:05:35,160
+You can fill them up a
+couple of different ways.
+
+117
+00:05:35,160 --> 00:05:37,140
+You can either fill them up,
+
+118
+00:05:37,140 --> 00:05:38,760
+we start to make an array,
+
+119
+00:05:38,760 --> 00:05:40,850
+and we can push
+some elements in.
+
+120
+00:05:40,850 --> 00:05:43,530
+I don't like the name push.
+I like append better.
+
+121
+00:05:43,530 --> 00:05:45,910
+That would be what we would
+say if we were in Python,
+
+122
+00:05:45,910 --> 00:05:48,630
+if this were a
+list, but it works.
+
+123
+00:05:48,630 --> 00:05:50,550
+Push pushes on to the end.
+
+124
+00:05:50,550 --> 00:05:52,470
+Normally, push
+means we push on to
+
+125
+00:05:52,470 --> 00:05:54,870
+the beginning but in
+computer science,
+
+126
+00:05:54,870 --> 00:05:57,850
+push usually means
+push down, not append.
+
+127
+00:05:57,850 --> 00:06:00,640
+So I think Python has
+JavaScript there.
+
+128
+00:06:00,640 --> 00:06:03,050
+Where we say append in Python,
+
+129
+00:06:03,050 --> 00:06:04,860
+we say push in JavaScript.
+
+130
+00:06:04,860 --> 00:06:06,690
+Or we can just fill it up with
+
+131
+00:06:06,690 --> 00:06:10,190
+the array sub zero
+and array sub one,
+
+132
+00:06:10,190 --> 00:06:13,715
+and then we can fill up a
+nice linear array if we want.
+
+133
+00:06:13,715 --> 00:06:17,590
+And remember, in JavaScript,
+arrays are arrays.
+
+134
+00:06:17,590 --> 00:06:20,970
+They're not dictionaries,
+they are lists.
+
+135
+00:06:21,680 --> 00:06:24,730
+Python has lists
+and dictionaries,
+
+136
+00:06:24,730 --> 00:06:27,960
+and JavaScript has
+arrays and objects.
+
+137
+00:06:27,960 --> 00:06:30,950
+There's other syntaxes
+for making arrays.
+
+138
+00:06:30,950 --> 00:06:32,490
+You can say array
+and then just have
+
+139
+00:06:32,490 --> 00:06:35,170
+a list of things that
+make up the array,
+
+140
+00:06:35,170 --> 00:06:36,930
+and you get an
+array, or you just
+
+141
+00:06:36,930 --> 00:06:39,375
+use the constant form,
+that's square brackets.
+
+142
+00:06:39,375 --> 00:06:41,530
+And this looks exactly like
+
+143
+00:06:41,530 --> 00:06:44,130
+how we would do it in
+Python. And so that works.
+
+144
+00:06:44,130 --> 00:06:45,810
+So in that particular line,
+
+145
+00:06:45,810 --> 00:06:49,410
+you can write Python and
+JavaScript if you so desire.
+
+146
+00:06:49,410 --> 00:06:58,214
+Up next, we're going to talk
+about control structures.
+
+147
+00:06:58,214 --> 00:07:03,290
+[MUSIC]

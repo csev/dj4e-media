@@ -1,0 +1,391 @@
+1
+00:00:00,000 --> 00:00:01,690
+>> These forms are complicated,
+
+2
+00:00:01,690 --> 00:00:03,140
+there's a lot of little details.
+
+3
+00:00:03,140 --> 00:00:05,360
+Once we get them, then
+we'll be able to knock out
+
+4
+00:00:05,360 --> 00:00:07,885
+forms and just do form
+after form after form.
+
+5
+00:00:07,885 --> 00:00:11,780
+So I call this little
+section post-refresh oops.
+
+6
+00:00:11,780 --> 00:00:14,320
+So remember, this little page,
+
+7
+00:00:14,320 --> 00:00:17,180
+not so long ago where I'm
+like, "Look, it's great.
+
+8
+00:00:17,180 --> 00:00:18,500
+We did CSRF."
+
+9
+00:00:18,500 --> 00:00:20,260
+And we checked it
+and it worked great,
+
+10
+00:00:20,260 --> 00:00:23,515
+and we put the CSRF token
+in, and it's all good.
+
+11
+00:00:23,515 --> 00:00:26,140
+Well, it turns out
+from the heights
+
+12
+00:00:26,140 --> 00:00:28,960
+of success is the
+depths of failure,
+
+13
+00:00:28,960 --> 00:00:31,280
+but it's not too hard to fix it.
+
+14
+00:00:31,280 --> 00:00:33,610
+So we're just going to fix it.
+
+15
+00:00:33,610 --> 00:00:37,990
+So the problem is if the
+browser sends a post request,
+
+16
+00:00:37,990 --> 00:00:40,570
+and it gets back at 200
+and a page of HTML,
+
+17
+00:00:40,570 --> 00:00:42,070
+which is exactly
+what we just did,
+
+18
+00:00:42,070 --> 00:00:44,570
+and then you hit the refresh
+button on your browser,
+
+19
+00:00:44,570 --> 00:00:46,730
+the browser is going to
+resend the post request.
+
+20
+00:00:46,730 --> 00:00:48,050
+And if you go back, I said,
+
+21
+00:00:48,050 --> 00:00:50,030
+post requests are
+things that change.
+
+22
+00:00:50,030 --> 00:00:52,270
+So for example, if you are
+
+23
+00:00:52,270 --> 00:00:54,170
+transferring money
+from your account to
+
+24
+00:00:54,170 --> 00:00:56,210
+someone else's and you
+hit the transfer button,
+
+25
+00:00:56,210 --> 00:00:58,430
+it's a post and money gets
+
+26
+00:00:58,430 --> 00:01:00,910
+transferred and then
+transfer is successful.
+
+27
+00:01:00,910 --> 00:01:03,300
+And then if you hit
+refresh, you're
+
+28
+00:01:03,300 --> 00:01:04,400
+going to post it again.
+
+29
+00:01:04,400 --> 00:01:05,860
+And so the refresh basically
+
+30
+00:01:05,860 --> 00:01:08,260
+re-runs the entire
+previous transaction.
+
+31
+00:01:08,260 --> 00:01:09,740
+It doesn't just grab the page,
+
+32
+00:01:09,740 --> 00:01:11,340
+it sends the post data again.
+
+33
+00:01:11,340 --> 00:01:14,720
+If you transfer $100 in one
+post and you hit refresh,
+
+34
+00:01:14,720 --> 00:01:16,300
+you're going to
+transfer $100 again.
+
+35
+00:01:16,300 --> 00:01:18,220
+So what happens is that because
+
+36
+00:01:18,220 --> 00:01:19,800
+the browsers know that posts
+
+37
+00:01:19,800 --> 00:01:21,920
+are potentially
+dangerous to the server,
+
+38
+00:01:21,920 --> 00:01:24,920
+the user will get a
+pop up, not from you,
+
+39
+00:01:24,920 --> 00:01:27,795
+but from the browser
+to say, "Hey,
+
+40
+00:01:27,795 --> 00:01:30,820
+this person who built
+this server application
+
+41
+00:01:30,820 --> 00:01:32,900
+left you sitting on a
+post and you hit refresh,
+
+42
+00:01:32,900 --> 00:01:34,510
+and I'm going to
+bot post it again.
+
+43
+00:01:34,510 --> 00:01:36,660
+So are you sure you
+really want to do that?"
+
+44
+00:01:36,660 --> 00:01:37,840
+And the problem is the user
+
+45
+00:01:37,840 --> 00:01:39,200
+doesn't even know
+what a post is,
+
+46
+00:01:39,200 --> 00:01:40,860
+barely knows what's a refresh,
+
+47
+00:01:40,860 --> 00:01:42,690
+and it looks like a mess.
+
+48
+00:01:42,690 --> 00:01:45,460
+So the way to do this
+is you go to the page,
+
+49
+00:01:45,460 --> 00:01:47,670
+you type in 42,
+
+50
+00:01:47,670 --> 00:01:51,420
+you hit Submit query and
+it'll say, congratulations.
+
+51
+00:01:51,420 --> 00:01:53,200
+And you look at it, and then you
+
+52
+00:01:53,200 --> 00:01:54,880
+press the refresh button,
+
+53
+00:01:54,880 --> 00:01:57,965
+the refresh button,
+the reload button.
+
+54
+00:01:57,965 --> 00:01:59,820
+And you press the reload button,
+
+55
+00:01:59,820 --> 00:02:02,240
+and it says, "To
+display this page,
+
+56
+00:02:02,240 --> 00:02:03,840
+Firefox must send information
+
+57
+00:02:03,840 --> 00:02:05,160
+that will repeat
+an action such as
+
+58
+00:02:05,160 --> 00:02:06,920
+a search order confirmation
+that was performed
+
+59
+00:02:06,920 --> 00:02:09,570
+earlier or a money transfer."
+
+60
+00:02:09,570 --> 00:02:12,050
+That is not a message
+from your application,
+
+61
+00:02:12,050 --> 00:02:14,480
+that is literally because
+your application was
+
+62
+00:02:14,480 --> 00:02:16,800
+a little sloppy and
+Firefox is like,
+
+63
+00:02:16,800 --> 00:02:18,140
+"I'm really not sure if we
+
+64
+00:02:18,140 --> 00:02:20,010
+should do this so I'm
+going to ask the user. "
+
+65
+00:02:20,010 --> 00:02:22,350
+But it doesn't exactly
+know what to ask the user,
+
+66
+00:02:22,350 --> 00:02:24,260
+it doesn't know
+what you just did.
+
+67
+00:02:24,260 --> 00:02:27,790
+And so it's a yucky message,
+
+68
+00:02:27,790 --> 00:02:30,710
+and what we want to do as
+programmers is avoid this.
+
+69
+00:02:30,710 --> 00:02:32,050
+We want all the message,
+
+70
+00:02:32,050 --> 00:02:34,110
+all the user experience
+coming from us,
+
+71
+00:02:34,110 --> 00:02:37,335
+not having the browsers take
+over some of these things.
+
+72
+00:02:37,335 --> 00:02:40,010
+And so it's just bad
+practice in general
+
+73
+00:02:40,010 --> 00:02:44,950
+to take a post request
+
+74
+00:02:44,950 --> 00:02:47,850
+and then send a 200
+with an HTML page back.
+
+75
+00:02:47,850 --> 00:02:50,665
+And so it's just ugly,
+
+76
+00:02:50,665 --> 00:02:53,070
+instead the browser asks,
+it's out of your control.
+
+77
+00:02:53,070 --> 00:02:54,890
+It's ugly, it's bad usability.
+
+78
+00:02:54,890 --> 00:02:56,130
+So we can do a little bit of
+
+79
+00:02:56,130 --> 00:02:57,760
+work to make this never happen.
+
+80
+00:02:57,760 --> 00:02:59,680
+So that's what we
+want to do here.
+
+81
+00:02:59,680 --> 00:03:03,350
+[MUSIC] So the way we do this is
+
+82
+00:03:03,350 --> 00:03:07,050
+through what we call
+post-redirect refresh.
+
+83
+00:03:07,050 --> 00:03:09,470
+So up next, we're going to
+show how we're going to fix
+
+84
+00:03:09,470 --> 00:03:13,520
+all this using a
+post-redirect-get-refresh.
+
+85
+00:03:13,520 --> 00:03:16,640
+These titles keep getting
+longer and longer. [MUSIC]

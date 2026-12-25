@@ -1,0 +1,844 @@
+1
+00:00:00,000 --> 00:00:01,180
+>> We're going to take a look at
+
+2
+00:00:01,180 --> 00:00:02,660
+what we do with Django to
+
+3
+00:00:02,660 --> 00:00:06,520
+handle logging users into
+and out of our application.
+
+4
+00:00:06,520 --> 00:00:09,200
+So we talked about
+sessions recently,
+
+5
+00:00:09,200 --> 00:00:12,340
+and making a session is not
+the same as being logged in.
+
+6
+00:00:12,340 --> 00:00:15,200
+Logging in actually changes
+data in the session.
+
+7
+00:00:15,200 --> 00:00:17,400
+Logging in in general,
+
+8
+00:00:17,400 --> 00:00:19,260
+the most basic way of
+logging in depends
+
+9
+00:00:19,260 --> 00:00:21,000
+on the existence of a session,
+
+10
+00:00:21,000 --> 00:00:22,780
+and logging in is
+putting data into
+
+11
+00:00:22,780 --> 00:00:24,160
+the session about
+the current user
+
+12
+00:00:24,160 --> 00:00:25,420
+and their name and their email,
+
+13
+00:00:25,420 --> 00:00:27,120
+and then logging
+out is removing it.
+
+14
+00:00:27,120 --> 00:00:28,660
+In the session, you could have
+
+15
+00:00:28,660 --> 00:00:30,440
+multiple users log
+in with one user,
+
+16
+00:00:30,440 --> 00:00:32,845
+log out, log in with a
+different user, logo out.
+
+17
+00:00:32,845 --> 00:00:34,480
+If you're just in
+the same browser,
+
+18
+00:00:34,480 --> 00:00:35,980
+you're going to end up
+with the same session
+
+19
+00:00:35,980 --> 00:00:37,700
+just associated with
+different users.
+
+20
+00:00:37,700 --> 00:00:41,360
+So remember, sessions and
+login are not the same thing.
+
+21
+00:00:41,360 --> 00:00:43,420
+Just like cookies and sessions
+are not the same thing.
+
+22
+00:00:43,420 --> 00:00:45,320
+Sessions and login are
+not the same thing,
+
+23
+00:00:45,320 --> 00:00:47,160
+but they all build
+on each other.
+
+24
+00:00:47,160 --> 00:00:48,510
+Sessions build on cookies,
+
+25
+00:00:48,510 --> 00:00:51,255
+and login builds on sessions.
+
+26
+00:00:51,255 --> 00:00:53,530
+So to make this all work,
+
+27
+00:00:53,530 --> 00:00:55,790
+you have to add to
+your installed apps
+
+28
+00:00:55,790 --> 00:00:57,690
+all the Django support
+
+29
+00:00:57,690 --> 00:01:00,290
+for all this login
+and logout stuff.
+
+30
+00:01:00,290 --> 00:01:03,190
+No. If you automatically
+built your project,
+
+31
+00:01:03,190 --> 00:01:04,850
+and you've got a
+settings.py that
+
+32
+00:01:04,850 --> 00:01:06,730
+they're going to just put
+this in automatically.
+
+33
+00:01:06,730 --> 00:01:09,810
+So this is just so you know
+when you're looking at it,
+
+34
+00:01:09,810 --> 00:01:12,370
+where it is that all this magic
+functionality comes from.
+
+35
+00:01:12,370 --> 00:01:15,175
+It comes from this
+installed apps.
+
+36
+00:01:15,175 --> 00:01:17,140
+Also, for the login and log out,
+
+37
+00:01:17,140 --> 00:01:20,300
+you're going to have to add
+a path to your project-wide.
+
+38
+00:01:20,300 --> 00:01:23,815
+So
+dj4e-samples/dj4e-samplesurls.py.
+
+39
+00:01:23,815 --> 00:01:25,640
+This is not in any of
+your applications.
+
+40
+00:01:25,640 --> 00:01:27,265
+This is in your Django project,
+
+41
+00:01:27,265 --> 00:01:28,960
+and you add a path,
+
+42
+00:01:28,960 --> 00:01:30,380
+and there's a bunch of URLs,
+
+43
+00:01:30,380 --> 00:01:31,850
+and that gets all registered,
+
+44
+00:01:31,850 --> 00:01:32,900
+and a whole bunch of wonderful
+
+45
+00:01:32,900 --> 00:01:34,960
+magic happens at that point.
+
+46
+00:01:34,960 --> 00:01:37,180
+And so that's how these URLs are
+
+47
+00:01:37,180 --> 00:01:42,020
+activated in your
+Django project.
+
+48
+00:01:42,020 --> 00:01:43,700
+So the applications.
+
+49
+00:01:43,700 --> 00:01:46,820
+So the way we get the URLs
+
+50
+00:01:46,820 --> 00:01:51,600
+to the login and logout
+features is we use the reverse.
+
+51
+00:01:51,600 --> 00:01:53,360
+We've been using
+reverse all along.
+
+52
+00:01:53,360 --> 00:01:57,500
+Reverse is the way we look
+up for a particular view.
+
+53
+00:01:57,500 --> 00:02:01,220
+And in some URLs.py,
+matter of fact,
+
+54
+00:02:01,220 --> 00:02:04,340
+in that Django contrib of URLs,
+
+55
+00:02:04,340 --> 00:02:06,760
+in that there is a name equals.
+
+56
+00:02:06,760 --> 00:02:08,380
+And so there's a
+view in there that
+
+57
+00:02:08,380 --> 00:02:10,060
+they've got that
+we didn't write,
+
+58
+00:02:10,060 --> 00:02:11,340
+and it has a name equals,
+
+59
+00:02:11,340 --> 00:02:12,500
+and it has name equals log in,
+
+60
+00:02:12,500 --> 00:02:13,985
+and a name equals log out.
+
+61
+00:02:13,985 --> 00:02:16,600
+And so we can do a reverse
+lookup like we would
+
+62
+00:02:16,600 --> 00:02:19,480
+have any of our views
+that we might have, say,
+
+63
+00:02:19,480 --> 00:02:23,120
+What is give me the URL
+in this jangle project
+
+64
+00:02:23,120 --> 00:02:27,280
+for the view named log in
+or the view named log out.
+
+65
+00:02:27,280 --> 00:02:28,420
+And it's pretty
+simple. You could
+
+66
+00:02:28,420 --> 00:02:29,780
+even probably hardcode these,
+
+67
+00:02:29,780 --> 00:02:32,875
+but maybe the route
+isn't exactly account/,
+
+68
+00:02:32,875 --> 00:02:35,090
+and so maybe you call
+them something else.
+
+69
+00:02:35,090 --> 00:02:38,525
+So that's why we use the reverse
+to look these things up.
+
+70
+00:02:38,525 --> 00:02:42,970
+And so that's just a
+convenient way of doing it.
+
+71
+00:02:42,970 --> 00:02:45,730
+Now, one of the things
+about logging in
+
+72
+00:02:45,730 --> 00:02:48,350
+is sometimes you
+have an application,
+
+73
+00:02:48,350 --> 00:02:49,870
+and there's a login button.
+
+74
+00:02:49,870 --> 00:02:51,630
+But sometimes you
+just have pages
+
+75
+00:02:51,630 --> 00:02:53,555
+that are protected by login.
+
+76
+00:02:53,555 --> 00:02:56,210
+Then when you go to a page,
+
+77
+00:02:56,210 --> 00:02:58,250
+it says, Oh, wait, you
+got to log in first.
+
+78
+00:02:58,250 --> 00:02:59,630
+And then after you log in,
+
+79
+00:02:59,630 --> 00:03:01,130
+you'll notice it typically takes
+
+80
+00:03:01,130 --> 00:03:03,310
+you right back to the page
+that you wanted to see.
+
+81
+00:03:03,310 --> 00:03:07,190
+So you might bookmark a
+page when you're logged in,
+
+82
+00:03:07,190 --> 00:03:08,670
+and then you log out,
+
+83
+00:03:08,670 --> 00:03:10,550
+and then you click on
+that bookmark page,
+
+84
+00:03:10,550 --> 00:03:12,340
+but that requires that
+you be logged in.
+
+85
+00:03:12,340 --> 00:03:14,085
+So you're going to
+go to the page,
+
+86
+00:03:14,085 --> 00:03:16,490
+and then when you're
+done logging in,
+
+87
+00:03:16,490 --> 00:03:18,170
+you want to come right
+back to that page.
+
+88
+00:03:18,170 --> 00:03:20,350
+And so that's using redirecting,
+
+89
+00:03:20,350 --> 00:03:22,090
+but it's redirecting
+after login is
+
+90
+00:03:22,090 --> 00:03:24,770
+successful or after
+logout is successful.
+
+91
+00:03:24,770 --> 00:03:26,890
+Logouts are almost
+always successful.
+
+92
+00:03:26,890 --> 00:03:28,410
+So there's a parameter
+that we can add,
+
+93
+00:03:28,410 --> 00:03:29,970
+a GET parameter that we can add,
+
+94
+00:03:29,970 --> 00:03:31,230
+and it's the next equals,
+
+95
+00:03:31,230 --> 00:03:33,780
+and what we do is
+we give it a path.
+
+96
+00:03:33,780 --> 00:03:36,430
+And so here's a little bit
+
+97
+00:03:36,430 --> 00:03:38,010
+of code that we're
+going to play with
+
+98
+00:03:38,010 --> 00:03:43,055
+in my sample codes under
+the authz application.
+
+99
+00:03:43,055 --> 00:03:44,950
+And so I got a bunch of views,
+
+100
+00:03:44,950 --> 00:03:46,610
+and I'm going to
+
+101
+00:03:46,610 --> 00:03:48,570
+give them some names so
+that we can play with them.
+
+102
+00:03:48,570 --> 00:03:50,760
+These are just the urls.py.
+
+103
+00:03:50,760 --> 00:03:54,790
+So if you take a look in
+this main.HTM template,
+
+104
+00:03:54,790 --> 00:03:56,130
+you see a whole bunch of things.
+
+105
+00:03:56,130 --> 00:03:59,650
+You'll see this next
+feature in action.
+
+106
+00:03:59,650 --> 00:04:02,070
+So here's a couple
+of things we can do.
+
+107
+00:04:02,070 --> 00:04:03,890
+So there is this
+user object that,
+
+108
+00:04:03,890 --> 00:04:05,170
+in a sense, is passed in.
+
+109
+00:04:05,170 --> 00:04:07,210
+You don't have to do
+anything to pass it in.
+
+110
+00:04:07,210 --> 00:04:09,130
+There's this user
+object that sits
+
+111
+00:04:09,130 --> 00:04:13,290
+there in your template
+context that's automatically.
+
+112
+00:04:13,290 --> 00:04:14,750
+We'll talk later
+about how you can
+
+113
+00:04:14,750 --> 00:04:17,075
+inject into every template,
+
+114
+00:04:17,075 --> 00:04:20,110
+certain little things
+that you got to inject.
+
+115
+00:04:20,110 --> 00:04:22,450
+But the system
+injects this user.
+
+116
+00:04:22,450 --> 00:04:25,230
+There is an attribute
+called is authenticated,
+
+117
+00:04:25,230 --> 00:04:27,190
+which is true or false to say
+
+118
+00:04:27,190 --> 00:04:30,380
+whether you're not logged
+in or are logged in.
+
+119
+00:04:30,380 --> 00:04:33,490
+And so if we see it, we say,
+
+120
+00:04:33,490 --> 00:04:37,465
+what's their person's full
+name, user.email, user.id.
+
+121
+00:04:37,465 --> 00:04:40,240
+User ID is the primary key.
+
+122
+00:04:40,240 --> 00:04:42,470
+Later, we'll have a foreign key
+
+123
+00:04:42,470 --> 00:04:43,830
+that goes into the user table,
+
+124
+00:04:43,830 --> 00:04:45,790
+and we need to know
+what the primary key of
+
+125
+00:04:45,790 --> 00:04:49,070
+the current user is so we can
+populate our foreign key.
+
+126
+00:04:49,070 --> 00:04:50,570
+So when we have a row,
+
+127
+00:04:50,570 --> 00:04:51,910
+and it's owned by such and so,
+
+128
+00:04:51,910 --> 00:04:53,530
+we're going to actually
+put a foreign key into
+
+129
+00:04:53,530 --> 00:04:55,465
+a table that we
+didn't even create.
+
+130
+00:04:55,465 --> 00:04:59,320
+But the thing I'm talking about
+now is you can get a URL,
+
+131
+00:04:59,320 --> 00:05:02,140
+that URL tag that's looking
+up the name of a view,
+
+132
+00:05:02,140 --> 00:05:03,825
+Logout is the name of a view,
+
+133
+00:05:03,825 --> 00:05:05,760
+Login is the name of a view.
+
+134
+00:05:05,760 --> 00:05:07,880
+And then we have this
+question mark next equals.
+
+135
+00:05:07,880 --> 00:05:10,160
+That's the parameter to
+say, when you're all
+
+136
+00:05:10,160 --> 00:05:12,760
+done with that login or logout,
+
+137
+00:05:12,760 --> 00:05:15,600
+go back to this particular URL.
+
+138
+00:05:15,600 --> 00:05:20,220
+And so that says,
+
+139
+00:05:20,220 --> 00:05:23,580
+go to the URL that's in
+the authz application,
+
+140
+00:05:23,580 --> 00:05:25,640
+the view named open.
+
+141
+00:05:25,640 --> 00:05:28,450
+And so that's one
+way of doing it.
+
+142
+00:05:28,450 --> 00:05:30,320
+Another way, let's say on login,
+
+143
+00:05:30,320 --> 00:05:31,940
+we're going to get the
+login URL and send
+
+144
+00:05:31,940 --> 00:05:33,800
+ourselves back to
+the request path.
+
+145
+00:05:33,800 --> 00:05:35,220
+Request is another one of
+
+146
+00:05:35,220 --> 00:05:38,420
+these things that's dropped
+in automatically for us.
+
+147
+00:05:38,420 --> 00:05:41,640
+That is the current URL
+of the view we're at.
+
+148
+00:05:41,640 --> 00:05:43,240
+So, in a sense,
+
+149
+00:05:43,240 --> 00:05:45,800
+this is a contraction that says,
+
+150
+00:05:45,800 --> 00:05:47,360
+Go ahead and go to login,
+
+151
+00:05:47,360 --> 00:05:49,020
+and when you're back,
+come right back.
+
+152
+00:05:49,020 --> 00:05:51,080
+So login will log in and then
+
+153
+00:05:51,080 --> 00:05:53,280
+redirect back to this
+page that we're on,
+
+154
+00:05:53,280 --> 00:05:54,480
+whatever the page is
+
+155
+00:05:54,480 --> 00:05:56,040
+because this is going
+to be this little
+
+156
+00:05:56,040 --> 00:05:58,940
+main.HTML is used in a couple
+of my different views.
+
+157
+00:05:58,940 --> 00:06:01,280
+So request.path, is
+like come back here.
+
+158
+00:06:01,280 --> 00:06:03,940
+So that's a good
+pattern to know,
+
+159
+00:06:03,940 --> 00:06:05,880
+to just say login and come
+
+160
+00:06:05,880 --> 00:06:08,625
+back to this current path
+when you're all done.
+
+161
+00:06:08,625 --> 00:06:12,430
+And so here's a bunch of
+connections to this thing.
+
+162
+00:06:12,430 --> 00:06:15,430
+And we have here's
+just all my links.
+
+163
+00:06:15,430 --> 00:06:16,610
+And I have a couple of things.
+
+164
+00:06:16,610 --> 00:06:20,450
+I have some no-login-required
+pages just to play around.
+
+165
+00:06:20,450 --> 00:06:24,050
+And then I have one that's
+protected by hand in Python,
+
+166
+00:06:24,050 --> 00:06:26,740
+and then one required
+by a login mixin,
+
+167
+00:06:26,740 --> 00:06:28,470
+and then I dump all that data,
+
+168
+00:06:28,470 --> 00:06:30,410
+and I think I showed
+you that one already.
+
+169
+00:06:30,410 --> 00:06:32,800
+So here is one of them.
+
+170
+00:06:32,800 --> 00:06:36,530
+I showed that. That's
+what this all looks like.
+
+171
+00:06:36,530 --> 00:06:39,450
+You can see that these links
+have the next in there.
+
+172
+00:06:39,450 --> 00:06:42,490
+This is how it turns out
+to be. Get accounts login.
+
+173
+00:06:42,490 --> 00:06:44,910
+Oops, come back. You go
+
+174
+00:06:44,910 --> 00:06:47,370
+to accounts login next
+equals authz open.
+
+175
+00:06:47,370 --> 00:06:49,270
+And that's basically I'm
+
+176
+00:06:49,270 --> 00:06:51,670
+in this file right
+now. I'm in that URL.
+
+177
+00:06:51,670 --> 00:06:55,330
+And that says, go ahead and
+log me in and then come
+
+178
+00:06:55,330 --> 00:07:00,630
+back to this URL to authz open.
+
+179
+00:07:00,630 --> 00:07:03,210
+Here's an example
+of the logout URL
+
+180
+00:07:03,210 --> 00:07:05,550
+with a next setup in it.
+
+181
+00:07:05,550 --> 00:07:08,310
+And so up next, we're
+going to talk about
+
+182
+00:07:08,310 --> 00:07:11,250
+not just how to get the users
+to go to the login page,
+
+183
+00:07:11,250 --> 00:07:14,070
+but how to configure
+the login page.

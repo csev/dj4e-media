@@ -1,0 +1,465 @@
+1
+00:00:00,000 --> 00:00:02,520
+>> Our next topic is to talk
+about login and logout.
+
+2
+00:00:02,520 --> 00:00:03,860
+Now, just in general,
+
+3
+00:00:03,860 --> 00:00:07,215
+I have this GitHub repository
+called dj4e-samples,
+
+4
+00:00:07,215 --> 00:00:09,060
+and every once in a
+while you ought to see
+
+5
+00:00:09,060 --> 00:00:11,480
+if I've found some
+bugs and fixed them.
+
+6
+00:00:11,480 --> 00:00:13,640
+So go over to your samples
+and do a git pull.
+
+7
+00:00:13,640 --> 00:00:15,795
+So every once in a
+while, just do that.
+
+8
+00:00:15,795 --> 00:00:19,250
+So Django in lots of situations,
+
+9
+00:00:19,250 --> 00:00:22,230
+comes with a built in
+login, logout system.
+
+10
+00:00:22,230 --> 00:00:23,890
+There's lots of ways to do it,
+
+11
+00:00:23,890 --> 00:00:25,770
+you can read up on it.
+
+12
+00:00:25,770 --> 00:00:27,970
+It has a way to create users,
+
+13
+00:00:27,970 --> 00:00:29,550
+has this nice admin interface.
+
+14
+00:00:29,550 --> 00:00:30,670
+And so one of the
+things we like about
+
+15
+00:00:30,670 --> 00:00:31,970
+Django is that we don't have to
+
+16
+00:00:31,970 --> 00:00:34,810
+build some of these basic
+maintenance things.
+
+17
+00:00:34,810 --> 00:00:36,750
+It has permissions and groups,
+
+18
+00:00:36,750 --> 00:00:39,170
+we use this in the local
+library application,
+
+19
+00:00:39,170 --> 00:00:40,510
+but we're not going to use
+
+20
+00:00:40,510 --> 00:00:42,280
+that so much in
+our applications,
+
+21
+00:00:42,280 --> 00:00:44,830
+and passwords, et cetera.
+
+22
+00:00:44,830 --> 00:00:46,350
+And it has a way to
+store these things
+
+23
+00:00:46,350 --> 00:00:48,330
+in various techniques.
+
+24
+00:00:48,330 --> 00:00:51,200
+And so the first thing
+that you'll probably
+
+25
+00:00:51,200 --> 00:00:52,820
+encounter when
+you're doing this is
+
+26
+00:00:52,820 --> 00:00:54,280
+to create a superuser.
+
+27
+00:00:54,280 --> 00:00:56,040
+And so you have to
+log into your system,
+
+28
+00:00:56,040 --> 00:00:57,240
+you create a superuser,
+
+29
+00:00:57,240 --> 00:00:59,180
+give it a name,
+an email address.
+
+30
+00:00:59,180 --> 00:01:01,500
+The email address is
+for password recovery.
+
+31
+00:01:01,500 --> 00:01:03,300
+Even though you can log it in,
+
+32
+00:01:03,300 --> 00:01:06,935
+you can create your
+superuser password anywhere,
+
+33
+00:01:06,935 --> 00:01:09,290
+and then you do it.
+
+34
+00:01:09,290 --> 00:01:13,930
+Now, there's a great XKCD
+cartoon for so many things.
+
+35
+00:01:13,930 --> 00:01:16,090
+This is one guy says,
+
+36
+00:01:16,090 --> 00:01:17,850
+"Make me a sandwich,"
+and the other one says,
+
+37
+00:01:17,850 --> 00:01:19,320
+"What? Make it yourself."
+
+38
+00:01:19,320 --> 00:01:21,560
+And then says,
+"S-U-D-O make me a
+
+39
+00:01:21,560 --> 00:01:23,820
+sandwich," and the other
+person says, "Okay. "
+
+40
+00:01:23,820 --> 00:01:25,510
+So what S-U-D-O means is it's
+
+41
+00:01:25,510 --> 00:01:27,330
+a Linux command to switch
+
+42
+00:01:27,330 --> 00:01:28,730
+to the superuser
+and do a command.
+
+43
+00:01:28,730 --> 00:01:31,330
+So if you don't have
+permissions to do a command,
+
+44
+00:01:31,330 --> 00:01:33,320
+you can say sudo a command,
+
+45
+00:01:33,320 --> 00:01:35,010
+and so that's what this XKCD.
+
+46
+00:01:35,010 --> 00:01:36,950
+So that's what we
+call superuser,
+
+47
+00:01:36,950 --> 00:01:39,450
+that's the user that
+has all permissions,
+
+48
+00:01:39,450 --> 00:01:42,530
+doesn't need to get any
+special permissions.
+
+49
+00:01:42,620 --> 00:01:45,320
+This might be a
+good time to review
+
+50
+00:01:45,320 --> 00:01:47,440
+what you're going to do when
+you wipe out your database.
+
+51
+00:01:47,440 --> 00:01:49,380
+When you create that superuser,
+
+52
+00:01:49,380 --> 00:01:52,420
+it just adds a row to a table in
+
+53
+00:01:52,420 --> 00:01:56,180
+your DB SQLite and you can
+wipe this out anytime.
+
+54
+00:01:56,180 --> 00:02:00,190
+That's why I like using SQLite
+for development in Django.
+
+55
+00:02:00,190 --> 00:02:03,660
+If you remove it, you've
+removed all the tables,
+
+56
+00:02:03,660 --> 00:02:06,740
+all of the tables
+created by migrations.
+
+57
+00:02:06,740 --> 00:02:08,790
+The migrate command is
+what creates tables,
+
+58
+00:02:08,790 --> 00:02:10,380
+the makemigration
+actually creates
+
+59
+00:02:10,380 --> 00:02:12,485
+migrations with
+your Python code.
+
+60
+00:02:12,485 --> 00:02:14,270
+So if you're going
+to start fresh,
+
+61
+00:02:14,270 --> 00:02:17,820
+you got to remove
+the DB SQLite file,
+
+62
+00:02:17,820 --> 00:02:19,210
+that's got rid of
+all your users,
+
+63
+00:02:19,210 --> 00:02:20,350
+all your superusers,
+
+64
+00:02:20,350 --> 00:02:22,290
+any data you've
+put in, it's gone.
+
+65
+00:02:22,290 --> 00:02:24,890
+And then you have to wake
+it back up with a bunch of
+
+66
+00:02:24,890 --> 00:02:26,065
+empty tables with a
+
+67
+00:02:26,065 --> 00:02:29,450
+manage.py migrate and you'll
+see all those things.
+
+68
+00:02:29,450 --> 00:02:31,190
+Lots of lines come out
+
+69
+00:02:31,190 --> 00:02:33,025
+at that point, I
+didn't include them.
+
+70
+00:02:33,025 --> 00:02:34,450
+And then you're going to have to
+
+71
+00:02:34,450 --> 00:02:35,670
+create your superusers again.
+
+72
+00:02:35,670 --> 00:02:37,790
+So if you wipe your database,
+
+73
+00:02:37,790 --> 00:02:40,360
+you got to recreate
+your superusers.
+
+74
+00:02:40,360 --> 00:02:42,005
+Once you have a superuser,
+
+75
+00:02:42,005 --> 00:02:43,340
+the rest of the users are put
+
+76
+00:02:43,340 --> 00:02:45,000
+in using the admin interface.
+
+77
+00:02:45,000 --> 00:02:46,860
+You just go in and among
+
+78
+00:02:46,860 --> 00:02:48,020
+all the other models that you
+
+79
+00:02:48,020 --> 00:02:49,240
+might have in your application,
+
+80
+00:02:49,240 --> 00:02:51,100
+the groups and the
+users are just models.
+
+81
+00:02:51,100 --> 00:02:53,280
+They're models that
+happen to be built into
+
+82
+00:02:53,280 --> 00:02:54,380
+Django and you don't have
+
+83
+00:02:54,380 --> 00:02:56,900
+any responsibility
+for building them.
+
+84
+00:02:56,900 --> 00:03:00,720
+Like I said, the groups
+and permissions is useful,
+
+85
+00:03:00,720 --> 00:03:02,020
+and you can read up on that, and
+
+86
+00:03:02,020 --> 00:03:04,280
+maybe your application
+needs to use those.
+
+87
+00:03:04,280 --> 00:03:06,260
+But for me, I pretty
+much just make
+
+88
+00:03:06,260 --> 00:03:09,185
+users and call it good.
+
+89
+00:03:09,185 --> 00:03:12,060
+Later, we're going to learn
+how to use social login.
+
+90
+00:03:12,060 --> 00:03:14,200
+So we'll use GitHub
+to log people in,
+
+91
+00:03:14,200 --> 00:03:15,920
+so you don't have
+to create any users
+
+92
+00:03:15,920 --> 00:03:17,220
+other than your admin user.
+
+93
+00:03:17,220 --> 00:03:18,840
+But in the short term,
+we're just going to
+
+94
+00:03:18,840 --> 00:03:20,660
+use what are called local users,
+
+95
+00:03:20,660 --> 00:03:22,460
+which are stuck in a database,
+
+96
+00:03:22,460 --> 00:03:24,480
+kept in the database
+and easy to create,
+
+97
+00:03:24,480 --> 00:03:26,000
+easy to maintain, but you
+
+98
+00:03:26,000 --> 00:03:28,380
+tend to have to manually
+maintain them a little bit.
+
+99
+00:03:28,380 --> 00:03:29,600
+So next we're going to look
+
+100
+00:03:29,600 --> 00:03:31,140
+at now that you've got a user,
+
+101
+00:03:31,140 --> 00:03:33,140
+how do we in our
+application code,
+
+102
+00:03:33,140 --> 00:03:36,140
+log in and log out
+users? [MUSIC]

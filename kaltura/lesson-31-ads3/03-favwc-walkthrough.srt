@@ -1,0 +1,3212 @@
+1
+00:00:00,000 --> 00:00:02,720
+>> Welcome to yet
+another samples
+
+2
+00:00:02,720 --> 00:00:05,215
+walk through for
+Django for everybody.
+
+3
+00:00:05,215 --> 00:00:08,375
+So by now, I hope
+you have access to
+
+4
+00:00:08,375 --> 00:00:13,660
+the samples GitHub repo
+
+5
+00:00:13,660 --> 00:00:15,820
+either checked out onto
+your computer or checked
+
+6
+00:00:15,820 --> 00:00:18,040
+out into Python anywhere,
+
+7
+00:00:18,040 --> 00:00:21,520
+and I have it here
+sitting on my computer.
+
+8
+00:00:21,920 --> 00:00:27,300
+I'm in the folder
+Django/dj3-samples favwc.
+
+9
+00:00:27,300 --> 00:00:29,645
+Let me just go up a bit, ls-l.
+
+10
+00:00:29,645 --> 00:00:31,140
+There's all my
+folders, and the one
+
+11
+00:00:31,140 --> 00:00:32,760
+we're going to be
+talking about right
+
+12
+00:00:32,760 --> 00:00:37,030
+now is the one called favwc.
+
+13
+00:00:37,030 --> 00:00:40,880
+And so that's also right here.
+
+14
+00:00:40,880 --> 00:00:43,515
+WC stands for web components.
+
+15
+00:00:43,515 --> 00:00:46,320
+Recovery codes. I don't
+need to hear that.
+
+16
+00:00:46,320 --> 00:00:48,340
+So let's just take a look at
+
+17
+00:00:48,340 --> 00:00:50,100
+the code that we're
+going to walk through.
+
+18
+00:00:50,100 --> 00:00:51,880
+It's from the samples,
+
+19
+00:00:51,880 --> 00:00:56,020
+and it is the web
+components favorites.
+
+20
+00:00:56,420 --> 00:00:58,780
+And basically, this is very
+
+21
+00:00:58,780 --> 00:01:01,200
+similar to something
+you looked at before,
+
+22
+00:01:01,200 --> 00:01:03,240
+which is the articles.
+
+23
+00:01:03,240 --> 00:01:05,220
+And this has got
+the owner pattern.
+
+24
+00:01:05,220 --> 00:01:07,720
+I just made three articles
+as the same user.
+
+25
+00:01:07,720 --> 00:01:09,660
+We can do crud on this,
+
+26
+00:01:09,660 --> 00:01:12,750
+create, read,
+update, and delete.
+
+27
+00:01:16,580 --> 00:01:19,400
+And so it's like this,
+
+28
+00:01:19,400 --> 00:01:21,220
+and so a lot of the
+stuff in the code
+
+29
+00:01:21,220 --> 00:01:23,900
+is similar to the
+My arts example.
+
+30
+00:01:23,900 --> 00:01:26,600
+But what we're
+adding this time is
+
+31
+00:01:26,600 --> 00:01:30,600
+this little ability to mark
+something as a favorite,
+
+32
+00:01:30,600 --> 00:01:35,140
+but we're going to mark it
+in a way that is using AJAX.
+
+33
+00:01:35,140 --> 00:01:37,340
+So probably the most
+important lesson here,
+
+34
+00:01:37,340 --> 00:01:39,620
+it's a review of many to many.
+
+35
+00:01:39,620 --> 00:01:42,230
+It's a review of owner pattern.
+
+36
+00:01:42,230 --> 00:01:44,020
+And it's a review of JavaScript,
+
+37
+00:01:44,020 --> 00:01:44,600
+and we're going to talk
+
+38
+00:01:44,600 --> 00:01:46,220
+a little bit about
+web components.
+
+39
+00:01:46,220 --> 00:01:48,605
+But really, it's about AJAX.
+
+40
+00:01:48,605 --> 00:01:50,560
+So I'm going to show
+you the network here.
+
+41
+00:01:50,560 --> 00:01:52,240
+I'm going to clear
+the network page.
+
+42
+00:01:52,240 --> 00:01:55,580
+And so I'm going to hit
+Reload on this page.
+
+43
+00:01:55,580 --> 00:01:58,880
+And so what's going to
+happen here is it's going
+
+44
+00:01:58,880 --> 00:02:02,260
+to do a get request to the
+URL that's in the browser,
+
+45
+00:02:02,260 --> 00:02:04,560
+and then it's going
+to load bootstrap,
+
+46
+00:02:04,560 --> 00:02:07,720
+and then the CSS
+and fontawesome,
+
+47
+00:02:07,720 --> 00:02:09,215
+this little favstar.js,
+
+48
+00:02:09,215 --> 00:02:11,460
+which I'll talk about in a bit.
+
+49
+00:02:11,460 --> 00:02:14,640
+More stuff, and
+then the favicon.
+
+50
+00:02:14,640 --> 00:02:17,920
+So I've got my favicon
+here that comes out,
+
+51
+00:02:17,920 --> 00:02:20,135
+and then there is some fonts.
+
+52
+00:02:20,135 --> 00:02:22,400
+And so that is a whole page.
+
+53
+00:02:22,400 --> 00:02:25,410
+And so it starts with the HTML.
+
+54
+00:02:25,550 --> 00:02:28,050
+Let's look at the raw HTML here.
+
+55
+00:02:28,050 --> 00:02:29,750
+This HTML comes back,
+
+56
+00:02:29,750 --> 00:02:33,930
+and then that HTML has
+things in it like bootstrap,
+
+57
+00:02:33,930 --> 00:02:35,970
+and that causes
+bootstraps to be gone.
+
+58
+00:02:35,970 --> 00:02:39,590
+And so that's a full
+request response cycle.
+
+59
+00:02:39,590 --> 00:02:49,290
+And if I do add a new thing,
+bright colored packages.
+
+60
+00:02:53,750 --> 00:03:00,210
+Maybe mittens. I save it.
+
+61
+00:03:00,700 --> 00:03:02,890
+I hit this Submit button,
+
+62
+00:03:02,890 --> 00:03:06,010
+and that's a full
+request response cycle.
+
+63
+00:03:06,010 --> 00:03:09,790
+In that particular one, we
+do a post to the create URL,
+
+64
+00:03:09,790 --> 00:03:11,230
+and then we get a redirect
+
+65
+00:03:11,230 --> 00:03:13,275
+from that back to the main URL.
+
+66
+00:03:13,275 --> 00:03:17,210
+And then if I'm going
+to delete something,
+
+67
+00:03:17,210 --> 00:03:19,330
+it's going to go to
+a whole delete page
+
+68
+00:03:19,330 --> 00:03:22,710
+with like seven requests,
+
+69
+00:03:22,710 --> 00:03:24,510
+and then I'm going
+to hit Yes Delete,
+
+70
+00:03:24,510 --> 00:03:26,850
+which is going to post
+and then redirect.
+
+71
+00:03:26,850 --> 00:03:29,750
+It's going to post,
+it's going to redirect,
+
+72
+00:03:29,750 --> 00:03:33,455
+and then it's going to have
+like 15 total requests.
+
+73
+00:03:33,455 --> 00:03:37,350
+And so that's a full
+request response cycle.
+
+74
+00:03:37,350 --> 00:03:39,960
+Now, watch when he
+hit the Asterisk.
+
+75
+00:03:39,960 --> 00:03:41,590
+When I say that I would like to
+
+76
+00:03:41,590 --> 00:03:44,235
+favorite Raindrops on Roses,
+
+77
+00:03:44,235 --> 00:03:47,860
+there is only a post request.
+
+78
+00:03:47,860 --> 00:03:50,000
+And as to this toggle URL,
+
+79
+00:03:50,000 --> 00:03:51,980
+we take a look, we
+look at the headers,
+
+80
+00:03:51,980 --> 00:03:54,220
+it is posting to saying
+
+81
+00:03:54,220 --> 00:03:56,580
+that we would like
+to indicate that we,
+
+82
+00:03:56,580 --> 00:03:58,080
+the current log in user,
+
+83
+00:03:58,080 --> 00:03:59,520
+have taken thing Number 2,
+
+84
+00:03:59,520 --> 00:04:02,645
+and we want to toggle it
+so that it's favored it.
+
+85
+00:04:02,645 --> 00:04:07,200
+Now, interestingly, if
+we check the database,
+
+86
+00:04:07,270 --> 00:04:10,610
+let's just go in here to Admin.
+
+87
+00:04:10,610 --> 00:04:13,610
+And we'll talk about all
+this stuff in a bit.
+
+88
+00:04:13,610 --> 00:04:15,830
+I don't need my thing here.
+
+89
+00:04:15,830 --> 00:04:17,450
+So if I go into favs,
+
+90
+00:04:17,450 --> 00:04:20,530
+you see that there is Oh,
+
+91
+00:04:20,530 --> 00:04:22,050
+wait, it's not that fav one.
+
+92
+00:04:22,050 --> 00:04:25,730
+I got a couple of favs
+going on here. This one.
+
+93
+00:04:25,730 --> 00:04:29,330
+DJ free samples likes Raindrops.
+
+94
+00:04:29,330 --> 00:04:31,010
+So there's a record in there.
+
+95
+00:04:31,010 --> 00:04:33,610
+And so the fact that I hit
+
+96
+00:04:33,610 --> 00:04:38,510
+this star called a
+view, updated a record.
+
+97
+00:04:38,510 --> 00:04:41,145
+Now if I hit Refresh,
+
+98
+00:04:41,145 --> 00:04:43,060
+status of these stars is
+
+99
+00:04:43,060 --> 00:04:45,460
+actually going to come
+from the database.
+
+100
+00:04:45,460 --> 00:04:47,620
+And so this stays, and that was
+
+101
+00:04:47,620 --> 00:04:50,480
+a whole refresh request
+response cycle.
+
+102
+00:04:50,480 --> 00:04:51,860
+And so that's actually
+one of the things
+
+103
+00:04:51,860 --> 00:04:53,300
+you do to test these things is
+
+104
+00:04:53,300 --> 00:04:54,640
+you can change the color of
+
+105
+00:04:54,640 --> 00:04:56,480
+the star pretty
+easily in JavaScript,
+
+106
+00:04:56,480 --> 00:04:58,400
+but will this toggle work?
+
+107
+00:04:58,400 --> 00:05:01,300
+And you can see
+you'll get errors in
+
+108
+00:05:01,300 --> 00:05:04,115
+here at some point if
+you're doing this AJAX,
+
+109
+00:05:04,115 --> 00:05:06,820
+and this is the AJAX stuff
+that's going on here.
+
+110
+00:05:06,820 --> 00:05:11,305
+JavaScript is making
+post requests to a view.
+
+111
+00:05:11,305 --> 00:05:13,370
+Now if I go back, you'll
+
+112
+00:05:13,370 --> 00:05:15,330
+see that I should
+have two favorites,
+
+113
+00:05:15,330 --> 00:05:16,950
+and this is a many to many.
+
+114
+00:05:16,950 --> 00:05:18,930
+So if I refresh here, you'll
+
+115
+00:05:18,930 --> 00:05:20,910
+see that this is many to many.
+
+116
+00:05:20,910 --> 00:05:23,210
+If you look into it, it
+just has two pieces.
+
+117
+00:05:23,210 --> 00:05:25,490
+One is a thing.
+
+118
+00:05:25,490 --> 00:05:27,970
+That's the thing that's being
+
+119
+00:05:27,970 --> 00:05:30,550
+favored and who is
+doing the favoriting.
+
+120
+00:05:30,550 --> 00:05:32,230
+Now, I can actually
+just delete this.
+
+121
+00:05:32,230 --> 00:05:34,640
+Brown paper packages
+and DJ free samples.
+
+122
+00:05:34,640 --> 00:05:35,950
+I'm going to delete.
+
+123
+00:05:35,950 --> 00:05:37,790
+Boom, it's gone. So now there's
+
+124
+00:05:37,790 --> 00:05:39,470
+only one favorite,
+but, of course,
+
+125
+00:05:39,470 --> 00:05:44,470
+the user interface won't
+update until I hit Reload.
+
+126
+00:05:44,470 --> 00:05:45,930
+But you see that one went away.
+
+127
+00:05:45,930 --> 00:05:50,230
+So this data is being
+persisted in a database
+
+128
+00:05:50,230 --> 00:05:52,870
+by a URL that
+
+129
+00:05:52,870 --> 00:05:56,290
+is getting called when
+I'm pressing the button.
+
+130
+00:05:56,290 --> 00:05:58,190
+Now I can also
+toggle it back off,
+
+131
+00:05:58,190 --> 00:06:00,730
+so I can toggle it on
+and I can toggle it off.
+
+132
+00:06:00,730 --> 00:06:02,490
+And so this one's
+toggling it off,
+
+133
+00:06:02,490 --> 00:06:05,510
+meaning it deleted that
+particular connection.
+
+134
+00:06:05,510 --> 00:06:08,430
+This one added it.
+This one deleted it.
+
+135
+00:06:08,430 --> 00:06:10,190
+But the key thing is
+
+136
+00:06:10,190 --> 00:06:11,990
+it's not redisplaying
+the whole page.
+
+137
+00:06:11,990 --> 00:06:15,800
+It's also reacting reactive,
+
+138
+00:06:15,800 --> 00:06:18,840
+it's reacting to the change
+in the state as well.
+
+139
+00:06:18,840 --> 00:06:21,180
+And so these stars are
+changing their color,
+
+140
+00:06:21,180 --> 00:06:24,300
+and I'm also changing
+the database.
+
+141
+00:06:24,300 --> 00:06:30,285
+Got to make sure I
+get the right favs.
+
+142
+00:06:30,285 --> 00:06:32,000
+It's updating the database.
+
+143
+00:06:32,000 --> 00:06:33,420
+And so that's the JSON.
+
+144
+00:06:33,420 --> 00:06:36,820
+So that's the big thing here.
+
+145
+00:06:36,820 --> 00:06:39,260
+So let's do a little
+bit of walking
+
+146
+00:06:39,260 --> 00:06:43,780
+through the source code.
+
+147
+00:06:44,570 --> 00:06:47,820
+So let's take a look.
+
+148
+00:06:47,820 --> 00:06:52,040
+Let's start by looking
+at the models.
+
+149
+00:06:54,560 --> 00:06:57,780
+So one of the things
+that we see in
+
+150
+00:06:57,780 --> 00:07:00,740
+the models is we see
+that there's this thing,
+
+151
+00:07:00,740 --> 00:07:03,760
+and it's got a title in text,
+and we've got this owner.
+
+152
+00:07:03,760 --> 00:07:06,640
+The owner is a one to many
+
+153
+00:07:06,640 --> 00:07:11,000
+between a thing object
+and a particular owner,
+
+154
+00:07:11,000 --> 00:07:16,390
+and this off model is a model,
+
+155
+00:07:16,390 --> 00:07:19,130
+just like fav as a model
+or thing ais a model.
+
+156
+00:07:19,130 --> 00:07:21,570
+It's just not one that we
+get to choose the name of.
+
+157
+00:07:21,570 --> 00:07:24,770
+That's coming that's
+Django's model
+
+158
+00:07:24,770 --> 00:07:28,810
+that is used for
+the user objects.
+
+159
+00:07:28,810 --> 00:07:30,210
+So we have a foreign key,
+
+160
+00:07:30,210 --> 00:07:31,870
+and this is just a review
+of the owner stuff
+
+161
+00:07:31,870 --> 00:07:33,285
+we've already done before.
+
+162
+00:07:33,285 --> 00:07:38,100
+And that's all taken care
+of in that owner.py.
+
+163
+00:07:38,100 --> 00:07:40,555
+And again, I don't want
+to review all that.
+
+164
+00:07:40,555 --> 00:07:46,120
+We introduced that concept
+of owner.py in My Arts.
+
+165
+00:07:46,120 --> 00:07:51,540
+And the idea is that we built
+a series of overrides in
+
+166
+00:07:51,540 --> 00:07:54,900
+here to create our owner create
+
+167
+00:07:54,900 --> 00:07:56,680
+view where we automatically
+
+168
+00:07:56,680 --> 00:07:58,460
+take the current logged in user,
+
+169
+00:07:58,460 --> 00:08:01,240
+and just before we save it,
+
+170
+00:08:01,240 --> 00:08:05,680
+we are going to stash
+
+171
+00:08:05,680 --> 00:08:10,850
+the current logged in
+user in the owner field.
+
+172
+00:08:10,850 --> 00:08:13,385
+You'll see in the
+views in a second.
+
+173
+00:08:13,385 --> 00:08:15,470
+That's why we are going to use
+
+174
+00:08:15,470 --> 00:08:18,010
+owner create review rather
+than just create view.
+
+175
+00:08:18,010 --> 00:08:21,890
+It's a create view for
+a model that also has
+
+176
+00:08:21,890 --> 00:08:28,510
+an owner field. So
+here's our model.
+
+177
+00:08:28,510 --> 00:08:30,510
+Now, if you were
+to look at this,
+
+178
+00:08:30,510 --> 00:08:33,690
+this is exactly the same as
+what was in the article code.
+
+179
+00:08:33,690 --> 00:08:35,710
+It just had an owner.
+So what's new in
+
+180
+00:08:35,710 --> 00:08:38,370
+this one is this fav.
+
+181
+00:08:38,370 --> 00:08:44,700
+And so the fav is a new
+model and it has two fields.
+
+182
+00:08:44,700 --> 00:08:46,840
+One is a foreign key.
+
+183
+00:08:46,840 --> 00:08:48,800
+This is like you're
+looking from the middle
+
+184
+00:08:48,800 --> 00:08:51,205
+outward on a many to
+many relationship.
+
+185
+00:08:51,205 --> 00:08:54,120
+The thing is one side
+of the foreign key,
+
+186
+00:08:54,120 --> 00:08:56,740
+and the user is the other
+side of the foreign key.
+
+187
+00:08:56,740 --> 00:09:01,500
+And if you recall, a foreign
+key is two one to many keys.
+
+188
+00:09:01,500 --> 00:09:04,440
+So that looks exactly
+like a one to many key.
+
+189
+00:09:04,440 --> 00:09:07,200
+One is a one to many
+key to the thing model,
+
+190
+00:09:07,200 --> 00:09:10,885
+and the other side is a one
+many key to the user model.
+
+191
+00:09:10,885 --> 00:09:16,920
+And so the favorites here
+is inside of things.
+
+192
+00:09:16,920 --> 00:09:20,140
+We can see that we have
+a many to many field,
+
+193
+00:09:20,140 --> 00:09:22,960
+and we have it going
+through the fav model.
+
+194
+00:09:22,960 --> 00:09:24,400
+And then the related name,
+
+195
+00:09:24,400 --> 00:09:25,740
+which is what we're
+going to use in the view
+
+196
+00:09:25,740 --> 00:09:29,200
+called favwc_favorite_things.
+You can
+
+197
+00:09:29,200 --> 00:09:30,700
+make this name
+anything you want,
+
+198
+00:09:30,700 --> 00:09:32,200
+but you'll see how we'll use
+
+199
+00:09:32,200 --> 00:09:35,395
+that in the view in a minute.
+
+200
+00:09:35,395 --> 00:09:39,760
+And so let's take
+a quick look at
+
+201
+00:09:39,760 --> 00:09:44,340
+how this page right here,
+
+202
+00:09:44,340 --> 00:09:46,660
+with its stars and
+with all that stuff,
+
+203
+00:09:46,660 --> 00:09:49,875
+how the views and the
+templates work together.
+
+204
+00:09:49,875 --> 00:09:56,910
+So let me go in here, views.py.
+
+205
+00:09:56,910 --> 00:09:59,490
+And then we're going to edit
+
+206
+00:09:59,490 --> 00:10:06,070
+the templates favwc
+list template.
+
+207
+00:10:06,070 --> 00:10:12,050
+So here is the template
+for this list page.
+
+208
+00:10:12,050 --> 00:10:13,530
+I guess I'll hide all that stuff
+
+209
+00:10:13,530 --> 00:10:15,130
+just so you're not seeing it.
+
+210
+00:10:15,130 --> 00:10:17,990
+So basically, we've
+seen this a lot.
+
+211
+00:10:17,990 --> 00:10:19,090
+We got a variable called
+
+212
+00:10:19,090 --> 00:10:21,050
+ting_list coming
+in from the view.
+
+213
+00:10:21,050 --> 00:10:23,015
+We're going to iterate
+through the thing_list.
+
+214
+00:10:23,015 --> 00:10:25,270
+We're going to show the title.
+
+215
+00:10:25,270 --> 00:10:29,770
+We're going to add a link to
+the detail page with the ID,
+
+216
+00:10:29,770 --> 00:10:31,475
+the primary key of the thing.
+
+217
+00:10:31,475 --> 00:10:34,605
+That's what generates
+this Raindrops on Roses.
+
+218
+00:10:34,605 --> 00:10:36,350
+Don't we go back.
+
+219
+00:10:36,350 --> 00:10:40,250
+If their current object
+
+220
+00:10:40,250 --> 00:10:42,970
+is the same as the current
+logged in user, well,
+
+221
+00:10:42,970 --> 00:10:45,150
+then we're going to put
+Edit and delete buttons up,
+
+222
+00:10:45,150 --> 00:10:47,690
+and those are going
+to be URLs to
+
+223
+00:10:47,690 --> 00:10:51,270
+the thing_update view and
+the thing_delete view.
+
+224
+00:10:51,270 --> 00:10:53,610
+And we're going to
+pass the primary key
+
+225
+00:10:53,610 --> 00:10:56,230
+of the current thing.
+So that's if then else.
+
+226
+00:10:56,230 --> 00:10:59,570
+Now, if users authenticated,
+
+227
+00:10:59,570 --> 00:11:03,070
+you can favorite things
+that don't belong to you.
+
+228
+00:11:03,070 --> 00:11:04,370
+So this is you can edit
+
+229
+00:11:04,370 --> 00:11:05,950
+and delete things
+that belong to you,
+
+230
+00:11:05,950 --> 00:11:07,330
+but you can favor it anything,
+
+231
+00:11:07,330 --> 00:11:10,495
+but you do have to be
+logged in to favorite them.
+
+232
+00:11:10,495 --> 00:11:13,880
+So this is user authenticated.
+
+233
+00:11:14,790 --> 00:11:17,340
+I'll talk about
+this in a second.
+
+234
+00:11:17,340 --> 00:11:21,295
+We have invented
+our own HTML tag.
+
+235
+00:11:21,295 --> 00:11:24,040
+And we have built a favstar tag,
+
+236
+00:11:24,040 --> 00:11:26,580
+and that favstar tag captures
+
+237
+00:11:26,580 --> 00:11:30,980
+everything UI related
+to this star,
+
+238
+00:11:30,980 --> 00:11:33,480
+including when it's orange
+and when it's not orange.
+
+239
+00:11:33,480 --> 00:11:36,900
+And it's like a
+macro or a function,
+
+240
+00:11:36,900 --> 00:11:38,520
+but it's really just in the form
+
+241
+00:11:38,520 --> 00:11:40,770
+of a tag. It's a web component.
+
+242
+00:11:40,770 --> 00:11:43,460
+So we've got an onclick method,
+
+243
+00:11:43,460 --> 00:11:47,255
+and that onclick method
+is called favToggle,
+
+244
+00:11:47,255 --> 00:11:49,220
+and we're going to
+pass in the URL to
+
+245
+00:11:49,220 --> 00:11:52,640
+the Toggle view and pass
+in the ID of the thing.
+
+246
+00:11:52,640 --> 00:11:54,100
+Then what we're going
+to do, and this
+
+247
+00:11:54,100 --> 00:11:56,000
+is the trickiest
+part of all this,
+
+248
+00:11:56,000 --> 00:11:59,120
+if the current thing's
+primary key is in
+
+249
+00:11:59,120 --> 00:12:02,700
+the context variable favorites,
+
+250
+00:12:02,700 --> 00:12:05,240
+we're going to emit fav,
+
+251
+00:12:05,240 --> 00:12:06,720
+which is an attribute.
+
+252
+00:12:06,720 --> 00:12:08,580
+This is a tag from here to here.
+
+253
+00:12:08,580 --> 00:12:13,075
+Fav is an attribute only
+if it's in the favorites.
+
+254
+00:12:13,075 --> 00:12:16,700
+So let's take a quick
+look at the inspect here.
+
+255
+00:12:16,700 --> 00:12:20,430
+Let's inspect this one.
+And so what we'll see
+
+256
+00:12:20,430 --> 00:12:26,225
+is the favstar has fav.
+
+257
+00:12:26,225 --> 00:12:29,250
+So if it is favorited,
+
+258
+00:12:29,250 --> 00:12:33,565
+fav is present, and if
+it's not favorited,
+
+259
+00:12:33,565 --> 00:12:36,080
+look at a not favorited one.
+
+260
+00:12:36,080 --> 00:12:37,510
+We look at the favsta,
+
+261
+00:12:37,510 --> 00:12:39,720
+there is no Fav attribute here.
+
+262
+00:12:39,720 --> 00:12:42,480
+So this is a star that
+we have invented.
+
+263
+00:12:42,480 --> 00:12:45,380
+I'll look at that in a
+second. It's got a click.
+
+264
+00:12:45,380 --> 00:12:50,040
+That's the click that's
+going to call the AJAX and
+
+265
+00:12:50,040 --> 00:12:53,200
+JavaScript to Toggle that
+
+266
+00:12:53,200 --> 00:12:56,140
+we want to switch from
+favorite to unfavorite.
+
+267
+00:12:56,140 --> 00:12:58,560
+And we'll get down
+to that in a second.
+
+268
+00:12:58,560 --> 00:13:02,715
+And so that's how
+it's generating this.
+
+269
+00:13:02,715 --> 00:13:05,935
+You can look at this as
+generate a star icon.
+
+270
+00:13:05,935 --> 00:13:08,710
+Add an onclick method
+to that star icon,
+
+271
+00:13:08,710 --> 00:13:11,010
+and if it's currently
+in the favorites,
+
+272
+00:13:11,010 --> 00:13:12,940
+add the fav attribute,
+
+273
+00:13:12,940 --> 00:13:15,810
+and that means that it's
+going to be orange.
+
+274
+00:13:17,570 --> 00:13:21,610
+Let's take a look at the
+views how this happens.
+
+275
+00:13:21,610 --> 00:13:24,370
+It's all pretty straightforward.
+
+276
+00:13:24,370 --> 00:13:27,810
+The thing list is all
+the thing objects.
+
+277
+00:13:27,810 --> 00:13:31,530
+Now, the favorites
+is a empty list.
+
+278
+00:13:31,530 --> 00:13:33,450
+But if the user's
+
+279
+00:13:33,450 --> 00:13:35,310
+authenticated, we want
+to actually look it up.
+
+280
+00:13:35,310 --> 00:13:37,460
+We can't go look
+
+281
+00:13:37,460 --> 00:13:40,820
+up the request user and
+then favorite things.
+
+282
+00:13:40,820 --> 00:13:43,360
+That's the favorite things
+for this particular user,
+
+283
+00:13:43,360 --> 00:13:47,260
+and then give me the
+values of the ID,
+
+284
+00:13:47,260 --> 00:13:48,820
+and that's what gives me Rose.
+
+285
+00:13:48,820 --> 00:13:53,020
+So Rose will be the
+favorite things
+
+286
+00:13:53,020 --> 00:13:54,180
+for the current log in user.
+
+287
+00:13:54,180 --> 00:13:56,380
+It's a list of the
+primary keys of
+
+288
+00:13:56,380 --> 00:14:00,300
+the favorite things
+in the log in user.
+
+289
+00:14:00,910 --> 00:14:05,060
+And so if we look at this,
+we see a print statement.
+
+290
+00:14:05,060 --> 00:14:06,540
+Now, you don't get to
+see a print statement,
+
+291
+00:14:06,540 --> 00:14:07,680
+but I printed it out.
+
+292
+00:14:07,680 --> 00:14:09,920
+So that's what you
+get from that.
+
+293
+00:14:09,920 --> 00:14:12,240
+Look up all the favorites
+for the current user,
+
+294
+00:14:12,240 --> 00:14:15,940
+but you get a set
+a list of objects,
+
+295
+00:14:15,940 --> 00:14:19,040
+key value pairs,
+where the ID is two,
+
+296
+00:14:19,040 --> 00:14:21,800
+because it's just we were
+only asking for the ID,
+
+297
+00:14:21,800 --> 00:14:24,270
+and so that's all we get in it.
+
+298
+00:14:24,270 --> 00:14:25,870
+So we want something
+
+299
+00:14:25,870 --> 00:14:27,490
+that's like a list
+that basically says,
+
+300
+00:14:27,490 --> 00:14:29,830
+Hey, what are the favorites?
+Well, they're two and four.
+
+301
+00:14:29,830 --> 00:14:32,190
+So we do a tiny little
+list comprehension
+
+302
+00:14:32,190 --> 00:14:33,910
+here, says, Okay,
+
+303
+00:14:33,910 --> 00:14:36,350
+we're going to go
+all the way through
+
+304
+00:14:36,350 --> 00:14:39,250
+the rows and pull
+out rows of ID,
+
+305
+00:14:39,250 --> 00:14:41,810
+and that's going to pull
+the two and the four out,
+
+306
+00:14:41,810 --> 00:14:43,830
+then it prints out
+the favorites.
+
+307
+00:14:43,830 --> 00:14:45,290
+And that's how you see that.
+
+308
+00:14:45,290 --> 00:14:46,770
+And again, I'm
+running this locally,
+
+309
+00:14:46,770 --> 00:14:48,170
+so I have the advantage of being
+
+310
+00:14:48,170 --> 00:14:50,070
+able to do print statements.
+
+311
+00:14:50,070 --> 00:14:54,915
+So you see that favorites
+is just a list of integers.
+
+312
+00:14:54,915 --> 00:14:57,950
+And so in the view
+in the template,
+
+313
+00:14:57,950 --> 00:15:00,000
+favorite is a list of integer.
+
+314
+00:15:00,000 --> 00:15:02,570
+Thing ID is in small integer.
+
+315
+00:15:02,570 --> 00:15:06,675
+If three is in favorites,
+then output fav.
+
+316
+00:15:06,675 --> 00:15:11,150
+If two is in
+favorite, output fav.
+
+317
+00:15:11,150 --> 00:15:13,370
+If three is not in
+favor, don't do it.
+
+318
+00:15:13,370 --> 00:15:16,990
+So that's how this one
+
+319
+00:15:16,990 --> 00:15:20,635
+is turned on and that
+one is not turned on.
+
+320
+00:15:20,635 --> 00:15:22,570
+And then we have that
+
+321
+00:15:22,570 --> 00:15:24,450
+we finish the four
+loop to go through
+
+322
+00:15:24,450 --> 00:15:28,990
+all the things. Then
+we have the create.
+
+323
+00:15:28,990 --> 00:15:31,370
+We have the login
+and logout code.
+
+324
+00:15:31,370 --> 00:15:35,450
+Then we get down to
+this JavaScript code.
+
+325
+00:15:35,450 --> 00:15:37,250
+So if you recall,
+
+326
+00:15:37,250 --> 00:15:39,910
+this is the onclick.
+
+327
+00:15:39,910 --> 00:15:42,550
+It calls favToggle and this
+
+328
+00:15:42,550 --> 00:15:46,190
+becomes the actual
+favstar element.
+
+329
+00:15:46,190 --> 00:15:48,410
+And then this is the URL to call
+
+330
+00:15:48,410 --> 00:15:52,140
+the thing_toggle view
+passing in thing.id.
+
+331
+00:15:52,140 --> 00:15:53,670
+So I guess it's
+probably time to take
+
+332
+00:15:53,670 --> 00:15:56,850
+a look at the urls.py.
+
+333
+00:15:57,370 --> 00:16:02,350
+So most of these urls.py will
+look pretty much the same.
+
+334
+00:16:02,350 --> 00:16:04,290
+And so we got an app name,
+
+335
+00:16:04,290 --> 00:16:06,270
+and then we got the list view,
+
+336
+00:16:06,270 --> 00:16:10,950
+the detail view, the
+create, update, and delete.
+
+337
+00:16:10,950 --> 00:16:14,390
+So these views are
+
+338
+00:16:14,390 --> 00:16:17,020
+not that different.
+This is the new one.
+
+339
+00:16:17,020 --> 00:16:20,350
+And so what we've
+got here is we're
+
+340
+00:16:20,350 --> 00:16:23,910
+creating a view that
+we named thing_toggle.
+
+341
+00:16:23,910 --> 00:16:26,925
+And we say this view
+is under the path,
+
+342
+00:16:26,925 --> 00:16:30,640
+thing slash a number
+like four, slash toggle.
+
+343
+00:16:30,640 --> 00:16:33,515
+And then call Toggle
+favorite View.
+
+344
+00:16:33,515 --> 00:16:37,330
+These other views, like
+detail view and thing
+
+345
+00:16:37,330 --> 00:16:39,210
+create view and thing
+update view and
+
+346
+00:16:39,210 --> 00:16:41,440
+thing delete view,
+these are pretty basic.
+
+347
+00:16:41,440 --> 00:16:43,900
+They just are stuff
+we've done before.
+
+348
+00:16:43,900 --> 00:16:46,140
+All the work is done
+by Owner Delete View,
+
+349
+00:16:46,140 --> 00:16:48,300
+and all we got to do is
+give it a good template.
+
+350
+00:16:48,300 --> 00:16:50,060
+And those templates are pretty
+
+351
+00:16:50,060 --> 00:16:52,100
+similar to the stuff that
+we've written before.
+
+352
+00:16:52,100 --> 00:16:54,940
+The interesting thing
+starts happening when we
+
+353
+00:16:54,940 --> 00:16:58,315
+get to the toggle favorite view.
+
+354
+00:16:58,315 --> 00:17:01,620
+And so the toggle favorite view.
+
+355
+00:17:01,660 --> 00:17:05,120
+>> The main work
+here is in the POST.
+
+356
+00:17:05,120 --> 00:17:09,180
+And so I'll come back
+to the GET in a second.
+
+357
+00:17:09,180 --> 00:17:13,375
+But very importantly, with
+this method decorator,
+
+358
+00:17:13,375 --> 00:17:15,610
+we're saying this
+is CSRF-exempt.
+
+359
+00:17:15,610 --> 00:17:19,800
+Let me go back up and show
+you the imports there.
+
+360
+00:17:19,800 --> 00:17:24,035
+Got this CSRF-exempt
+import method decorator,
+
+361
+00:17:24,035 --> 00:17:25,610
+and we're basically
+saying a name
+
+362
+00:17:25,610 --> 00:17:27,410
+equals dispatch
+means everything.
+
+363
+00:17:27,410 --> 00:17:28,595
+Get POST.
+
+364
+00:17:28,595 --> 00:17:30,785
+So that means that
+we don't demand
+
+365
+00:17:30,785 --> 00:17:33,740
+CSRF, and that's necessary.
+
+366
+00:17:33,740 --> 00:17:36,080
+We could make it so it use CSRF,
+
+367
+00:17:36,080 --> 00:17:37,310
+but that would be more work.
+
+368
+00:17:37,310 --> 00:17:38,540
+So we're trying to keep it
+
+369
+00:17:38,540 --> 00:17:40,505
+simple now to make it as
+easy as to understand.
+
+370
+00:17:40,505 --> 00:17:41,810
+So just understand that,
+
+371
+00:17:41,810 --> 00:17:44,780
+that means that this GET
+method in this view and
+
+372
+00:17:44,780 --> 00:17:48,305
+this POST method in this
+view do not demand CSRF.
+
+373
+00:17:48,305 --> 00:17:50,675
+Otherwise, what we're
+doing wouldn't work.
+
+374
+00:17:50,675 --> 00:17:54,590
+So let's go back and
+take a look at the code.
+
+375
+00:17:54,590 --> 00:17:57,230
+So I'm going to go back
+to the network now,
+
+376
+00:17:57,230 --> 00:18:01,790
+and I am going to
+favorite something,
+
+377
+00:18:01,790 --> 00:18:07,265
+and that's going to call
+toggle, favwc/thing/3/toggle.
+
+378
+00:18:07,265 --> 00:18:09,245
+That is a POST request.
+
+379
+00:18:09,245 --> 00:18:10,430
+It's a POST request.
+
+380
+00:18:10,430 --> 00:18:12,470
+So that's going to
+come into here,
+
+381
+00:18:12,470 --> 00:18:16,445
+and the primary key
+is going to be three.
+
+382
+00:18:16,445 --> 00:18:18,860
+And then we're going to do
+something we do all the time.
+
+383
+00:18:18,860 --> 00:18:20,810
+That's GET Object as 404.
+
+384
+00:18:20,810 --> 00:18:23,150
+Objective type thing, and
+
+385
+00:18:23,150 --> 00:18:25,520
+we're going to use
+the PK as the ID.
+
+386
+00:18:25,520 --> 00:18:28,470
+So in this case, it's
+going to be three.
+
+387
+00:18:28,540 --> 00:18:31,850
+So that's either going
+to work or blow up.
+
+388
+00:18:31,850 --> 00:18:33,710
+And then what we're going
+to do is we're going
+
+389
+00:18:33,710 --> 00:18:35,075
+to create a fav.
+
+390
+00:18:35,075 --> 00:18:38,640
+So the fav, if you
+remember the models.
+
+391
+00:18:42,040 --> 00:18:45,330
+Where am I got models at?
+
+392
+00:18:46,990 --> 00:18:54,575
+So the fav is just
+a two item model,
+
+393
+00:18:54,575 --> 00:18:56,000
+both of which are foreign keys.
+
+394
+00:18:56,000 --> 00:18:59,225
+It's a foreign key between
+thing and the user model.
+
+395
+00:18:59,225 --> 00:19:02,840
+And by the way, we
+have a primary key,
+
+396
+00:19:02,840 --> 00:19:05,300
+a uniqueness clause
+that basically said,
+
+397
+00:19:05,300 --> 00:19:07,910
+every combination
+of thing and user,
+
+398
+00:19:07,910 --> 00:19:09,785
+there's only one of
+them in this table,
+
+399
+00:19:09,785 --> 00:19:11,210
+which means we try to add
+
+400
+00:19:11,210 --> 00:19:14,345
+the same thing-user
+combination twice,
+
+401
+00:19:14,345 --> 00:19:19,025
+it's going to blow up with
+basically a duplicate key.
+
+402
+00:19:19,025 --> 00:19:22,550
+So let's go back to views.py.
+
+403
+00:19:22,550 --> 00:19:26,735
+And so this code is
+going to toggle it.
+
+404
+00:19:26,735 --> 00:19:30,245
+So we create a fav
+not in the database.
+
+405
+00:19:30,245 --> 00:19:32,570
+We just have the current
+logged-in user and
+
+406
+00:19:32,570 --> 00:19:36,080
+the current thing that
+we're going to favorite,
+
+407
+00:19:36,080 --> 00:19:37,730
+and we create that fav.
+
+408
+00:19:37,730 --> 00:19:39,680
+And then, because we're
+going to toggle this,
+
+409
+00:19:39,680 --> 00:19:41,885
+we're first going to try this,
+
+410
+00:19:41,885 --> 00:19:43,565
+and we're going to
+try to save it.
+
+411
+00:19:43,565 --> 00:19:46,010
+So if we created this
+connection between
+
+412
+00:19:46,010 --> 00:19:48,965
+a particular user and a
+thing, and then we save it,
+
+413
+00:19:48,965 --> 00:19:51,030
+and it saves,
+
+414
+00:19:51,190 --> 00:19:53,720
+then we're going to say return
+
+415
+00:19:53,720 --> 00:19:56,690
+our HT response that
+says favorite added 42.
+
+416
+00:19:56,690 --> 00:19:59,915
+If it's already
+there, that's okay.
+
+417
+00:19:59,915 --> 00:20:01,790
+We'll get this integrity error,
+
+418
+00:20:01,790 --> 00:20:03,215
+and then we're
+going to delete it.
+
+419
+00:20:03,215 --> 00:20:05,135
+So we're going to
+say five objects,
+
+420
+00:20:05,135 --> 00:20:07,370
+get the current logged-in user
+
+421
+00:20:07,370 --> 00:20:10,955
+and the current thing that
+we have, and then delete it.
+
+422
+00:20:10,955 --> 00:20:12,995
+So that deletes that record,
+
+423
+00:20:12,995 --> 00:20:14,810
+and then we'll return
+the HT response that
+
+424
+00:20:14,810 --> 00:20:17,450
+says, favorite deleted 42.
+
+425
+00:20:17,450 --> 00:20:19,880
+Now, we won't be able to
+cause something to go wrong,
+
+426
+00:20:19,880 --> 00:20:21,800
+but I'm just in case
+none of that worked,
+
+427
+00:20:21,800 --> 00:20:24,155
+it's going to say
+something went wrong.
+
+428
+00:20:24,155 --> 00:20:27,455
+So let's watch a bit
+as that happens.
+
+429
+00:20:27,455 --> 00:20:30,215
+So let's do a refresh.
+
+430
+00:20:30,215 --> 00:20:33,350
+Let's turn some things off
+to GET in a known state,
+
+431
+00:20:33,350 --> 00:20:35,450
+do a refresh, clear it.
+
+432
+00:20:35,450 --> 00:20:37,910
+So we're looking at
+the network console.
+
+433
+00:20:37,910 --> 00:20:44,040
+Let's go into our favs.
+
+434
+00:20:47,650 --> 00:20:51,230
+There are no favs,
+and that's correct.
+
+435
+00:20:51,230 --> 00:20:53,030
+So we're seeing none. So now
+
+436
+00:20:53,030 --> 00:20:54,410
+we're going to hit an asterisk,
+
+437
+00:20:54,410 --> 00:20:57,170
+and it's going to come
+into this POST method.
+
+438
+00:20:57,170 --> 00:21:02,615
+So it's going to call
+toggle on thing two,
+
+439
+00:21:02,615 --> 00:21:04,130
+and we're going to toggle it.
+
+440
+00:21:04,130 --> 00:21:05,810
+Now, forget about that orange.
+
+441
+00:21:05,810 --> 00:21:08,270
+That is another problem we're
+going to solve in a bit.
+
+442
+00:21:08,270 --> 00:21:09,935
+And so it comes in here,
+
+443
+00:21:09,935 --> 00:21:12,185
+it goes and loads up thing two,
+
+444
+00:21:12,185 --> 00:21:15,470
+creates a favorite
+record for it,
+
+445
+00:21:15,470 --> 00:21:18,935
+connecting the current
+logged-in user to thing 2,
+
+446
+00:21:18,935 --> 00:21:20,525
+and it tries to save it.
+
+447
+00:21:20,525 --> 00:21:22,730
+In this case, the save works,
+
+448
+00:21:22,730 --> 00:21:25,115
+so it returns the
+favorite added,
+
+449
+00:21:25,115 --> 00:21:29,010
+and we can see that
+in the response.
+
+450
+00:21:29,950 --> 00:21:35,075
+So then let's do it again,
+
+451
+00:21:35,075 --> 00:21:36,815
+except let's unfavor it.
+
+452
+00:21:36,815 --> 00:21:38,540
+So now what we're
+going to do is we're
+
+453
+00:21:38,540 --> 00:21:40,520
+going to unfavor it.
+
+454
+00:21:40,520 --> 00:21:42,200
+We're going to hit
+this button, and
+
+455
+00:21:42,200 --> 00:21:43,970
+it's going to call toggle again.
+
+456
+00:21:43,970 --> 00:21:49,565
+So we're going to go
+to toggle number 2.
+
+457
+00:21:49,565 --> 00:21:56,220
+Let's take a look
+here. Where am I?
+
+458
+00:22:00,670 --> 00:22:04,700
+How come I'm not
+seeing the favorite?
+
+459
+00:22:04,700 --> 00:22:07,535
+Hang on a sec. That
+is not looking right.
+
+460
+00:22:07,535 --> 00:22:09,725
+I unfavored it.
+That's why it's gone.
+
+461
+00:22:09,725 --> 00:22:13,340
+Sorry. I wanted to show
+you that coming and
+
+462
+00:22:13,340 --> 00:22:17,840
+going in the admin.
+Let's do that.
+
+463
+00:22:17,840 --> 00:22:19,340
+See, there's nothing in there,
+
+464
+00:22:19,340 --> 00:22:20,465
+which is exactly right.
+
+465
+00:22:20,465 --> 00:22:22,055
+None of these are starred.
+
+466
+00:22:22,055 --> 00:22:25,100
+I'm going to star it, so
+that toggled it to be true.
+
+467
+00:22:25,100 --> 00:22:28,400
+And now I go over here in
+the admin, and it's there.
+
+468
+00:22:28,400 --> 00:22:32,030
+So now I want to
+click this again,
+
+469
+00:22:32,030 --> 00:22:36,650
+and it's going to call
+toggle to toggle.
+
+470
+00:22:36,650 --> 00:22:38,360
+And this time,
+it's going to grab
+
+471
+00:22:38,360 --> 00:22:40,490
+item number 2, thing 2.
+
+472
+00:22:40,490 --> 00:22:43,325
+Then it's going to create
+an in-memory fav object
+
+473
+00:22:43,325 --> 00:22:45,245
+connecting the current
+logged-in user
+
+474
+00:22:45,245 --> 00:22:46,820
+with thing number 2,
+
+475
+00:22:46,820 --> 00:22:48,875
+and then it's going
+to try to save it.
+
+476
+00:22:48,875 --> 00:22:51,050
+And because it's already there,
+
+477
+00:22:51,050 --> 00:22:55,790
+it's going to blow
+
+478
+00:22:55,790 --> 00:22:58,010
+up with integrity
+error because it is
+
+479
+00:22:58,010 --> 00:23:00,470
+violating the unique
+together rule.
+
+480
+00:23:00,470 --> 00:23:04,490
+One thing user combination
+is all that's allowed,
+
+481
+00:23:04,490 --> 00:23:08,165
+but that's okay because we
+go into the except clause,
+
+482
+00:23:08,165 --> 00:23:10,715
+and then we go log in,
+
+483
+00:23:10,715 --> 00:23:13,835
+grab the user thing
+combination, and delete it.
+
+484
+00:23:13,835 --> 00:23:16,490
+And then we say
+favorite deleted 42.
+
+485
+00:23:16,490 --> 00:23:18,290
+So let's take a
+look at that one.
+
+486
+00:23:18,290 --> 00:23:23,240
+So, favorite deleted 42.
+
+487
+00:23:23,240 --> 00:23:30,020
+So either saves it
+and now it's there,
+
+488
+00:23:30,020 --> 00:23:34,910
+or I hit the button
+and it deletes it,
+
+489
+00:23:34,910 --> 00:23:37,925
+and it's not there.
+
+490
+00:23:37,925 --> 00:23:41,285
+And so that is how this works.
+
+491
+00:23:41,285 --> 00:23:42,965
+Now, this get request,
+
+492
+00:23:42,965 --> 00:23:46,655
+the get request is so
+that I can debug it.
+
+493
+00:23:46,655 --> 00:23:49,970
+Let's see if I can
+cause that to happen.
+
+494
+00:23:49,970 --> 00:23:52,250
+It doesn't actually toggle it,
+
+495
+00:23:52,250 --> 00:23:53,510
+because remember, GETs are
+
+496
+00:23:53,510 --> 00:23:55,010
+not supposed to change anything.
+
+497
+00:23:55,010 --> 00:23:56,540
+So it just checks to see
+
+498
+00:23:56,540 --> 00:24:00,650
+if there is or is
+not a favorite.
+
+499
+00:24:00,650 --> 00:24:03,050
+It's either going to
+find the favorite
+
+500
+00:24:03,050 --> 00:24:04,505
+or not find the favorite.
+
+501
+00:24:04,505 --> 00:24:06,680
+So I'm going to go
+and do a GET request.
+
+502
+00:24:06,680 --> 00:24:08,195
+And the key to a GET request
+
+503
+00:24:08,195 --> 00:24:12,170
+is if I can get my
+hands on this URL.
+
+504
+00:24:12,170 --> 00:24:14,420
+Can I get that? Yes, I can.
+
+505
+00:24:14,420 --> 00:24:16,970
+So that's a POST to
+make the change.
+
+506
+00:24:16,970 --> 00:24:19,640
+But when I go over here and
+I just paste it in and hit
+
+507
+00:24:19,640 --> 00:24:23,870
+"Enter" going to get
+Developer Tools to work.
+
+508
+00:24:23,870 --> 00:24:26,810
+Yes, and look at Network.
+
+509
+00:24:26,810 --> 00:24:28,160
+So I'm going to go
+in here and press
+
+510
+00:24:28,160 --> 00:24:29,780
+"Enter" and so what's going
+
+511
+00:24:29,780 --> 00:24:32,450
+to happen is that is going
+to cause a GET request.
+
+512
+00:24:32,450 --> 00:24:33,695
+Doesn't cause a POST request,
+
+513
+00:24:33,695 --> 00:24:36,200
+cause a GET request.
+So there you go.
+
+514
+00:24:36,200 --> 00:24:38,900
+So in that particular case,
+
+515
+00:24:38,900 --> 00:24:40,910
+dj4e samples did not have
+
+516
+00:24:40,910 --> 00:24:43,535
+a favorite for
+Raindrops on Roses.
+
+517
+00:24:43,535 --> 00:24:45,140
+And that was the request.
+
+518
+00:24:45,140 --> 00:24:47,660
+It was a GET request
+to that toggle.
+
+519
+00:24:47,660 --> 00:24:50,195
+And the response was
+favorite, not present.
+
+520
+00:24:50,195 --> 00:24:55,355
+Now, if I go over here
+and I favored it,
+
+521
+00:24:55,355 --> 00:24:57,410
+now it's favored it and
+I can go over here,
+
+522
+00:24:57,410 --> 00:24:58,730
+and I can refresh it,
+
+523
+00:24:58,730 --> 00:25:01,925
+and it will load it up and
+show me there is a favorite.
+
+524
+00:25:01,925 --> 00:25:05,495
+So this GET request is
+my debugging mechanism.
+
+525
+00:25:05,495 --> 00:25:07,820
+Although when you
+do this JSON stuff,
+
+526
+00:25:07,820 --> 00:25:10,160
+you do have GET requests
+that give the data back,
+
+527
+00:25:10,160 --> 00:25:14,105
+and you have POST requests
+that change the data back.
+
+528
+00:25:14,105 --> 00:25:22,445
+So that's pretty much
+covering the AJAX,
+
+529
+00:25:22,445 --> 00:25:24,230
+the sending of these requests in
+
+530
+00:25:24,230 --> 00:25:27,365
+the background that are doing
+things in the database.
+
+531
+00:25:27,365 --> 00:25:30,290
+Now, again, it's important
+when you're debugging
+
+532
+00:25:30,290 --> 00:25:33,725
+your code that you go in
+here and you look at this,
+
+533
+00:25:33,725 --> 00:25:35,900
+and you see what the response
+is because you could
+
+534
+00:25:35,900 --> 00:25:39,080
+easily get an error.
+
+535
+00:25:39,080 --> 00:25:40,745
+Let me see if I
+can make an error
+
+536
+00:25:40,745 --> 00:25:42,560
+without making it so bad,
+
+537
+00:25:42,560 --> 00:25:48,830
+it blows up. Let's see this.
+
+538
+00:25:48,830 --> 00:25:51,230
+Let's say fav equals null.
+
+539
+00:25:51,230 --> 00:25:57,635
+[LAUGHTER] I think that's
+not a syntax error.
+
+540
+00:25:57,635 --> 00:26:00,530
+Let's see if that blows up.
+
+541
+00:26:00,530 --> 00:26:02,670
+No, that runs.
+
+542
+00:26:02,670 --> 00:26:04,030
+So now what I did is I put
+
+543
+00:26:04,030 --> 00:26:05,590
+something really
+horrible in there.
+
+544
+00:26:05,590 --> 00:26:06,820
+Fav equals null.
+
+545
+00:26:06,820 --> 00:26:09,950
+That means this fav save
+is going to blow up,
+
+546
+00:26:11,460 --> 00:26:13,720
+and it won't be an
+integrity error.
+
+547
+00:26:13,720 --> 00:26:16,525
+It'll be something else.
+So let's blow it up.
+
+548
+00:26:16,525 --> 00:26:19,000
+And so let's clear this.
+
+549
+00:26:19,000 --> 00:26:20,410
+Let's hit the button.
+
+550
+00:26:20,410 --> 00:26:23,980
+Boom. Got a 500 error.
+
+551
+00:26:23,980 --> 00:26:26,260
+So I got a 500 error.
+
+552
+00:26:26,260 --> 00:26:34,145
+Now, I should have showed
+you the 500 error,
+
+553
+00:26:34,145 --> 00:26:35,765
+you don't see it on the screen,
+
+554
+00:26:35,765 --> 00:26:37,490
+but you do see it
+in the browser.
+
+555
+00:26:37,490 --> 00:26:40,220
+And if you look at it,
+it's like, I get that.
+
+556
+00:26:40,220 --> 00:26:44,330
+It is a name error
+and null not defined.
+
+557
+00:26:44,330 --> 00:26:46,010
+Let's see where we're at here.
+
+558
+00:26:46,010 --> 00:26:50,810
+Views.py line 66, son of a
+gun. I'll take that back out.
+
+559
+00:26:50,810 --> 00:26:53,210
+The point is, is to
+debug these things,
+
+560
+00:26:53,210 --> 00:26:54,830
+you often need to see
+
+561
+00:26:54,830 --> 00:26:56,870
+your AJAX request in
+
+562
+00:26:56,870 --> 00:26:59,970
+the console so that
+you can look at them.
+
+563
+00:27:00,610 --> 00:27:04,055
+So now last thing I
+want to talk about
+
+564
+00:27:04,055 --> 00:27:12,680
+is how the dj4e star.
+
+565
+00:27:12,680 --> 00:27:20,510
+Let's take a look at
+them. So this is a star,
+
+566
+00:27:20,510 --> 00:27:26,315
+and so this is an HTML
+tag of our own making.
+
+567
+00:27:26,315 --> 00:27:29,840
+And when this has an
+attribute of fav,
+
+568
+00:27:29,840 --> 00:27:31,745
+then the star is filled in.
+
+569
+00:27:31,745 --> 00:27:33,620
+So watch this. I'm going
+
+570
+00:27:33,620 --> 00:27:36,450
+to modify the DOM
+and delete this.
+
+571
+00:27:37,540 --> 00:27:40,310
+And you see the star stopped.
+
+572
+00:27:40,310 --> 00:27:42,050
+Then if I go in here to
+
+573
+00:27:42,050 --> 00:27:44,940
+the DOM again and
+I edit this DOM,
+
+574
+00:27:45,160 --> 00:27:48,155
+I add fav, and the
+star comes back.
+
+575
+00:27:48,155 --> 00:27:51,170
+This is a thing of
+our own making.
+
+576
+00:27:51,170 --> 00:27:55,580
+Now, it's showing us this is
+the actual generated HTML,
+
+577
+00:27:55,580 --> 00:27:59,075
+and I'll show you where that
+HTML comes from in a second.
+
+578
+00:27:59,075 --> 00:28:01,760
+But basically, you
+can watch this as I
+
+579
+00:28:01,760 --> 00:28:05,630
+am deleting and
+undeleting this stuff.
+
+580
+00:28:05,630 --> 00:28:08,970
+Watch how this changes.
+
+581
+00:28:09,220 --> 00:28:13,130
+So this had a display
+a style of none.
+
+582
+00:28:13,130 --> 00:28:15,200
+So this is code
+that's like code we
+
+583
+00:28:15,200 --> 00:28:18,200
+wrote the span, the I, the I,
+
+584
+00:28:18,200 --> 00:28:20,150
+and the span's code
+we wrote that is
+
+585
+00:28:20,150 --> 00:28:24,600
+responding to stuff
+we're doing to the tag.
+
+586
+00:28:25,600 --> 00:28:31,175
+And so then let's take a quick
+look at the onclick code.
+
+587
+00:28:31,175 --> 00:28:33,965
+So when you click on it,
+
+588
+00:28:33,965 --> 00:28:37,085
+it calls fav toggle.
+
+589
+00:28:37,085 --> 00:28:39,425
+Now, in fav toggle,
+
+590
+00:28:39,425 --> 00:28:41,735
+we have console log,
+
+591
+00:28:41,735 --> 00:28:44,120
+and then we're going to POST
+
+592
+00:28:44,120 --> 00:28:46,850
+to the URL that
+we've been given.
+
+593
+00:28:46,850 --> 00:28:49,310
+And when that success happens,
+
+594
+00:28:49,310 --> 00:28:50,735
+we're going to say success,
+
+595
+00:28:50,735 --> 00:28:53,465
+and then we're going to
+toggle the attribute fav
+
+596
+00:28:53,465 --> 00:28:55,130
+add it if it's not there,
+
+597
+00:28:55,130 --> 00:28:56,255
+delete it if it's there.
+
+598
+00:28:56,255 --> 00:28:57,950
+And if there's some an error,
+
+599
+00:28:57,950 --> 00:29:00,275
+it says some little error.
+
+600
+00:29:00,275 --> 00:29:03,965
+So let's watch this code run.
+
+601
+00:29:03,965 --> 00:29:07,610
+This is the actual code
+that does the AJAX.
+
+602
+00:29:07,610 --> 00:29:09,110
+It sends it to
+
+603
+00:29:09,110 --> 00:29:13,340
+the server and then waits
+because it's asynchronous.
+
+604
+00:29:13,340 --> 00:29:16,920
+So let's watch how that works.
+
+605
+00:29:18,010 --> 00:29:21,330
+Let's go back to the console,
+
+606
+00:29:21,730 --> 00:29:24,605
+and let's click here.
+
+607
+00:29:24,605 --> 00:29:27,470
+So it said, I'm posting,
+
+608
+00:29:27,470 --> 00:29:30,020
+and I got a success.
+
+609
+00:29:30,020 --> 00:29:32,285
+So that's I'm posting,
+
+610
+00:29:32,285 --> 00:29:33,755
+I got a success.
+
+611
+00:29:33,755 --> 00:29:37,490
+And the fetch is the thing
+that actually did the POST.
+
+612
+00:29:37,490 --> 00:29:40,910
+And so that is how
+the JavaScript works.
+
+613
+00:29:40,910 --> 00:29:44,180
+So now let's go back
+and take a look at
+
+614
+00:29:44,180 --> 00:29:52,295
+how the dj4e, where am I at?
+
+615
+00:29:52,295 --> 00:29:55,700
+Inspect. So let's figure
+out how this works.
+
+616
+00:29:55,700 --> 00:29:59,840
+So if we look in the list,
+
+617
+00:29:59,840 --> 00:30:02,855
+there is this code here that is
+
+618
+00:30:02,855 --> 00:30:09,110
+script type module,
+site/wc/df4e-favstar.js.
+
+619
+00:30:09,110 --> 00:30:11,780
+And so let's go
+
+620
+00:30:11,780 --> 00:30:15,275
+here and take a look at
+this code right here.
+
+621
+00:30:15,275 --> 00:30:18,365
+So this is JavaScript code,
+
+622
+00:30:18,365 --> 00:30:20,060
+and this is the code that
+
+623
+00:30:20,060 --> 00:30:23,750
+basically creates this line
+right here at the bottom,
+
+624
+00:30:23,750 --> 00:30:25,610
+custom elements defined says,
+
+625
+00:30:25,610 --> 00:30:29,675
+I want to create a
+new HTML tag called
+
+626
+00:30:29,675 --> 00:30:34,250
+dj4e-favstar and
+then use this class,
+
+627
+00:30:34,250 --> 00:30:37,595
+dj4efavoritestar, which
+is right up here.
+
+628
+00:30:37,595 --> 00:30:39,920
+And that's what is supposed to
+
+629
+00:30:39,920 --> 00:30:44,070
+respond when there is
+a tag in the document.
+
+630
+00:30:46,330 --> 00:30:49,040
+This is a thing
+called a lit element,
+
+631
+00:30:49,040 --> 00:30:51,170
+and you can learn a
+bit about lit element.
+
+632
+00:30:51,170 --> 00:30:53,960
+We actually read a bit
+
+633
+00:30:53,960 --> 00:30:56,330
+of library code for
+this lit element.
+
+634
+00:30:56,330 --> 00:30:58,460
+Custom elements
+is not a library,
+
+635
+00:30:58,460 --> 00:31:00,050
+but lit element is,
+
+636
+00:31:00,050 --> 00:31:02,930
+which makes writing these
+things a little easier.
+
+637
+00:31:02,930 --> 00:31:06,620
+So what we're telling it
+here is we're saying,
+
+638
+00:31:06,620 --> 00:31:08,990
+up on this tag, there's
+going to be a fav.
+
+639
+00:31:08,990 --> 00:31:11,405
+It's a Boolean, and it's either
+there or it's not there.
+
+640
+00:31:11,405 --> 00:31:13,655
+There's this concept
+called shadow DOM,
+
+641
+00:31:13,655 --> 00:31:16,820
+which has to do with
+whether or not the CSS of
+
+642
+00:31:16,820 --> 00:31:18,995
+the enclosing document affects
+
+643
+00:31:18,995 --> 00:31:21,920
+the markup that this
+tag has or not.
+
+644
+00:31:21,920 --> 00:31:25,700
+And we want the
+enclosing document's CSS
+
+645
+00:31:25,700 --> 00:31:28,370
+and Font Awesome and
+all that to work.
+
+646
+00:31:28,370 --> 00:31:31,715
+And so what we're doing
+is it's a template.
+
+647
+00:31:31,715 --> 00:31:34,580
+So this HTML is a special thing,
+
+648
+00:31:34,580 --> 00:31:37,265
+and this back tick
+is a special thing,
+
+649
+00:31:37,265 --> 00:31:38,705
+and this is a template.
+
+650
+00:31:38,705 --> 00:31:41,165
+It's not that different
+than a Django template.
+
+651
+00:31:41,165 --> 00:31:43,340
+It has a slightly
+different syntax,
+
+652
+00:31:43,340 --> 00:31:47,885
+but most of this template
+is just stock HTML.
+
+653
+00:31:47,885 --> 00:31:53,990
+It's just HTML until we get
+to the dollar curly brace.
+
+654
+00:31:53,990 --> 00:31:56,730
+It's a little bit different.
+
+655
+00:31:59,800 --> 00:32:06,545
+Dollar curly brace is
+like curly brace percent.
+
+656
+00:32:06,545 --> 00:32:10,040
+And this.fav is that Boolean.
+
+657
+00:32:10,040 --> 00:32:11,390
+This is whether or not there's
+
+658
+00:32:11,390 --> 00:32:15,450
+the fav attribute on the tag.
+
+659
+00:32:17,650 --> 00:32:20,720
+So that's this fav
+attribute on the tag.
+
+660
+00:32:20,720 --> 00:32:22,040
+And so we're deep in our thing.
+
+661
+00:32:22,040 --> 00:32:24,845
+We're asking. Now
+we're in the DOM.
+
+662
+00:32:24,845 --> 00:32:29,975
+That df4e-free favstar
+is out there in the DOM,
+
+663
+00:32:29,975 --> 00:32:31,520
+and we're in the DOM too,
+
+664
+00:32:31,520 --> 00:32:36,200
+and we're generating
+the HTML for this tag.
+
+665
+00:32:36,200 --> 00:32:38,090
+And so it's whether or not
+
+666
+00:32:38,090 --> 00:32:41,630
+this renders display
+none or not,
+
+667
+00:32:41,630 --> 00:32:44,270
+if this fav is on,
+
+668
+00:32:44,270 --> 00:32:47,720
+it renders nothing because
+it's a ternary operator.
+
+669
+00:32:47,720 --> 00:32:50,360
+That's a question mark,
+ternary. Render nothing.
+
+670
+00:32:50,360 --> 00:32:51,875
+If fav is off,
+
+671
+00:32:51,875 --> 00:32:53,540
+then say display none.
+
+672
+00:32:53,540 --> 00:32:55,670
+If there's no fav, display none.
+
+673
+00:32:55,670 --> 00:32:57,110
+And so that's where,
+
+674
+00:32:57,110 --> 00:33:03,095
+when you see here,
+
+675
+00:33:03,095 --> 00:33:08,330
+make this little bigger,
+so fav here is there.
+
+676
+00:33:08,330 --> 00:33:10,100
+It says fav,
+
+677
+00:33:10,100 --> 00:33:12,260
+and so this middle thing,
+
+678
+00:33:12,260 --> 00:33:14,135
+which is the orange one,
+
+679
+00:33:14,135 --> 00:33:17,120
+all these three lines came from
+
+680
+00:33:17,120 --> 00:33:21,035
+that JavaScript
+definition of favstar.
+
+681
+00:33:21,035 --> 00:33:23,330
+But then when we change this,
+
+682
+00:33:23,330 --> 00:33:25,265
+it does what's called reactive,
+
+683
+00:33:25,265 --> 00:33:29,285
+meaning it reacts to
+changes in this tag.
+
+684
+00:33:29,285 --> 00:33:31,970
+So if we delete fav out of here,
+
+685
+00:33:31,970 --> 00:33:34,610
+watch this line right here.
+
+686
+00:33:34,610 --> 00:33:36,875
+And so what it did,
+
+687
+00:33:36,875 --> 00:33:39,605
+I've got hit "Enter" here,
+so it adds display none.
+
+688
+00:33:39,605 --> 00:33:42,065
+So what happens is every time it
+
+689
+00:33:42,065 --> 00:33:45,440
+notices that something's
+changed on this tag,
+
+690
+00:33:45,440 --> 00:33:47,090
+it goes back in to
+
+691
+00:33:47,090 --> 00:33:50,270
+that JavaScript code
+and re-renders it,
+
+692
+00:33:50,270 --> 00:33:52,490
+and this time it's
+re-rendered it with
+
+693
+00:33:52,490 --> 00:33:55,130
+this.fav equals false,
+
+694
+00:33:55,130 --> 00:33:56,915
+and so display none came out.
+
+695
+00:33:56,915 --> 00:33:59,690
+All the stuff for
+web components.
+
+696
+00:33:59,690 --> 00:34:01,070
+We're not going to make
+you do web components,
+
+697
+00:34:01,070 --> 00:34:03,750
+but I think it's an interesting
+way to basically have
+
+698
+00:34:03,750 --> 00:34:08,615
+your HTML tag of your
+own that you can define.
+
+699
+00:34:08,615 --> 00:34:12,990
+So I hope you found this useful.
+
+700
+00:34:12,990 --> 00:34:17,050
+The favorites using web
+components. Cheers.

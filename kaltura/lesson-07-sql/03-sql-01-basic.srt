@@ -1,0 +1,870 @@
+1
+00:00:00,000 --> 00:00:02,520
+>> Hello. Welcome to a
+simple demonstration.
+
+2
+00:00:02,520 --> 00:00:04,920
+Today, we're going to go
+through one of the handouts
+
+3
+00:00:04,920 --> 00:00:09,120
+of running some of the
+command line sqlite commands.
+
+4
+00:00:09,120 --> 00:00:11,320
+And this is just
+a flat text file.
+
+5
+00:00:11,320 --> 00:00:12,480
+It's easy because you can
+
+6
+00:00:12,480 --> 00:00:15,100
+cut and paste everything,
+so it's not too bad.
+
+7
+00:00:15,100 --> 00:00:18,395
+So here we are in
+my PythonAnywhere.
+
+8
+00:00:18,395 --> 00:00:21,040
+I'm going to start
+a Bash console.
+
+9
+00:00:21,040 --> 00:00:24,440
+And I'm going to do
+this whole thing.
+
+10
+00:00:24,440 --> 00:00:27,120
+I've got my Django
+stuff here. Hang on.
+
+11
+00:00:27,120 --> 00:00:29,300
+Let me line this up a little
+better so you can see it.
+
+12
+00:00:29,300 --> 00:00:31,935
+There we go. So
+here's my Django.
+
+13
+00:00:31,935 --> 00:00:33,660
+I'm in my home directory.
+
+14
+00:00:33,660 --> 00:00:37,260
+I'm going to remove
+
+15
+00:00:37,260 --> 00:00:39,965
+because I did this
+before, zip.sqlite.
+
+16
+00:00:39,965 --> 00:00:42,340
+And so we're just going to
+do this on a silly file.
+
+17
+00:00:42,340 --> 00:00:43,300
+I'm not going to go into any of
+
+18
+00:00:43,300 --> 00:00:44,860
+my Django projects or
+anything like that.
+
+19
+00:00:44,860 --> 00:00:48,155
+I'm just going to make
+a file to use sqlite.
+
+20
+00:00:48,155 --> 00:00:51,240
+So the command to
+start sqlite is
+
+21
+00:00:51,240 --> 00:00:54,880
+a command line sqlite3 if it's
+installed on your system,
+
+22
+00:00:54,880 --> 00:00:57,280
+and this is going to do all
+the database storage in
+
+23
+00:00:57,280 --> 00:01:00,340
+a file named zip.sqlite3.
+
+24
+00:01:00,340 --> 00:01:03,760
+So now we're in the command
+line, and you can look up.
+
+25
+00:01:03,760 --> 00:01:07,130
+I've got some documentation
+on the different things.
+
+26
+00:01:07,130 --> 00:01:11,020
+The are several command line.
+
+27
+00:01:11,020 --> 00:01:13,080
+One is to show the output in
+
+28
+00:01:13,080 --> 00:01:14,900
+column form for the
+select statements,
+
+29
+00:01:14,900 --> 00:01:16,120
+so we'll turn that on.
+
+30
+00:01:16,120 --> 00:01:18,300
+Now, this is our
+first SQL statement.
+
+31
+00:01:18,300 --> 00:01:20,200
+We're going to create
+a table with users.
+
+32
+00:01:20,200 --> 00:01:22,060
+This id long string,
+
+33
+00:01:22,060 --> 00:01:25,060
+that assigns a unique
+increasing number
+
+34
+00:01:25,060 --> 00:01:26,580
+to every row that we put in,
+
+35
+00:01:26,580 --> 00:01:30,900
+and the name and email are
+just columns that have texts.
+
+36
+00:01:35,180 --> 00:01:39,265
+And so if we are successful,
+
+37
+00:01:39,265 --> 00:01:41,350
+this is a continuation
+
+38
+00:01:41,350 --> 00:01:42,090
+because we didn't put
+
+39
+00:01:42,090 --> 00:01:43,790
+this semicolon so
+it keeps on going.
+
+40
+00:01:43,790 --> 00:01:46,990
+And so now we can ask.tables,
+
+41
+00:01:46,990 --> 00:01:50,150
+and we see that we
+have a single table.
+
+42
+00:01:50,150 --> 00:01:53,010
+We can ask the shape of that,
+
+43
+00:01:53,010 --> 00:01:55,410
+which is just going to echo.
+
+44
+00:01:59,170 --> 00:02:02,170
+We can ask what shape that is.
+
+45
+00:02:02,170 --> 00:02:05,385
+Now, let's do some simple.
+
+46
+00:02:05,385 --> 00:02:06,770
+So the INSERT statement in
+
+47
+00:02:06,770 --> 00:02:09,770
+SQL basically INSERT
+INTO, it's a keyword.
+
+48
+00:02:09,770 --> 00:02:13,355
+Users is the name of a
+table in our database,
+
+49
+00:02:13,355 --> 00:02:15,510
+name, email are
+the column names,
+
+50
+00:02:15,510 --> 00:02:18,130
+and then VALUES, there's
+a 1:1 correspondence
+
+51
+00:02:18,130 --> 00:02:22,110
+between Chuck and name and
+csev@umich.ede and email.
+
+52
+00:02:22,110 --> 00:02:25,650
+And so I have a number of
+different INSERT statements.
+
+53
+00:02:25,650 --> 00:02:29,590
+SQL statements in this command
+line end with a semicolon.
+
+54
+00:02:29,590 --> 00:02:32,170
+And so that added a row.
+
+55
+00:02:32,170 --> 00:02:35,050
+We can take a look with
+this SELECT statement
+
+56
+00:02:35,050 --> 00:02:36,770
+at what we've got.
+
+57
+00:02:36,770 --> 00:02:38,390
+So we see one row.
+
+58
+00:02:38,390 --> 00:02:39,810
+It assigned it a key.
+
+59
+00:02:39,810 --> 00:02:43,060
+That's the id, that's the
+name, and that's the email.
+
+60
+00:02:43,060 --> 00:02:44,450
+Now I can paste
+
+61
+00:02:44,450 --> 00:02:46,590
+a bunch of these things
+and at the same time,
+
+62
+00:02:46,590 --> 00:02:48,670
+save us a little bit of time.
+
+63
+00:02:48,670 --> 00:02:50,790
+Zoom, hit Enter,
+
+64
+00:02:50,790 --> 00:02:55,205
+and I can up arrow to go back
+to the SELECT * FROM Users.
+
+65
+00:02:55,205 --> 00:02:59,070
+So now we see these are the
+folks that were inserted.
+
+66
+00:02:59,070 --> 00:03:01,770
+We got six rows.
+
+67
+00:03:01,770 --> 00:03:05,220
+And then the DELETE
+statement, DELETE FROM.
+
+68
+00:03:05,220 --> 00:03:08,720
+So SQL sometimes has what
+seems like redundant things.
+
+69
+00:03:08,720 --> 00:03:11,900
+It's a bit more of
+a wordy language.
+
+70
+00:03:11,900 --> 00:03:13,485
+It could say DELETE Users,
+
+71
+00:03:13,485 --> 00:03:14,600
+but it's like DELETE FROM
+
+72
+00:03:14,600 --> 00:03:16,560
+Users rolls better
+off the tongue.
+
+73
+00:03:16,560 --> 00:03:18,620
+So this is a table,
+
+74
+00:03:18,620 --> 00:03:23,260
+and then you'll see WHERE
+clauses on all SQL statements.
+
+75
+00:03:23,260 --> 00:03:25,075
+And if you said
+DELETE FROM Users,
+
+76
+00:03:25,075 --> 00:03:26,730
+it would actually
+delete all the records.
+
+77
+00:03:26,730 --> 00:03:28,860
+Maybe I'll do that right
+down here at the bottom.
+
+78
+00:03:28,860 --> 00:03:30,680
+But I'm going to say,
+I want to go in and
+
+79
+00:03:30,680 --> 00:03:32,680
+delete the record
+where this is true.
+
+80
+00:03:32,680 --> 00:03:34,380
+Now, there might be
+more than one record.
+
+81
+00:03:34,380 --> 00:03:36,220
+This currently happens to
+
+82
+00:03:36,220 --> 00:03:38,320
+be only one record
+that has this,
+
+83
+00:03:38,320 --> 00:03:40,420
+let's grab that semicolon.
+
+84
+00:03:40,420 --> 00:03:42,200
+And so it's going
+to change that.
+
+85
+00:03:42,200 --> 00:03:44,600
+So I'll delete one record.
+
+86
+00:03:44,600 --> 00:03:49,705
+So that Ted is
+gone, three, four.
+
+87
+00:03:49,705 --> 00:03:52,080
+Wait. No, we put Ted in twice,
+
+88
+00:03:52,080 --> 00:03:53,600
+and it got rid of both of them.
+
+89
+00:03:53,600 --> 00:03:55,985
+I wonder if there
+was a mistake there.
+
+90
+00:03:55,985 --> 00:03:58,440
+I probably need to
+edit this file.
+
+91
+00:03:58,440 --> 00:04:00,600
+Maybe when you look at this
+file, it won't be there.
+
+92
+00:04:00,600 --> 00:04:03,320
+Maybe I'll leave it there.
+That's pretty cool.
+
+93
+00:04:03,320 --> 00:04:07,020
+Now, here's another thing.
+So this deleted two users.
+
+94
+00:04:07,020 --> 00:04:10,540
+If I run it again, it's
+not really an error.
+
+95
+00:04:10,540 --> 00:04:13,450
+If I see, there's
+nothing deleted,
+
+96
+00:04:13,450 --> 00:04:16,460
+because I expressed
+a thing about SQL.
+
+97
+00:04:16,460 --> 00:04:18,140
+When I said, delete
+
+98
+00:04:18,140 --> 00:04:20,300
+all the records from
+users where this is true,
+
+99
+00:04:20,300 --> 00:04:21,680
+and there were none
+for which it was
+
+100
+00:04:21,680 --> 00:04:25,210
+true, that's just fine.
+
+101
+00:04:28,160 --> 00:04:32,220
+Or email=that at bla dot that,
+
+102
+00:04:32,220 --> 00:04:34,660
+you'd think that
+might be an error,
+
+103
+00:04:34,660 --> 00:04:36,830
+but no, this never was true.
+
+104
+00:04:36,830 --> 00:04:38,200
+This WHERE was never true.
+
+105
+00:04:38,200 --> 00:04:39,060
+So it looked through
+
+106
+00:04:39,060 --> 00:04:40,200
+all the records that
+were in the table,
+
+107
+00:04:40,200 --> 00:04:42,260
+and it was never true,
+so nothing got deleted.
+
+108
+00:04:42,260 --> 00:04:44,145
+So that's the DELETE statement.
+
+109
+00:04:44,145 --> 00:04:46,050
+Now, the upper lowercase stuff.
+
+110
+00:04:46,050 --> 00:04:49,670
+I like the uppercase.
+
+111
+00:04:49,670 --> 00:04:51,050
+I like to put all my keywords in
+
+112
+00:04:51,050 --> 00:04:53,150
+uppercase, and then tables.
+
+113
+00:04:53,150 --> 00:04:54,970
+Sometimes I don't
+do upper lower,
+
+114
+00:04:54,970 --> 00:04:57,770
+but I tend to use the keywords.
+
+115
+00:04:57,770 --> 00:05:00,920
+So UPDATE says, update
+the table users,
+
+116
+00:05:00,920 --> 00:05:03,690
+SET is we're going to
+make a change in there.
+
+117
+00:05:03,690 --> 00:05:07,850
+Column name equals new
+value and a WHERE clause.
+
+118
+00:05:07,850 --> 00:05:09,890
+And again, if this WHERE
+clause wasn't there,
+
+119
+00:05:09,890 --> 00:05:12,010
+it would apply to all of them.
+
+120
+00:05:12,010 --> 00:05:14,030
+So this is going to
+only set the name to
+
+121
+00:05:14,030 --> 00:05:16,940
+Charles in one place.
+
+122
+00:05:16,940 --> 00:05:20,750
+And now if I do a SELECT,
+
+123
+00:05:20,750 --> 00:05:23,490
+you see that this record
+here got changed there.
+
+124
+00:05:23,490 --> 00:05:25,810
+So you can reach in
+with a WHERE clause and
+
+125
+00:05:25,810 --> 00:05:29,770
+update a single comment
+with an UPDATE statement.
+
+126
+00:05:30,220 --> 00:05:33,220
+You can put a WHERE
+clause on a SELECT,
+
+127
+00:05:33,220 --> 00:05:38,900
+so you only see a single row.
+So you only see that row.
+
+128
+00:05:38,900 --> 00:05:43,660
+You can add to a SELECT
+and order by a column,
+
+129
+00:05:43,660 --> 00:05:46,800
+and that column could
+be in ascending order,
+
+130
+00:05:46,800 --> 00:05:49,460
+ascending, going up.
+
+131
+00:05:49,460 --> 00:05:51,820
+And then do the same thing.
+
+132
+00:05:51,820 --> 00:05:55,120
+SELECT * FROM Users order
+by name, descending.
+
+133
+00:05:55,120 --> 00:05:58,100
+So that's going
+to go descending.
+
+134
+00:05:58,100 --> 00:06:00,760
+Sally, Kristen,
+Colleen, Charles.
+
+135
+00:06:00,760 --> 00:06:02,720
+Down they go. So that's it.
+
+136
+00:06:02,720 --> 00:06:04,720
+Now, we can drop table users.
+
+137
+00:06:04,720 --> 00:06:07,965
+And so this is basically
+the CRUD insert.
+
+138
+00:06:07,965 --> 00:06:11,340
+CRUD is create, read,
+update, delete.
+
+139
+00:06:11,340 --> 00:06:13,215
+Here it would be INSERT,
+
+140
+00:06:13,215 --> 00:06:15,485
+SELECT, UPDATE, DELETE.
+
+141
+00:06:15,485 --> 00:06:18,080
+But CRUD is the classic concept.
+
+142
+00:06:18,080 --> 00:06:20,440
+So we can drop this table users,
+
+143
+00:06:20,440 --> 00:06:22,260
+but how about I do this?
+
+144
+00:06:22,260 --> 00:06:24,955
+Let me show you what
+
+145
+00:06:24,955 --> 00:06:28,200
+happens if I say UPDATE
+Users SET name=Charles.
+
+146
+00:06:28,200 --> 00:06:29,460
+Implied in each one of
+
+147
+00:06:29,460 --> 00:06:33,330
+these SQL statements is it
+applies to all of them.
+
+148
+00:06:33,330 --> 00:06:35,275
+So we got all these records.
+
+149
+00:06:35,275 --> 00:06:39,535
+UPDATE Users SET name=Charles
+without a WHERE clause.
+
+150
+00:06:39,535 --> 00:06:42,315
+And then I say,
+SELECT * FRON users.
+
+151
+00:06:42,315 --> 00:06:45,590
+It did exactly what we told us.
+
+152
+00:06:45,590 --> 00:06:48,155
+We didn't say WHERE clause.
+
+153
+00:06:48,155 --> 00:06:50,990
+That means all the
+records are affected.
+
+154
+00:06:50,990 --> 00:06:55,390
+So this UPDATE Users
+implies all of the records.
+
+155
+00:06:55,390 --> 00:06:59,535
+Now, if we say
+DELETE FROM users,
+
+156
+00:06:59,535 --> 00:07:01,320
+and then don't put a
+WHERE clause there,
+
+157
+00:07:01,320 --> 00:07:03,455
+you're going to
+see what happens.
+
+158
+00:07:03,455 --> 00:07:05,840
+DELETE FROM users,
+no WHERE clause
+
+159
+00:07:05,840 --> 00:07:08,290
+implied all of the rows.
+
+160
+00:07:08,290 --> 00:07:12,210
+And now I do a SELECT,
+and there is nothing.
+
+161
+00:07:12,210 --> 00:07:14,820
+So that's why these
+WHERE clauses are
+
+162
+00:07:14,820 --> 00:07:17,380
+so important on UPDATEs and
+
+163
+00:07:17,380 --> 00:07:19,720
+DELETEs just so that we
+know what rows they're
+
+164
+00:07:19,720 --> 00:07:20,920
+supposed to apply to because
+
+165
+00:07:20,920 --> 00:07:23,000
+by default, they
+apply to all rows.
+
+166
+00:07:23,000 --> 00:07:25,760
+That's why you don't see
+loops in SQL because
+
+167
+00:07:25,760 --> 00:07:30,220
+every statement like
+the UPDATE, the SELECT,
+
+168
+00:07:30,220 --> 00:07:32,700
+and the DELETE, they're
+loops automatically,
+
+169
+00:07:32,700 --> 00:07:35,020
+and you have to shut them
+down with an IF statement,
+
+170
+00:07:35,020 --> 00:07:37,460
+as it were, which is
+that WHERE clause.
+
+171
+00:07:37,460 --> 00:07:39,020
+And the last thing we can get
+
+172
+00:07:39,020 --> 00:07:41,000
+is we can just get
+rid of the table.
+
+173
+00:07:41,000 --> 00:07:42,720
+That's another SQL statement.
+
+174
+00:07:42,720 --> 00:07:45,420
+If we look at.tables,
+we see we have one,
+
+175
+00:07:45,420 --> 00:07:47,490
+and then we say
+DROP TABLE Users,
+
+176
+00:07:47,490 --> 00:07:51,450
+put a semicone there,
+and then say.tables.
+
+177
+00:07:51,450 --> 00:07:53,750
+And there are no tables left.
+
+178
+00:07:53,750 --> 00:07:55,890
+And then I say.quit.
+
+179
+00:07:55,890 --> 00:07:59,990
+And now I've got this
+file called zip.sqlite3,
+
+180
+00:07:59,990 --> 00:08:02,710
+and I can get rid of it.
+
+181
+00:08:02,710 --> 00:08:05,630
+This isn't a database
+that's running with
+
+182
+00:08:05,630 --> 00:08:08,570
+a server or anything
+makes any difference.
+
+183
+00:08:08,570 --> 00:08:10,690
+So I hope this is useful to you.
+
+184
+00:08:10,690 --> 00:08:13,970
+This is a great way for
+you to look around,
+
+185
+00:08:13,970 --> 00:08:15,470
+we look for tables, we do
+
+186
+00:08:15,470 --> 00:08:17,270
+SELECTs, we figure
+out what's going on.
+
+187
+00:08:17,270 --> 00:08:19,770
+We can sometimes debug
+our code by looking at
+
+188
+00:08:19,770 --> 00:08:22,830
+our databases at
+a very low level.
+
+189
+00:08:22,830 --> 00:08:26,070
+So I hope this has been helpful
+to you. Cheers. [MUSIC]

@@ -1,0 +1,3696 @@
+1
+00:00:00,000 --> 00:00:02,560
+>> Hello, and welcome
+to my lecture
+
+2
+00:00:02,560 --> 00:00:04,760
+on the mini_django web server.
+
+3
+00:00:04,760 --> 00:00:07,535
+So why did I build this
+mini_django web server?
+
+4
+00:00:07,535 --> 00:00:11,380
+The first part of my Django
+for Everybody course is
+
+5
+00:00:11,380 --> 00:00:13,460
+always about getting students to
+
+6
+00:00:13,460 --> 00:00:16,145
+understand the nature of Django.
+
+7
+00:00:16,145 --> 00:00:17,760
+If you know how to use Django
+
+8
+00:00:17,760 --> 00:00:19,300
+and you know how it
+works internally,
+
+9
+00:00:19,300 --> 00:00:21,650
+it's easy to write
+web applications
+
+10
+00:00:21,650 --> 00:00:23,220
+because Django takes care of
+
+11
+00:00:23,220 --> 00:00:27,980
+all the details of Hypertext
+Transfer Protocol (HTTP).
+
+12
+00:00:27,980 --> 00:00:31,180
+And you can read
+tons of documents,
+
+13
+00:00:31,180 --> 00:00:32,920
+hundreds and thousands of pages,
+
+14
+00:00:32,920 --> 00:00:37,905
+and write your own Python
+code to handle the HTTP.
+
+15
+00:00:37,905 --> 00:00:40,000
+The problem, though, is this:
+
+16
+00:00:40,000 --> 00:00:41,110
+while Django makes it
+
+17
+00:00:41,110 --> 00:00:42,390
+so you don't have to
+read any of that,
+
+18
+00:00:42,390 --> 00:00:44,105
+you do have to
+understand Django.
+
+19
+00:00:44,105 --> 00:00:47,990
+And Django gives you the
+flexibility that you need,
+
+20
+00:00:47,990 --> 00:00:51,550
+uses a very object-oriented
+inversion of control,
+
+21
+00:00:51,550 --> 00:00:53,610
+a whole bunch of design patterns
+
+22
+00:00:53,610 --> 00:00:54,830
+that make it so
+you don't have to
+
+23
+00:00:54,830 --> 00:00:56,210
+write the whole application,
+
+24
+00:00:56,210 --> 00:01:00,455
+but you need to plug
+your work into Django.
+
+25
+00:01:00,455 --> 00:01:03,390
+So it's important for
+you to understand what
+
+26
+00:01:03,390 --> 00:01:04,850
+the framework is and how
+
+27
+00:01:04,850 --> 00:01:07,260
+it is that your
+work fits into it.
+
+28
+00:01:07,260 --> 00:01:09,530
+So mini_django is
+
+29
+00:01:09,530 --> 00:01:13,590
+the simplest possible
+Django that I could write.
+
+30
+00:01:13,590 --> 00:01:15,955
+It's under 200 lines.
+
+31
+00:01:15,955 --> 00:01:17,670
+The mini_django framework itself
+
+32
+00:01:17,670 --> 00:01:19,290
+is only 200 lines of Python,
+
+33
+00:01:19,290 --> 00:01:20,750
+meaning you can read it.
+
+34
+00:01:20,750 --> 00:01:23,430
+You can understand it, and
+you can even change it and
+
+35
+00:01:23,430 --> 00:01:27,490
+explore supporting
+additional features of HTTP.
+
+36
+00:01:27,490 --> 00:01:30,410
+So we're going to build
+both have a mini_django and
+
+37
+00:01:30,410 --> 00:01:34,030
+a really simple
+Django-like application.
+
+38
+00:01:34,030 --> 00:01:36,550
+So why do we use Django
+in the first place?
+
+39
+00:01:36,550 --> 00:01:41,970
+Like I said, do you really
+want to read RFC 7231?
+
+40
+00:01:41,970 --> 00:01:44,990
+It is pages that's
+over 100 pages,
+
+41
+00:01:44,990 --> 00:01:47,690
+and it's detail upon detail.
+
+42
+00:01:47,690 --> 00:01:50,490
+If you start reading it, you
+will realize it's really
+
+43
+00:01:50,490 --> 00:01:53,770
+well defined how browsers
+and web servers talk,
+
+44
+00:01:53,770 --> 00:01:56,470
+but you really don't
+want to read it,
+
+45
+00:01:56,470 --> 00:01:59,390
+especially when someone else
+has written all the code,
+
+46
+00:01:59,390 --> 00:02:02,485
+and all you have to do
+is import HttpRequest
+
+47
+00:02:02,485 --> 00:02:05,730
+and response from
+Django.http and then write
+
+48
+00:02:05,730 --> 00:02:08,710
+a four line function
+that takes as its input
+
+49
+00:02:08,710 --> 00:02:12,460
+an HttpRequest and
+returns an HttpResponse.
+
+50
+00:02:12,460 --> 00:02:14,030
+And then in your
+code, you create
+
+51
+00:02:14,030 --> 00:02:16,930
+the HttpResponse and
+put some text in it,
+
+52
+00:02:16,930 --> 00:02:19,990
+and you return it, and then
+Django literally outside
+
+53
+00:02:19,990 --> 00:02:23,900
+of your code does
+everything else.
+
+54
+00:02:23,900 --> 00:02:27,790
+So Django takes this
+super complex task
+
+55
+00:02:27,790 --> 00:02:30,090
+and hides it behind
+an abstraction.
+
+56
+00:02:30,090 --> 00:02:32,530
+An abstraction is
+something you're not
+
+57
+00:02:32,530 --> 00:02:34,975
+supposed to look past.
+
+58
+00:02:34,975 --> 00:02:36,290
+You're supposed to just look at
+
+59
+00:02:36,290 --> 00:02:37,870
+the interface that
+it gives to you,
+
+60
+00:02:37,870 --> 00:02:39,790
+and you're supposed to
+express your logic and
+
+61
+00:02:39,790 --> 00:02:41,630
+then plug it in at
+the right place to
+
+62
+00:02:41,630 --> 00:02:46,015
+create a rich and
+HTTP-compliant web application.
+
+63
+00:02:46,015 --> 00:02:47,510
+Django handles all the details,
+
+64
+00:02:47,510 --> 00:02:48,590
+and there's lots of them,
+
+65
+00:02:48,590 --> 00:02:51,165
+thousands and thousands
+of little details.
+
+66
+00:02:51,165 --> 00:02:53,400
+But with all abstractions,
+
+67
+00:02:53,400 --> 00:02:55,160
+it's a good idea to understand
+
+68
+00:02:55,160 --> 00:02:57,500
+the shape of the abstraction
+that you're dealing with.
+
+69
+00:02:57,500 --> 00:02:59,200
+So you can have
+
+70
+00:02:59,200 --> 00:03:00,680
+some predictability as to
+
+71
+00:03:00,680 --> 00:03:02,320
+when you make a
+change to your code.
+
+72
+00:03:02,320 --> 00:03:04,640
+How is that? And
+then Django says,
+
+73
+00:03:04,640 --> 00:03:07,480
+do this, override this method.
+
+74
+00:03:07,480 --> 00:03:09,080
+Override the query method,
+
+75
+00:03:09,080 --> 00:03:11,220
+da da da, all that stuff.
+
+76
+00:03:11,220 --> 00:03:15,580
+You have to understand what's
+going on behind the scenes.
+
+77
+00:03:15,580 --> 00:03:17,460
+And so my hope
+
+78
+00:03:17,460 --> 00:03:20,170
+is that if you can
+understand mini_django,
+
+79
+00:03:20,170 --> 00:03:23,580
+you'll have a much better chance
+
+80
+00:03:23,580 --> 00:03:26,335
+of understanding
+the real Django.
+
+81
+00:03:26,335 --> 00:03:28,220
+So in my class,
+
+82
+00:03:28,220 --> 00:03:30,555
+I use this thing I
+call the big picture.
+
+83
+00:03:30,555 --> 00:03:32,810
+And on the left side
+is a browser with
+
+84
+00:03:32,810 --> 00:03:36,590
+a document object model that
+deals with HTML and CSS and
+
+85
+00:03:36,590 --> 00:03:40,450
+JavaScript and
+intercept user actions
+
+86
+00:03:40,450 --> 00:03:42,990
+and then sends the
+request-response cycle
+
+87
+00:03:42,990 --> 00:03:45,465
+into a server running
+somewhere on the Internet.
+
+88
+00:03:45,465 --> 00:03:47,450
+There's Django and Linux,
+
+89
+00:03:47,450 --> 00:03:50,120
+and there's urls.py and
+
+90
+00:03:50,120 --> 00:03:53,140
+views.py and forms.py
+and templates.py.
+
+91
+00:03:53,140 --> 00:03:55,370
+And literally the first half of
+
+92
+00:03:55,370 --> 00:03:58,130
+any Django class
+I teach really is
+
+93
+00:03:58,130 --> 00:04:02,110
+designed to understand
+this picture
+
+94
+00:04:02,110 --> 00:04:03,950
+; it's a little complex.
+
+95
+00:04:03,950 --> 00:04:05,650
+So what I like to
+do is I like to
+
+96
+00:04:05,650 --> 00:04:08,090
+take mini_django,
+which I've written,
+
+97
+00:04:08,090 --> 00:04:09,730
+and the httpServer part of
+
+98
+00:04:09,730 --> 00:04:12,270
+mini_django is under
+100 lines of code,
+
+99
+00:04:12,270 --> 00:04:14,050
+meaning you can look at it.
+
+100
+00:04:14,050 --> 00:04:16,210
+It's a web server
+that responds to
+
+101
+00:04:16,210 --> 00:04:19,070
+a request and sends
+back a response.
+
+102
+00:04:19,070 --> 00:04:22,630
+And then we have pseudo
+application code,
+
+103
+00:04:22,630 --> 00:04:25,770
+the urls.py, which handles
+the routing activity,
+
+104
+00:04:25,770 --> 00:04:27,390
+chooses the right view,
+
+105
+00:04:27,390 --> 00:04:30,750
+and then sends the request
+to the right view,
+
+106
+00:04:30,750 --> 00:04:32,910
+gets a response back
+from that view,
+
+107
+00:04:32,910 --> 00:04:36,030
+and then urls.py forwards
+that back to httpServer,
+
+108
+00:04:36,030 --> 00:04:37,850
+which then formats it
+in the right way for
+
+109
+00:04:37,850 --> 00:04:41,465
+the network protocol and
+sends it back to the browser.
+
+110
+00:04:41,465 --> 00:04:45,640
+And if you look at how
+Django itself works,
+
+111
+00:04:45,640 --> 00:04:47,300
+it's just a more
+
+112
+00:04:47,300 --> 00:04:50,380
+flexible and more rich and
+more intricate version
+
+113
+00:04:50,380 --> 00:04:54,885
+of this little thing
+that I call mini_django.
+
+114
+00:04:54,885 --> 00:04:56,980
+So if you check out mini_django,
+
+115
+00:04:56,980 --> 00:04:58,460
+you'll see that it really is
+
+116
+00:04:58,460 --> 00:05:01,540
+just four files and
+some documentation.
+
+117
+00:05:01,540 --> 00:05:05,540
+The runserver.py loads
+the mini_django library
+
+118
+00:05:05,540 --> 00:05:08,565
+and loads the path
+router in urls.py,
+
+119
+00:05:08,565 --> 00:05:11,150
+and starts the HTTP server.
+
+120
+00:05:11,150 --> 00:05:14,080
+There always has to be
+a process listening on
+
+121
+00:05:14,080 --> 00:05:17,275
+the port to accept
+the connections.
+
+122
+00:05:17,275 --> 00:05:20,600
+The web server is the
+library, the framework.
+
+123
+00:05:20,600 --> 00:05:23,140
+It is Django. It's just tiny,
+
+124
+00:05:23,140 --> 00:05:24,655
+so I call it mini_django.
+
+125
+00:05:24,655 --> 00:05:27,360
+It listens for incoming
+service requests in
+
+126
+00:05:27,360 --> 00:05:30,240
+a Linux process or
+a Windows process.
+
+127
+00:05:30,240 --> 00:05:31,980
+Then, when it gets a request,
+
+128
+00:05:31,980 --> 00:05:34,720
+it parses the network protocol
+part of that request.
+
+129
+00:05:34,720 --> 00:05:36,020
+Then, when it's got it right,
+
+130
+00:05:36,020 --> 00:05:38,140
+it passes the request to your
+
+131
+00:05:38,140 --> 00:05:41,460
+urls.py for routing
+between the views.
+
+132
+00:05:41,460 --> 00:05:44,600
+Then the view produces
+the HttpResponse object,
+
+133
+00:05:44,600 --> 00:05:49,950
+and then urls.py sends that
+back to the HttpServer.
+
+134
+00:05:49,950 --> 00:05:52,100
+And then it sends it back to
+
+135
+00:05:52,100 --> 00:05:54,135
+the browser when the HttpServer
+
+136
+00:05:54,135 --> 00:05:55,480
+sends it back to the browser,
+
+137
+00:05:55,480 --> 00:05:58,060
+using the HTTP
+protocol correctly.
+
+138
+00:05:58,060 --> 00:06:01,700
+The urls.py, much like
+any Django applications,
+
+139
+00:06:01,700 --> 00:06:04,360
+urls.py, it looks at a path in
+
+140
+00:06:04,360 --> 00:06:08,080
+the HttpRequest object and
+then chooses a view function.
+
+141
+00:06:08,080 --> 00:06:11,540
+And views.py is a set
+of functions that
+
+142
+00:06:11,540 --> 00:06:15,670
+capture the functionality
+of your web application.
+
+143
+00:06:15,670 --> 00:06:18,740
+Each function takes
+an HttpRequest as
+
+144
+00:06:18,740 --> 00:06:23,555
+its input and produces an
+HttpResponse for the output.
+
+145
+00:06:23,555 --> 00:06:27,130
+So to get started, you can
+download the source code from
+
+146
+00:06:27,130 --> 00:06:30,550
+GitHub into a folder
+using either git or ZIP.
+
+147
+00:06:30,550 --> 00:06:33,830
+If you look at the
+Code button in GitHub,
+
+148
+00:06:33,830 --> 00:06:35,850
+it gives you an option
+to download a ZIP,
+
+149
+00:06:35,850 --> 00:06:37,390
+which means you don't
+have to install Git,
+
+150
+00:06:37,390 --> 00:06:39,130
+and you don't have
+to do Git checkout.
+
+151
+00:06:39,130 --> 00:06:42,205
+And then you can just follow
+the README instructions.
+
+152
+00:06:42,205 --> 00:06:44,110
+If you have Python
+installed on your computer,
+
+153
+00:06:44,110 --> 00:06:47,365
+you say python runserver.py,
+
+154
+00:06:47,365 --> 00:06:49,305
+and then you navigate to the
+
+155
+00:06:49,305 --> 00:06:52,310
+localhost:9000 in
+your browsers and
+
+156
+00:06:52,310 --> 00:06:54,650
+you're interacting with
+this little server
+
+157
+00:06:54,650 --> 00:06:58,430
+that's running on a
+process on your computer.
+
+158
+00:06:58,560 --> 00:07:01,180
+Taking a look at
+the source code,
+
+159
+00:07:01,180 --> 00:07:07,080
+the views.py looks a lot
+like Django's views.py,
+
+160
+00:07:07,080 --> 00:07:09,260
+at least in the beginning,
+in the simplest views,
+
+161
+00:07:09,260 --> 00:07:11,440
+where each view is a function
+
+162
+00:07:11,440 --> 00:07:14,080
+takes as its first
+parameter a variable,
+
+163
+00:07:14,080 --> 00:07:16,180
+I call it RQ in this situation,
+
+164
+00:07:16,180 --> 00:07:19,360
+of type HttpRequest and is
+
+165
+00:07:19,360 --> 00:07:23,400
+expected to return
+an HttpResponse.
+
+166
+00:07:23,400 --> 00:07:26,740
+So if you look at it, it creates
+the HttpResponse object.
+
+167
+00:07:26,740 --> 00:07:28,035
+Again, the definition of
+
+168
+00:07:28,035 --> 00:07:30,540
+HttpResponse came
+from mini_django.
+
+169
+00:07:30,540 --> 00:07:33,620
+And res.headers allows
+us to set headers.
+
+170
+00:07:33,620 --> 00:07:38,090
+Then res.write creates
+the body of the response.
+
+171
+00:07:38,090 --> 00:07:40,580
+And then we return
+that response,
+
+172
+00:07:40,580 --> 00:07:45,880
+which then we turn back over
+to mini_django to send back.
+
+173
+00:07:45,880 --> 00:07:48,375
+The urls.py in mini_django
+
+174
+00:07:48,375 --> 00:07:50,310
+looks a little bit
+different than the
+
+175
+00:07:50,310 --> 00:07:53,600
+urls.py in a real
+Django application
+
+176
+00:07:53,600 --> 00:07:56,640
+because I didn't want to create.
+
+177
+00:07:56,640 --> 00:07:58,940
+If you look at urls.py
+in a real application,
+
+178
+00:07:58,940 --> 00:08:00,880
+it's really a table of routes,
+
+179
+00:08:00,880 --> 00:08:03,880
+and I just made it an
+if-then-else so that you can
+
+180
+00:08:03,880 --> 00:08:05,220
+see it's not that different
+
+181
+00:08:05,220 --> 00:08:06,940
+than what the table
+of routes really is.
+
+182
+00:08:06,940 --> 00:08:08,700
+And you might
+decide in your mind
+
+183
+00:08:08,700 --> 00:08:11,160
+that this is a little
+cleaner and elegant.
+
+184
+00:08:11,160 --> 00:08:16,120
+The purpose of urls.py in
+Django and in mini_django is to
+
+185
+00:08:16,120 --> 00:08:18,160
+look at the path and choose
+
+186
+00:08:18,160 --> 00:08:21,360
+a view and then cause
+that view to be executed.
+
+187
+00:08:21,360 --> 00:08:24,125
+And you see at the end,
+if it can't find a view,
+
+188
+00:08:24,125 --> 00:08:29,165
+it sends back a failure
+view with a 404 Not Found.
+
+189
+00:08:29,165 --> 00:08:30,770
+So up next, we're going to do
+
+190
+00:08:30,770 --> 00:08:32,970
+a simple demo of downloading,
+
+191
+00:08:32,970 --> 00:08:36,260
+installing, and
+running mini_django.
+
+192
+00:08:36,260 --> 00:08:38,060
+So here's the demonstration of
+
+193
+00:08:38,060 --> 00:08:41,690
+mini_django for my Django
+for Everybody class.
+
+194
+00:08:41,690 --> 00:08:44,730
+We're going to start by
+going into GitHub and taking
+
+195
+00:08:44,730 --> 00:08:48,250
+a look at my
+mini_django repository.
+
+196
+00:08:48,250 --> 00:08:52,090
+You see,
+github.com/csev/mini_django
+
+197
+00:08:53,890 --> 00:08:56,330
+is where we find the code.
+
+198
+00:08:56,330 --> 00:09:02,110
+And in here, we have a README
+and then four source files.
+
+199
+00:09:02,110 --> 00:09:04,210
+And this README tells us
+where we're going to do.
+
+200
+00:09:04,210 --> 00:09:06,130
+We're going to start
+by downloading
+
+201
+00:09:06,130 --> 00:09:08,090
+this code and then running it.
+
+202
+00:09:08,090 --> 00:09:11,630
+And we'll go through
+this in a bit.
+
+203
+00:09:11,630 --> 00:09:15,390
+So there are two ways that
+you can install this.
+
+204
+00:09:15,390 --> 00:09:17,830
+If you have Git,
+find some folder,
+
+205
+00:09:17,830 --> 00:09:20,775
+do a Git clone, and
+grab mini_django.
+
+206
+00:09:20,775 --> 00:09:22,250
+If you don't want to install
+
+207
+00:09:22,250 --> 00:09:23,750
+Git or you don't
+know how to use Git,
+
+208
+00:09:23,750 --> 00:09:25,150
+you can just grab a zip file
+
+209
+00:09:25,150 --> 00:09:26,690
+because GitHub is really nice,
+
+210
+00:09:26,690 --> 00:09:28,030
+and that's how we're
+going to do it.
+
+211
+00:09:28,030 --> 00:09:29,455
+Under this code button,
+
+212
+00:09:29,455 --> 00:09:31,780
+there's a thing
+called Download ZIP,
+
+213
+00:09:31,780 --> 00:09:33,720
+and so that's just
+going to download it.
+
+214
+00:09:33,720 --> 00:09:37,060
+And it just downloaded it
+into my Downloads folder.
+
+215
+00:09:37,060 --> 00:09:40,580
+So I'm going to click and see
+here's my Downloads folder.
+
+216
+00:09:40,580 --> 00:09:42,620
+And on Windows, it's a
+
+217
+00:09:42,620 --> 00:09:45,220
+little trickier when you go
+into your Downloads folder.
+
+218
+00:09:45,220 --> 00:09:47,500
+It hides this.zip.
+
+219
+00:09:47,500 --> 00:09:50,020
+The Mac is pretty easy.
+
+220
+00:09:50,020 --> 00:09:53,340
+I think on Windows,
+
+221
+00:09:53,340 --> 00:09:55,860
+you have to right-click
+and extract it,
+
+222
+00:09:55,860 --> 00:09:58,040
+but on Mac, you just
+double-click it,
+
+223
+00:09:58,040 --> 00:10:00,620
+and it extracts it
+into real files.
+
+224
+00:10:00,620 --> 00:10:02,920
+So now we see the actual files.
+
+225
+00:10:02,920 --> 00:10:05,430
+And so these files-
+mini_django, README,
+
+226
+00:10:05,430 --> 00:10:07,760
+runserver- they're
+all the same files
+
+227
+00:10:07,760 --> 00:10:09,220
+that you got on GitHub.
+
+228
+00:10:09,220 --> 00:10:13,260
+So now you're done with GitHub.
+
+229
+00:10:13,260 --> 00:10:15,340
+So there's the Downloads file,
+
+230
+00:10:15,340 --> 00:10:17,660
+and now I'm going to
+start a terminal.
+
+231
+00:10:17,660 --> 00:10:21,600
+And in Windows, this is
+like a command shell.
+
+232
+00:10:21,600 --> 00:10:24,150
+In Windows, you would type cd
+
+233
+00:10:24,150 --> 00:10:26,180
+to see the current
+working directory.
+
+234
+00:10:26,180 --> 00:10:27,660
+And in Mac and Linux,
+
+235
+00:10:27,660 --> 00:10:30,700
+you say pwd to see the
+current working directory.
+
+236
+00:10:30,700 --> 00:10:32,620
+And my downloads are just in
+
+237
+00:10:32,620 --> 00:10:37,555
+a subfolder underneath my
+home director users csev.
+
+238
+00:10:37,555 --> 00:10:40,105
+And if I do an ls -l,
+
+239
+00:10:40,105 --> 00:10:41,050
+you'll see that I've got
+
+240
+00:10:41,050 --> 00:10:42,530
+that zip file that
+was downloaded,
+
+241
+00:10:42,530 --> 00:10:46,875
+and then a folder with
+mini_django-main.
+
+242
+00:10:46,875 --> 00:10:49,155
+So I'm going to go
+into mini_django-main.
+
+243
+00:10:49,155 --> 00:10:50,790
+And so now,
+
+244
+00:10:50,790 --> 00:10:51,890
+if you look at the
+working directory,
+
+245
+00:10:51,890 --> 00:10:53,355
+you see I'm in my
+Downloads folder.
+
+246
+00:10:53,355 --> 00:10:54,930
+I'm in mini_django.main.
+
+247
+00:10:54,930 --> 00:10:58,750
+And as a matter of fact, if I
+do an ls -l in this folder,
+
+248
+00:10:58,750 --> 00:11:01,230
+you see the exact
+same files that
+
+249
+00:11:01,230 --> 00:11:03,320
+you see here in Downloads.
+
+250
+00:11:03,320 --> 00:11:04,930
+And so I'm going to
+minimize that for
+
+251
+00:11:04,930 --> 00:11:07,115
+now, and away you go.
+
+252
+00:11:07,115 --> 00:11:10,605
+And so if we go back
+to the README now,
+
+253
+00:11:10,605 --> 00:11:17,805
+it says python runserver.py.
+
+254
+00:11:17,805 --> 00:11:22,310
+So I'm going to
+copy that. And so
+
+255
+00:11:22,310 --> 00:11:25,550
+what this does is it starts
+the mini_django server.
+
+256
+00:11:25,550 --> 00:11:27,770
+If this was Django
+on your laptop,
+
+257
+00:11:27,770 --> 00:11:30,165
+you'd say Python
+managed my runserver.
+
+258
+00:11:30,165 --> 00:11:33,540
+If this was Django
+on PythonAnywhere,
+
+259
+00:11:33,540 --> 00:11:36,085
+you would go and reload
+your web server.
+
+260
+00:11:36,085 --> 00:11:38,550
+But whatever this does
+is it causes it to start
+
+261
+00:11:38,550 --> 00:11:42,690
+up and listen on a server port.
+
+262
+00:11:42,690 --> 00:11:45,390
+So I have this thing
+starting on 9,000.
+
+263
+00:11:45,390 --> 00:11:48,930
+Higher numbers tend to
+be used for development.
+
+264
+00:11:48,930 --> 00:11:53,330
+Lower numbers like 80 or 443
+are used for production.
+
+265
+00:11:53,330 --> 00:11:57,250
+And now I can go
+and grab this URL,
+
+266
+00:11:57,250 --> 00:11:58,905
+localhost: 9000,
+
+267
+00:11:58,905 --> 00:12:01,250
+and I can start a browser.
+
+268
+00:12:01,250 --> 00:12:03,370
+Here's a little baby browser.
+
+269
+00:12:03,370 --> 00:12:06,440
+Now, I'm going to keep
+these up at the same time.
+
+270
+00:12:06,440 --> 00:12:12,510
+Come back. Let's go
+back to my browser.
+
+271
+00:12:12,510 --> 00:12:14,930
+I'm going to go back
+to this window,
+
+272
+00:12:14,930 --> 00:12:16,785
+and I'm going to go
+to localhost:9000.
+
+273
+00:12:16,785 --> 00:12:19,130
+As a matter of fact,
+before I do that,
+
+274
+00:12:19,130 --> 00:12:21,150
+I am going to turn on
+
+275
+00:12:21,150 --> 00:12:25,110
+the web developer tools
+and watch the Network tab,
+
+276
+00:12:25,110 --> 00:12:27,930
+and now I'm going to
+go to localhost9000.
+
+277
+00:12:28,460 --> 00:12:32,490
+It's all clear. Wait a second.
+
+278
+00:12:32,490 --> 00:12:35,210
+I don't want to make
+all that stuff.
+
+279
+00:12:38,280 --> 00:12:44,270
+Something went wrong. I
+don't know what went wrong.
+
+280
+00:12:44,270 --> 00:12:48,235
+Maybe it's doing a HEAD
+request, for all I know.
+
+281
+00:12:48,235 --> 00:12:50,950
+So I've played around too long,
+
+282
+00:12:50,950 --> 00:12:51,970
+and something went wrong.
+
+283
+00:12:51,970 --> 00:12:54,155
+I'll figure that bug out later.
+
+284
+00:12:54,155 --> 00:12:59,225
+So now I go over here, and I
+hit ask for localhost9000,
+
+285
+00:12:59,225 --> 00:13:02,645
+and it does a request.
+You can see it down here.
+
+286
+00:13:02,645 --> 00:13:05,345
+Let's move this up a bit
+so I can see it better.
+
+287
+00:13:05,345 --> 00:13:08,765
+So it does a request, and
+the response is this HTML,
+
+288
+00:13:08,765 --> 00:13:11,630
+and I can see it in
+source code form,
+
+289
+00:13:11,630 --> 00:13:14,285
+or I can see it
+in rendered form.
+
+290
+00:13:14,285 --> 00:13:18,185
+And I can look at the headers.
+
+291
+00:13:18,185 --> 00:13:21,905
+It sent these headers
+in the request headers.
+
+292
+00:13:21,905 --> 00:13:24,000
+So the interesting thing is,
+
+293
+00:13:24,000 --> 00:13:25,650
+you can see this debug.
+
+294
+00:13:25,650 --> 00:13:27,780
+Let's make this just
+a little bigger.
+
+295
+00:13:27,780 --> 00:13:32,120
+There we go. This
+thing just waits.
+
+296
+00:13:32,190 --> 00:13:36,140
+Let's go up to here. It
+waits, started this server,
+
+297
+00:13:36,140 --> 00:13:38,160
+and now there's a
+process running on
+
+298
+00:13:38,160 --> 00:13:42,140
+my computer that's hooked
+up to Server 9,000,
+
+299
+00:13:42,140 --> 00:13:43,700
+waiting for something to happen.
+
+300
+00:13:43,700 --> 00:13:45,200
+I'll show you this
+code in a minute.
+
+301
+00:13:45,200 --> 00:13:46,800
+So this is just debugging.
+
+302
+00:13:46,800 --> 00:13:48,240
+I wait for the next request.
+
+303
+00:13:48,240 --> 00:13:49,990
+I receive a GET,
+
+304
+00:13:49,990 --> 00:13:53,510
+and that's the same as this GET.
+
+305
+00:13:54,490 --> 00:13:58,840
+There we go. That's this GET2/.
+
+306
+00:13:59,520 --> 00:14:05,065
+It's an HTTP11.
+It's a GET request.
+
+307
+00:14:05,065 --> 00:14:07,950
+And then these are
+
+308
+00:14:07,950 --> 00:14:09,830
+all of the headers
+that are being sent.
+
+309
+00:14:09,830 --> 00:14:11,990
+And if you look down
+here at request headers,
+
+310
+00:14:11,990 --> 00:14:14,990
+you see all of them- every
+one of them: Cookie, Pragma.
+
+311
+00:14:14,990 --> 00:14:18,130
+Those are being sent
+to the web server.
+
+312
+00:14:18,130 --> 00:14:20,270
+The web server is
+receiving them on
+
+313
+00:14:20,270 --> 00:14:23,930
+a socket connection
+and then parsing that.
+
+314
+00:14:23,930 --> 00:14:26,850
+And so then it runs the code,
+
+315
+00:14:26,850 --> 00:14:29,910
+and this router will talk
+about the router in a second.
+
+316
+00:14:29,910 --> 00:14:31,770
+It says, I got a /path,
+
+317
+00:14:31,770 --> 00:14:34,570
+which is slash is
+there's nothing here.
+
+318
+00:14:34,570 --> 00:14:36,530
+After the 9,000, there's nothing
+
+319
+00:14:36,530 --> 00:14:38,515
+after the 9,000. There's /path.
+
+320
+00:14:38,515 --> 00:14:40,350
+Then it goes to the view.
+
+321
+00:14:40,350 --> 00:14:43,290
+Then it gets back from
+the viewer response,
+
+322
+00:14:43,290 --> 00:14:45,330
+then it sends the
+response headers.
+
+323
+00:14:45,330 --> 00:14:47,070
+The only one we're
+really changing is
+
+324
+00:14:47,070 --> 00:14:49,270
+the fact that this
+is an HTML request,
+
+325
+00:14:49,270 --> 00:14:54,110
+and then it sends 217
+characters of the body output.
+
+326
+00:14:54,110 --> 00:14:58,295
+So this is the body output
+and the web server sent;
+
+327
+00:14:58,295 --> 00:15:01,510
+I'm guessing that's
+217 characters.
+
+328
+00:15:01,510 --> 00:15:05,130
+And then it goes back up and
+waits for the next request.
+
+329
+00:15:05,130 --> 00:15:07,250
+Now, it turns out
+the next request
+
+330
+00:15:07,250 --> 00:15:09,500
+is rapidly forthcoming.
+
+331
+00:15:09,500 --> 00:15:13,510
+And that's because it's
+requesting the favicon.
+
+332
+00:15:13,510 --> 00:15:16,650
+And the favicon it's trying
+
+333
+00:15:16,650 --> 00:15:20,010
+to figure out what this
+icon is supposed to be.
+
+334
+00:15:20,240 --> 00:15:24,770
+Let's go back to this. Here you
+
+335
+00:15:24,770 --> 00:15:27,850
+can see this DJ is a favicon,
+
+336
+00:15:27,850 --> 00:15:30,190
+and the little Octacat
+that's a favicon,
+
+337
+00:15:30,190 --> 00:15:31,550
+and it's trying to
+figure out what
+
+338
+00:15:31,550 --> 00:15:33,830
+favicon to put on
+localhost:9000.
+
+339
+00:15:33,830 --> 00:15:37,315
+But I don't have the
+capability to serve a favicon.
+
+340
+00:15:37,315 --> 00:15:40,635
+So the favicon is
+a 404 Not Found.
+
+341
+00:15:40,635 --> 00:15:42,220
+So it's like, hey,
+
+342
+00:15:42,220 --> 00:15:43,670
+I want a favicon.
+
+343
+00:15:43,670 --> 00:15:46,770
+Give me a favicon. My browser
+is sending to my server,
+
+344
+00:15:46,770 --> 00:15:48,945
+" Give me the favicon".
+
+345
+00:15:48,945 --> 00:15:51,930
+And I route the path to favicon.
+
+346
+00:15:51,930 --> 00:15:55,800
+And it blows up with a 404.
+
+347
+00:15:55,800 --> 00:15:58,770
+And if you look at the response,
+
+348
+00:15:58,770 --> 00:16:01,795
+you see the response.
+Is this 404?
+
+349
+00:16:01,795 --> 00:16:04,645
+Let's look at the headers.
+Look at the response headers.
+
+350
+00:16:04,645 --> 00:16:07,905
+We got a response status of 404,
+
+351
+00:16:07,905 --> 00:16:10,930
+and we got that
+it's an HTML page,
+
+352
+00:16:10,930 --> 00:16:12,690
+and those are the
+response headers.
+
+353
+00:16:12,690 --> 00:16:15,390
+But the 404 is the thing that
+
+354
+00:16:15,390 --> 00:16:19,290
+tells the browser that
+I can't find this path.
+
+355
+00:16:19,290 --> 00:16:22,550
+That's the path I've asked
+for, and I can't get it.
+
+356
+00:16:22,550 --> 00:16:24,510
+And the browser's
+perfectly happy with that,
+
+357
+00:16:24,510 --> 00:16:27,390
+and it just doesn't put
+up a favicon for us.
+
+358
+00:16:27,390 --> 00:16:29,340
+So now what we're going to do is
+
+359
+00:16:29,340 --> 00:16:30,700
+we're going to do
+another request,
+
+360
+00:16:30,700 --> 00:16:33,930
+and it tells us to add /djfore.
+
+361
+00:16:36,530 --> 00:16:42,630
+And now it's still just keeps
+asking for the favicon.
+
+362
+00:16:42,630 --> 00:16:44,350
+Wish it would stop,
+but it doesn't.
+
+363
+00:16:44,350 --> 00:16:45,810
+Maybe I'll add favicon,
+
+364
+00:16:45,810 --> 00:16:48,550
+or maybe I'll have you add
+favicon support for it.
+
+365
+00:16:48,550 --> 00:16:50,655
+So we receive the headers.
+
+366
+00:16:50,655 --> 00:16:52,730
+We got a GET for /djfore.
+
+367
+00:16:52,730 --> 00:16:56,010
+So if you look here, let's
+go back to this GET request.
+
+368
+00:16:56,010 --> 00:17:00,600
+This is a GET with
+a path of/djfore,
+
+369
+00:17:00,690 --> 00:17:03,590
+and then all the
+headers, of course,
+
+370
+00:17:03,590 --> 00:17:05,210
+and we have a valid route,
+
+371
+00:17:05,210 --> 00:17:07,830
+which you'll see this code
+in a second for the routing.
+
+372
+00:17:07,830 --> 00:17:09,430
+It sends response headers.
+
+373
+00:17:09,430 --> 00:17:17,610
+It says this is a
+text/plain. Come back.
+
+374
+00:17:17,610 --> 00:17:19,550
+If we look at the
+response headers,
+
+375
+00:17:19,550 --> 00:17:21,850
+this is text/plain/utf-8.
+
+376
+00:17:21,850 --> 00:17:25,130
+So this web server on the left
+
+377
+00:17:25,130 --> 00:17:26,690
+and the browser on the right
+
+378
+00:17:26,690 --> 00:17:28,870
+are participating
+in the protocol.
+
+379
+00:17:28,870 --> 00:17:35,010
+And again, there's all
+rules about the protocol.
+
+380
+00:17:35,240 --> 00:17:38,640
+HTTP protocol.
+
+381
+00:17:38,640 --> 00:17:41,480
+We keep RFC.
+
+382
+00:17:41,480 --> 00:17:44,255
+RFC stands for
+Request for Comments.
+
+383
+00:17:44,255 --> 00:17:46,750
+This is 7231.
+
+384
+00:17:51,040 --> 00:17:54,070
+Let's go in this document
+and search for GET.
+
+385
+00:17:54,070 --> 00:17:56,300
+The GET request and
+
+386
+00:17:56,300 --> 00:17:59,420
+the rules for what the GET
+request looks like are here.
+
+387
+00:17:59,420 --> 00:18:01,220
+So let's take a look.
+
+388
+00:18:01,220 --> 00:18:03,840
+I think the head is
+what when it blew up;
+
+389
+00:18:03,840 --> 00:18:06,855
+it was sending a HEAD request
+because I was typing,
+
+390
+00:18:06,855 --> 00:18:09,350
+and it was trying to look ahead.
+
+391
+00:18:09,590 --> 00:18:12,600
+It might be that I
+
+392
+00:18:12,600 --> 00:18:15,180
+have to check what the
+head is if it was a head.
+
+393
+00:18:15,180 --> 00:18:18,405
+But let's keep looking for GET.
+
+394
+00:18:18,405 --> 00:18:21,700
+Let's look for an example: GET.
+
+395
+00:18:22,680 --> 00:18:30,400
+Put, put, put. So again,
+
+396
+00:18:30,400 --> 00:18:31,820
+I'm already on Page 26.
+
+397
+00:18:31,820 --> 00:18:33,920
+It doesn't make any
+sense. It's a mess.
+
+398
+00:18:33,920 --> 00:18:35,770
+We don't want to
+learn how to do that.
+
+399
+00:18:35,770 --> 00:18:39,480
+>> But somebody had
+to know how to do it.
+
+400
+00:18:39,480 --> 00:18:42,130
+Now, I've been working
+with some of this long
+
+401
+00:18:42,130 --> 00:18:43,180
+enough that I wrote
+
+402
+00:18:43,180 --> 00:18:45,325
+this code without
+having to read this.
+
+403
+00:18:45,325 --> 00:18:47,095
+The format of the headers,
+
+404
+00:18:47,095 --> 00:18:48,375
+everybody knows, and the
+
+405
+00:18:48,375 --> 00:18:50,305
+format of the body,
+everybody knows.
+
+406
+00:18:50,305 --> 00:18:51,820
+And so I wrote this code,
+
+407
+00:18:51,820 --> 00:18:53,365
+which I'm going to
+show you in a second,
+
+408
+00:18:53,365 --> 00:18:55,630
+that knows how to do
+this. So let's get back.
+
+409
+00:18:55,630 --> 00:18:57,520
+And so the body output it sent
+
+410
+00:18:57,520 --> 00:18:59,140
+13 characters of body output.
+
+411
+00:18:59,140 --> 00:19:00,580
+Let's take a look
+at the response.
+
+412
+00:19:00,580 --> 00:19:02,200
+The response is plain text.
+
+413
+00:19:02,200 --> 00:19:04,600
+It's not HTML, so
+it's not formatted.
+
+414
+00:19:04,600 --> 00:19:07,645
+That's why it's in
+courier format here.
+
+415
+00:19:07,645 --> 00:19:12,010
+And so let's go back and
+
+416
+00:19:12,010 --> 00:19:17,390
+go to let me clear this
+temporarily, go to JS4e.
+
+417
+00:19:17,880 --> 00:19:23,430
+Now, this returns a
+different status code
+
+418
+00:19:23,430 --> 00:19:25,540
+and returns a 302 status code,
+
+419
+00:19:25,540 --> 00:19:30,550
+which is a headers.
+
+420
+00:19:30,550 --> 00:19:33,040
+And so the 302 is
+the status code,
+
+421
+00:19:33,040 --> 00:19:34,705
+and that's called a redirect,
+
+422
+00:19:34,705 --> 00:19:37,525
+and then it has this
+additional location header.
+
+423
+00:19:37,525 --> 00:19:43,060
+And so that location
+header says,
+
+424
+00:19:43,060 --> 00:19:46,990
+go somewhere else.
+I got to go back.
+
+425
+00:19:46,990 --> 00:19:49,730
+Where am I at here?
+
+426
+00:19:55,970 --> 00:19:58,350
+So this is the JS4e.
+
+427
+00:19:58,350 --> 00:20:00,675
+So it did a GET
+request for JS4e.
+
+428
+00:20:00,675 --> 00:20:04,180
+Boom, routed all
+the right places,
+
+429
+00:20:04,180 --> 00:20:07,390
+routed this path of
+JS4e in my views.
+
+430
+00:20:07,390 --> 00:20:09,595
+And then it sent a response
+header which says,
+
+431
+00:20:09,595 --> 00:20:12,310
+I'm going to send you a 302.
+
+432
+00:20:12,310 --> 00:20:16,270
+And I'm going to send this
+additional location that says,
+
+433
+00:20:16,270 --> 00:20:17,740
+Go immediately grab this.
+
+434
+00:20:17,740 --> 00:20:21,550
+And so the browser
+instantaneously went and grabbed
+
+435
+00:20:21,550 --> 00:20:27,655
+the dj4e and retrieved that.
+And that's what it found.
+
+436
+00:20:27,655 --> 00:20:32,605
+So let's go back to the root
+again, clear our browser.
+
+437
+00:20:32,605 --> 00:20:34,075
+And let's look at an error.
+
+438
+00:20:34,075 --> 00:20:40,315
+So let's just go to a URL
+that is just junk and broken.
+
+439
+00:20:40,315 --> 00:20:42,340
+And like Django.
+
+440
+00:20:42,340 --> 00:20:44,575
+What happened? Did
+I blow up my code?
+
+441
+00:20:44,575 --> 00:20:46,810
+Oh, I was typing too long.
+
+442
+00:20:46,810 --> 00:20:49,250
+Well, let's run it again.
+
+443
+00:20:49,680 --> 00:20:51,910
+Address already in use.
+
+444
+00:20:51,910 --> 00:20:54,230
+You have to wait a little bit.
+
+445
+00:20:55,110 --> 00:20:57,340
+You've got to wait because
+
+446
+00:20:57,340 --> 00:21:00,130
+the process was
+connected to the port,
+
+447
+00:21:00,130 --> 00:21:02,185
+and then the process died,
+
+448
+00:21:02,185 --> 00:21:03,855
+and tried to close it,
+
+449
+00:21:03,855 --> 00:21:05,995
+but now it still can't get it.
+
+450
+00:21:05,995 --> 00:21:08,335
+Sometimes it takes a few
+seconds to get it back.
+
+451
+00:21:08,335 --> 00:21:10,240
+Don't worry about the
+address already in use.
+
+452
+00:21:10,240 --> 00:21:13,420
+Don't worry about it.
+There we go. We're back.
+
+453
+00:21:13,420 --> 00:21:14,755
+So now I got to go,
+
+454
+00:21:14,755 --> 00:21:16,375
+and I got to say, missing.
+
+455
+00:21:16,375 --> 00:21:19,915
+And now we get a 404. We got it.
+
+456
+00:21:19,915 --> 00:21:21,490
+We sent a 404,
+
+457
+00:21:21,490 --> 00:21:23,995
+and this looks like Django.
+
+458
+00:21:23,995 --> 00:21:28,840
+But the key thing here is it
+returns a header of a 404,
+
+459
+00:21:28,840 --> 00:21:31,330
+which is I didn't know
+how to route this path,
+
+460
+00:21:31,330 --> 00:21:33,760
+missing, blah, blah, blah.
+
+461
+00:21:33,760 --> 00:21:36,385
+And Django does the
+same basic thing.
+
+462
+00:21:36,385 --> 00:21:40,075
+And I put a dump of all
+this stuff just for yuck.
+
+463
+00:21:40,075 --> 00:21:41,980
+And then I have a broken view,
+
+464
+00:21:41,980 --> 00:21:43,465
+which I'll show you in a moment.
+
+465
+00:21:43,465 --> 00:21:49,005
+Broken. And this has a
+logic error in Python,
+
+466
+00:21:49,005 --> 00:21:50,770
+and it blows up,
+
+467
+00:21:50,770 --> 00:21:52,840
+and the 500 error is
+
+468
+00:21:52,840 --> 00:21:55,150
+the way that the
+server indicates to us
+
+469
+00:21:55,150 --> 00:21:57,160
+that it did not get
+
+470
+00:21:57,160 --> 00:22:01,520
+the right response from
+the router or the view.
+
+471
+00:22:02,070 --> 00:22:06,270
+So that is our widget.
+
+472
+00:22:06,270 --> 00:22:08,510
+And let me take a look and
+
+473
+00:22:08,510 --> 00:22:10,030
+show you some of
+the source code.
+
+474
+00:22:10,030 --> 00:22:13,360
+I guess I'll make
+this bigger now.
+
+475
+00:22:13,360 --> 00:22:15,355
+So again, I am in
+
+476
+00:22:15,355 --> 00:22:19,255
+my user's csev downloads
+Mini Django main,
+
+477
+00:22:19,255 --> 00:22:21,025
+and it's got the source code.
+
+478
+00:22:21,025 --> 00:22:25,210
+And so let's start with
+the simplest file.
+
+479
+00:22:25,210 --> 00:22:28,695
+And this is, in a sense,
+
+480
+00:22:28,695 --> 00:22:32,050
+like if you're developing
+Django locally,
+
+481
+00:22:32,050 --> 00:22:34,060
+Python manage.py runserver;
+
+482
+00:22:34,060 --> 00:22:35,950
+if you're developing
+in Python Anywhere,
+
+483
+00:22:35,950 --> 00:22:38,095
+this is like the reload
+application button.
+
+484
+00:22:38,095 --> 00:22:39,445
+And we have to start this.
+
+485
+00:22:39,445 --> 00:22:43,095
+This is a process that's
+going to listen on a port.
+
+486
+00:22:43,095 --> 00:22:46,135
+And you do this by saying
+Python runserver.py.
+
+487
+00:22:46,135 --> 00:22:48,745
+You can switch to a different
+port with a parameter.
+
+488
+00:22:48,745 --> 00:22:50,170
+And then if you're going to
+
+489
+00:22:50,170 --> 00:22:51,940
+autograde this and
+Django for everybody,
+
+490
+00:22:51,940 --> 00:22:53,830
+you got to turn on
+Autograder support.
+
+491
+00:22:53,830 --> 00:22:55,570
+It adds a little extra line
+
+492
+00:22:55,570 --> 00:22:57,745
+in there for Autograder support.
+
+493
+00:22:57,745 --> 00:23:00,885
+And so you've got to add this:
+
+494
+00:23:00,885 --> 00:23:04,515
+Python runserver.py
+9,000 autograder.
+
+495
+00:23:04,515 --> 00:23:06,550
+But if you look at
+this, it's taken
+
+496
+00:23:06,550 --> 00:23:09,010
+that first parameter
+for the port,
+
+497
+00:23:09,010 --> 00:23:10,945
+and it prints a print statement,
+
+498
+00:23:10,945 --> 00:23:14,005
+and then it's
+imported Mini Django.
+
+499
+00:23:14,005 --> 00:23:16,090
+And in Mini Django,
+
+500
+00:23:16,090 --> 00:23:18,040
+there is a method
+which we will see in
+
+501
+00:23:18,040 --> 00:23:20,530
+a minute called HTTP server,
+
+502
+00:23:20,530 --> 00:23:22,750
+and that starts the server,
+
+503
+00:23:22,750 --> 00:23:26,715
+and we pass into it
+the URLs, urls.py.
+
+504
+00:23:26,715 --> 00:23:31,540
+We've imported URLs, and
+that is our URL router.
+
+505
+00:23:38,880 --> 00:23:41,935
+And so we're going to
+run the web server,
+
+506
+00:23:41,935 --> 00:23:43,630
+and then in the middle
+of that web server,
+
+507
+00:23:43,630 --> 00:23:46,810
+it's going to route the
+URLs to our application.
+
+508
+00:23:46,810 --> 00:23:50,335
+So let's take a look
+at the web server,
+
+509
+00:23:50,335 --> 00:23:52,030
+the mini Django itself.
+
+510
+00:23:52,030 --> 00:23:55,320
+You'll notice it's 174 lines.
+
+511
+00:23:55,320 --> 00:23:58,150
+So in this, we've got
+a couple of things.
+
+512
+00:23:58,150 --> 00:23:59,950
+We create some data classes,
+
+513
+00:23:59,950 --> 00:24:02,665
+which are just really
+lightweight objects.
+
+514
+00:24:02,665 --> 00:24:05,470
+We have just some data
+in here: the method,
+
+515
+00:24:05,470 --> 00:24:07,420
+which is get the path,
+
+516
+00:24:07,420 --> 00:24:09,895
+which is like /DJ
+free, the headers,
+
+517
+00:24:09,895 --> 00:24:12,445
+which is being incoming headers
+
+518
+00:24:12,445 --> 00:24:14,210
+that's going to be
+in a dictionary,
+
+519
+00:24:14,210 --> 00:24:15,505
+and then the body, which is,
+
+520
+00:24:15,505 --> 00:24:18,160
+you know, if it was
+a post or whatever.
+
+521
+00:24:18,160 --> 00:24:20,050
+The response, which is what
+
+522
+00:24:20,050 --> 00:24:21,790
+we're supposed to
+produce and send back,
+
+523
+00:24:21,790 --> 00:24:23,140
+we have an error code,
+
+524
+00:24:23,140 --> 00:24:25,390
+which is 2000 normally.
+
+525
+00:24:25,390 --> 00:24:27,115
+We have some response headers,
+
+526
+00:24:27,115 --> 00:24:29,035
+and then we have
+a response body.
+
+527
+00:24:29,035 --> 00:24:31,210
+And we make a little
+method in here
+
+528
+00:24:31,210 --> 00:24:33,850
+that basically is going
+to append to a list.
+
+529
+00:24:33,850 --> 00:24:36,270
+So we're accumulating the lines,
+
+530
+00:24:36,270 --> 00:24:39,235
+which we will then
+send back too.
+
+531
+00:24:39,235 --> 00:24:42,610
+So these objects are the
+things that views will work
+
+532
+00:24:42,610 --> 00:24:46,435
+with: the HTTP request,
+response, etc.
+
+533
+00:24:46,435 --> 00:24:47,890
+So the first thing
+we have to do is
+
+534
+00:24:47,890 --> 00:24:49,810
+take the incoming request.
+
+535
+00:24:49,810 --> 00:24:52,450
+And so the parsing
+of the request
+
+536
+00:24:52,450 --> 00:24:53,740
+has to do with what
+
+537
+00:24:53,740 --> 00:24:55,825
+the headers look like,
+what the body looks like.
+
+538
+00:24:55,825 --> 00:24:58,375
+And it's pretty simple.
+
+539
+00:24:58,375 --> 00:25:00,430
+The headers are a bunch of
+
+540
+00:25:00,430 --> 00:25:03,160
+key-value pairs with
+this colon pattern,
+
+541
+00:25:03,160 --> 00:25:07,525
+and it followed by a blank
+line, followed by the body.
+
+542
+00:25:07,525 --> 00:25:14,080
+So the code splits
+the incoming text.
+
+543
+00:25:14,080 --> 00:25:18,025
+That we've read from the input,
+
+544
+00:25:18,025 --> 00:25:20,050
+parse the request,
+the right input.
+
+545
+00:25:20,050 --> 00:25:21,855
+We break it into head and body,
+
+546
+00:25:21,855 --> 00:25:27,530
+and then we split the header
+lines based on the rule.
+
+547
+00:25:27,610 --> 00:25:32,785
+And then we send
+the headers back,
+
+548
+00:25:32,785 --> 00:25:34,210
+and we put them in the object,
+
+549
+00:25:34,210 --> 00:25:37,555
+and then we return the
+HTTP request object.
+
+550
+00:25:37,555 --> 00:25:40,270
+Response send, we'll
+come back to that.
+
+551
+00:25:40,270 --> 00:25:42,475
+Here's a little patch
+Autograder stuff.
+
+552
+00:25:42,475 --> 00:25:44,740
+Here's the HTTP server.
+
+553
+00:25:44,740 --> 00:25:46,915
+So what you see here is
+
+554
+00:25:46,915 --> 00:25:50,215
+web servers have a thing
+where it makes a socket.
+
+555
+00:25:50,215 --> 00:25:51,940
+That's like a file handle to
+
+556
+00:25:51,940 --> 00:25:53,140
+the operating system
+that says we're
+
+557
+00:25:53,140 --> 00:25:54,850
+going to exchange
+network traffic.
+
+558
+00:25:54,850 --> 00:25:58,720
+It's going to connect it to
+localhost on port 9,000.
+
+559
+00:25:58,720 --> 00:26:00,130
+And then we're going
+to have listen.
+
+560
+00:26:00,130 --> 00:26:01,840
+This five is the Queue.
+
+561
+00:26:01,840 --> 00:26:04,975
+So while you're processing
+one, the operating system,
+
+562
+00:26:04,975 --> 00:26:08,270
+if another one arrives
+in that moment,
+
+563
+00:26:08,400 --> 00:26:11,035
+it'll queue up five of them
+
+564
+00:26:11,035 --> 00:26:14,085
+after it gets five that
+you haven't processed yet.
+
+565
+00:26:14,085 --> 00:26:17,060
+But then what it does is,
+
+566
+00:26:18,090 --> 00:26:21,130
+we're going to have a loop,
+an infinite loop, basically.
+
+567
+00:26:21,130 --> 00:26:22,840
+We say waiting for
+the next response,
+
+568
+00:26:22,840 --> 00:26:24,550
+and then we say accept it.
+
+569
+00:26:24,550 --> 00:26:26,270
+And we get a socket,
+
+570
+00:26:26,270 --> 00:26:28,105
+which is a readable bit of data,
+
+571
+00:26:28,105 --> 00:26:29,905
+like a file handle
+at that point,
+
+572
+00:26:29,905 --> 00:26:32,080
+one that you can
+both read and write,
+
+573
+00:26:32,080 --> 00:26:34,250
+and then the address,
+
+574
+00:26:34,250 --> 00:26:35,695
+which we're not
+going to really use.
+
+575
+00:26:35,695 --> 00:26:39,295
+So once it sits in
+this for a long time,
+
+576
+00:26:39,295 --> 00:26:41,455
+it's waiting for
+the next request.
+
+577
+00:26:41,455 --> 00:26:43,875
+Then it reads up to
+5,000 characters,
+
+578
+00:26:43,875 --> 00:26:45,385
+decodes it because it's UTF
+
+579
+00:26:45,385 --> 00:26:47,605
+eight coming from the Internet,
+
+580
+00:26:47,605 --> 00:26:50,335
+and then gives us
+that in a big string.
+
+581
+00:26:50,335 --> 00:26:52,120
+And we print the
+received headers,
+
+582
+00:26:52,120 --> 00:26:54,055
+which is just a
+string at this point.
+
+583
+00:26:54,055 --> 00:26:55,645
+And then we call Parse request,
+
+584
+00:26:55,645 --> 00:26:56,860
+which we just looked at,
+
+585
+00:26:56,860 --> 00:26:58,270
+which breaks it into headers,
+
+586
+00:26:58,270 --> 00:27:00,790
+turns the headers
+into a dictionary,
+
+587
+00:27:00,790 --> 00:27:02,020
+and has the body,
+
+588
+00:27:02,020 --> 00:27:04,270
+figures out the method
+and figures out the path,
+
+589
+00:27:04,270 --> 00:27:09,700
+and returns us an object
+of type HTTP request.
+
+590
+00:27:09,700 --> 00:27:13,190
+Now, remember that 500 error?
+
+591
+00:27:13,860 --> 00:27:18,435
+If we didn't get something
+a parsed request,
+
+592
+00:27:18,435 --> 00:27:20,005
+I had that error happen.
+
+593
+00:27:20,005 --> 00:27:21,700
+If we don't have
+
+594
+00:27:21,700 --> 00:27:23,440
+the request that we got
+back from Parse request,
+
+595
+00:27:23,440 --> 00:27:25,570
+like a false or
+something went wrong,
+
+596
+00:27:25,570 --> 00:27:26,890
+we're going to just go to
+
+597
+00:27:26,890 --> 00:27:29,200
+the 500 error because
+that's the view fail.
+
+598
+00:27:29,200 --> 00:27:31,900
+It says, I couldn't parse
+it. I'm going to give up.
+
+599
+00:27:31,900 --> 00:27:33,890
+Otherwise, we got
+a good request,
+
+600
+00:27:33,890 --> 00:27:35,300
+and so we're going
+to take the router,
+
+601
+00:27:35,300 --> 00:27:38,410
+which is the first parameter
+to the HTTP server,
+
+602
+00:27:38,410 --> 00:27:39,945
+and that is a function,
+
+603
+00:27:39,945 --> 00:27:42,130
+and we're going to pass
+the request object
+
+604
+00:27:42,130 --> 00:27:43,660
+into the function and
+
+605
+00:27:43,660 --> 00:27:47,875
+expect to get a response
+object back from the router.
+
+606
+00:27:47,875 --> 00:27:50,395
+Now, if we're not getting
+
+607
+00:27:50,395 --> 00:27:53,125
+a response object
+from the router,
+
+608
+00:27:53,125 --> 00:27:55,335
+then we're going to
+blow up with a 500.
+
+609
+00:27:55,335 --> 00:27:57,520
+And this is what happens
+when you see the broken,
+
+610
+00:27:57,520 --> 00:28:00,070
+and we'll see that in
+the view in a moment.
+
+611
+00:28:00,070 --> 00:28:02,470
+And now we got a response back,
+
+612
+00:28:02,470 --> 00:28:04,780
+and it's got all the
+response headers,
+
+613
+00:28:04,780 --> 00:28:06,325
+it's got the response body,
+
+614
+00:28:06,325 --> 00:28:08,220
+and then we send it
+back, and then we
+
+615
+00:28:08,220 --> 00:28:10,675
+shut down the socket,
+
+616
+00:28:10,675 --> 00:28:13,815
+and then we go back up and
+wait for the next socket.
+
+617
+00:28:13,815 --> 00:28:15,490
+So it says waiting
+for next request.
+
+618
+00:28:15,490 --> 00:28:17,605
+So it spends a lot
+of time waiting,
+
+619
+00:28:17,605 --> 00:28:18,825
+then it gets some data,
+
+620
+00:28:18,825 --> 00:28:20,050
+reads it really quick,
+
+621
+00:28:20,050 --> 00:28:21,520
+processes it really quick,
+
+622
+00:28:21,520 --> 00:28:24,525
+and then goes back and
+waits for the next request.
+
+623
+00:28:24,525 --> 00:28:28,120
+Now, if we take a look at
+response send, this is,
+
+624
+00:28:28,120 --> 00:28:31,450
+again, doing the HTTP protocol.
+
+625
+00:28:31,450 --> 00:28:33,820
+We send the headers
+in the right format.
+
+626
+00:28:33,820 --> 00:28:35,380
+Then we send a blank line,
+
+627
+00:28:35,380 --> 00:28:37,210
+and then we go through and
+
+628
+00:28:37,210 --> 00:28:39,445
+read the body and
+send all that out,
+
+629
+00:28:39,445 --> 00:28:42,015
+and then we close it all out.
+
+630
+00:28:42,015 --> 00:28:44,680
+So that's response send.
+
+631
+00:28:44,680 --> 00:28:47,260
+HTTP server, response send.
+
+632
+00:28:47,260 --> 00:28:48,670
+And then the last
+thing we've got
+
+633
+00:28:48,670 --> 00:28:50,155
+is there's a view fail method,
+
+634
+00:28:50,155 --> 00:28:54,075
+and that's called for
+like a 404 or a 500,
+
+635
+00:28:54,075 --> 00:28:57,315
+and it's got the request in
+case we need to look at it,
+
+636
+00:28:57,315 --> 00:28:59,430
+and we're dumping the
+request, actually.
+
+637
+00:28:59,430 --> 00:29:00,990
+And then a failure string,
+
+638
+00:29:00,990 --> 00:29:04,680
+which is, that's
+just some debugging,
+
+639
+00:29:04,680 --> 00:29:07,275
+additional clue as to what
+might have gone wrong.
+
+640
+00:29:07,275 --> 00:29:09,030
+We're printing. Now,
+we're logging this.
+
+641
+00:29:09,030 --> 00:29:10,610
+You'll notice that we
+always have this logging.
+
+642
+00:29:10,610 --> 00:29:12,745
+So we're seeing all these
+print statements coming
+
+643
+00:29:12,745 --> 00:29:15,465
+out to us that makes it
+easy for us to debug it.
+
+644
+00:29:15,465 --> 00:29:17,530
+And you might even blow this
+code up once in a while,
+
+645
+00:29:17,530 --> 00:29:19,890
+and you get tracebacks in here.
+
+646
+00:29:20,700 --> 00:29:25,735
+And so all this does is
+it prints out the page.
+
+647
+00:29:25,735 --> 00:29:27,870
+Let's go back to the page.
+
+648
+00:29:27,870 --> 00:29:30,460
+If you say missing,
+
+649
+00:29:30,460 --> 00:29:32,485
+and you get a 404 not found,
+
+650
+00:29:32,485 --> 00:29:34,420
+this is just Path printing that
+
+651
+00:29:34,420 --> 00:29:36,415
+whole thing- what the
+response code is,
+
+652
+00:29:36,415 --> 00:29:38,980
+all the dumping it,
+making it pretty.
+
+653
+00:29:38,980 --> 00:29:40,690
+And so this is a way for you to
+
+654
+00:29:40,690 --> 00:29:43,255
+debug when things
+are going badly.
+
+655
+00:29:43,255 --> 00:29:45,250
+And you can either get
+a four oh four error,
+
+656
+00:29:45,250 --> 00:29:48,345
+or if your view is broken,
+
+657
+00:29:48,345 --> 00:29:50,865
+you get a 500 error.
+
+658
+00:29:50,865 --> 00:30:00,355
+So now let's take a look
+at this Router, okay?
+
+659
+00:30:00,355 --> 00:30:02,650
+So Router is a parameter.
+
+660
+00:30:02,650 --> 00:30:04,815
+It is in the File URLs,
+
+661
+00:30:04,815 --> 00:30:06,910
+and it is the function
+called Router.
+
+662
+00:30:06,910 --> 00:30:09,650
+So let's take a
+look at File URLs.
+
+663
+00:30:10,260 --> 00:30:14,625
+And so this is similar to
+Python's django-urls.py,
+
+664
+00:30:14,625 --> 00:30:18,190
+and we get the print
+routing to Path,
+
+665
+00:30:18,190 --> 00:30:22,480
+so it has got the path out
+of the incoming request.
+
+666
+00:30:22,480 --> 00:30:23,905
+If it's a slash,
+
+667
+00:30:23,905 --> 00:30:26,020
+we're going to run a
+function out of views;
+
+668
+00:30:26,020 --> 00:30:27,640
+see it doesn't import views.
+
+669
+00:30:27,640 --> 00:30:29,640
+There's a function
+named root in views.
+
+670
+00:30:29,640 --> 00:30:31,975
+And if it starts with /dj4e,
+
+671
+00:30:31,975 --> 00:30:35,905
+we're going to call
+the dj4e view.
+
+672
+00:30:35,905 --> 00:30:37,705
+If it's equal to js4e,
+
+673
+00:30:37,705 --> 00:30:38,995
+we're going to call that view.
+
+674
+00:30:38,995 --> 00:30:40,300
+And if it's /broken,
+
+675
+00:30:40,300 --> 00:30:42,475
+we're going to call
+the broken view.
+
+676
+00:30:42,475 --> 00:30:45,325
+Now, if you look at
+Django's urls.py,
+
+677
+00:30:45,325 --> 00:30:50,380
+they put all this into an
+array of tuples, basically.
+
+678
+00:30:50,380 --> 00:30:52,225
+And in that array of tuples,
+
+679
+00:30:52,225 --> 00:30:53,950
+it's more complex than this.
+
+680
+00:30:53,950 --> 00:30:55,390
+But I figured I would
+just make this a
+
+681
+00:30:55,390 --> 00:30:58,370
+simple pattern of if, elif,
+
+682
+00:30:58,370 --> 00:31:00,445
+elif, elif, just because that's
+
+683
+00:31:00,445 --> 00:31:03,235
+all that array is doing if
+we're going to be very simple.
+
+684
+00:31:03,235 --> 00:31:05,680
+Now, if we don't see one of
+
+685
+00:31:05,680 --> 00:31:08,275
+these paths that our
+application knows about,
+
+686
+00:31:08,275 --> 00:31:09,840
+we drop into this else,
+
+687
+00:31:09,840 --> 00:31:13,910
+and then that's where we
+send the 404 not found.
+
+688
+00:31:13,920 --> 00:31:20,270
+And so let's take a
+look now at views.py.
+
+689
+00:31:22,770 --> 00:31:24,940
+And this is views,
+
+690
+00:31:24,940 --> 00:31:27,110
+and we're going to
+import Mini Django,
+
+691
+00:31:27,110 --> 00:31:29,540
+and that's the HTTP
+request and response.
+
+692
+00:31:29,540 --> 00:31:33,670
+These are two data classes,
+
+693
+00:31:33,670 --> 00:31:36,130
+which are really very
+lightweight objects.
+
+694
+00:31:36,130 --> 00:31:39,415
+Lightweight syntax to
+build objects quickly.
+
+695
+00:31:39,415 --> 00:31:41,860
+And so the parameter to
+
+696
+00:31:41,860 --> 00:31:44,520
+our view is an HTTP
+request because
+
+697
+00:31:44,520 --> 00:31:46,120
+the framework has built
+
+698
+00:31:46,120 --> 00:31:50,150
+an HTTP request and
+has passed it to us.
+
+699
+00:31:51,750 --> 00:31:54,895
+So if you've been
+
+700
+00:31:54,895 --> 00:31:58,345
+a newbie to Python or been
+doing Python a long time,
+
+701
+00:31:58,345 --> 00:32:00,520
+this is Python type extensions.
+
+702
+00:32:00,520 --> 00:32:02,700
+I think it came in Python 3.5.
+
+703
+00:32:02,700 --> 00:32:04,685
+The parameter name is request,
+
+704
+00:32:04,685 --> 00:32:06,460
+Colon, and then the type name.
+
+705
+00:32:06,460 --> 00:32:08,020
+This is the expected type.
+
+706
+00:32:08,020 --> 00:32:10,450
+And then the return
+name that just says
+
+707
+00:32:10,450 --> 00:32:13,065
+that when we return
+from this function,
+
+708
+00:32:13,065 --> 00:32:15,475
+we're supposed to send
+back an HTTP response.
+
+709
+00:32:15,475 --> 00:32:18,620
+So you could do this
+without this sort
+
+710
+00:32:18,620 --> 00:32:21,740
+of syntactic fluff, but boy,
+
+711
+00:32:21,740 --> 00:32:25,750
+it sure helps for me to
+talk to you about what
+
+712
+00:32:25,750 --> 00:32:28,160
+the parameter and return
+value are supposed to
+
+713
+00:32:28,160 --> 00:32:31,730
+be because that's what that
+line is really saying.
+
+714
+00:32:33,960 --> 00:32:36,910
+So our contract is we're
+
+715
+00:32:36,910 --> 00:32:39,010
+supposed to return
+an HTTP response.
+
+716
+00:32:39,010 --> 00:32:41,800
+And again, that's an object
+defined by the framework.
+
+717
+00:32:41,800 --> 00:32:43,810
+So we're going to create one.
+
+718
+00:32:43,810 --> 00:32:45,610
+We're going to set the
+headers. The headers
+
+719
+00:32:45,610 --> 00:32:46,795
+are just a dictionary.
+
+720
+00:32:46,795 --> 00:32:48,250
+So they're key-value pairs,
+
+721
+00:32:48,250 --> 00:32:49,840
+and we're going to tell
+it the content type.
+
+722
+00:32:49,840 --> 00:32:50,860
+And again, you can go look up
+
+723
+00:32:50,860 --> 00:32:53,230
+what content type is
+in the documentation.
+
+724
+00:32:53,230 --> 00:32:56,310
+And then we do a series of
+writes, and at this point,
+
+725
+00:32:56,310 --> 00:32:58,540
+in the response object, if
+you go back and look at it,
+
+726
+00:32:58,540 --> 00:33:00,820
+that's accumulating
+a list of strings.
+
+727
+00:33:00,820 --> 00:33:04,310
+And we're not actually sending
+the data at this moment;
+
+728
+00:33:04,310 --> 00:33:06,505
+we are accumulating
+a list of strings,
+
+729
+00:33:06,505 --> 00:33:08,410
+and then we have
+
+730
+00:33:08,410 --> 00:33:11,695
+constructed and filled
+up this response object.
+
+731
+00:33:11,695 --> 00:33:14,095
+And we send it back.
+
+732
+00:33:14,095 --> 00:33:18,115
+And so if you go in here,
+
+733
+00:33:18,115 --> 00:33:23,035
+it's also being returned
+back up through urls.py,
+
+734
+00:33:23,035 --> 00:33:26,980
+back up into Where's the router.
+
+735
+00:33:26,980 --> 00:33:28,825
+Come back. There we go.
+
+736
+00:33:28,825 --> 00:33:31,990
+The router is urls.py.
+
+737
+00:33:31,990 --> 00:33:34,410
+We're getting back
+an HTTP response.
+
+738
+00:33:34,410 --> 00:33:36,400
+We're checking to see
+if it's a good one.
+
+739
+00:33:36,400 --> 00:33:37,720
+If it's not good,
+
+740
+00:33:37,720 --> 00:33:39,920
+we send a 500.
+
+741
+00:33:42,030 --> 00:33:45,055
+I should make that be.
+
+742
+00:33:45,055 --> 00:33:48,190
+So I think I've got to put an
+extra line of code in here.
+
+743
+00:33:48,190 --> 00:33:50,210
+So by the time you're
+looking at it,
+
+744
+00:33:54,930 --> 00:33:57,860
+I'll put some code in here.
+
+745
+00:33:59,040 --> 00:34:01,570
+So then we send
+that response back.
+
+746
+00:34:01,570 --> 00:34:03,430
+So we're here in the views.
+
+747
+00:34:03,430 --> 00:34:05,355
+We're returning the response.
+
+748
+00:34:05,355 --> 00:34:08,785
+It works its way back
+up through the URLs,
+
+749
+00:34:08,785 --> 00:34:11,095
+back into Django itself.
+
+750
+00:34:11,095 --> 00:34:12,420
+We get the response,
+
+751
+00:34:12,420 --> 00:34:15,370
+and then we send it
+back to the browser.
+
+752
+00:34:15,370 --> 00:34:18,760
+We're almost done.
+So we have a series.
+
+753
+00:34:18,760 --> 00:34:20,370
+This is our application code.
+
+754
+00:34:20,370 --> 00:34:23,920
+The URLs is just to
+get us where we want.
+
+755
+00:34:23,920 --> 00:34:28,375
+The dj4e is sending back
+a single line of text.
+
+756
+00:34:28,375 --> 00:34:31,605
+The js4e is sending a redirect,
+
+757
+00:34:31,605 --> 00:34:33,990
+and so we're telling it
+to send a code of 302.
+
+758
+00:34:33,990 --> 00:34:35,710
+That's called a
+temporary redirect,
+
+759
+00:34:35,710 --> 00:34:37,815
+and we're adding a header
+called the location,
+
+760
+00:34:37,815 --> 00:34:40,630
+which is where we want to
+redirect to. So we return this.
+
+761
+00:34:40,630 --> 00:34:42,670
+It goes to the browser, and
+the browser immediately comes
+
+762
+00:34:42,670 --> 00:34:46,800
+back and comes
+back to this DJ4E.
+
+763
+00:34:49,320 --> 00:34:52,570
+Let me hide this. That's what
+
+764
+00:34:52,570 --> 00:34:56,030
+you see when you go to js4e.
+
+765
+00:34:57,120 --> 00:35:00,130
+So first you see a 302,
+
+766
+00:35:00,130 --> 00:35:01,930
+which sends back a location
+
+767
+00:35:01,930 --> 00:35:03,375
+to dj4e, and then the browser,
+
+768
+00:35:03,375 --> 00:35:06,870
+in a blink of an eye
+without waiting for you,
+
+769
+00:35:06,870 --> 00:35:08,200
+does a GET request to
+
+770
+00:35:08,200 --> 00:35:10,780
+dj4e because that's
+what it was told to do.
+
+771
+00:35:10,780 --> 00:35:12,670
+So you return this,
+
+772
+00:35:12,670 --> 00:35:14,270
+goes all the way
+back to the browser,
+
+773
+00:35:14,270 --> 00:35:16,555
+the browser sees
+the 302 redirect,
+
+774
+00:35:16,555 --> 00:35:18,700
+sees the location,
+and then comes
+
+775
+00:35:18,700 --> 00:35:20,980
+back in and reads this code.
+
+776
+00:35:20,980 --> 00:35:22,450
+And that's how that works.
+
+777
+00:35:22,450 --> 00:35:25,565
+The only remaining
+view is broken.
+
+778
+00:35:25,565 --> 00:35:30,430
+And in this, it's not going
+to return an HTTP response.
+
+779
+00:35:30,430 --> 00:35:33,220
+All these other ones make HTTP
+responses and return them.
+
+780
+00:35:33,220 --> 00:35:36,040
+This is just returning
+a string by mistake.
+
+781
+00:35:36,040 --> 00:35:38,530
+Turns out, I think in Django,
+you can return a string,
+
+782
+00:35:38,530 --> 00:35:40,965
+and it makes an HTTP
+request for you.
+
+783
+00:35:40,965 --> 00:35:44,175
+But I was more interested
+in causing a 500.
+
+784
+00:35:44,175 --> 00:35:46,045
+Or return a string;
+
+785
+00:35:46,045 --> 00:35:50,100
+the path returns that
+to the framework.
+
+786
+00:35:50,100 --> 00:35:53,655
+The framework receives a
+string as the response,
+
+787
+00:35:53,655 --> 00:35:56,685
+and then it's not
+an HTTP response,
+
+788
+00:35:56,685 --> 00:35:59,395
+so we get a 500 error.
+
+789
+00:35:59,395 --> 00:36:03,960
+And so if I go to /broken,
+let me clear this.
+
+790
+00:36:07,200 --> 00:36:09,855
+I get a 500 error.
+
+791
+00:36:09,855 --> 00:36:12,340
+So not only is a 500 error,
+
+792
+00:36:12,340 --> 00:36:14,235
+but there is a response
+involved in there.
+
+793
+00:36:14,235 --> 00:36:16,030
+And so there's some
+HTML that comes
+
+794
+00:36:16,030 --> 00:36:19,155
+back with all that stuff.
+
+795
+00:36:19,155 --> 00:36:22,540
+And so there we go.
+
+796
+00:36:22,540 --> 00:36:24,505
+I'm sure you have questions,
+
+797
+00:36:24,505 --> 00:36:26,460
+but you can look
+at all this code,
+
+798
+00:36:26,460 --> 00:36:30,985
+and you can figure it
+all out and enjoy it.
+
+799
+00:36:30,985 --> 00:36:32,890
+So, again, this is about
+
+800
+00:36:32,890 --> 00:36:35,385
+the mini Django
+web server, like,
+
+801
+00:36:35,385 --> 00:36:38,925
+the smallest approximately
+Django web server that I
+
+802
+00:36:38,925 --> 00:36:40,635
+could build so that
+you can read and
+
+803
+00:36:40,635 --> 00:36:43,605
+even play with it and
+put print statements in.
+
+804
+00:36:43,605 --> 00:36:49,340
+This is part of my Django
+for Everybody class. Cheers.

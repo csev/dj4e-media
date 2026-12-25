@@ -1,0 +1,918 @@
+1
+00:00:00,000 --> 00:00:01,580
+>> Hello, and welcome to
+
+2
+00:00:01,580 --> 00:00:04,740
+yet another walk through
+for Django for Everybody.
+
+3
+00:00:04,740 --> 00:00:06,740
+This is a walk through of
+
+4
+00:00:06,740 --> 00:00:09,140
+the first lesson where we
+
+5
+00:00:09,140 --> 00:00:11,980
+start working on the
+marketplace assignment.
+
+6
+00:00:11,980 --> 00:00:14,140
+So there is the
+marketplace setup.
+
+7
+00:00:14,140 --> 00:00:16,060
+And so this is something you
+
+8
+00:00:16,060 --> 00:00:18,700
+do before you start
+working on Marketplace.
+
+9
+00:00:18,700 --> 00:00:22,020
+We're going to start
+this using a GitHub,
+
+10
+00:00:22,020 --> 00:00:23,440
+which is a little bit different.
+
+11
+00:00:23,440 --> 00:00:26,580
+It makes it easier and then
+a little bit different.
+
+12
+00:00:26,580 --> 00:00:29,540
+So we go to the
+Assignment Specification,
+
+13
+00:00:29,540 --> 00:00:30,960
+and then it says,
+
+14
+00:00:30,960 --> 00:00:34,610
+we're going to build the
+whole marketplace website.
+
+15
+00:00:34,610 --> 00:00:36,990
+Its got ads and tags,
+
+16
+00:00:36,990 --> 00:00:38,070
+and by the time you're all done,
+
+17
+00:00:38,070 --> 00:00:39,290
+you'll have many features.
+
+18
+00:00:39,290 --> 00:00:41,070
+But we're just going
+to get it started now.
+
+19
+00:00:41,070 --> 00:00:43,550
+And there is a GitHub repos.
+
+20
+00:00:43,550 --> 00:00:45,810
+So instead of having you
+type a bunch of stuff,
+
+21
+00:00:45,810 --> 00:00:50,510
+I've given you an empty
+application in GitHub.
+
+22
+00:00:50,510 --> 00:00:52,650
+And so you are going to follow
+
+23
+00:00:52,650 --> 00:00:56,340
+the instructions on
+GitHub, which is common.
+
+24
+00:00:56,340 --> 00:00:58,770
+You'll find django-projects,
+there's a ReadMe here.
+
+25
+00:00:58,770 --> 00:01:00,350
+So this is my marketplace,
+
+26
+00:01:00,350 --> 00:01:01,990
+and so this is the starter.
+
+27
+00:01:01,990 --> 00:01:04,110
+So These instructions
+are, how to do it.
+
+28
+00:01:04,110 --> 00:01:09,320
+So we're going to start by
+going to PythonAnywhere.
+
+29
+00:01:12,970 --> 00:01:16,000
+So if we look at our Files here,
+
+30
+00:01:16,000 --> 00:01:17,675
+we have django-projects,
+
+31
+00:01:17,675 --> 00:01:19,720
+which is where we're going
+to install it mysite.
+
+32
+00:01:19,720 --> 00:01:21,400
+That's the thing that
+you've been using to do
+
+33
+00:01:21,400 --> 00:01:24,080
+all the applications
+up to this point.
+
+34
+00:01:24,080 --> 00:01:27,740
+And so we're going to create
+a new django-projects.
+
+35
+00:01:27,740 --> 00:01:29,900
+So the first
+django-project is mysite,
+
+36
+00:01:29,900 --> 00:01:31,190
+and the next django-projects
+
+37
+00:01:31,190 --> 00:01:33,990
+is going to be called Market.
+
+38
+00:01:33,990 --> 00:01:40,065
+So let's go into
+consoles and start.
+
+39
+00:01:40,065 --> 00:01:44,060
+Let's get rid of that one.
+Start a fresh Bash console.
+
+40
+00:01:45,420 --> 00:01:52,255
+So the instructions here are
+in this GitHub repository.
+
+41
+00:01:52,255 --> 00:01:54,670
+So the first thing to do is
+
+42
+00:01:54,670 --> 00:01:56,290
+check to see if you
+already have a Django
+
+43
+00:01:56,290 --> 00:02:01,030
+5.2 virtual environment, cd~.
+
+44
+00:02:01,510 --> 00:02:04,150
+Now the fact that it says ve52,
+
+45
+00:02:04,150 --> 00:02:05,390
+that should be a
+clue right there,
+
+46
+00:02:05,390 --> 00:02:06,810
+but we'll do it anyways.
+
+47
+00:02:06,810 --> 00:02:08,590
+And you'll see that this is
+
+48
+00:02:08,590 --> 00:02:11,790
+the folder in your
+home directory,
+
+49
+00:02:11,890 --> 00:02:14,570
+~/.ve52. And there's
+stuff there.
+
+50
+00:02:14,570 --> 00:02:17,050
+And if you look at the
+instructions, it says,
+
+51
+00:02:17,050 --> 00:02:19,270
+if the output looks like this,
+
+52
+00:02:19,270 --> 00:02:21,850
+which it does, then
+you've got one.
+
+53
+00:02:21,850 --> 00:02:25,790
+Great. You can ignore
+
+54
+00:02:25,790 --> 00:02:28,250
+this now because you don't
+have to do any of this stuff.
+
+55
+00:02:28,250 --> 00:02:31,190
+And then once
+you're ready to go,
+
+56
+00:02:31,190 --> 00:02:32,970
+we're going to do the install.
+
+57
+00:02:32,970 --> 00:02:36,100
+So we've got to be in
+our home directory.
+
+58
+00:02:36,100 --> 00:02:40,490
+And we need to be in the
+5.2 virtual environment.
+
+59
+00:02:40,490 --> 00:02:42,310
+So then we're going to start
+
+60
+00:02:42,310 --> 00:02:43,630
+running these commands
+one at a time.
+
+61
+00:02:43,630 --> 00:02:46,745
+I don't like using this
+little clock check all thing.
+
+62
+00:02:46,745 --> 00:02:50,410
+You want to look
+
+63
+00:02:50,410 --> 00:02:52,885
+at the output of every
+one of these things.
+
+64
+00:02:52,885 --> 00:02:54,670
+So this is the git command and
+
+65
+00:02:54,670 --> 00:02:56,390
+the git should
+already be installed
+
+66
+00:02:56,390 --> 00:03:00,010
+on. So we're in django-projects.
+
+67
+00:03:00,010 --> 00:03:02,990
+Now, if we take a look at
+our files, hit Reload here,
+
+68
+00:03:02,990 --> 00:03:07,090
+you will see now that
+now there's a market,
+
+69
+00:03:07,090 --> 00:03:08,830
+and there's a bunch
+of stuff in market,
+
+70
+00:03:08,830 --> 00:03:14,135
+and it's similar to
+what we had in mysite.
+
+71
+00:03:14,135 --> 00:03:15,340
+It sets up a bunch of stuff.
+
+72
+00:03:15,340 --> 00:03:19,500
+There's a manage.py and
+a home file and config.
+
+73
+00:03:19,500 --> 00:03:21,750
+Now, the key thing here,
+if you take a look,
+
+74
+00:03:21,750 --> 00:03:26,765
+well, let's follow
+it, cd market.
+
+75
+00:03:26,765 --> 00:03:32,165
+So now we're in home directory
+django-projects/market.
+
+76
+00:03:32,165 --> 00:03:35,530
+Then we'll check
+our Python version.
+
+77
+00:03:35,720 --> 00:03:38,520
+And the Python version is 3.13,
+
+78
+00:03:38,520 --> 00:03:39,960
+which is perfectly fine because
+
+79
+00:03:39,960 --> 00:03:42,260
+that's in our
+virtual environment.
+
+80
+00:03:42,690 --> 00:03:45,280
+These may not do
+
+81
+00:03:45,280 --> 00:03:47,760
+much if you've already
+got your latest pip,
+
+82
+00:03:47,760 --> 00:03:49,780
+and it'll probably say,
+you're already good.
+
+83
+00:03:49,780 --> 00:03:51,120
+You got the latest pip,
+
+84
+00:03:51,120 --> 00:03:54,480
+and let's do pip install
+-r tequirements.txt.
+
+85
+00:03:54,480 --> 00:03:56,440
+And I might look at that and
+say, you've already got it.
+
+86
+00:03:56,440 --> 00:03:57,940
+Because you already got
+a virtual environment.
+
+87
+00:03:57,940 --> 00:03:59,520
+This is just adding
+a bunch of stuff.
+
+88
+00:03:59,520 --> 00:04:01,400
+So you see it just
+said, It's great.
+
+89
+00:04:01,400 --> 00:04:03,280
+You got everything you
+needed from when you
+
+90
+00:04:03,280 --> 00:04:06,220
+installed the Dj3
+samples before.
+
+91
+00:04:06,220 --> 00:04:08,340
+And let's just for
+double checking,
+
+92
+00:04:08,340 --> 00:04:10,100
+check to see if we got django
+
+93
+00:04:10,100 --> 00:04:11,490
+and here we are in a
+virtual environment.
+
+94
+00:04:11,490 --> 00:04:14,945
+We got django 5.2. So
+we are in good shape.
+
+95
+00:04:14,945 --> 00:04:16,850
+So depending on what you see,
+
+96
+00:04:16,850 --> 00:04:19,570
+you may need to do
+more or less of this.
+
+97
+00:04:19,570 --> 00:04:23,970
+So now, you'll notice,
+
+98
+00:04:23,970 --> 00:04:27,680
+as I said before, there
+is no market/market.
+
+99
+00:04:27,680 --> 00:04:29,670
+I changed the name
+of this to config,
+
+100
+00:04:29,670 --> 00:04:30,970
+and you could file
+the patterns here.
+
+101
+00:04:30,970 --> 00:04:34,615
+So settings up py is
+in market/config.
+
+102
+00:04:34,615 --> 00:04:36,110
+A lot of developers don't like
+
+103
+00:04:36,110 --> 00:04:38,610
+the market/market pattern
+and want to change
+
+104
+00:04:38,610 --> 00:04:40,450
+the name of the
+project folder and
+
+105
+00:04:40,450 --> 00:04:41,830
+the project configuration folder
+
+106
+00:04:41,830 --> 00:04:42,990
+to be two different things.
+
+107
+00:04:42,990 --> 00:04:45,110
+So I follow that pattern
+here just to give
+
+108
+00:04:45,110 --> 00:04:48,055
+you a little different
+way of thinking about it.
+
+109
+00:04:48,055 --> 00:04:52,490
+And so we'll be in
+our home directory,
+
+110
+00:04:52,490 --> 00:04:55,990
+our project directory
+and do python manage.py
+
+111
+00:04:55,990 --> 00:05:00,855
+check in the market
+directory, and that's good.
+
+112
+00:05:00,855 --> 00:05:03,020
+If you have problems,
+
+113
+00:05:03,020 --> 00:05:06,635
+something went wrong,
+and so it worked okay.
+
+114
+00:05:06,635 --> 00:05:08,450
+So we've already installed
+
+115
+00:05:08,450 --> 00:05:09,430
+the application and I
+
+116
+00:05:09,430 --> 00:05:10,750
+put everything in
+there that you need.
+
+117
+00:05:10,750 --> 00:05:11,730
+Now, there's a few things
+
+118
+00:05:11,730 --> 00:05:13,660
+that you're going to have to do.
+
+119
+00:05:16,490 --> 00:05:18,930
+And again, in all these things,
+
+120
+00:05:18,930 --> 00:05:21,565
+if you get an error, slow down.
+
+121
+00:05:21,565 --> 00:05:25,630
+We're already in this folder,
+but we'll type it again.
+
+122
+00:05:25,630 --> 00:05:28,815
+So we're in our
+django-projects/market,
+
+123
+00:05:28,815 --> 00:05:32,330
+and then we're going
+to make migrations.
+
+124
+00:05:32,330 --> 00:05:35,675
+Chances are good. This will
+not give us any output.
+
+125
+00:05:35,675 --> 00:05:40,540
+Oops. Yeah, no
+changes. That's okay.
+
+126
+00:05:40,540 --> 00:05:42,940
+Because that make
+migrations, as by now,
+
+127
+00:05:42,940 --> 00:05:45,740
+I hope you know, doesn't
+really touch the database.
+
+128
+00:05:45,740 --> 00:05:48,200
+It just looks at the
+models.py files,
+
+129
+00:05:48,200 --> 00:05:51,560
+and now we're going to do a
+python manage.py migrate.
+
+130
+00:05:52,490 --> 00:05:55,500
+Actually, now, this
+is really important.
+
+131
+00:05:55,500 --> 00:05:57,640
+And then I'm going to
+create a superuser.
+
+132
+00:05:57,640 --> 00:06:00,520
+Now, you might have created
+a superuser before,
+
+133
+00:06:00,520 --> 00:06:02,300
+but we just changed a database
+
+134
+00:06:02,300 --> 00:06:04,140
+and made it all fresh again.
+
+135
+00:06:04,140 --> 00:06:06,400
+So I'm going to
+call a superuser,
+
+136
+00:06:06,400 --> 00:06:09,505
+and I'm going to call it admin.
+
+137
+00:06:09,505 --> 00:06:12,375
+And I'm not going to give
+it an email address.
+
+138
+00:06:12,375 --> 00:06:27,390
+I got to write that down
+
+139
+00:06:27,390 --> 00:06:28,150
+so I don't forget it,
+
+140
+00:06:28,150 --> 00:06:34,240
+and then I have to reset it.
+
+141
+00:06:34,240 --> 00:06:36,020
+So we had to create a superuser.
+
+142
+00:06:36,020 --> 00:06:37,430
+Now what we're going to do is,
+
+143
+00:06:37,430 --> 00:06:43,240
+go to the Web tab and switch.
+
+144
+00:06:43,560 --> 00:06:47,300
+So remember, this
+is the run server.
+
+145
+00:06:47,300 --> 00:06:49,020
+And so you've got a
+couple of things here.
+
+146
+00:06:49,020 --> 00:06:51,420
+So we're going to change
+this. Everything should
+
+147
+00:06:51,420 --> 00:06:52,560
+be the same except we're
+
+148
+00:06:52,560 --> 00:06:54,800
+just going to make
+this be market.
+
+149
+00:06:55,000 --> 00:06:58,520
+And you can have many
+applications in here,
+
+150
+00:06:58,520 --> 00:07:00,840
+but you only can have one
+active at the same time,
+
+151
+00:07:00,840 --> 00:07:03,800
+so you can actually
+switch back and forth.
+
+152
+00:07:04,080 --> 00:07:07,075
+So I make that be market,
+
+153
+00:07:07,075 --> 00:07:09,500
+and the virtual
+environment is right.
+
+154
+00:07:09,500 --> 00:07:11,455
+And then if we look
+at our instructions,
+
+155
+00:07:11,455 --> 00:07:13,760
+so it said Source code
+
+156
+00:07:13,760 --> 00:07:16,315
+and Working Directory,
+you fix that.
+
+157
+00:07:16,315 --> 00:07:19,350
+And then we're going
+to edit this stuff.
+
+158
+00:07:19,350 --> 00:07:22,960
+This is in the WGSI
+configuration file.
+
+159
+00:07:22,960 --> 00:07:25,710
+And again, this
+goes into mysite.
+
+160
+00:07:25,710 --> 00:07:27,470
+You can guess what this is.
+
+161
+00:07:27,470 --> 00:07:29,300
+It's going to change
+this word mysite
+
+162
+00:07:29,300 --> 00:07:30,710
+to mysite and this to config,
+
+163
+00:07:30,710 --> 00:07:32,090
+but I'm just going
+to paste them in,
+
+164
+00:07:32,090 --> 00:07:33,550
+and it'll do all that.
+
+165
+00:07:33,550 --> 00:07:35,790
+So we're going in the
+market. Folder's the market.
+
+166
+00:07:35,790 --> 00:07:39,190
+But config, that's
+that new settings.py,
+
+167
+00:07:39,190 --> 00:07:40,970
+is in a folder named config now.
+
+168
+00:07:40,970 --> 00:07:43,985
+And so that's why I
+says config.settings.
+
+169
+00:07:43,985 --> 00:07:45,755
+You can switch back
+and forth between
+
+170
+00:07:45,755 --> 00:07:49,275
+market and mySite if you want.
+
+171
+00:07:49,275 --> 00:07:52,955
+So let's go back to
+the Web tab now.
+
+172
+00:07:52,955 --> 00:07:54,705
+So we've got our WSGI done.
+
+173
+00:07:54,705 --> 00:07:58,710
+We've got our virtual
+environments correct from before.
+
+174
+00:07:58,710 --> 00:08:01,995
+We had that before for the
+first part of the class.
+
+175
+00:08:01,995 --> 00:08:05,010
+So let's take a look
+at the application.
+
+176
+00:08:05,010 --> 00:08:08,510
+Well, let's go to the Web
+tab and let's reload it.
+
+177
+00:08:08,510 --> 00:08:11,920
+And let's then see if it works.
+
+178
+00:08:17,300 --> 00:08:19,680
+And there you go. So you
+
+179
+00:08:19,680 --> 00:08:20,840
+got some other things
+that you're going
+
+180
+00:08:20,840 --> 00:08:23,940
+to do as you do stuff in here.
+
+181
+00:08:23,940 --> 00:08:26,880
+But if we go into
+these instructions,
+
+182
+00:08:26,880 --> 00:08:28,420
+we'll see that yeah,
+
+183
+00:08:28,420 --> 00:08:33,190
+it shows so we'll
+go to the /home.
+
+184
+00:08:34,100 --> 00:08:41,940
+That's there. We'll
+go to /favcon.ico.
+
+185
+00:08:41,940 --> 00:08:44,180
+And that's the icon that shows.
+
+186
+00:08:44,180 --> 00:08:47,600
+How come that's not showing up?
+
+187
+00:08:47,690 --> 00:08:51,600
+I see. See, there you got
+that icon that shows up.
+
+188
+00:08:51,600 --> 00:08:54,360
+And then we'll do
+one more thing here.
+
+189
+00:08:54,360 --> 00:08:56,020
+Go back to the instructions,
+
+190
+00:08:56,020 --> 00:08:58,480
+and we'll go to admin.
+
+191
+00:09:02,320 --> 00:09:12,345
+And I name my account
+admin and there we are.
+
+192
+00:09:12,345 --> 00:09:14,920
+And so now you have
+this all set up.
+
+193
+00:09:14,920 --> 00:09:16,460
+And so you pretty much
+
+194
+00:09:16,460 --> 00:09:18,760
+have finished the
+ReadMe at this point.
+
+195
+00:09:18,760 --> 00:09:22,740
+ReadMe is done, and you have
+finished this initial setup.
+
+196
+00:09:22,740 --> 00:09:27,000
+So I hope you found that
+useful and then you'll
+
+197
+00:09:27,000 --> 00:09:31,070
+go on to the next step
+and autograders, etc.,
+
+198
+00:09:31,070 --> 00:09:32,740
+after you finish this.
+
+199
+00:09:32,740 --> 00:09:46,150
+Cheers.

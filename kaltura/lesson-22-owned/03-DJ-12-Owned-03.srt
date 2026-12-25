@@ -1,0 +1,1397 @@
+1
+00:00:00,000 --> 00:00:02,380
+>> So, hello. With
+all that as lead up,
+
+2
+00:00:02,380 --> 00:00:03,820
+we are going to finally start
+
+3
+00:00:03,820 --> 00:00:05,420
+taking a look at how we actually
+
+4
+00:00:05,420 --> 00:00:09,785
+build this OwnerListView.
+So let's take a look.
+
+5
+00:00:09,785 --> 00:00:13,350
+So the basic idea is
+we're going to make
+
+6
+00:00:13,350 --> 00:00:17,290
+a new class called
+OwnerListView, OwnerUpdateView,
+
+7
+00:00:17,290 --> 00:00:19,370
+OwnerCreateView,
+a whole series of
+
+8
+00:00:19,370 --> 00:00:22,510
+classes that mirror
+the generic ones,
+
+9
+00:00:22,510 --> 00:00:24,730
+and we're going to add
+our own little sauce.
+
+10
+00:00:24,730 --> 00:00:28,130
+And we're going to basically
+make our OwnerListView,
+
+11
+00:00:28,130 --> 00:00:30,210
+which is going to extend
+generic ListView,
+
+12
+00:00:30,210 --> 00:00:31,770
+and we're going to extend
+
+13
+00:00:31,770 --> 00:00:34,580
+OwnerListView to create
+ArticleListView.
+
+14
+00:00:34,580 --> 00:00:36,470
+So the thing we
+ultimately end up with as
+
+15
+00:00:36,470 --> 00:00:40,290
+our view is three layers deep
+
+16
+00:00:40,290 --> 00:00:43,910
+where we have another one of
+
+17
+00:00:43,910 --> 00:00:48,210
+our views that extends a
+view that came from Django.
+
+18
+00:00:48,210 --> 00:00:51,020
+And so there we go.
+
+19
+00:00:51,020 --> 00:00:53,145
+And so things like article list,
+
+20
+00:00:53,145 --> 00:00:55,780
+the HTML as the template
+and all that convention and
+
+21
+00:00:55,780 --> 00:00:57,380
+the name of the variable
+
+22
+00:00:57,380 --> 00:00:59,220
+article list, that's
+all convention.
+
+23
+00:00:59,220 --> 00:01:02,390
+And we've been doing
+that quite a bit.
+
+24
+00:01:02,390 --> 00:01:05,630
+So let's start with
+the models changes.
+
+25
+00:01:05,630 --> 00:01:07,100
+Now, in this model,
+
+26
+00:01:07,100 --> 00:01:09,420
+everything except
+one line should
+
+27
+00:01:09,420 --> 00:01:11,580
+be familiar to you and
+pretty comfortable.
+
+28
+00:01:11,580 --> 00:01:13,180
+The only line
+that's a little bit
+
+29
+00:01:13,180 --> 00:01:15,200
+different is this owner line.
+
+30
+00:01:15,200 --> 00:01:16,720
+It's just another field.
+
+31
+00:01:16,720 --> 00:01:18,280
+It turns out to be an integer.
+
+32
+00:01:18,280 --> 00:01:22,700
+It's a foreign key like all
+foreign keys are integers.
+
+33
+00:01:22,700 --> 00:01:24,660
+On delete models cascade,
+
+34
+00:01:24,660 --> 00:01:26,100
+you have seen that before.
+
+35
+00:01:26,100 --> 00:01:27,920
+That simply means if
+we have a bunch of
+
+36
+00:01:27,920 --> 00:01:29,560
+articles that are linked
+
+37
+00:01:29,560 --> 00:01:31,240
+to a user and we
+delete that user,
+
+38
+00:01:31,240 --> 00:01:32,800
+it deletes the
+four articles that
+
+39
+00:01:32,800 --> 00:01:34,300
+were associated with
+the user in order
+
+40
+00:01:34,300 --> 00:01:37,675
+to keep the internal
+pointers consistent.
+
+41
+00:01:37,675 --> 00:01:41,150
+So that part is all the same,
+
+42
+00:01:41,150 --> 00:01:43,290
+quite comfortable, and you've
+been doing that for a while.
+
+43
+00:01:43,290 --> 00:01:45,290
+Now, settings auth user model.
+
+44
+00:01:45,290 --> 00:01:48,310
+We're importing settings
+from Django and we are
+
+45
+00:01:48,310 --> 00:01:51,690
+making a foreign key to a
+model that is not ours.
+
+46
+00:01:51,690 --> 00:01:53,660
+It is something that
+Django maintains.
+
+47
+00:01:53,660 --> 00:01:56,510
+Django always has a
+user model somewhere.
+
+48
+00:01:56,510 --> 00:01:58,850
+It may be named one thing
+or a different thing.
+
+49
+00:01:58,850 --> 00:02:00,490
+We just don't know. We don't
+
+50
+00:02:00,490 --> 00:02:02,110
+know what the name of
+the user model is.
+
+51
+00:02:02,110 --> 00:02:04,030
+And so we have to
+ask Django for it,
+
+52
+00:02:04,030 --> 00:02:07,370
+and Django conveniently
+leaves it in
+
+53
+00:02:07,370 --> 00:02:10,735
+this location,
+settings.AUTH_USER_MODEL.
+
+54
+00:02:10,735 --> 00:02:11,910
+And turns out if you
+want to change it,
+
+55
+00:02:11,910 --> 00:02:13,810
+you got to change that variable.
+
+56
+00:02:13,810 --> 00:02:16,270
+But for us, we're not going
+to change where it's at.
+
+57
+00:02:16,270 --> 00:02:18,090
+Django is going
+to set it for us,
+
+58
+00:02:18,090 --> 00:02:20,470
+and we're just going to use it.
+
+59
+00:02:20,470 --> 00:02:22,055
+So there's two tables.
+
+60
+00:02:22,055 --> 00:02:25,490
+There's this article table and
+some user table somewhere,
+
+61
+00:02:25,490 --> 00:02:27,270
+and there's a foreign
+key relationship
+
+62
+00:02:27,270 --> 00:02:29,110
+between them in a
+database level.
+
+63
+00:02:29,110 --> 00:02:30,550
+And once you make this database,
+
+64
+00:02:30,550 --> 00:02:33,010
+you could go see what the
+name of that table is
+
+65
+00:02:33,010 --> 00:02:34,370
+because it will
+show you the create
+
+66
+00:02:34,370 --> 00:02:35,690
+statement that it actually used,
+
+67
+00:02:35,690 --> 00:02:37,250
+not that that matters.
+
+68
+00:02:37,250 --> 00:02:39,290
+And so it's pretty much
+
+69
+00:02:39,290 --> 00:02:42,330
+a normal old thing like
+we've been making,
+
+70
+00:02:42,330 --> 00:02:45,090
+except it's got this
+extra owner column.
+
+71
+00:02:45,090 --> 00:02:48,870
+And that's the thing we're
+focusing on right now.
+
+72
+00:02:49,970 --> 00:02:53,530
+So the views are going to
+be pretty straightforward.
+
+73
+00:02:53,530 --> 00:02:55,390
+The thing you're going
+to see about the views
+
+74
+00:02:55,390 --> 00:02:56,630
+is we're not going
+
+75
+00:02:56,630 --> 00:02:57,990
+to use the generic list to view
+
+76
+00:02:57,990 --> 00:03:00,030
+the generic detail,
+blah, blah, blah.
+
+77
+00:03:00,030 --> 00:03:01,730
+We're going to make
+our own. These are
+
+78
+00:03:01,730 --> 00:03:03,845
+made by us, myarts.owner.
+
+79
+00:03:03,845 --> 00:03:06,415
+So we'll see owner.py
+in a second.
+
+80
+00:03:06,415 --> 00:03:09,430
+And so ArticleListView,
+
+81
+00:03:09,720 --> 00:03:13,040
+we got a urls.py that
+routes here is going
+
+82
+00:03:13,040 --> 00:03:15,750
+to extend to OwnerListView
+and say, do this model.
+
+83
+00:03:15,750 --> 00:03:17,600
+Things like the template
+name and everything,
+
+84
+00:03:17,600 --> 00:03:18,940
+that's all done by convention.
+
+85
+00:03:18,940 --> 00:03:22,540
+So we're going to have a
+detailed view, a create view.
+
+86
+00:03:22,540 --> 00:03:24,520
+Now, the one thing
+that's different about
+
+87
+00:03:24,520 --> 00:03:27,420
+the create and update is
+there are two things.
+
+88
+00:03:27,420 --> 00:03:30,880
+There's a form which
+shows up on the screen.
+
+89
+00:03:30,880 --> 00:03:32,185
+And then there is the model back
+
+90
+00:03:32,185 --> 00:03:36,065
+here that shows up what
+ends up in the database.
+
+91
+00:03:36,065 --> 00:03:39,160
+So the model, article model
+is what's in the database.
+
+92
+00:03:39,160 --> 00:03:41,080
+The form is what we
+show on the screen.
+
+93
+00:03:41,080 --> 00:03:44,120
+So the model is which
+model is in the database,
+
+94
+00:03:44,120 --> 00:03:46,580
+and fields are
+which model fields
+
+95
+00:03:46,580 --> 00:03:48,180
+are to be put on the screen.
+
+96
+00:03:48,180 --> 00:03:51,580
+We're not going to show all
+of the fields on the screen.
+
+97
+00:03:51,580 --> 00:03:53,980
+In particular, we
+are not putting
+
+98
+00:03:53,980 --> 00:03:55,220
+the owner field in because
+
+99
+00:03:55,220 --> 00:03:56,520
+we're not letting the user say,
+
+100
+00:03:56,520 --> 00:03:58,400
+this is owned by Number 12.
+
+101
+00:03:58,400 --> 00:04:00,120
+If it's Owner 12, great.
+
+102
+00:04:00,120 --> 00:04:02,380
+That Number 12 is the
+current login user.
+
+103
+00:04:02,380 --> 00:04:04,460
+It's not something
+we let the user see.
+
+104
+00:04:04,460 --> 00:04:06,500
+So we don't put owner in here.
+
+105
+00:04:06,500 --> 00:04:08,140
+We put the title in the text,
+
+106
+00:04:08,140 --> 00:04:10,020
+we don't put updated
+at or created
+
+107
+00:04:10,020 --> 00:04:11,980
+at all the things
+from the model.
+
+108
+00:04:11,980 --> 00:04:13,940
+We have to tell that we
+
+109
+00:04:13,940 --> 00:04:16,380
+want this to put in the form
+and that to put in the form.
+
+110
+00:04:16,380 --> 00:04:17,980
+This is going to be
+handled internally,
+
+111
+00:04:17,980 --> 00:04:20,940
+and all these three are going
+to be handled internally.
+
+112
+00:04:20,940 --> 00:04:24,200
+Owner, created at and updated
+at or handled internally.
+
+113
+00:04:24,200 --> 00:04:28,090
+Text and title are to
+be shown to the user.
+
+114
+00:04:28,090 --> 00:04:30,585
+And so here we are an
+ArticleCreateView,
+
+115
+00:04:30,585 --> 00:04:32,650
+and we're saying this is
+
+116
+00:04:32,650 --> 00:04:35,210
+the model and make a form
+based on that model,
+
+117
+00:04:35,210 --> 00:04:37,390
+but only for two of the fields.
+
+118
+00:04:37,390 --> 00:04:40,170
+Ignore the other fields.
+The same for an update,
+
+119
+00:04:40,170 --> 00:04:43,230
+and then the delete it
+doesn't use an actual form,
+
+120
+00:04:43,230 --> 00:04:45,290
+so you just tell it which
+model it's going to use.
+
+121
+00:04:45,290 --> 00:04:51,070
+So again, this is a triumph
+of don't repeat yourself.
+
+122
+00:04:51,070 --> 00:04:54,590
+All the brains of this
+operation are really at
+
+123
+00:04:54,590 --> 00:04:58,865
+an owner column and
+
+124
+00:04:58,865 --> 00:05:05,240
+then extend the classes
+that we're about to make.
+
+125
+00:05:05,240 --> 00:05:07,860
+Now I want to show you
+how to make the classes.
+
+126
+00:05:07,860 --> 00:05:09,340
+I show you the easy stuff.
+
+127
+00:05:09,340 --> 00:05:12,035
+Now we talk about
+the hard stuff.
+
+128
+00:05:12,035 --> 00:05:16,410
+So this is the OwnerUpdateView.
+
+129
+00:05:16,410 --> 00:05:20,755
+And so let's take a quick
+review of the OwnerUpdateView
+
+130
+00:05:20,755 --> 00:05:25,610
+and when we first
+do a GET request,
+
+131
+00:05:25,610 --> 00:05:27,070
+if we go look at
+the documentation,
+
+132
+00:05:27,070 --> 00:05:28,450
+it says, oh,
+
+133
+00:05:28,450 --> 00:05:31,210
+I want to show you the
+old data in a form,
+
+134
+00:05:31,210 --> 00:05:32,870
+and I'm going to call
+a function called
+
+135
+00:05:32,870 --> 00:05:36,805
+get_query_set in
+generic update view.
+
+136
+00:05:36,805 --> 00:05:40,610
+And if I don't get anything,
+I'll give you an error.
+
+137
+00:05:40,610 --> 00:05:43,610
+So this is like to a url/edit/2.
+
+138
+00:05:45,440 --> 00:05:48,280
+And if the two is
+not in the database,
+
+139
+00:05:48,280 --> 00:05:49,835
+then you're going to get a 404.
+
+140
+00:05:49,835 --> 00:05:52,225
+So we call get_query_set.
+
+141
+00:05:52,225 --> 00:05:56,260
+And so let's just take a
+look at get_query_set.
+
+142
+00:05:56,260 --> 00:05:57,960
+So the way we're
+going to do this
+
+143
+00:05:57,960 --> 00:06:01,240
+is because we're in the
+middle of an update,
+
+144
+00:06:01,240 --> 00:06:04,060
+the user is intending
+to modify it,
+
+145
+00:06:04,060 --> 00:06:05,820
+which means we're not
+going to let them
+
+146
+00:06:05,820 --> 00:06:08,480
+modify it unless they're
+the actual owner.
+
+147
+00:06:08,480 --> 00:06:10,540
+So what we're going to do is we
+
+148
+00:06:10,540 --> 00:06:13,150
+are going to override
+the query set.
+
+149
+00:06:13,150 --> 00:06:17,145
+And I just put a print
+statement in for Yuks.
+
+150
+00:06:17,145 --> 00:06:19,220
+And so the first
+thing we're going to
+
+151
+00:06:19,220 --> 00:06:21,560
+do is get the default query set.
+
+152
+00:06:21,560 --> 00:06:22,640
+This is going to pick
+
+153
+00:06:22,640 --> 00:06:24,000
+the model that we're
+going to query,
+
+154
+00:06:24,000 --> 00:06:25,910
+and it's probably going
+to say something like,
+
+155
+00:06:25,910 --> 00:06:30,180
+the primary key is whatever
+that number was two or 14.
+
+156
+00:06:30,180 --> 00:06:33,080
+And so we're going to actually
+get a query set back.
+
+157
+00:06:33,080 --> 00:06:35,350
+And so that says, super go
+
+158
+00:06:35,350 --> 00:06:43,220
+into UpdateView and go
+
+159
+00:06:43,220 --> 00:06:46,300
+run its query set and then
+give me back that query set.
+
+160
+00:06:46,300 --> 00:06:47,900
+And then what I'm
+going to do after
+
+161
+00:06:47,900 --> 00:06:49,120
+I got that query set is
+
+162
+00:06:49,120 --> 00:06:52,420
+add a and clause to
+filter it that says,
+
+163
+00:06:52,420 --> 00:06:55,060
+okay, whatever that
+primary key was, fine.
+
+164
+00:06:55,060 --> 00:06:58,460
+And the owner column
+of this model must
+
+165
+00:06:58,460 --> 00:07:02,450
+match the current
+logged in user.
+
+166
+00:07:02,450 --> 00:07:04,760
+And so I'm like,
+it's like I'm adding
+
+167
+00:07:04,760 --> 00:07:07,080
+a WHERE clause and a AND
+to the WHERE clause.
+
+168
+00:07:07,080 --> 00:07:08,580
+The other thing that
+you'll notice here
+
+169
+00:07:08,580 --> 00:07:10,505
+is LoginRequiredMixin.
+
+170
+00:07:10,505 --> 00:07:16,225
+I could have put LoginRequiredMixin
+in the views.py,
+
+171
+00:07:16,225 --> 00:07:17,960
+but I need to have
+
+172
+00:07:17,960 --> 00:07:21,020
+this variable self request
+user properly defined,
+
+173
+00:07:21,020 --> 00:07:23,450
+which means any OwnerUpdateView,
+
+174
+00:07:23,450 --> 00:07:25,800
+you really can't use it
+unless you're logged in.
+
+175
+00:07:25,800 --> 00:07:26,840
+So it's like, I'm going to
+
+176
+00:07:26,840 --> 00:07:28,375
+put the LoginRequiredMixin here.
+
+177
+00:07:28,375 --> 00:07:30,040
+That's like a marker
+interface that says,
+
+178
+00:07:30,040 --> 00:07:31,540
+look, if you're not logged in,
+
+179
+00:07:31,540 --> 00:07:32,840
+send them to login and come
+
+180
+00:07:32,840 --> 00:07:34,460
+back here and if
+they can't log in,
+
+181
+00:07:34,460 --> 00:07:36,180
+I'm never going to let
+them run this code.
+
+182
+00:07:36,180 --> 00:07:38,740
+Because if you let
+a non login user
+
+183
+00:07:38,740 --> 00:07:41,120
+run this code, it would
+blow up right there.
+
+184
+00:07:41,120 --> 00:07:44,200
+So in a sense, this is like
+a guardian pattern to say,
+
+185
+00:07:44,200 --> 00:07:46,000
+don't even bother
+coming in here if
+
+186
+00:07:46,000 --> 00:07:48,000
+you're not properly
+logged in and you
+
+187
+00:07:48,000 --> 00:07:49,540
+don't have a user object
+
+188
+00:07:49,540 --> 00:07:52,740
+properly passed in
+as request user.
+
+189
+00:07:52,740 --> 00:07:55,660
+And so that's why I put
+LoginRequiredMixin there.
+
+190
+00:07:55,660 --> 00:07:59,240
+So the key here is, we're
+going to do a WHERE clause
+
+191
+00:07:59,240 --> 00:08:02,860
+that is WHERE ID =
+7 and Owner = 14,
+
+192
+00:08:02,860 --> 00:08:04,840
+whatever the current
+login user is.
+
+193
+00:08:04,840 --> 00:08:08,500
+And so that means that
+when you come in here,
+
+194
+00:08:08,500 --> 00:08:10,140
+if you're trying
+to edit a thing,
+
+195
+00:08:10,140 --> 00:08:11,745
+you're going to get a 404.
+
+196
+00:08:11,745 --> 00:08:12,960
+If it doesn't exist,
+
+197
+00:08:12,960 --> 00:08:14,355
+you're going to get a 404,
+
+198
+00:08:14,355 --> 00:08:15,900
+or if you don't own it,
+
+199
+00:08:15,900 --> 00:08:17,325
+you're going to get a 404.
+
+200
+00:08:17,325 --> 00:08:18,845
+404 is not found.
+
+201
+00:08:18,845 --> 00:08:21,390
+And it's legit to say,
+
+202
+00:08:21,390 --> 00:08:24,070
+it might be there,
+but you didn't find
+
+203
+00:08:24,070 --> 00:08:26,650
+it because you were trying
+to read it for updating.
+
+204
+00:08:26,650 --> 00:08:29,890
+So by changing the
+query set, in a sense,
+
+205
+00:08:29,890 --> 00:08:32,570
+to return zero records when you
+
+206
+00:08:32,570 --> 00:08:35,930
+don't own the record because
+this is an UpdateView.
+
+207
+00:08:35,930 --> 00:08:37,130
+If you look at the ListView,
+
+208
+00:08:37,130 --> 00:08:38,650
+it doesn't do any tricky
+stuff because you
+
+209
+00:08:38,650 --> 00:08:44,610
+can list them all.
+
+210
+00:08:44,610 --> 00:08:48,750
+DetailedView and
+ListView are good,
+
+211
+00:08:48,750 --> 00:08:50,150
+but an Update and Delete,
+
+212
+00:08:50,150 --> 00:08:52,050
+you have an intention
+of modifying it,
+
+213
+00:08:52,050 --> 00:08:53,530
+so we're not even
+to let you retrieve
+
+214
+00:08:53,530 --> 00:08:55,890
+the record if you don't own it.
+
+215
+00:08:55,890 --> 00:08:59,430
+So we do that by overriding
+query set, calling super,
+
+216
+00:08:59,430 --> 00:09:01,570
+and then augmenting the
+query set when we get it
+
+217
+00:09:01,570 --> 00:09:05,000
+back so that it accomplishes
+what we want to achieve.
+
+218
+00:09:05,000 --> 00:09:07,270
+So the next thing
+we're going to look at
+
+219
+00:09:07,270 --> 00:09:09,610
+is how we actually
+store the data,
+
+220
+00:09:09,610 --> 00:09:12,425
+and the storing of the
+data is in form_valid.
+
+221
+00:09:12,425 --> 00:09:14,410
+We're going to
+override form_valid.
+
+222
+00:09:14,410 --> 00:09:16,870
+And remember, when the
+post data comes in,
+
+223
+00:09:16,870 --> 00:09:19,300
+we're going to first
+calls form_valid.
+
+224
+00:09:19,300 --> 00:09:23,130
+That's checks to see if the
+things are the right length,
+
+225
+00:09:23,130 --> 00:09:25,110
+if it's a date, it's
+the right format.
+
+226
+00:09:25,110 --> 00:09:27,450
+Who knows what it does,
+but we're also going to
+
+227
+00:09:27,450 --> 00:09:30,280
+override it and stick our
+own code in form_valid.
+
+228
+00:09:30,280 --> 00:09:32,130
+So yes, it's going to
+do all those checks.
+
+229
+00:09:32,130 --> 00:09:34,450
+But also, we're going to
+do a little sneaky thing
+
+230
+00:09:34,450 --> 00:09:36,850
+to make what we
+want to do that's
+
+231
+00:09:36,850 --> 00:09:41,790
+going to solve the create
+and update situation,
+
+232
+00:09:41,790 --> 00:09:44,090
+but it's mostly for the create.
+
+233
+00:09:44,470 --> 00:09:47,310
+And so in the Createview,
+
+234
+00:09:47,310 --> 00:09:48,790
+it sends out a blank form,
+
+235
+00:09:48,790 --> 00:09:51,230
+and then in comes the data,
+
+236
+00:09:51,230 --> 00:09:53,290
+but we never showed owner.
+
+237
+00:09:53,290 --> 00:09:55,410
+Let's go back a little bit.
+
+238
+00:09:55,410 --> 00:09:58,870
+So if we're going CreateView,
+
+239
+00:10:00,170 --> 00:10:06,170
+the form that we're going to
+send out is title and text.
+
+240
+00:10:06,170 --> 00:10:08,230
+There is no owner field.
+
+241
+00:10:08,230 --> 00:10:10,550
+Now, this owner is required,
+
+242
+00:10:10,550 --> 00:10:12,950
+and so we have to
+get the owner in.
+
+243
+00:10:12,950 --> 00:10:16,760
+So what we do here, it's
+really quite simple.
+
+244
+00:10:17,990 --> 00:10:21,470
+So again, there's a
+form object which is
+
+245
+00:10:21,470 --> 00:10:23,210
+like the UI side of things,
+
+246
+00:10:23,210 --> 00:10:26,090
+and then there's a model object.
+
+247
+00:10:26,090 --> 00:10:31,360
+And so form.save(commit=False)
+says just copy
+
+248
+00:10:31,360 --> 00:10:37,190
+the data into an object as if
+we were going to store it,
+
+249
+00:10:37,190 --> 00:10:38,480
+but don't actually store it,
+
+250
+00:10:38,480 --> 00:10:41,070
+commit=False is make
+it, but don't store it.
+
+251
+00:10:41,070 --> 00:10:44,750
+And then we're going to
+add the owner field,
+
+252
+00:10:44,750 --> 00:10:47,530
+which is there to be
+self request user.
+
+253
+00:10:47,530 --> 00:10:49,110
+Now, self request user remember
+
+254
+00:10:49,110 --> 00:10:50,970
+is like 16. It's some number.
+
+255
+00:10:50,970 --> 00:10:52,810
+It's the primary
+key of the user,
+
+256
+00:10:52,810 --> 00:10:55,270
+and so that's going
+to copy 16 in here,
+
+257
+00:10:55,270 --> 00:10:57,670
+and then we're going to save it.
+
+258
+00:10:57,670 --> 00:11:01,510
+But then we're also going to do
+
+259
+00:11:01,510 --> 00:11:04,070
+the validation and call
+
+260
+00:11:04,070 --> 00:11:06,550
+the super to do form
+validation for us.
+
+261
+00:11:06,550 --> 00:11:09,530
+And so we're calling
+the CreateView form
+
+262
+00:11:09,530 --> 00:11:11,250
+validation as well to make
+
+263
+00:11:11,250 --> 00:11:14,720
+sure everything else
+is done properly.
+
+264
+00:11:16,340 --> 00:11:20,610
+So when it's all said and done,
+
+265
+00:11:20,610 --> 00:11:24,370
+all we have to do to
+make an owner work
+
+266
+00:11:24,370 --> 00:11:28,090
+in this situation is we
+add an owner column,
+
+267
+00:11:28,090 --> 00:11:29,730
+foreign key to the right place,
+
+268
+00:11:29,730 --> 00:11:33,230
+import OwnerDeleteView,
+and then we just
+
+269
+00:11:33,230 --> 00:11:34,820
+extend OwnerDeleteView to make
+
+270
+00:11:34,820 --> 00:11:36,010
+ArticleDeleteView and then
+
+271
+00:11:36,010 --> 00:11:37,450
+tell it which model to work in,
+
+272
+00:11:37,450 --> 00:11:39,050
+and then the magic all happens.
+
+273
+00:11:39,050 --> 00:11:42,095
+So I'm not going to show
+you OwnerDeleteView,
+
+274
+00:11:42,095 --> 00:11:44,750
+just you know that it's
+going to force log in.
+
+275
+00:11:44,750 --> 00:11:46,280
+And it's going to only let you
+
+276
+00:11:46,280 --> 00:11:48,840
+delete rows that you
+own in the system.
+
+277
+00:11:48,840 --> 00:11:52,820
+And so this is really a neat
+example of how you can use
+
+278
+00:11:52,820 --> 00:11:55,080
+the object oriented
+pattern to extend
+
+279
+00:11:55,080 --> 00:11:56,460
+these existing things and
+
+280
+00:11:56,460 --> 00:11:58,820
+give features that you
+want to add to them.
+
+281
+00:11:58,820 --> 00:12:00,625
+I'm going to guess the First
+
+282
+00:12:00,625 --> 00:12:01,980
+10 of these are going to be
+
+283
+00:12:01,980 --> 00:12:03,300
+just at an owner field because
+
+284
+00:12:03,300 --> 00:12:05,480
+it's such a common thing to have
+
+285
+00:12:05,480 --> 00:12:08,100
+a database rows that have
+an owner field in them.
+
+286
+00:12:08,100 --> 00:12:11,500
+But we can do other things
+beyond just an owner field.
+
+287
+00:12:11,500 --> 00:12:14,760
+And again, is a nice review
+of object orientation.
+
+288
+00:12:14,760 --> 00:12:17,160
+I'm just going to hit
+object orientation over and
+
+289
+00:12:17,160 --> 00:12:20,740
+over again because
+it's hard to get it,
+
+290
+00:12:20,740 --> 00:12:23,525
+and I want to tell it to
+you as many times as I can.
+
+291
+00:12:23,525 --> 00:12:29,090
+And, again, we don't like
+putting don't repeat yourself.
+
+292
+00:12:29,090 --> 00:12:31,510
+Lots of boilerplate
+to do this owner.
+
+293
+00:12:31,510 --> 00:12:32,730
+You could do it all in a view.
+
+294
+00:12:32,730 --> 00:12:35,610
+You really could, but you
+really don't want to.
+
+295
+00:12:35,610 --> 00:12:37,910
+You want to basically
+make an object yourself.
+
+296
+00:12:37,910 --> 00:12:39,890
+We've been using other
+people's objects.
+
+297
+00:12:39,890 --> 00:12:42,130
+Now we're extending classes to
+
+298
+00:12:42,130 --> 00:12:44,890
+make our own classes and
+then using those classes.
+
+299
+00:12:44,890 --> 00:12:46,930
+So it's a good example of
+
+300
+00:12:46,930 --> 00:12:49,510
+how we can save a lot
+of time and energy,
+
+301
+00:12:49,510 --> 00:12:52,910
+with object orientation
+and inheritance.

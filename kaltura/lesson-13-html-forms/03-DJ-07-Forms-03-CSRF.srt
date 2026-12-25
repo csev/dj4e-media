@@ -1,0 +1,634 @@
+1
+00:00:00,000 --> 00:00:01,480
+>> Now that we've talked
+about forms a bit,
+
+2
+00:00:01,480 --> 00:00:03,880
+I want to talk a little bit
+about security and forms.
+
+3
+00:00:03,880 --> 00:00:06,460
+I want to talk about a
+security issue called
+
+4
+00:00:06,460 --> 00:00:10,520
+cross-site request
+forgery, or CSRF.
+
+5
+00:00:10,520 --> 00:00:15,820
+So the idea of a CSRF attack
+is that a rogue site,
+
+6
+00:00:15,820 --> 00:00:17,360
+it has to do with cookies and
+
+7
+00:00:17,360 --> 00:00:18,720
+how cookies get sent to sites.
+
+8
+00:00:18,720 --> 00:00:21,160
+So let's say you're
+logged into my site,
+
+9
+00:00:21,160 --> 00:00:24,700
+and a rogue site generates a
+page that's going to post,
+
+10
+00:00:24,700 --> 00:00:26,680
+and on every form you can post
+
+11
+00:00:26,680 --> 00:00:28,980
+to a site other than
+the one it came from.
+
+12
+00:00:28,980 --> 00:00:31,740
+And so if I can get data that
+
+13
+00:00:31,740 --> 00:00:34,620
+I want to send to the
+legitimate server,
+
+14
+00:00:34,620 --> 00:00:36,400
+the rogue site can
+set up a post,
+
+15
+00:00:36,400 --> 00:00:39,785
+and then if I can convince
+you to hit the button,
+
+16
+00:00:39,785 --> 00:00:41,670
+then it will grab the cookie
+
+17
+00:00:41,670 --> 00:00:43,210
+and send it to the
+legitimate server
+
+18
+00:00:43,210 --> 00:00:44,510
+that you're already logged into
+
+19
+00:00:44,510 --> 00:00:46,570
+and perhaps do
+something dangerous.
+
+20
+00:00:46,570 --> 00:00:49,490
+And so the rogue server doesn't
+need to know the cookie.
+
+21
+00:00:49,490 --> 00:00:52,490
+The rogue server just needs
+to convince you to click on
+
+22
+00:00:52,490 --> 00:00:56,870
+a rogue form to send
+to the request server.
+
+23
+00:00:56,870 --> 00:00:59,660
+So the defense for CSRF,
+
+24
+00:00:59,660 --> 00:01:03,530
+don't be confused with session.
+
+25
+00:01:03,530 --> 00:01:05,090
+It is going to use session.
+
+26
+00:01:05,090 --> 00:01:08,050
+We're going to grab another
+large random number,
+
+27
+00:01:08,050 --> 00:01:10,050
+and we're going to
+call the CSRF token,
+
+28
+00:01:10,050 --> 00:01:12,245
+and we're going to stick
+that in the session.
+
+29
+00:01:12,245 --> 00:01:14,570
+And then what we do is
+every time we send a form
+
+30
+00:01:14,570 --> 00:01:16,790
+out that's coming
+from our server,
+
+31
+00:01:16,790 --> 00:01:18,610
+we add a little input hidden tag
+
+32
+00:01:18,610 --> 00:01:20,470
+that has this CSRF token.
+
+33
+00:01:20,470 --> 00:01:21,850
+And then when the post comes in,
+
+34
+00:01:21,850 --> 00:01:23,150
+we check the CSRF
+
+35
+00:01:23,150 --> 00:01:25,570
+token that's coming
+in in the post data,
+
+36
+00:01:25,570 --> 00:01:26,870
+and then we check it against the
+
+37
+00:01:26,870 --> 00:01:28,170
+one that's in the session,
+
+38
+00:01:28,170 --> 00:01:30,010
+and then rejects it
+if it doesn't match.
+
+39
+00:01:30,010 --> 00:01:33,250
+So here's a picture
+of how this works.
+
+40
+00:01:33,250 --> 00:01:35,955
+So we'll have a
+legitimate server.
+
+41
+00:01:35,955 --> 00:01:38,650
+We're going to produce a page
+by the legitimate server,
+
+42
+00:01:38,650 --> 00:01:41,850
+and it's going to post
+back to this same server.
+
+43
+00:01:41,850 --> 00:01:45,350
+The action is the URL to
+send the post data to,
+
+44
+00:01:45,350 --> 00:01:48,330
+and we got some key-value
+pairs in a submit button.
+
+45
+00:01:48,330 --> 00:01:50,970
+So you hit the Submit button,
+
+46
+00:01:50,970 --> 00:01:52,650
+and it's going to come
+back to the server.
+
+47
+00:01:52,650 --> 00:01:55,450
+Now, one of the things that
+the browser is supposed to do
+
+48
+00:01:55,450 --> 00:01:59,330
+is pull the cookies for
+that server and send it.
+
+49
+00:01:59,330 --> 00:02:02,270
+So it sends it both
+a post and the data,
+
+50
+00:02:02,270 --> 00:02:05,145
+but it also sends the
+session ID Cookie.
+
+51
+00:02:05,145 --> 00:02:06,880
+And then what happens is
+
+52
+00:02:06,880 --> 00:02:09,600
+that the Django gets
+its hands on it,
+
+53
+00:02:09,600 --> 00:02:12,220
+it looks up the session
+ID, pulls it in,
+
+54
+00:02:12,220 --> 00:02:14,140
+and notices that it's csev,
+
+55
+00:02:14,140 --> 00:02:15,920
+and I've been logged
+as an instructor,
+
+56
+00:02:15,920 --> 00:02:18,340
+and then I can actually
+
+57
+00:02:18,340 --> 00:02:21,740
+change this grade and set
+the grade, and it works.
+
+58
+00:02:22,060 --> 00:02:28,620
+Now, here is what happens
+when you get a CSRF attack.
+
+59
+00:02:28,620 --> 00:02:32,745
+Somehow a page gets
+sent to the server.
+
+60
+00:02:32,745 --> 00:02:34,640
+Sent from a rogue server,
+
+61
+00:02:34,640 --> 00:02:36,300
+and it just has this form.
+
+62
+00:02:36,300 --> 00:02:37,880
+Method equals post, action
+
+63
+00:02:37,880 --> 00:02:39,600
+equals DJ, it's not the action.
+
+64
+00:02:39,600 --> 00:02:41,620
+Is going to a different place,
+
+65
+00:02:41,620 --> 00:02:44,095
+it puts a new grade,
+
+66
+00:02:44,095 --> 00:02:45,500
+and then a submit.
+
+67
+00:02:45,500 --> 00:02:49,540
+So what happens is this
+submit comes in and
+
+68
+00:02:49,540 --> 00:02:51,920
+the browser dutifully attends
+
+69
+00:02:51,920 --> 00:02:54,140
+the cookie to it,
+and it sends it.
+
+70
+00:02:54,140 --> 00:02:56,740
+Now, you had to be
+tricked into getting to
+
+71
+00:02:56,740 --> 00:02:59,640
+this page and sometimes tricked
+into submitting the page.
+
+72
+00:02:59,640 --> 00:03:01,280
+But once the post comes in,
+
+73
+00:03:01,280 --> 00:03:03,000
+it has legit cookie in it.
+
+74
+00:03:03,000 --> 00:03:04,480
+The cookie is used to look up
+
+75
+00:03:04,480 --> 00:03:06,440
+the session and associate it,
+
+76
+00:03:06,440 --> 00:03:07,880
+and we can check in
+the session that
+
+77
+00:03:07,880 --> 00:03:09,575
+the user is indeed logged in,
+
+78
+00:03:09,575 --> 00:03:13,460
+and we'll let the thing
+set the grade to 1.0.
+
+79
+00:03:13,460 --> 00:03:15,660
+So this would be a way
+if you could convince
+
+80
+00:03:15,660 --> 00:03:17,700
+a logged-in instructor to
+
+81
+00:03:17,700 --> 00:03:20,805
+run a post form
+that you created,
+
+82
+00:03:20,805 --> 00:03:22,990
+you could basically
+change your grades.
+
+83
+00:03:22,990 --> 00:03:24,530
+So that's how it works.
+
+84
+00:03:24,530 --> 00:03:26,270
+That's how a CSRF attack.
+
+85
+00:03:26,270 --> 00:03:28,410
+You have to be
+tricked twice, first.
+
+86
+00:03:28,410 --> 00:03:30,710
+But there's ways
+in JavaScript to
+
+87
+00:03:30,710 --> 00:03:33,130
+make it so it's hardly
+noticeable that you get tricked.
+
+88
+00:03:33,130 --> 00:03:36,955
+So if you do this with CSRF,
+
+89
+00:03:36,955 --> 00:03:41,310
+the legit server basically
+adds another value,
+
+90
+00:03:41,310 --> 00:03:42,650
+not the session ID,
+
+91
+00:03:42,650 --> 00:03:44,670
+but another value
+in the session,
+
+92
+00:03:44,670 --> 00:03:47,010
+which is a large
+randomly chosen number.
+
+93
+00:03:47,010 --> 00:03:48,970
+And then when a page comes out,
+
+94
+00:03:48,970 --> 00:03:51,070
+it's a legit page,
+
+95
+00:03:51,070 --> 00:03:53,590
+and it uses an type
+hidden variable
+
+96
+00:03:53,590 --> 00:03:56,070
+and puts the CSRF value in.
+
+97
+00:03:56,070 --> 00:03:58,010
+Now you hit the submit button,
+
+98
+00:03:58,010 --> 00:04:02,530
+and the CSRF is coming
+in as post data.
+
+99
+00:04:02,530 --> 00:04:05,150
+Regular data, the grade
+data is coming in,
+
+100
+00:04:05,150 --> 00:04:08,365
+and the browser dutifully
+appends the session.
+
+101
+00:04:08,365 --> 00:04:10,800
+And so then using
+the session Cookie,
+
+102
+00:04:10,800 --> 00:04:12,840
+it reassociates
+the session, says,
+
+103
+00:04:12,840 --> 00:04:14,140
+Yep, you're csev,
+
+104
+00:04:14,140 --> 00:04:17,795
+and you're the instructor,
+and the CSRF works.
+
+105
+00:04:17,795 --> 00:04:20,200
+CSRF matches, so let's go ahead
+
+106
+00:04:20,200 --> 00:04:23,900
+and let you set the
+grade. So we let them in.
+
+107
+00:04:23,900 --> 00:04:26,140
+With the attack blocked
+
+108
+00:04:26,140 --> 00:04:29,280
+because the rogue server
+can generate a page,
+
+109
+00:04:29,280 --> 00:04:31,965
+but it doesn't know
+what the CSRF is.
+
+110
+00:04:31,965 --> 00:04:36,170
+So who knows what the CSRF is,
+
+111
+00:04:36,170 --> 00:04:37,690
+so it generates it.
+
+112
+00:04:37,690 --> 00:04:40,230
+Maybe you can put a CSRF,
+but it doesn't know it.
+
+113
+00:04:40,230 --> 00:04:41,750
+So then the post happens
+
+114
+00:04:41,750 --> 00:04:43,110
+and all the data
+gets gathered up,
+
+115
+00:04:43,110 --> 00:04:45,210
+and so it sends the CSRF,
+
+116
+00:04:45,210 --> 00:04:46,850
+but it's not the right CSRF.
+
+117
+00:04:46,850 --> 00:04:48,870
+The session ID is sent in.
+
+118
+00:04:48,870 --> 00:04:51,450
+And so the session is pulled in.
+
+119
+00:04:51,450 --> 00:04:53,830
+We know it's user CSV,
+we know it's instructor,
+
+120
+00:04:53,830 --> 00:04:57,250
+but we're going to check to
+see if the CSRF matches,
+
+121
+00:04:57,250 --> 00:04:59,010
+and then it blows up.
+
+122
+00:04:59,010 --> 00:05:01,310
+And so then you just
+refuse the post,
+
+123
+00:05:01,310 --> 00:05:02,810
+probably log the user out,
+
+124
+00:05:02,810 --> 00:05:05,230
+and then log some
+security error.
+
+125
+00:05:05,230 --> 00:05:06,890
+So the idea is by having
+
+126
+00:05:06,890 --> 00:05:10,190
+this little CSRF
+number in the session,
+
+127
+00:05:10,190 --> 00:05:12,800
+we can then take care of that.
+
+128
+00:05:12,800 --> 00:05:15,195
+So like most things,
+
+129
+00:05:15,195 --> 00:05:16,970
+Django comes out of the box with
+
+130
+00:05:16,970 --> 00:05:20,410
+CSRF protection built
+in, like the session.
+
+131
+00:05:20,410 --> 00:05:23,730
+We've got CSRF middleware
+just dropped in,
+
+132
+00:05:23,730 --> 00:05:26,090
+and actually, it
+works automatically.
+
+133
+00:05:26,090 --> 00:05:27,830
+You don't even have to
+ask for it to work.
+
+134
+00:05:27,830 --> 00:05:29,370
+Once you have a session, it
+
+135
+00:05:29,370 --> 00:05:31,870
+starts putting out CSRF things.
+
+136
+00:05:31,870 --> 00:05:33,470
+So next, we'll talk about, now
+
+137
+00:05:33,470 --> 00:05:35,170
+that we know the
+concept of CSRF,
+
+138
+00:05:35,170 --> 00:05:38,010
+we'll talk about how
+we're going to use CSRF
+
+139
+00:05:38,010 --> 00:05:42,930
+inside of forms to
+implement CSRF protection.

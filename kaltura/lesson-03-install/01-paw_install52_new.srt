@@ -1,0 +1,3100 @@
+1
+00:00:00,000 --> 00:00:02,800
+>> Hello, everybody,
+and welcome to
+
+2
+00:00:02,800 --> 00:00:04,840
+a very important code walk
+
+3
+00:00:04,840 --> 00:00:06,990
+through for Django
+for Everybody.
+
+4
+00:00:06,990 --> 00:00:08,720
+What we're going to
+walk through today,
+
+5
+00:00:08,720 --> 00:00:10,420
+is getting your account set up.
+
+6
+00:00:10,420 --> 00:00:12,360
+It's pretty long. You can
+
+7
+00:00:12,360 --> 00:00:14,080
+see there's a lot of stuff here.
+
+8
+00:00:14,080 --> 00:00:15,540
+So we're going to
+just slowly walk
+
+9
+00:00:15,540 --> 00:00:17,140
+through it all so that you
+
+10
+00:00:17,140 --> 00:00:21,555
+have a good reference to get
+this thing taken care of.
+
+11
+00:00:21,555 --> 00:00:24,365
+So what you've got to do,
+
+12
+00:00:24,365 --> 00:00:26,495
+you got to go to
+pythonanywhere.com,
+
+13
+00:00:26,495 --> 00:00:28,250
+and you've got to sign
+up for an account.
+
+14
+00:00:28,250 --> 00:00:29,990
+Now, they're all free.
+
+15
+00:00:29,990 --> 00:00:33,860
+I mentioned that these
+PythonAnywhere are good folks.
+
+16
+00:00:33,860 --> 00:00:36,030
+Just go to the signup process,
+
+17
+00:00:36,030 --> 00:00:38,030
+and when you get here, you can
+
+18
+00:00:38,030 --> 00:00:40,840
+start going through
+the next steps.
+
+19
+00:00:40,840 --> 00:00:43,670
+So here we go. So
+we're going to start
+
+20
+00:00:43,670 --> 00:00:47,350
+a shell under the console.
+So let's go here.
+
+21
+00:00:47,350 --> 00:00:53,030
+Go to Consoles and start
+what's called a Bash Shell.
+
+22
+00:00:53,530 --> 00:00:57,850
+Now, this is a fresh
+clean environment,
+
+23
+00:00:57,850 --> 00:01:00,630
+and so it's really
+important when you do
+
+24
+00:01:00,630 --> 00:01:03,670
+this that you look
+at the prompt,
+
+25
+00:01:03,670 --> 00:01:07,145
+it might say something
+like Django 42
+
+26
+00:01:07,145 --> 00:01:11,030
+or.v52 or something else.
+
+27
+00:01:11,030 --> 00:01:12,870
+And so the first thing it tells
+
+28
+00:01:12,870 --> 00:01:14,810
+you to do is check a few things.
+
+29
+00:01:14,810 --> 00:01:16,610
+It says, "Hey, do
+you already have
+
+30
+00:01:16,610 --> 00:01:19,055
+a virtual environment for
+Django 5.2 Installed?"
+
+31
+00:01:19,055 --> 00:01:20,230
+If you did, meaning you
+
+32
+00:01:20,230 --> 00:01:21,650
+may have gone through
+this already once,
+
+33
+00:01:21,650 --> 00:01:24,055
+you don't have to go
+through everything again.
+
+34
+00:01:24,055 --> 00:01:27,160
+If you're coming from an
+earlier version of the class,
+
+35
+00:01:27,160 --> 00:01:29,590
+you may have a Django
+4.2 environment.
+
+36
+00:01:29,590 --> 00:01:31,800
+We don't want you
+to use django 4.2.
+
+37
+00:01:31,800 --> 00:01:33,820
+We've moved to Django 5.2.
+
+38
+00:01:33,820 --> 00:01:35,420
+So the first thing
+we're going to try
+
+39
+00:01:35,420 --> 00:01:36,780
+to do is just go into
+
+40
+00:01:36,780 --> 00:01:39,800
+here and see if somehow
+we have installed it,
+
+41
+00:01:39,800 --> 00:01:42,900
+but it's not yet activated.
+So this is the command.
+
+42
+00:01:42,900 --> 00:01:45,440
+And so that says, No,
+you can't do that.
+
+43
+00:01:45,440 --> 00:01:47,180
+And that's because I haven't
+
+44
+00:01:47,180 --> 00:01:50,020
+created the virtual
+environment yet.
+
+45
+00:01:50,020 --> 00:01:52,280
+Let's move that over there.
+
+46
+00:01:53,020 --> 00:01:55,780
+I haven't created the
+virtual environment yet,
+
+47
+00:01:55,780 --> 00:01:57,860
+and so it'll change to
+this, but it doesn't do it.
+
+48
+00:01:57,860 --> 00:01:59,550
+So now we got to keep going.
+
+49
+00:01:59,550 --> 00:02:01,800
+So now, we're going to go
+and we're going to actually
+
+50
+00:02:01,800 --> 00:02:04,200
+create a Django 5.2 environment.
+
+51
+00:02:04,200 --> 00:02:05,500
+CD tilled.
+
+52
+00:02:05,500 --> 00:02:07,340
+That's a command to go
+into your home directory.
+
+53
+00:02:07,340 --> 00:02:08,900
+PWD tells you where you're at.
+
+54
+00:02:08,900 --> 00:02:10,785
+My home directory
+is home/drchuck,
+
+55
+00:02:10,785 --> 00:02:14,220
+drchuck is the name of my
+PythonAnywhere account.
+
+56
+00:02:14,220 --> 00:02:16,565
+I'm going to type deactivate.
+
+57
+00:02:16,565 --> 00:02:19,090
+Hash tags here are comments.
+
+58
+00:02:19,090 --> 00:02:21,670
+Type deactivate, and I
+
+59
+00:02:21,670 --> 00:02:23,190
+would expect that it
+would say deactivate,
+
+60
+00:02:23,190 --> 00:02:25,190
+command not found because
+this is a fresh account.
+
+61
+00:02:25,190 --> 00:02:27,130
+I've never set up a
+virtual environment,
+
+62
+00:02:27,130 --> 00:02:28,510
+so that's totally okay.
+
+63
+00:02:28,510 --> 00:02:30,530
+We're just being extra safe.
+
+64
+00:02:30,530 --> 00:02:32,470
+Deactivate command not found.
+
+65
+00:02:32,470 --> 00:02:33,590
+Now we've got to figure out
+
+66
+00:02:33,590 --> 00:02:35,645
+what version of Python we have.
+
+67
+00:02:35,645 --> 00:02:38,440
+And I like to do that
+by typing Python
+
+68
+00:02:38,440 --> 00:02:41,590
+3. and then hitting the Tab key.
+
+69
+00:02:41,590 --> 00:02:43,030
+I hit the Tab key twice.
+
+70
+00:02:43,030 --> 00:02:45,230
+You didn't see that, I
+hit the tab key twice.
+
+71
+00:02:45,230 --> 00:02:48,410
+It says, In this
+Linux environment,
+
+72
+00:02:48,410 --> 00:02:54,285
+I've got all the way from
+Python 3.7 to Python 3.13,
+
+73
+00:02:54,285 --> 00:02:57,370
+and that's called command
+line completion when you
+
+74
+00:02:57,370 --> 00:03:00,500
+type a command that's
+partial and you hit the Tab.
+
+75
+00:03:00,500 --> 00:03:01,990
+So what I'm going to do is I'm
+
+76
+00:03:01,990 --> 00:03:03,700
+going to take one in the middle,
+
+77
+00:03:03,700 --> 00:03:06,240
+I'm going to start
+with Python 3.
+
+78
+00:03:06,240 --> 00:03:10,770
+So let me back back.
+So now I'm back here.
+
+79
+00:03:10,770 --> 00:03:13,610
+I just hit Enter. You
+can always hit "Enter".
+
+80
+00:03:13,610 --> 00:03:16,710
+And so I'm going to say,
+
+81
+00:03:16,710 --> 00:03:19,870
+we're already in
+the home directory.
+
+82
+00:03:21,080 --> 00:03:23,620
+And we're going to create
+a virtual environment.
+
+83
+00:03:23,620 --> 00:03:25,140
+So a virtual environment is it's
+
+84
+00:03:25,140 --> 00:03:28,120
+a place so that you
+can install stuff
+
+85
+00:03:28,120 --> 00:03:31,040
+into your virtual environment
+
+86
+00:03:31,040 --> 00:03:34,560
+without modifying
+system configuration.
+
+87
+00:03:34,560 --> 00:03:36,825
+So this may take a little while,
+
+88
+00:03:36,825 --> 00:03:38,260
+and especially if
+a whole bunch of
+
+89
+00:03:38,260 --> 00:03:39,700
+students are doing
+it at the same time
+
+90
+00:03:39,700 --> 00:03:43,120
+or you're just starting,
+so be patient.
+
+91
+00:03:43,120 --> 00:03:45,080
+You'll notice it's
+taking a while for me.
+
+92
+00:03:45,080 --> 00:03:47,240
+Oh, it worked. Didn't take
+
+93
+00:03:47,240 --> 00:03:50,080
+that long. So now that finished.
+
+94
+00:03:51,150 --> 00:03:55,250
+And then I can say
+this source command,
+
+95
+00:03:55,250 --> 00:03:56,830
+tiled that's your home
+
+96
+00:03:56,830 --> 00:03:59,590
+directory,.v52 is a
+hidden directory,
+
+97
+00:03:59,590 --> 00:04:03,930
+Bbeen activate that
+is going to load
+
+98
+00:04:03,930 --> 00:04:06,970
+instead of the systems
+Python configuration,
+
+99
+00:04:06,970 --> 00:04:08,730
+your Python configuration.
+
+100
+00:04:08,730 --> 00:04:11,750
+So now you can type Python
+minus minus version,
+
+101
+00:04:11,750 --> 00:04:14,655
+and it's Python 3.13.
+
+102
+00:04:14,655 --> 00:04:16,490
+And that's because you're
+in a virtual environment.
+
+103
+00:04:16,490 --> 00:04:19,530
+It's like now you
+control the system.
+
+104
+00:04:19,530 --> 00:04:21,250
+That's what a virtual
+environment is.
+
+105
+00:04:21,250 --> 00:04:23,950
+And this is super useful
+anytime you're doing Python.
+
+106
+00:04:23,950 --> 00:04:27,710
+So feel free to go look
+up virtual environment,
+
+107
+00:04:27,990 --> 00:04:31,210
+and then we're going
+to install some stuff.
+
+108
+00:04:31,210 --> 00:04:35,310
+PIP is the Python package
+installation program.
+
+109
+00:04:35,310 --> 00:04:36,810
+And so the first thing
+we're going to do
+
+110
+00:04:36,810 --> 00:04:38,870
+is upgrade the PIP,
+
+111
+00:04:38,870 --> 00:04:41,275
+and it's upgrading it from what?
+
+112
+00:04:41,275 --> 00:04:43,960
+24-25.
+
+113
+00:04:43,960 --> 00:04:45,730
+You just do this
+because otherwise,
+
+114
+00:04:45,730 --> 00:04:48,330
+PIP will complain all the time.
+
+115
+00:04:48,330 --> 00:04:50,985
+So again, there's this
+command called "PIP",
+
+116
+00:04:50,985 --> 00:04:54,930
+and now you are installing
+a new version of PIP.
+
+117
+00:04:54,930 --> 00:04:57,990
+So that finished, we
+could even, I think,
+
+118
+00:04:57,990 --> 00:05:00,730
+type PIP minus minus version.
+
+119
+00:05:02,270 --> 00:05:05,730
+We're PIP 25.3.
+
+120
+00:05:06,010 --> 00:05:09,210
+Now, we're going to start
+installing some libraries.
+
+121
+00:05:09,210 --> 00:05:12,350
+And so, Python doesn't
+come with jangle built in,
+
+122
+00:05:12,350 --> 00:05:13,930
+but now what we're
+basically making is
+
+123
+00:05:13,930 --> 00:05:16,350
+the jangle library installed and
+
+124
+00:05:16,350 --> 00:05:22,200
+available to your Python in
+this virtual environment.
+
+125
+00:05:26,090 --> 00:05:29,180
+So that finished it
+took a little while.
+
+126
+00:05:29,180 --> 00:05:30,820
+I took about 30 seconds,
+
+127
+00:05:30,820 --> 00:05:33,060
+but now we have
+installed Django.
+
+128
+00:05:33,060 --> 00:05:36,080
+And we can say, what
+version of Django
+
+129
+00:05:36,080 --> 00:05:39,520
+python -m minus minus
+django version.
+
+130
+00:05:39,520 --> 00:05:41,240
+And I can type that,
+
+131
+00:05:41,240 --> 00:05:44,400
+and it says, You got
+Python version 5.2.
+
+132
+00:05:44,400 --> 00:05:46,040
+And again, we're
+doing things like
+
+133
+00:05:46,040 --> 00:05:47,720
+a system administrator
+we're doing,
+
+134
+00:05:47,720 --> 00:05:49,620
+but because we have the
+virtual environment,
+
+135
+00:05:49,620 --> 00:05:53,230
+we're having our own polittal
+playground to do this.
+
+136
+00:05:53,230 --> 00:05:55,920
+So now remember,
+
+137
+00:05:55,920 --> 00:05:59,360
+that this is the command
+always activate it.
+
+138
+00:05:59,360 --> 00:06:00,880
+But you do not want to do that.
+
+139
+00:06:00,880 --> 00:06:02,560
+You don't want to come
+into my office hours
+
+140
+00:06:02,560 --> 00:06:04,240
+and say, nothing's working.
+
+141
+00:06:04,240 --> 00:06:05,720
+And I'm like, "Did
+you type the source
+
+142
+00:06:05,720 --> 00:06:07,540
+command," and then whatever.
+
+143
+00:06:07,540 --> 00:06:10,180
+So what we're going to do is
+we're doing something very
+
+144
+00:06:10,180 --> 00:06:12,220
+simple and make
+it so that you're
+
+145
+00:06:12,220 --> 00:06:14,370
+never going to have to type
+this source command again.
+
+146
+00:06:14,370 --> 00:06:15,820
+So follow very carefully.
+
+147
+00:06:15,820 --> 00:06:17,840
+I'm going to go
+into the files tab.
+
+148
+00:06:17,840 --> 00:06:19,880
+I'm always open
+things in a new tab,
+
+149
+00:06:19,880 --> 00:06:21,820
+so I'm going to open
+the files in a new tab.
+
+150
+00:06:21,820 --> 00:06:23,850
+And I'm in my home directory.
+
+151
+00:06:23,850 --> 00:06:26,310
+So there are some subdirectories
+in my home directory,
+
+152
+00:06:26,310 --> 00:06:28,490
+and there's some files
+in my home directory.
+
+153
+00:06:28,490 --> 00:06:31,155
+And so my home directory
+is home drchuck.
+
+154
+00:06:31,155 --> 00:06:33,980
+And then there's this
+file called bashrc,
+
+155
+00:06:33,980 --> 00:06:37,050
+bashrc is the thing that
+
+156
+00:06:37,050 --> 00:06:40,570
+the system runs every
+time a bash shell,
+
+157
+00:06:40,570 --> 00:06:43,110
+and we'll talk more about
+this later, starts.
+
+158
+00:06:43,110 --> 00:06:44,990
+So what I want you to do
+is, I want you to put
+
+159
+00:06:44,990 --> 00:06:47,790
+some two lines in
+the bottom of that.
+
+160
+00:06:52,630 --> 00:06:57,705
+And if you want to have
+more fun, say hell echo.
+
+161
+00:06:57,705 --> 00:07:02,410
+Hello from my.bashrc.
+
+162
+00:07:03,070 --> 00:07:06,440
+Type this correctly, bashrc.
+
+163
+00:07:11,710 --> 00:07:14,250
+So do this.
+
+164
+00:07:14,250 --> 00:07:15,550
+So I'll save this.
+
+165
+00:07:15,550 --> 00:07:19,050
+Now, the key thing is this
+doesn't run immediately.
+
+166
+00:07:19,050 --> 00:07:22,050
+And so what I have to do is
+
+167
+00:07:22,050 --> 00:07:25,070
+get out of this console
+and then get back in.
+
+168
+00:07:25,070 --> 00:07:26,730
+So I'm gonna go into
+my consoles tab,
+
+169
+00:07:26,730 --> 00:07:28,730
+and I'm going to
+destroy that console.
+
+170
+00:07:28,730 --> 00:07:29,980
+It doesn't exist anymore.
+
+171
+00:07:29,980 --> 00:07:32,170
+I'm going to start
+a new bash console.
+
+172
+00:07:32,170 --> 00:07:35,410
+This time, it should
+run my bashrc.
+
+173
+00:07:38,710 --> 00:07:42,055
+Hey, it said hello
+for my bashrc.
+
+174
+00:07:42,055 --> 00:07:44,550
+I'll go edit that and
+take that out for later.
+
+175
+00:07:44,550 --> 00:07:47,890
+Hey, do, do, you can
+put you can do hello,
+
+176
+00:07:47,890 --> 00:07:50,430
+grand leader, whatever
+you want to say in there.
+
+177
+00:07:50,430 --> 00:07:52,550
+So now what we have is you'll
+
+178
+00:07:52,550 --> 00:07:54,590
+notice we are in our
+virtual environment.
+
+179
+00:07:54,590 --> 00:07:57,170
+That's little parenthesis v52.
+
+180
+00:07:57,170 --> 00:07:58,830
+And if you do this right, for
+
+181
+00:07:58,830 --> 00:08:00,690
+the rest of the
+semester or the class,
+
+182
+00:08:00,690 --> 00:08:04,390
+you're not going to have to
+type the source command.
+
+183
+00:08:04,940 --> 00:08:09,560
+So now we're going to
+install some sample code.
+
+184
+00:08:09,560 --> 00:08:13,680
+So a lot of this course
+is based on sample code.
+
+185
+00:08:13,680 --> 00:08:15,820
+And so we're going to
+go into you'll see
+
+186
+00:08:15,820 --> 00:08:17,800
+me till that goes into
+my home directory,
+
+187
+00:08:17,800 --> 00:08:21,880
+PWD, home drchuck, and
+then the Git command.
+
+188
+00:08:21,880 --> 00:08:24,440
+And there's a Git repository.
+
+189
+00:08:26,940 --> 00:08:29,080
+And that's going to copy
+
+190
+00:08:29,080 --> 00:08:31,480
+all this stuff from
+the Git repository
+
+191
+00:08:31,480 --> 00:08:36,300
+into my PythonAnywhere account.
+That didn't take long.
+
+192
+00:08:36,300 --> 00:08:38,700
+By the way, here is
+that Git repository,
+
+193
+00:08:38,700 --> 00:08:40,800
+and this is the lectures.
+
+194
+00:08:40,800 --> 00:08:42,760
+The lectures cover
+all this stuff.
+
+195
+00:08:42,760 --> 00:08:44,460
+This is super useful stuff.
+
+196
+00:08:44,460 --> 00:08:46,980
+I use it when I write
+applications myself.
+
+197
+00:08:46,980 --> 00:08:51,440
+So my get checkout finished
+do not blast these in.
+
+198
+00:08:51,440 --> 00:08:53,080
+Type them in one at a time.
+
+199
+00:08:53,080 --> 00:08:55,100
+You only have to do
+this stuff once.
+
+200
+00:08:55,100 --> 00:08:57,740
+Type them in one at a time,
+
+201
+00:08:57,740 --> 00:08:59,960
+and we're going to just make
+
+202
+00:08:59,960 --> 00:09:02,520
+sure you are already
+
+203
+00:09:02,520 --> 00:09:05,180
+on the DJANGO 2.5 Branch.
+That's what this says.
+
+204
+00:09:05,180 --> 00:09:08,360
+And then we're going
+to get again, pull.
+
+205
+00:09:08,360 --> 00:09:11,220
+These are redundant
+because it's all fresh,
+
+206
+00:09:11,220 --> 00:09:14,000
+but sometimes you had
+to grab a new version,
+
+207
+00:09:14,000 --> 00:09:16,420
+and then we're going
+to upgrade PIP again.
+
+208
+00:09:16,420 --> 00:09:19,420
+I think this is redundant
+because we already did it once,
+
+209
+00:09:19,420 --> 00:09:20,580
+and it'll probably tell us,
+
+210
+00:09:20,580 --> 00:09:23,320
+you told us that was redundant,
+
+211
+00:09:23,320 --> 00:09:25,180
+but you didn't know
+how it was started
+
+212
+00:09:25,180 --> 00:09:27,000
+in case you're using an old one.
+
+213
+00:09:27,000 --> 00:09:29,900
+And now we're going
+to run the big one.
+
+214
+00:09:29,900 --> 00:09:35,065
+PIP install minus r
+requirements 52.txt.
+
+215
+00:09:35,065 --> 00:09:37,635
+So what this does is it
+reads this file that says,
+
+216
+00:09:37,635 --> 00:09:40,590
+our Django not only do we
+need Django but we need
+
+217
+00:09:40,590 --> 00:09:42,750
+about 15 other libraries in
+
+218
+00:09:42,750 --> 00:09:45,730
+our Django and those are
+called dependencies,
+
+219
+00:09:45,730 --> 00:09:49,365
+and they're listed in the
+file requirements 52.txt.
+
+220
+00:09:49,365 --> 00:09:51,110
+And you can look at
+that file. And so
+
+221
+00:09:51,110 --> 00:09:52,870
+now it's downloading
+a bunch of code,
+
+222
+00:09:52,870 --> 00:09:55,630
+and it's installing
+it in our system.
+
+223
+00:09:58,390 --> 00:10:00,950
+So that took about two minutes,
+
+224
+00:10:00,950 --> 00:10:03,750
+and it paused at times
+for a very long time.
+
+225
+00:10:03,750 --> 00:10:06,075
+So don't be too surprised.
+
+226
+00:10:06,075 --> 00:10:09,570
+Almost take time.
+So now we're done.
+
+227
+00:10:09,570 --> 00:10:11,330
+And so now we're
+going to actually
+
+228
+00:10:11,330 --> 00:10:13,810
+start using that software
+that we just checked out.
+
+229
+00:10:13,810 --> 00:10:16,010
+We're going to go
+into the folder DJ
+
+230
+00:10:16,010 --> 00:10:18,490
+free _samples under
+your home directory,
+
+231
+00:10:18,490 --> 00:10:20,690
+PWD, you can see that.
+
+232
+00:10:20,690 --> 00:10:23,510
+And then we're going to do
+Python Managed Pi check.
+
+233
+00:10:23,510 --> 00:10:26,210
+And this is a command you're
+going to really get used to.
+
+234
+00:10:26,210 --> 00:10:28,450
+This is actually saying, there's
+
+235
+00:10:28,450 --> 00:10:30,050
+a whole bunch of files here.
+
+236
+00:10:30,050 --> 00:10:36,985
+Is this current directory
+a valid Python project?
+
+237
+00:10:36,985 --> 00:10:40,700
+So I'm going to type
+Python manage py check.
+
+238
+00:10:40,700 --> 00:10:43,080
+And this is going to load
+a whole bunch of things.
+
+239
+00:10:43,080 --> 00:10:44,940
+It's going to load a
+whole bunch of software,
+
+240
+00:10:44,940 --> 00:10:47,905
+look at settings.py,
+look at urls.py.
+
+241
+00:10:47,905 --> 00:10:50,120
+And it would have
+complained mightily.
+
+242
+00:10:50,120 --> 00:10:51,960
+But this is code that hopefully,
+
+243
+00:10:51,960 --> 00:10:53,520
+when you check it out,
+I didn't break it.
+
+244
+00:10:53,520 --> 00:10:55,540
+This is my code, so
+it's not broken.
+
+245
+00:10:55,540 --> 00:10:58,700
+So that's good. It's ran.
+
+246
+00:10:58,700 --> 00:11:03,920
+And then if you see a
+syntax this is not likely.
+
+247
+00:11:03,920 --> 00:11:05,840
+But at some point,
+once running check
+
+248
+00:11:05,840 --> 00:11:07,300
+works, if running
+check doesn't work,
+
+249
+00:11:07,300 --> 00:11:08,960
+then you got to figure out
+
+250
+00:11:08,960 --> 00:11:11,620
+why and start over,
+but it should.
+
+251
+00:11:11,620 --> 00:11:13,725
+Then you're going to
+run Python manage
+
+252
+00:11:13,725 --> 00:11:17,000
+py make-migrations,
+all one word.
+
+253
+00:11:17,180 --> 00:11:20,900
+And it says, "No
+change is detected",
+
+254
+00:11:20,900 --> 00:11:23,180
+and that's because the
+migrations or Python files,
+
+255
+00:11:23,180 --> 00:11:25,140
+we'll learn about them in a bit,
+
+256
+00:11:25,140 --> 00:11:27,720
+and they're all stored in
+that git hub repository.
+
+257
+00:11:27,720 --> 00:11:29,000
+They're all up to date, and then
+
+258
+00:11:29,000 --> 00:11:31,240
+Migrate actually
+creates a database.
+
+259
+00:11:31,240 --> 00:11:34,040
+And so this is going to read
+the migrations and apply
+
+260
+00:11:34,040 --> 00:11:35,280
+the migrations to create
+
+261
+00:11:35,280 --> 00:11:38,500
+a database in this
+current directory.
+
+262
+00:11:38,500 --> 00:11:40,960
+And this is doing it for
+all these applications.
+
+263
+00:11:40,960 --> 00:11:44,255
+It's doing it for
+django itself, etc..
+
+264
+00:11:44,255 --> 00:11:47,020
+So that's going well, as well.
+
+265
+00:11:47,260 --> 00:11:50,920
+So if you need to get
+
+266
+00:11:50,920 --> 00:11:54,660
+a new version of this,
+I just did this.
+
+267
+00:11:54,660 --> 00:11:58,850
+That's supposed to be DJ4E.
+I'll fix that in a bit.
+
+268
+00:12:02,610 --> 00:12:10,340
+cd/dj4e-samples. Sometimes
+I only find typos,
+
+269
+00:12:10,340 --> 00:12:15,680
+and then I can say, get
+Python origin Django 5.2.
+
+270
+00:12:15,680 --> 00:12:17,500
+Nothing changed in that repo.
+
+271
+00:12:17,500 --> 00:12:19,100
+So we're good. We're up to date.
+
+272
+00:12:19,100 --> 00:12:21,160
+But sometimes you want to
+get the latest version
+
+273
+00:12:21,160 --> 00:12:23,990
+of my stuff so that you have it.
+
+274
+00:12:23,990 --> 00:12:27,470
+So now we're going to switch
+to building the application.
+
+275
+00:12:27,470 --> 00:12:30,850
+And so we've got that was
+sample code that also
+
+276
+00:12:30,850 --> 00:12:32,450
+prove to you that django is
+
+277
+00:12:32,450 --> 00:12:34,370
+properly set up in your
+virtual environment.
+
+278
+00:12:34,370 --> 00:12:37,130
+That's why I have you do
+that is get you started with
+
+279
+00:12:37,130 --> 00:12:39,330
+a known good django application
+
+280
+00:12:39,330 --> 00:12:41,450
+so that when you start
+making these other ones.
+
+281
+00:12:41,450 --> 00:12:43,430
+So the first thing we do is cd~,
+
+282
+00:12:43,430 --> 00:12:44,630
+to go in my home directory,
+
+283
+00:12:44,630 --> 00:12:46,770
+which is home drchuck.
+
+284
+00:12:46,770 --> 00:12:48,590
+And then we are going
+
+285
+00:12:48,590 --> 00:12:51,550
+to make a folder called
+django-projects.
+
+286
+00:12:51,550 --> 00:12:52,950
+We're going to do
+a lot of work on
+
+287
+00:12:52,950 --> 00:12:57,470
+this folder,
+mkdirdjango_projects.
+
+288
+00:12:57,470 --> 00:13:04,930
+And then I'm going to say
+cd~/django_projects, "Enter".
+
+289
+00:13:04,930 --> 00:13:07,560
+And now my working
+directory with PWD is
+
+290
+00:13:07,560 --> 00:13:10,460
+Home doctor Chuck Jangle
+Underscore Projects.
+
+291
+00:13:10,460 --> 00:13:12,400
+I'm doing that because
+one of the things about
+
+292
+00:13:12,400 --> 00:13:17,380
+this shell prompt is where
+am I at in the hierarchy?
+
+293
+00:13:17,380 --> 00:13:19,060
+If you're looking in your files,
+
+294
+00:13:19,060 --> 00:13:21,940
+let's go back to Home
+dr.chuck and the files.
+
+295
+00:13:21,940 --> 00:13:25,360
+I created this folder
+called DJ free samples,
+
+296
+00:13:25,360 --> 00:13:28,080
+and you can see the
+hierarchy a little better.
+
+297
+00:13:28,080 --> 00:13:31,100
+We got a project called DJ
+Free underscore_projects,
+
+298
+00:13:31,100 --> 00:13:33,780
+Home dr.chuck DJ Free Projects.
+
+299
+00:13:33,780 --> 00:13:37,100
+You can do this stuff
+and see this stuff
+
+300
+00:13:37,100 --> 00:13:40,720
+and you will be editing these
+files in DJ free samples,
+
+301
+00:13:40,720 --> 00:13:45,090
+you can look at the
+requirements file, for example,
+
+302
+00:13:45,090 --> 00:13:46,600
+DJ for home doctor
+
+303
+00:13:46,600 --> 00:13:49,830
+Chuck DJ free samples,
+requirements 5.txt.
+
+304
+00:13:49,830 --> 00:13:52,380
+That talks to you about
+all the versions of
+
+305
+00:13:52,380 --> 00:13:55,995
+the library stuff that
+we're using in this course.
+
+306
+00:13:55,995 --> 00:14:00,730
+I type PWD in the command
+line over and over in
+
+307
+00:14:00,730 --> 00:14:05,660
+the jangle projects, PWD,
+home dr.chuckdjango_projects.
+
+308
+00:14:05,660 --> 00:14:08,390
+Back to the instructions.
+Now we're going to type
+
+309
+00:14:08,390 --> 00:14:10,250
+this command once unless
+
+310
+00:14:10,250 --> 00:14:12,810
+you're going to mess it
+up and delete it all.
+
+311
+00:14:15,320 --> 00:14:21,740
+Django_admin start
+project MySite.
+
+312
+00:14:21,740 --> 00:14:26,560
+Now, that created a
+whole bunch of folders.
+
+313
+00:14:26,560 --> 00:14:30,530
+Let's go take a look at
+that DjangoProjects,
+
+314
+00:14:30,530 --> 00:14:32,220
+created a whole
+bunch of folders,
+
+315
+00:14:32,220 --> 00:14:35,720
+Jang home doctor Chuck
+JangoProjects, MySite.
+
+316
+00:14:35,720 --> 00:14:37,360
+There is a whole bunch of files
+
+317
+00:14:37,360 --> 00:14:39,225
+and folders that
+it created for us.
+
+318
+00:14:39,225 --> 00:14:40,760
+That's one of the things
+people like about
+
+319
+00:14:40,760 --> 00:14:43,160
+Django is you just say,
+
+320
+00:14:43,160 --> 00:14:44,720
+"Hey, start me an
+application," and it
+
+321
+00:14:44,720 --> 00:14:47,000
+builds you a blank application.
+
+322
+00:14:47,000 --> 00:14:48,820
+So here's the
+documentation for what
+
+323
+00:14:48,820 --> 00:14:52,060
+all those files are and some
+descriptions of those files.
+
+324
+00:14:52,060 --> 00:14:54,420
+I'd be a good idea
+for you to read them.
+
+325
+00:14:54,420 --> 00:14:59,520
+So now, we're going to do
+some changes in those files.
+
+326
+00:14:59,520 --> 00:15:01,470
+So we're going to start
+with your djangoprojects,
+
+327
+00:15:01,470 --> 00:15:02,940
+mysite and you'll get
+
+328
+00:15:02,940 --> 00:15:05,220
+tired of hearing me
+say jangle projects,
+
+329
+00:15:05,220 --> 00:15:07,540
+my site, my site.
+
+330
+00:15:07,540 --> 00:15:10,720
+So Django Projects.
+
+331
+00:15:12,270 --> 00:15:18,080
+>> The MySite folder for
+our project named MySite,
+
+332
+00:15:21,990 --> 00:15:25,810
+and then we're going
+to go into setting.py.
+
+333
+00:15:25,810 --> 00:15:28,250
+This will feel weird to you.
+
+334
+00:15:29,280 --> 00:15:34,420
+And so we're being told to go
+find a line about line 28.
+
+335
+00:15:34,420 --> 00:15:36,775
+Let's see if my
+prediction is right.
+
+336
+00:15:36,775 --> 00:15:41,230
+And we are supposed to add
+here qoute asterisk quote.
+
+337
+00:15:41,230 --> 00:15:42,940
+Let's see what else
+it wants us to
+
+338
+00:15:42,940 --> 00:15:45,170
+do in there. Come back.
+
+339
+00:15:45,900 --> 00:15:49,315
+And leave the debug true.
+
+340
+00:15:49,315 --> 00:15:51,580
+Even though it says it's a
+security warning, problem is,
+
+341
+00:15:51,580 --> 00:15:53,110
+if you turn it to false,
+
+342
+00:15:53,110 --> 00:15:54,640
+you won't get error messages.
+
+343
+00:15:54,640 --> 00:15:57,220
+And by the way, just
+helping you out here,
+
+344
+00:15:57,220 --> 00:15:59,560
+see this little asterisk
+that shows up in the tab
+
+345
+00:15:59,560 --> 00:16:02,260
+that says setting.py
+is not saved.
+
+346
+00:16:02,260 --> 00:16:04,480
+That's helping you out.
+
+347
+00:16:04,480 --> 00:16:07,330
+This is probably also a
+good time. I'm saving it.
+
+348
+00:16:07,330 --> 00:16:10,375
+You see it's working a little
+bit. Now it's saved it.
+
+349
+00:16:10,375 --> 00:16:13,600
+If you have problems like
+with this save operation,
+
+350
+00:16:13,600 --> 00:16:17,650
+you may have an ad blocker
+or some weird thing.
+
+351
+00:16:17,650 --> 00:16:21,595
+Make sure your browser
+is too clever,
+
+352
+00:16:21,595 --> 00:16:24,160
+you may need to do this
+on a different browser,
+
+353
+00:16:24,160 --> 00:16:26,170
+because we're using
+the web to do a lot of
+
+354
+00:16:26,170 --> 00:16:27,310
+cool stuff because we're using
+
+355
+00:16:27,310 --> 00:16:29,665
+an editor and all that stuff.
+
+356
+00:16:29,665 --> 00:16:33,610
+So now we're going to
+run the application.
+
+357
+00:16:33,610 --> 00:16:38,455
+So the problem is that
+normally, at this point,
+
+358
+00:16:38,455 --> 00:16:39,700
+we would type a command in
+
+359
+00:16:39,700 --> 00:16:41,500
+the command line to
+start the server up,
+
+360
+00:16:41,500 --> 00:16:44,515
+and then we would talk to
+the server in a browser.
+
+361
+00:16:44,515 --> 00:16:48,190
+The problem is that you are
+running on PythonAnywhere.
+
+362
+00:16:48,190 --> 00:16:51,470
+You really are running
+on the Internet.
+
+363
+00:16:52,410 --> 00:16:55,645
+Let's see what's
+there right now.
+
+364
+00:16:55,645 --> 00:16:59,020
+Let's see what's going on
+drchuck.pythonanywhere.com.
+
+365
+00:16:59,020 --> 00:17:04,940
+So when you got your
+PythonAnywhere account,
+
+366
+00:17:05,220 --> 00:17:07,960
+they made you a website.
+
+367
+00:17:07,960 --> 00:17:09,775
+Now, we're building
+this website,
+
+368
+00:17:09,775 --> 00:17:11,170
+and we're not done building it
+
+369
+00:17:11,170 --> 00:17:13,150
+because we haven't told
+PythonAnywhere where
+
+370
+00:17:13,150 --> 00:17:17,750
+the source code is to
+run your application.
+
+371
+00:17:18,030 --> 00:17:22,585
+So we're going to
+go to the Web tab.
+
+372
+00:17:22,585 --> 00:17:23,980
+And under the Web tab,
+
+373
+00:17:23,980 --> 00:17:26,230
+this is where you tell
+
+374
+00:17:26,230 --> 00:17:31,465
+PythonAnywhere what
+to set things up as.
+
+375
+00:17:31,465 --> 00:17:33,970
+So it says, go here,
+
+376
+00:17:33,970 --> 00:17:37,600
+and then you're going
+to scroll down.
+
+377
+00:17:37,600 --> 00:17:40,405
+Now, I've already
+done some of this.
+
+378
+00:17:40,405 --> 00:17:43,390
+So you'll have to file
+the instructions.
+
+379
+00:17:43,390 --> 00:17:45,025
+Add a new web app,
+
+380
+00:17:45,025 --> 00:17:47,800
+select manual configuration, and
+
+381
+00:17:47,800 --> 00:17:49,390
+then once
+
+382
+00:17:49,390 --> 00:17:50,890
+it's created, you're going
+to make some changes.
+
+383
+00:17:50,890 --> 00:17:53,005
+Now, I already went
+through this process
+
+384
+00:17:53,005 --> 00:17:55,810
+because I just cleaned
+out my account.
+
+385
+00:17:55,810 --> 00:17:59,395
+And so my web app is a mess.
+
+386
+00:17:59,395 --> 00:18:03,130
+This source code and
+working directory, broken.
+
+387
+00:18:03,130 --> 00:18:05,995
+This Whiskey configuration
+file, that's okay.
+
+388
+00:18:05,995 --> 00:18:08,230
+We'll get these right.
+
+389
+00:18:08,230 --> 00:18:12,325
+So you're going to have
+to change home/drchuck,
+
+390
+00:18:12,325 --> 00:18:14,290
+but everything else in
+this can be the same.
+
+391
+00:18:14,290 --> 00:18:16,945
+So where it says,
+where's the source code,
+
+392
+00:18:16,945 --> 00:18:21,805
+it is home doctor years thing.
+
+393
+00:18:21,805 --> 00:18:26,140
+And then the working
+directory is the same.
+
+394
+00:18:26,140 --> 00:18:28,540
+You can see I'm losing
+all my error messages
+
+395
+00:18:28,540 --> 00:18:30,955
+because these files exist.
+
+396
+00:18:30,955 --> 00:18:40,420
+And then the virtual
+environment is ve52.
+
+397
+00:18:40,420 --> 00:18:42,760
+And it's complaining because
+
+398
+00:18:42,760 --> 00:18:45,010
+it seems to have the right
+and wrong Python version,
+
+399
+00:18:45,010 --> 00:18:49,390
+and I'm going to change this
+to go to 313 and save it.
+
+400
+00:18:49,390 --> 00:18:51,715
+Now, interestingly,
+now they match.
+
+401
+00:18:51,715 --> 00:18:56,200
+Watch. I have to refresh the
+page, and now they're right.
+
+402
+00:18:56,200 --> 00:18:58,945
+So I've got this ve52 set.
+
+403
+00:18:58,945 --> 00:19:01,165
+That's the virtual
+environment that you built.
+
+404
+00:19:01,165 --> 00:19:03,490
+Home/drchuck/django_projects_mysite.
+
+405
+00:19:03,490 --> 00:19:04,690
+That's the source code to
+
+406
+00:19:04,690 --> 00:19:07,900
+your Django application
+and the working directory.
+
+407
+00:19:07,900 --> 00:19:10,015
+That's where the
+database is going to be.
+
+408
+00:19:10,015 --> 00:19:12,595
+And then we have
+another thing to do,
+
+409
+00:19:12,595 --> 00:19:18,280
+and that is, we're
+
+410
+00:19:18,280 --> 00:19:20,950
+going to edit the Whiskey
+configuration file
+
+411
+00:19:20,950 --> 00:19:22,795
+and copy this whole thing in.
+
+412
+00:19:22,795 --> 00:19:25,645
+You're going to find that mine
+is already copied to this.
+
+413
+00:19:25,645 --> 00:19:31,150
+When you start with
+a very fresh setup,
+
+414
+00:19:31,150 --> 00:19:35,815
+this has a bunch of stuff
+and test this, sample that.
+
+415
+00:19:35,815 --> 00:19:38,260
+This gets you to the point where
+
+416
+00:19:38,260 --> 00:19:42,200
+it starts your
+django_projects and runs it.
+
+417
+00:19:42,420 --> 00:19:47,770
+So now I have set these
+three values, source code,
+
+418
+00:19:47,770 --> 00:19:49,690
+working directory, and
+virtual environment,
+
+419
+00:19:49,690 --> 00:19:52,810
+and then I've updated the
+Whiskey configuration.
+
+420
+00:19:52,810 --> 00:19:54,560
+Now what you do is,
+
+421
+00:19:54,560 --> 00:19:56,620
+I'm going to go
+
+422
+00:19:56,620 --> 00:19:59,245
+back to the web tab.
+You go up to the top.
+
+423
+00:19:59,245 --> 00:20:02,290
+So I've now told
+PythonAnywhere where to find
+
+424
+00:20:02,290 --> 00:20:06,925
+the code to listen to
+drchuckpythonware.com.
+
+425
+00:20:06,925 --> 00:20:11,130
+It still has not made
+the connection until
+
+426
+00:20:11,130 --> 00:20:17,205
+you say reload
+drchuckpythonware.com.
+
+427
+00:20:17,205 --> 00:20:21,390
+And now PythonAnywhere
+is making the connection
+
+428
+00:20:21,390 --> 00:20:26,825
+between the files in your
+folder and this domain name.
+
+429
+00:20:26,825 --> 00:20:29,620
+And so there you go.
+
+430
+00:20:29,620 --> 00:20:34,330
+So you have now made a
+connection from a URL that
+
+431
+00:20:34,330 --> 00:20:40,370
+PythonAnywhere gave
+you into these files.
+
+432
+00:20:40,770 --> 00:20:44,920
+So, we're in
+django_projects_mysite.
+
+433
+00:20:44,920 --> 00:20:48,220
+So this is now your application
+
+434
+00:20:48,220 --> 00:20:49,885
+and whatever you build there.
+
+435
+00:20:49,885 --> 00:20:52,120
+And so we don't
+have anything yet.
+
+436
+00:20:52,120 --> 00:20:55,000
+So Django has this
+thing that says, hey,
+
+437
+00:20:55,000 --> 00:20:56,935
+you're going to do this
+polling application,
+
+438
+00:20:56,935 --> 00:20:59,020
+which is exactly what we're
+going to do because we're
+
+439
+00:20:59,020 --> 00:21:01,870
+going to use the
+Django tutorial.
+
+440
+00:21:01,870 --> 00:21:03,835
+So when you get this,
+
+441
+00:21:03,835 --> 00:21:07,000
+make that right side,
+little rocket taken off,
+
+442
+00:21:07,000 --> 00:21:09,070
+Django is working and you
+
+443
+00:21:09,070 --> 00:21:11,050
+have correctly connected between
+
+444
+00:21:11,050 --> 00:21:15,295
+an external URL and your
+internal code base.
+
+445
+00:21:15,295 --> 00:21:16,390
+This part here code in
+
+446
+00:21:16,390 --> 00:21:19,120
+virtual environment
+determines what code
+
+447
+00:21:19,120 --> 00:21:24,200
+is run at that
+drchuck.pythonanywhere.url.
+
+448
+00:21:26,370 --> 00:21:29,690
+Go back to the instructions.
+
+449
+00:21:30,240 --> 00:21:32,545
+Don't type run server.
+
+450
+00:21:32,545 --> 00:21:34,315
+We'll fix that in a minute.
+
+451
+00:21:34,315 --> 00:21:38,060
+If you try to type run
+server, let's go here,
+
+452
+00:21:38,760 --> 00:21:41,575
+and we're in MySite,
+
+453
+00:21:41,575 --> 00:21:44,710
+and it tells you to run
+Python managed by run server,
+
+454
+00:21:44,710 --> 00:21:46,760
+it's going to blow up.
+
+455
+00:21:47,850 --> 00:21:49,960
+You don't have
+migrations, but it
+
+456
+00:21:49,960 --> 00:21:51,265
+says that port is
+already in use.
+
+457
+00:21:51,265 --> 00:21:53,620
+And that's because you're in
+
+458
+00:21:53,620 --> 00:21:55,510
+a shared environment
+and you don't get
+
+459
+00:21:55,510 --> 00:21:58,075
+access to direct network ports.
+
+460
+00:21:58,075 --> 00:21:59,995
+You have to go
+through that web app.
+
+461
+00:21:59,995 --> 00:22:03,145
+So just run server doesn't work.
+
+462
+00:22:03,145 --> 00:22:04,540
+And all the other
+tutorials when you're
+
+463
+00:22:04,540 --> 00:22:06,085
+running it locally on
+your own computer,
+
+464
+00:22:06,085 --> 00:22:10,540
+not on a Cloud based software
+as a service system.
+
+465
+00:22:10,540 --> 00:22:12,190
+So don't do it.
+
+466
+00:22:12,190 --> 00:22:13,300
+And it says, air that port's
+
+467
+00:22:13,300 --> 00:22:15,430
+already in use. So it's okay.
+
+468
+00:22:15,430 --> 00:22:17,680
+What we do is
+
+469
+00:22:17,680 --> 00:22:19,780
+instead every time we
+think about run server,
+
+470
+00:22:19,780 --> 00:22:22,120
+we type check, and that loads up
+
+471
+00:22:22,120 --> 00:22:23,920
+our application and says,our
+
+472
+00:22:23,920 --> 00:22:25,975
+application is in great
+shape and it'll load.
+
+473
+00:22:25,975 --> 00:22:28,795
+It should load. And then
+when the reload does,
+
+474
+00:22:28,795 --> 00:22:32,870
+it does that check and
+then connects it back up.
+
+475
+00:22:33,120 --> 00:22:36,980
+So we're going to add
+a Polls application.
+
+476
+00:22:39,810 --> 00:22:45,340
+So I'm going to CD tilde
+slash django_projects/mysite.
+
+477
+00:22:45,340 --> 00:22:49,615
+PWD. I'm actually in
+home/drchuck/django_projects/mysite.
+
+478
+00:22:49,615 --> 00:22:51,865
+Your home directory
+will be different.
+
+479
+00:22:51,865 --> 00:22:54,880
+Then I'm going to start my
+application called Polls.
+
+480
+00:22:54,880 --> 00:22:58,450
+It's going to create a
+subfolder within MySite,
+
+481
+00:22:58,450 --> 00:23:02,200
+Python Manage Pi
+Start App Polls.
+
+482
+00:23:02,200 --> 00:23:04,540
+And again, it's going to
+make a bunch of files.
+
+483
+00:23:04,540 --> 00:23:06,880
+So one quick way to do
+it is go over here.
+
+484
+00:23:06,880 --> 00:23:09,040
+I'm going to hit the
+refresh and you see that
+
+485
+00:23:09,040 --> 00:23:11,980
+there should be a Polls folder.
+
+486
+00:23:11,980 --> 00:23:16,490
+That command we just typed
+created all these files.
+
+487
+00:23:18,330 --> 00:23:21,160
+So all these files got created,
+
+488
+00:23:21,160 --> 00:23:22,765
+and you can read all that stuff.
+
+489
+00:23:22,765 --> 00:23:27,835
+So then it says, go into
+mysitePollsviews.py.
+
+490
+00:23:27,835 --> 00:23:33,415
+Let's go into
+mysitePollsviews.py.
+
+491
+00:23:33,415 --> 00:23:35,800
+And this says, create
+your views here.
+
+492
+00:23:35,800 --> 00:23:38,770
+And the instructions
+say, let's make a view.
+
+493
+00:23:38,770 --> 00:23:40,930
+And we're going to
+learn a bunch of stuff.
+
+494
+00:23:40,930 --> 00:23:42,280
+For now, we're just
+going to paste this
+
+495
+00:23:42,280 --> 00:23:49,795
+in. So I've got that.
+
+496
+00:23:49,795 --> 00:23:57,795
+We'll save it. This is complaining
+because it's not used.
+
+497
+00:23:57,795 --> 00:23:59,190
+We'll take it out.
+Let's take it out.
+
+498
+00:23:59,190 --> 00:24:00,855
+We'll put it back in later.
+
+499
+00:24:00,855 --> 00:24:03,990
+So we won't have any errors.
+Look how pretty that is.
+
+500
+00:24:03,990 --> 00:24:06,560
+Now we've made a view
+
+501
+00:24:06,560 --> 00:24:09,340
+and now we're going to
+go and add a Polls.
+
+502
+00:24:09,340 --> 00:24:10,750
+We're going to create
+a file, create the
+
+503
+00:24:10,750 --> 00:24:13,400
+file pollsurls.py.
+
+504
+00:24:13,400 --> 00:24:15,400
+So let's go back into
+the Polls folder.
+
+505
+00:24:15,400 --> 00:24:16,780
+Got to be in the Polls folder,
+
+506
+00:24:16,780 --> 00:24:19,795
+and I'm going to do urls.py.
+
+507
+00:24:19,795 --> 00:24:22,435
+Don't add a space
+before it or after it.
+
+508
+00:24:22,435 --> 00:24:26,370
+I get students all the
+time that do it too fast.
+
+509
+00:24:26,370 --> 00:24:29,055
+I'm going to create
+a new file, urls.py,
+
+510
+00:24:29,055 --> 00:24:32,265
+django_projects/mysite/pollsurls.py,
+
+511
+00:24:32,265 --> 00:24:35,850
+and I'm going to
+copy this stuff in.
+
+512
+00:24:35,850 --> 00:24:38,850
+It's a tutorial. So it's
+about copying and pasting.
+
+513
+00:24:38,850 --> 00:24:40,380
+You've just got to get it right.
+
+514
+00:24:40,380 --> 00:24:43,030
+So now I'm going to say "Save".
+
+515
+00:24:46,380 --> 00:24:52,900
+And then we're going to go
+into mysite/mysite/urls.py.
+
+516
+00:24:53,510 --> 00:24:58,115
+So there is a mysite/mysite.
+
+517
+00:24:58,115 --> 00:25:00,625
+Now, this is the
+systemwide/urls.py.
+
+518
+00:25:00,625 --> 00:25:04,990
+And this is distributing all
+of the URLs in your system,
+
+519
+00:25:04,990 --> 00:25:06,850
+all the URLs for
+the whole system
+
+520
+00:25:06,850 --> 00:25:09,740
+out to different
+Django applications.
+
+521
+00:25:14,100 --> 00:25:16,165
+We can just replace this.
+
+522
+00:25:16,165 --> 00:25:19,100
+We'll just grab all this,
+and we'll replace it.
+
+523
+00:25:20,640 --> 00:25:23,470
+So the admin was already there,
+
+524
+00:25:23,470 --> 00:25:25,030
+and we'll use that admin later.
+
+525
+00:25:25,030 --> 00:25:27,895
+Actually, tutorial uses
+the admin right away.
+
+526
+00:25:27,895 --> 00:25:30,520
+That Polls URLs you
+just created that says,
+
+527
+00:25:30,520 --> 00:25:34,765
+mount this up for the whole
+thing, and then we save it.
+
+528
+00:25:34,765 --> 00:25:36,670
+And you notice there
+was a star there,
+
+529
+00:25:36,670 --> 00:25:37,780
+and a star went away in
+
+530
+00:25:37,780 --> 00:25:40,390
+my tab to tell me
+that it got saved.
+
+531
+00:25:40,390 --> 00:25:43,165
+And so you can read
+all this stuff.
+
+532
+00:25:43,165 --> 00:25:47,720
+And so now it's really important
+to keep checking this.
+
+533
+00:25:47,720 --> 00:25:49,635
+So we're already in MySite,
+
+534
+00:25:49,635 --> 00:25:52,350
+but it won't hurt
+to double go into
+
+535
+00:25:52,350 --> 00:25:56,235
+CD tilde slash
+django_projects/mysite.
+
+536
+00:25:56,235 --> 00:25:58,935
+And then type Python
+manage.py check.
+
+537
+00:25:58,935 --> 00:26:01,215
+And what's really going
+on here, you're saying,
+
+538
+00:26:01,215 --> 00:26:04,380
+did I make an error or a
+typographical mistake?
+
+539
+00:26:04,380 --> 00:26:06,880
+Let's go ahead and
+make an error.
+
+540
+00:26:08,910 --> 00:26:11,035
+This is Python code.
+
+541
+00:26:11,035 --> 00:26:12,820
+It's got to be
+syntactically correct.
+
+542
+00:26:12,820 --> 00:26:15,040
+So now I just did
+a Python error.
+
+543
+00:26:15,040 --> 00:26:17,440
+By the way, it tells right
+here, that's a syntax error,
+
+544
+00:26:17,440 --> 00:26:19,975
+but let's just bear
+with me for a second.
+
+545
+00:26:19,975 --> 00:26:23,330
+Now I'm going to say
+Python manage.py check.
+
+546
+00:26:23,880 --> 00:26:27,205
+Syntax error. Perhaps
+you forgot a comma.
+
+547
+00:26:27,205 --> 00:26:29,695
+So this is not too bad. We
+knew what error we made.
+
+548
+00:26:29,695 --> 00:26:31,810
+We put that in there. It was
+telling us all the time,
+
+549
+00:26:31,810 --> 00:26:33,760
+but sometimes it's a
+little more subtle.
+
+550
+00:26:33,760 --> 00:26:35,740
+Now, this is a great time to use
+
+551
+00:26:35,740 --> 00:26:37,585
+AI if you have access to AI.
+
+552
+00:26:37,585 --> 00:26:40,570
+So this is what's
+called a trace pack,
+
+553
+00:26:40,570 --> 00:26:44,590
+and it's hard to read,
+
+554
+00:26:44,590 --> 00:26:46,195
+even for somebody who
+knows what they're doing.
+
+555
+00:26:46,195 --> 00:26:49,915
+Usually, something useful
+is in the last few lines.
+
+556
+00:26:49,915 --> 00:26:51,550
+But it turns out that
+
+557
+00:26:51,550 --> 00:26:54,415
+artificial intelligence
+loves this stuff.
+
+558
+00:26:54,415 --> 00:26:56,155
+So I'm going to copy
+all this stuff.
+
+559
+00:26:56,155 --> 00:26:57,445
+I'm going to use highlight,
+
+560
+00:26:57,445 --> 00:26:59,395
+start highlighting, and
+I'm going to scroll up,
+
+561
+00:26:59,395 --> 00:27:05,320
+and I'm going to
+shift-highlight right there.
+
+562
+00:27:05,320 --> 00:27:07,075
+And then I'm going to copy that.
+
+563
+00:27:07,075 --> 00:27:09,370
+And I'm going to go
+paste this into ChatGPT,
+
+564
+00:27:09,370 --> 00:27:12,070
+and let's see what
+ChatGPT thinks.
+
+565
+00:27:12,070 --> 00:27:15,220
+I paste that whole
+mess into ChatGPT.
+
+566
+00:27:15,220 --> 00:27:17,050
+You think it looks like crap,
+
+567
+00:27:17,050 --> 00:27:19,015
+but ChatGPT is like,
+
+568
+00:27:19,015 --> 00:27:21,505
+this is so lovely.
+
+569
+00:27:21,505 --> 00:27:24,115
+You have invalid Python code in
+
+570
+00:27:24,115 --> 00:27:27,100
+home
+drchuck/django_projectsurls.py.
+
+571
+00:27:27,100 --> 00:27:28,630
+Specifically in line 10,
+
+572
+00:27:28,630 --> 00:27:29,845
+it says, make an error.
+
+573
+00:27:29,845 --> 00:27:31,120
+So it can't even do it.
+
+574
+00:27:31,120 --> 00:27:33,400
+It can't even import
+your URL configuration.
+
+575
+00:27:33,400 --> 00:27:35,170
+So how to read the traceback.
+
+576
+00:27:35,170 --> 00:27:37,735
+This is really great.
+
+577
+00:27:37,735 --> 00:27:39,445
+Python raises this.
+
+578
+00:27:39,445 --> 00:27:41,065
+You probably place
+the line holder.
+
+579
+00:27:41,065 --> 00:27:43,990
+You do this, blah blah blah.
+Whatever. You get the idea.
+
+580
+00:27:43,990 --> 00:27:45,445
+When you get one of
+these ugly tracebacks,
+
+581
+00:27:45,445 --> 00:27:46,495
+feel free to read it.
+
+582
+00:27:46,495 --> 00:27:48,325
+It doesn't hurt to read it,
+
+583
+00:27:48,325 --> 00:27:50,905
+but also feel free to
+just paste it into
+
+584
+00:27:50,905 --> 00:27:55,375
+ChatGPT because ChatGPT
+thinks it's really pretty.
+
+585
+00:27:55,375 --> 00:27:57,685
+And so we're going to save it.
+
+586
+00:27:57,685 --> 00:27:59,455
+Now, here's another cool thing.
+
+587
+00:27:59,455 --> 00:28:00,865
+I'm going to hit the up arrow.
+
+588
+00:28:00,865 --> 00:28:02,530
+So I hit the up
+arrow, and it knows
+
+589
+00:28:02,530 --> 00:28:05,380
+the last command I typed
+was Python manage.py check.
+
+590
+00:28:05,380 --> 00:28:07,075
+And so it's going
+to do it again,
+
+591
+00:28:07,075 --> 00:28:09,910
+Python manage.py check,
+and now it's quiet.
+
+592
+00:28:09,910 --> 00:28:11,680
+No URLs, no error,
+
+593
+00:28:11,680 --> 00:28:14,660
+no blowing up, no
+messing around.
+
+594
+00:28:14,760 --> 00:28:17,845
+And so that's neat.
+
+595
+00:28:17,845 --> 00:28:20,965
+Then once you have no errors,
+
+596
+00:28:20,965 --> 00:28:23,305
+then you go back
+to your web tab,
+
+597
+00:28:23,305 --> 00:28:25,075
+and you hit "Reload".
+But hang on.
+
+598
+00:28:25,075 --> 00:28:27,400
+Let me show you a faster way.
+
+599
+00:28:27,400 --> 00:28:31,810
+You can reload your
+web application right
+
+600
+00:28:31,810 --> 00:28:33,370
+here on the right side of
+
+601
+00:28:33,370 --> 00:28:35,605
+the screen next to
+the Hamburger menu.
+
+602
+00:28:35,605 --> 00:28:37,090
+You press "Reload",
+
+603
+00:28:37,090 --> 00:28:40,690
+and that's the same as
+going to the web tab.
+
+604
+00:28:40,690 --> 00:28:42,790
+You notice a little spinner
+that says, we're reloading.
+
+605
+00:28:42,790 --> 00:28:44,875
+Hang on. Don't get
+too impatient.
+
+606
+00:28:44,875 --> 00:28:48,295
+I always get too
+impatient. But I'll wait.
+
+607
+00:28:48,295 --> 00:28:50,560
+Now, that's the same as going to
+
+608
+00:28:50,560 --> 00:28:53,770
+the web tab and hitting the
+reload to reassociate and
+
+609
+00:28:53,770 --> 00:28:55,630
+read all your code and
+
+610
+00:28:55,630 --> 00:28:59,830
+connect it to
+drchuck/pythonanywhere.com.
+
+611
+00:28:59,830 --> 00:29:02,755
+And so this is a 404 not
+found, but that's okay.
+
+612
+00:29:02,755 --> 00:29:04,810
+What it tells us
+is that there is
+
+613
+00:29:04,810 --> 00:29:07,210
+a route to the
+Polls application.
+
+614
+00:29:07,210 --> 00:29:09,985
+And I'm sure the instructions
+will tell us to do this.
+
+615
+00:29:09,985 --> 00:29:11,740
+Look, you see a page
+it looks like this.
+
+616
+00:29:11,740 --> 00:29:13,990
+It's supposed to look like that.
+
+617
+00:29:13,990 --> 00:29:16,225
+And that's all good.
+
+618
+00:29:16,225 --> 00:29:17,710
+And then all you
+do is you just add
+
+619
+00:29:17,710 --> 00:29:19,660
+Polls to the end of that URL
+
+620
+00:29:19,660 --> 00:29:28,120
+, and it's working.
+
+621
+00:29:28,120 --> 00:29:30,490
+So what's going on
+here is if you go into
+
+622
+00:29:30,490 --> 00:29:34,375
+MySite Polls views,
+
+623
+00:29:34,375 --> 00:29:37,225
+eventually, that set of URL,
+
+624
+00:29:37,225 --> 00:29:38,665
+/pollsurl, says,
+
+625
+00:29:38,665 --> 00:29:40,495
+I'm going to run this code.
+
+626
+00:29:40,495 --> 00:29:43,030
+And this code says,
+when I get a request at
+
+627
+00:29:43,030 --> 00:29:46,180
+that particular URL,
+return this response.
+
+628
+00:29:46,180 --> 00:29:48,355
+And so that's the
+response that comes back.
+
+629
+00:29:48,355 --> 00:29:51,310
+So you now have a piece of
+
+630
+00:29:51,310 --> 00:29:55,495
+Django code that can do
+anything you want it to do.
+
+631
+00:29:55,495 --> 00:29:57,865
+So I'm going to make a change.
+
+632
+00:29:57,865 --> 00:30:03,020
+Hello, DJ4E world.
+
+633
+00:30:06,960 --> 00:30:09,625
+And then you save it,
+
+634
+00:30:09,625 --> 00:30:12,850
+and then you reload
+your application.
+
+635
+00:30:12,850 --> 00:30:16,340
+This is reloading an
+inside PythonAnywhere.
+
+636
+00:30:16,680 --> 00:30:18,970
+See, I'm impatient.
+
+637
+00:30:18,970 --> 00:30:21,955
+I've got to wait until the
+little spinner finishes.
+
+638
+00:30:21,955 --> 00:30:27,600
+Then I re-access the
+application from my browser.
+
+639
+00:30:27,600 --> 00:30:29,360
+See, you're at the Polls Index.
+
+640
+00:30:29,360 --> 00:30:30,640
+Hello, DJ4E world.
+
+641
+00:30:30,640 --> 00:30:31,920
+You're at the Polls Index.
+
+642
+00:30:31,920 --> 00:30:34,800
+I'm having too much fun.
+What's my instructions?
+
+643
+00:30:34,800 --> 00:30:39,940
+That's it. We're done
+here. So there you go.
+
+644
+00:30:40,020 --> 00:30:44,960
+There is one thing you might
+want to do, and that is,
+
+645
+00:30:44,960 --> 00:30:47,320
+we have built a tool based
+
+646
+00:30:47,320 --> 00:30:50,240
+on helping thousands of students
+
+647
+00:30:50,240 --> 00:30:52,620
+that looks for
+mistakes that you've
+
+648
+00:30:52,620 --> 00:30:56,680
+made and anticipates mistakes
+that you might make.
+
+649
+00:30:56,680 --> 00:30:58,690
+And you can type this command
+
+650
+00:30:58,690 --> 00:31:03,030
+anytime as you're cruising
+around doing all this stuff.
+
+651
+00:31:03,030 --> 00:31:05,755
+I'll type the clear command
+here to clear it out.
+
+652
+00:31:05,755 --> 00:31:11,785
+Bash space tilde slash
+dj4esamples/tool/checkup.sh.
+
+653
+00:31:11,785 --> 00:31:15,885
+You checked this out when you
+checked out dj4e samples.
+
+654
+00:31:15,885 --> 00:31:18,150
+And so what that did
+is that looked for
+
+655
+00:31:18,150 --> 00:31:20,770
+mistakes that are commonly
+made by students.
+
+656
+00:31:20,770 --> 00:31:22,890
+The mistakes it looks for are
+
+657
+00:31:22,890 --> 00:31:26,100
+files in the wrong
+location, etc.
+
+658
+00:31:26,100 --> 00:31:28,930
+So you can type this
+almost anytime you want,
+
+659
+00:31:28,930 --> 00:31:33,450
+especially if you were
+looking at instructions.
+
+660
+00:31:33,450 --> 00:31:35,410
+I didn't make
+mistakes, but if you
+
+661
+00:31:35,410 --> 00:31:37,110
+go back and forth and
+you miss something
+
+662
+00:31:37,110 --> 00:31:38,830
+and you don't do
+something right,
+
+663
+00:31:38,830 --> 00:31:40,720
+it's a pain in the neck.
+
+664
+00:31:40,720 --> 00:31:42,760
+I kkHope that helps
+you get through
+
+665
+00:31:42,760 --> 00:31:44,110
+your initial installation of
+
+666
+00:31:44,110 --> 00:31:46,280
+Django for Django for everybody.
+
+667
+00:31:46,280 --> 00:31:48,980
+We'll see on the net. Cheers.

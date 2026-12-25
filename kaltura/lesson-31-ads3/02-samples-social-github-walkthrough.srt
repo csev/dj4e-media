@@ -1,0 +1,784 @@
+1
+00:00:00,000 --> 00:00:02,040
+>> Hello, and welcome
+to another walk
+
+2
+00:00:02,040 --> 00:00:03,845
+through for Django
+for Everybody.
+
+3
+00:00:03,845 --> 00:00:05,560
+In this walk through,
+we're going to
+
+4
+00:00:05,560 --> 00:00:07,900
+look at social login.
+
+5
+00:00:07,900 --> 00:00:10,780
+And we're going to use
+Github to do our login,
+
+6
+00:00:10,780 --> 00:00:13,680
+and we're going to use
+a piece of code called
+
+7
+00:00:13,680 --> 00:00:16,940
+social login framework.
+And you can read this.
+
+8
+00:00:16,940 --> 00:00:19,840
+This is the link documentation
+to social login.
+
+9
+00:00:19,840 --> 00:00:21,560
+You can read through
+all this stuff.
+
+10
+00:00:21,560 --> 00:00:24,620
+But actually, in my home I've
+already done most of this.
+
+11
+00:00:24,620 --> 00:00:26,780
+And if you based some
+of your stuff on
+
+12
+00:00:26,780 --> 00:00:32,080
+the settings so if you've been
+using My code for a while,
+
+13
+00:00:32,080 --> 00:00:34,940
+every time you say
+managed.py, it says,
+
+14
+00:00:34,940 --> 00:00:37,080
+If you want to use social login,
+
+15
+00:00:37,080 --> 00:00:41,580
+please see this file and which
+registration it's doing.
+
+16
+00:00:41,580 --> 00:00:42,940
+And so we're actually going
+
+17
+00:00:42,940 --> 00:00:46,100
+to it's not really broken,
+but you'll notice now,
+
+18
+00:00:46,100 --> 00:00:48,300
+I'm going to show you where
+these messages are coming
+
+19
+00:00:48,300 --> 00:00:51,130
+from and what we are
+about to change.
+
+20
+00:00:51,130 --> 00:00:56,290
+So this one over here.
+
+21
+00:00:56,290 --> 00:00:58,250
+So, first off, where
+
+22
+00:00:58,250 --> 00:01:00,390
+those messages are
+coming from down here,
+
+23
+00:01:00,390 --> 00:01:04,110
+deep in the settings.py
+by line 176.
+
+24
+00:01:04,110 --> 00:01:07,200
+It's going to import
+from GitHub_settings.py,
+
+25
+00:01:07,200 --> 00:01:10,550
+and GitHub_settings.py
+is a file,
+
+26
+00:01:10,550 --> 00:01:13,090
+but this file doesn't yet exist.
+
+27
+00:01:13,090 --> 00:01:17,830
+So if you go into
+DJ free samples,
+
+28
+00:01:17,830 --> 00:01:21,350
+you will see that there is
+a Github_settings disk,
+
+29
+00:01:21,350 --> 00:01:23,645
+but there is not a
+GitHub_settings.py.
+
+30
+00:01:23,645 --> 00:01:25,345
+So this blows up.
+
+31
+00:01:25,345 --> 00:01:28,800
+And otherwise, and it
+prints that message.
+
+32
+00:01:28,800 --> 00:01:30,880
+So there's where that
+message happens.
+
+33
+00:01:30,880 --> 00:01:33,560
+And so if you look at
+the documentation,
+
+34
+00:01:33,560 --> 00:01:39,155
+we're going to put the
+Github0auth2 to back end, etc..
+
+35
+00:01:39,155 --> 00:01:41,740
+So what we need to do basically
+
+36
+00:01:41,740 --> 00:01:44,620
+is we need to take this file.
+
+37
+00:01:44,620 --> 00:01:48,470
+There is a file called
+Github_settings-disk.py,
+
+38
+00:01:48,470 --> 00:01:51,060
+and we have to make
+a new empty file
+
+39
+00:01:51,060 --> 00:01:55,960
+called Github_settings.py.
+
+40
+00:02:01,280 --> 00:02:04,860
+So create that new empty file.
+
+41
+00:02:04,860 --> 00:02:06,760
+And then the first
+thing we're going to do
+
+42
+00:02:06,760 --> 00:02:08,080
+is we're going to
+just take all of
+
+43
+00:02:08,080 --> 00:02:09,480
+this and we're going to
+
+44
+00:02:09,480 --> 00:02:11,500
+paste it into it.
+So from the disk.
+
+45
+00:02:11,500 --> 00:02:13,780
+So this idea of a file
+with a disc name,
+
+46
+00:02:13,780 --> 00:02:15,380
+that means it's kind
+of the distribution
+
+47
+00:02:15,380 --> 00:02:17,140
+files not the real file.
+
+48
+00:02:17,140 --> 00:02:21,830
+And so I'm just going to
+save this file for now.
+
+49
+00:02:21,830 --> 00:02:24,420
+And so if I go here back here,
+
+50
+00:02:24,420 --> 00:02:26,460
+I believe that at this point,
+
+51
+00:02:26,460 --> 00:02:29,620
+it won't say anything
+because we have a file.
+
+52
+00:02:29,620 --> 00:02:33,590
+It was using login,
+
+53
+00:02:33,590 --> 00:02:36,270
+and now it's using
+log in social.
+
+54
+00:02:36,270 --> 00:02:40,650
+And so the login is a
+registration template.
+
+55
+00:02:40,650 --> 00:02:42,350
+So this was the login
+that you've been
+
+56
+00:02:42,350 --> 00:02:44,630
+using until you
+turn the social on.
+
+57
+00:02:44,630 --> 00:02:46,750
+And it has some rules that says,
+
+58
+00:02:46,750 --> 00:02:48,910
+Here's where you do the URL.
+
+59
+00:02:48,910 --> 00:02:51,150
+You get a form, etc.,
+
+60
+00:02:51,150 --> 00:02:52,390
+so you get to set this log in
+
+61
+00:02:52,390 --> 00:02:54,510
+this a long time ago
+that we set this.
+
+62
+00:02:54,510 --> 00:03:00,050
+But social login, if you
+read all this documentation.
+
+63
+00:03:00,050 --> 00:03:04,005
+Social login, you have a
+different way of doing it.
+
+64
+00:03:04,005 --> 00:03:07,070
+So this is asking if that
+
+65
+00:03:07,070 --> 00:03:10,330
+Social_Auth_github_key
+has been set properly,
+
+66
+00:03:10,330 --> 00:03:12,170
+and that's this key right
+
+67
+00:03:12,170 --> 00:03:15,110
+here and otherwise it's not set.
+
+68
+00:03:15,110 --> 00:03:17,770
+If it gets set, then
+it's going to do
+
+69
+00:03:17,770 --> 00:03:21,890
+a link to this
+social begin Github.
+
+70
+00:03:21,890 --> 00:03:23,870
+And this is something that's
+
+71
+00:03:23,870 --> 00:03:26,170
+documented in this
+Django Framework.
+
+72
+00:03:26,170 --> 00:03:30,400
+So somewhere in
+here is the begin.
+
+73
+00:03:30,400 --> 00:03:35,610
+Yes, so this is an example
+of how you call Google.
+
+74
+00:03:35,610 --> 00:03:37,990
+So do this social
+call and begin.
+
+75
+00:03:37,990 --> 00:03:41,120
+And this social, going back to
+
+76
+00:03:41,120 --> 00:03:46,855
+settings.py we got
+to go into the urls.
+
+77
+00:03:46,855 --> 00:03:52,520
+py. So let me go here and
+then go into urls.py.
+
+78
+00:03:52,520 --> 00:03:55,690
+So we do add something here,
+
+79
+00:03:55,690 --> 00:04:00,270
+and that is that we
+switch to social login.
+
+80
+00:04:00,270 --> 00:04:03,145
+We try to import that
+same Github_settings.
+
+81
+00:04:03,145 --> 00:04:05,620
+And if we do get
+Github_settings,
+
+82
+00:04:05,620 --> 00:04:08,630
+we switch to using the
+different template,
+
+83
+00:04:08,630 --> 00:04:13,800
+and you say template name
+
+84
+00:04:13,800 --> 00:04:17,340
+and then use that as social
+for our social login.
+
+85
+00:04:17,340 --> 00:04:21,085
+And then it prints out
+this little error message.
+
+86
+00:04:21,085 --> 00:04:25,480
+So that redirects
+to social login,
+
+87
+00:04:25,480 --> 00:04:29,705
+and we also have Oauth,
+
+88
+00:04:29,705 --> 00:04:34,020
+the namespace social for
+the social jangle urls.
+
+89
+00:04:34,020 --> 00:04:35,800
+Now, that social jangle urls is
+
+90
+00:04:35,800 --> 00:04:39,850
+configured by some
+of those settings.
+
+91
+00:04:40,910 --> 00:04:44,615
+So we have this file
+called Github_settings.py,
+
+92
+00:04:44,615 --> 00:04:47,110
+but we can't use GitHub yet
+
+93
+00:04:47,110 --> 00:04:50,890
+because we have to get
+a key and a secret.
+
+94
+00:04:50,890 --> 00:04:53,550
+And so the instructions
+are right here.
+
+95
+00:04:53,550 --> 00:04:58,700
+So we go to Github
+developer settings.
+
+96
+00:05:00,130 --> 00:05:02,510
+Now I'm not going to
+show you the ones I'm
+
+97
+00:05:02,510 --> 00:05:04,370
+using for the projects
+or the samples,
+
+98
+00:05:04,370 --> 00:05:07,860
+but what you do is you
+just add a new Oauth app.
+
+99
+00:05:08,920 --> 00:05:15,650
+My cool app samples.
+
+100
+00:05:15,650 --> 00:05:20,085
+And I give you some example
+things to put in here.
+
+101
+00:05:20,085 --> 00:05:25,550
+So this actually
+this homepage is
+
+102
+00:05:25,550 --> 00:05:33,330
+really samples dj4e.com samples.
+
+103
+00:05:33,330 --> 00:05:37,270
+And then you've got
+to set the login,
+
+104
+00:05:37,270 --> 00:05:39,150
+and this is what
+you're going to need.
+
+105
+00:05:39,150 --> 00:05:41,410
+I'm I got to update it.
+
+106
+00:05:42,970 --> 00:05:45,570
+The application I go to change
+
+107
+00:05:45,570 --> 00:05:51,750
+this to be samples.dj4e.com.
+
+108
+00:05:52,230 --> 00:05:55,550
+And then I register
+the application.
+
+109
+00:05:55,550 --> 00:05:59,085
+And now I have an
+ID and a secret.
+
+110
+00:05:59,085 --> 00:06:01,810
+Don't worry I'm going
+to delete this later.
+
+111
+00:06:01,810 --> 00:06:03,610
+So then what you
+do is you go into
+
+112
+00:06:03,610 --> 00:06:05,230
+settings, not settings disk,
+
+113
+00:06:05,230 --> 00:06:08,150
+and then you go in and
+you paste that in,
+
+114
+00:06:08,150 --> 00:06:10,910
+and then you paste
+this secret in,
+
+115
+00:06:10,910 --> 00:06:12,750
+I hope I got this secret, right?
+
+116
+00:06:12,750 --> 00:06:15,110
+Yes, this secret.
+
+117
+00:06:15,110 --> 00:06:18,410
+So now I save it, right?
+
+118
+00:06:18,410 --> 00:06:21,465
+So I save it and
+
+119
+00:06:21,465 --> 00:06:26,885
+you go into my web tab because
+this is my pay account.
+
+120
+00:06:26,885 --> 00:06:31,325
+And I'm going to go samples
+and reload samples.
+
+121
+00:06:31,325 --> 00:06:35,520
+I'll just go over here and
+I'll do a managed.py check,
+
+122
+00:06:35,520 --> 00:06:37,120
+and I hope everything is right
+
+123
+00:06:37,120 --> 00:06:38,940
+still, but it's a good test,
+
+124
+00:06:38,940 --> 00:06:44,320
+and it is using the social
+login and it looks fine.
+
+125
+00:06:44,320 --> 00:06:46,605
+So I've got that.
+
+126
+00:06:46,605 --> 00:06:51,690
+Now let's just see what
+happens when I say log out.
+
+127
+00:06:52,380 --> 00:06:55,660
+And now if I say log in,
+
+128
+00:06:55,940 --> 00:06:59,580
+I get this log in with
+Github because I set that.
+
+129
+00:06:59,580 --> 00:07:01,860
+So if all goes well, I
+
+130
+00:07:01,860 --> 00:07:03,300
+should be able to
+log in to Github.
+
+131
+00:07:03,300 --> 00:07:05,340
+Now what's happening is
+
+132
+00:07:05,340 --> 00:07:07,880
+GitHub is asking
+Charles Severance,
+
+133
+00:07:07,880 --> 00:07:09,020
+me, the login user,
+
+134
+00:07:09,020 --> 00:07:12,905
+whether or not to share the
+data to my Cool App samples.
+
+135
+00:07:12,905 --> 00:07:14,780
+So I'm going to authorize it,
+
+136
+00:07:14,780 --> 00:07:16,560
+and then it's going
+to send back,
+
+137
+00:07:16,560 --> 00:07:18,620
+and then I'm logged in.
+
+138
+00:07:18,620 --> 00:07:21,120
+And interestingly, now
+it knows who I am.
+
+139
+00:07:21,120 --> 00:07:23,380
+It's a GitHub account.
+
+140
+00:07:24,500 --> 00:07:28,020
+Where are we at?
+Where's the menus at?
+
+141
+00:07:28,020 --> 00:07:33,620
+Menu because that is based
+on that email account.
+
+142
+00:07:33,620 --> 00:07:36,940
+That's a gravitar that's
+based on the email account.
+
+143
+00:07:36,940 --> 00:07:40,360
+So now I'm logged in
+and away it works.
+
+144
+00:07:40,360 --> 00:07:43,120
+So that's the basic idea.
+
+145
+00:07:43,120 --> 00:07:47,045
+It really comes down to
+create the Github_settings,
+
+146
+00:07:47,045 --> 00:07:53,880
+use the Github_settings
+dist and away you go.
+
+147
+00:07:53,880 --> 00:07:56,435
+Yes, the Github_settings dist,
+
+148
+00:07:56,435 --> 00:07:58,700
+and you copy that in
+the Github_settings,
+
+149
+00:07:58,700 --> 00:08:02,175
+and then you put your
+real account in there.
+
+150
+00:08:02,175 --> 00:08:04,620
+Now I'm going to go
+ahead and go back
+
+151
+00:08:04,620 --> 00:08:10,100
+and delete this application
+so you can't use my keys.
+
+152
+00:08:10,130 --> 00:08:13,115
+No it's not going
+to work anymore.
+
+153
+00:08:13,115 --> 00:08:15,610
+So there I go.
+
+154
+00:08:15,610 --> 00:08:17,830
+So I hope this was helpful
+
+155
+00:08:17,830 --> 00:08:19,510
+to you that you get
+walk you through
+
+156
+00:08:19,510 --> 00:08:20,830
+a little bit of what it takes to
+
+157
+00:08:20,830 --> 00:08:23,150
+get Github
+authentication working.
+
+158
+00:08:23,150 --> 00:08:24,710
+I would observe that,
+
+159
+00:08:24,710 --> 00:08:26,730
+the reason I chose Github
+is that you can do the
+
+160
+00:08:26,730 --> 00:08:27,910
+same with Twitter
+and you can do the
+
+161
+00:08:27,910 --> 00:08:29,810
+same with Google,
+but they're a lot.
+
+162
+00:08:29,810 --> 00:08:31,570
+They don't trust you as much,
+
+163
+00:08:31,570 --> 00:08:33,110
+and so you have to
+do a lot more work
+
+164
+00:08:33,110 --> 00:08:34,930
+to prove to them that
+you're worthy of
+
+165
+00:08:34,930 --> 00:08:39,910
+using Google and Twitter
+instead of just or Facebook.
+
+166
+00:08:39,910 --> 00:08:41,930
+Those are all much higher bars
+
+167
+00:08:41,930 --> 00:08:43,450
+to get permission to use it.
+
+168
+00:08:43,450 --> 00:08:44,910
+Github is really easy.
+
+169
+00:08:44,910 --> 00:08:47,950
+So hope this was
+helpful. Cheers.

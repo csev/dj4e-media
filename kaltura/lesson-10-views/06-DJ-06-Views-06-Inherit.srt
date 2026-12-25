@@ -1,0 +1,671 @@
+1
+00:00:00,000 --> 00:00:01,280
+>> So now we're
+going to talk about
+
+2
+00:00:01,280 --> 00:00:03,820
+a technique called
+template inheritance.
+
+3
+00:00:03,820 --> 00:00:06,040
+And this and other times,
+
+4
+00:00:06,040 --> 00:00:07,440
+it's a great time to review
+
+5
+00:00:07,440 --> 00:00:10,680
+object-oriented programming
+because I'm just going to use
+
+6
+00:00:10,680 --> 00:00:13,680
+object-oriented programming
+definitions and
+
+7
+00:00:13,680 --> 00:00:16,500
+words and not completely
+explain them.
+
+8
+00:00:16,500 --> 00:00:17,700
+So you got to know
+what a class is,
+
+9
+00:00:17,700 --> 00:00:19,780
+you know what self is,
+those kinds of things,
+
+10
+00:00:19,780 --> 00:00:22,120
+and I've got a great
+online lesson that you can
+
+11
+00:00:22,120 --> 00:00:24,760
+go read and listen to
+and understand objects,
+
+12
+00:00:24,760 --> 00:00:27,620
+and I'll explain it to
+you in 30 or 40 minutes.
+
+13
+00:00:27,620 --> 00:00:30,920
+So inheritance, actually
+from that lecture,
+
+14
+00:00:30,920 --> 00:00:33,300
+is the notion in
+object-oriented programming
+
+15
+00:00:33,300 --> 00:00:35,480
+to not repeat yourself.
+
+16
+00:00:35,480 --> 00:00:38,320
+You have some kind of
+
+17
+00:00:38,320 --> 00:00:39,900
+a shape and then you make
+
+18
+00:00:39,900 --> 00:00:42,290
+a bunch of objects that
+mirror that shape.
+
+19
+00:00:42,290 --> 00:00:44,060
+But you can also,
+with inheritance,
+
+20
+00:00:44,060 --> 00:00:45,640
+you can have a shape that makes
+
+21
+00:00:45,640 --> 00:00:49,020
+another shape like a shape in
+general, that's a triangle.
+
+22
+00:00:49,020 --> 00:00:50,560
+And so you can inherit that
+
+23
+00:00:50,560 --> 00:00:52,460
+all triangles have
+everything shapes have,
+
+24
+00:00:52,460 --> 00:00:53,580
+and all squares have
+
+25
+00:00:53,580 --> 00:00:55,740
+everything shapes
+have, and all circles.
+
+26
+00:00:55,740 --> 00:00:59,840
+And it's just a way of
+capturing information once,
+
+27
+00:00:59,840 --> 00:01:02,820
+writing code once, and then
+not repeating yourself.
+
+28
+00:01:02,820 --> 00:01:04,860
+Functions are a form of DRY,
+
+29
+00:01:04,860 --> 00:01:06,700
+don't repeat yourself,
+
+30
+00:01:06,700 --> 00:01:11,320
+modules are, but
+inheritance is the key.
+
+31
+00:01:11,320 --> 00:01:14,210
+Inheritance can get in
+our way as programmers
+
+32
+00:01:14,210 --> 00:01:17,650
+because it leads to
+smaller and smaller code.
+
+33
+00:01:17,650 --> 00:01:19,690
+If we're going to
+make five things,
+
+34
+00:01:19,690 --> 00:01:21,750
+each of these five
+things is really small
+
+35
+00:01:21,750 --> 00:01:24,130
+because we make a
+big thing over here,
+
+36
+00:01:24,130 --> 00:01:26,670
+and we inherit all five
+of those things from it.
+
+37
+00:01:26,670 --> 00:01:27,850
+But then you look
+at it and like,
+
+38
+00:01:27,850 --> 00:01:29,250
+I don't understand that,
+
+39
+00:01:29,250 --> 00:01:32,930
+I don't understand these
+only one-line functions.
+
+40
+00:01:32,930 --> 00:01:33,610
+What are they doing?
+
+41
+00:01:33,610 --> 00:01:35,170
+Well, the answer is, there's
+
+42
+00:01:35,170 --> 00:01:38,290
+50 lines out here that
+we're inheriting from.
+
+43
+00:01:38,290 --> 00:01:39,770
+So we'll see some of that.
+
+44
+00:01:39,770 --> 00:01:43,580
+I'll try to allude
+to that part where,
+
+45
+00:01:43,580 --> 00:01:45,260
+look, there's magic over there,
+
+46
+00:01:45,260 --> 00:01:47,440
+and a lot of what you
+do in Django is use
+
+47
+00:01:47,440 --> 00:01:50,000
+classes and objects that
+you didn't even create,
+
+48
+00:01:50,000 --> 00:01:51,900
+meaning that they've got data in
+
+49
+00:01:51,900 --> 00:01:54,990
+them like.scheme
+or request.scheme.
+
+50
+00:01:54,990 --> 00:01:57,640
+And so this is just
+also a way of trying to
+
+51
+00:01:57,640 --> 00:02:01,780
+simplify the way
+you handle things,
+
+52
+00:02:01,780 --> 00:02:03,040
+objects that are handed to you,
+
+53
+00:02:03,040 --> 00:02:06,630
+and then you hand objects
+to other parts of Django.
+
+54
+00:02:06,630 --> 00:02:11,540
+So template rendering
+basically says,
+
+55
+00:02:11,540 --> 00:02:14,750
+here's some rendered data
+and here's a template.
+
+56
+00:02:14,750 --> 00:02:16,840
+What happens now is
+
+57
+00:02:16,840 --> 00:02:18,520
+there's this thing
+called a base template,
+
+58
+00:02:18,520 --> 00:02:20,540
+and the base template
+and the template
+
+59
+00:02:20,540 --> 00:02:23,540
+combined together to be
+like the ultimate template,
+
+60
+00:02:23,540 --> 00:02:25,700
+and then you pass in
+the rendered data
+
+61
+00:02:25,700 --> 00:02:27,360
+and produce the rendered output.
+
+62
+00:02:27,360 --> 00:02:31,580
+So let's just say that
+we had a bunch of pages,
+
+63
+00:02:31,580 --> 00:02:34,040
+and we were doing the same
+thing over and over again.
+
+64
+00:02:34,040 --> 00:02:35,460
+Now, we will soon do this with
+
+65
+00:02:35,460 --> 00:02:36,900
+navigation because
+you want to put
+
+66
+00:02:36,900 --> 00:02:38,540
+a menu at the top of every page,
+
+67
+00:02:38,540 --> 00:02:42,760
+and literally that menu could
+be 40 or 50 lines of HTML,
+
+68
+00:02:42,760 --> 00:02:44,160
+and you do not want to repeat
+
+69
+00:02:44,160 --> 00:02:46,480
+that menu every time at
+the top of the page.
+
+70
+00:02:46,480 --> 00:02:49,180
+So you want to put
+that one place,
+
+71
+00:02:49,180 --> 00:02:51,580
+and then you want to
+make many pages that
+
+72
+00:02:51,580 --> 00:02:54,400
+have the same top navigation
+so that your pages,
+
+73
+00:02:54,400 --> 00:02:55,920
+as you go between them, look
+
+74
+00:02:55,920 --> 00:02:57,660
+like the navigation is the same.
+
+75
+00:02:57,660 --> 00:03:00,120
+So we're going to do this
+in a very simple way.
+
+76
+00:03:00,120 --> 00:03:01,880
+So we have one template,
+
+77
+00:03:01,880 --> 00:03:04,700
+this cond.html that
+we've been playing with.
+
+78
+00:03:04,700 --> 00:03:06,510
+You'll notice it has some HTML,
+
+79
+00:03:06,510 --> 00:03:09,160
+and a title, and a body
+tag, and some of this.
+
+80
+00:03:09,160 --> 00:03:11,160
+And then it's got this stuff.
+
+81
+00:03:11,160 --> 00:03:13,720
+Well, let's say we
+wanted a bunch of
+
+82
+00:03:13,720 --> 00:03:17,000
+pages that had
+everything but the body.
+
+83
+00:03:17,000 --> 00:03:22,840
+So what we basically then do
+is we take parts of this,
+
+84
+00:03:22,840 --> 00:03:24,320
+like the repeated parts,
+
+85
+00:03:24,320 --> 00:03:26,810
+and we put it into a template,
+
+86
+00:03:27,560 --> 00:03:29,980
+and then we take
+
+87
+00:03:29,980 --> 00:03:32,420
+the part that we're going
+to change every time,
+
+88
+00:03:32,420 --> 00:03:35,640
+and we put it into a
+template that then extends.
+
+89
+00:03:35,640 --> 00:03:37,820
+So see, this one
+here has one line
+
+90
+00:03:37,820 --> 00:03:41,140
+that says extends
+tmpl/base.html.
+
+91
+00:03:41,140 --> 00:03:43,740
+So this one uses
+everything in here,
+
+92
+00:03:43,740 --> 00:03:45,485
+but then adds some stuff.
+
+93
+00:03:45,485 --> 00:03:48,620
+So the basic idea is we split
+
+94
+00:03:48,620 --> 00:03:50,500
+this one big template into
+
+95
+00:03:50,500 --> 00:03:53,160
+reusable parts and
+non-reusable parts.
+
+96
+00:03:53,160 --> 00:03:54,460
+And then we have a bunch of
+
+97
+00:03:54,460 --> 00:03:56,660
+templates that come off a base.
+
+98
+00:03:56,660 --> 00:03:59,690
+We call it base, commonly
+an object-oriented world,
+
+99
+00:03:59,690 --> 00:04:01,940
+because it's like the thing
+that we're basing it on.
+
+100
+00:04:01,940 --> 00:04:05,140
+So this is the base, and then
+we're going to build on it.
+
+101
+00:04:05,140 --> 00:04:07,220
+Base, build something
+else on top of it.
+
+102
+00:04:07,220 --> 00:04:08,960
+So how this works in practice,
+
+103
+00:04:08,960 --> 00:04:10,200
+we have a view here.
+
+104
+00:04:10,200 --> 00:04:12,435
+We're going to call
+this View Game 2.
+
+105
+00:04:12,435 --> 00:04:14,900
+So we're going to use
+the URL game two.
+
+106
+00:04:14,900 --> 00:04:16,720
+We have a class-based view.
+
+107
+00:04:16,720 --> 00:04:18,180
+We have a GET method in there.
+
+108
+00:04:18,180 --> 00:04:20,340
+The request data
+comes in as request.
+
+109
+00:04:20,340 --> 00:04:22,280
+We told it to parse the slug
+
+110
+00:04:22,280 --> 00:04:25,050
+off the end and pass it to
+us in the variable guess.
+
+111
+00:04:25,050 --> 00:04:27,100
+We make a template,
+
+112
+00:04:27,100 --> 00:04:28,420
+which is exactly what we did
+
+113
+00:04:28,420 --> 00:04:30,240
+before where we have
+a key of guess,
+
+114
+00:04:30,240 --> 00:04:32,200
+and the value's the
+actual guess itself,
+
+115
+00:04:32,200 --> 00:04:34,060
+and then we pass that template
+
+116
+00:04:34,060 --> 00:04:35,980
+in the variable X into render,
+
+117
+00:04:35,980 --> 00:04:37,540
+and we tell it to go read
+
+118
+00:04:37,540 --> 00:04:39,720
+tmpl/cond2 which
+is the condition
+
+119
+00:04:39,720 --> 00:04:41,390
+of the second Conditional 1.
+
+120
+00:04:41,390 --> 00:04:44,300
+And the thing is
+there's nothing in
+
+121
+00:04:44,300 --> 00:04:47,720
+the Python code in the views.PY
+that knows about the base.
+
+122
+00:04:47,720 --> 00:04:51,080
+What happens is the only place
+
+123
+00:04:52,010 --> 00:04:55,020
+that the only place
+that the base is
+
+124
+00:04:55,020 --> 00:04:58,060
+noted is in the cond2
+template itself.
+
+125
+00:04:58,060 --> 00:05:00,680
+It says, hey, go grab
+this one and extend it.
+
+126
+00:05:00,680 --> 00:05:02,110
+Now the way it works
+
+127
+00:05:02,110 --> 00:05:04,820
+is starts out a little
+counterintuitive.
+
+128
+00:05:04,820 --> 00:05:08,900
+It really says, start
+with this template here
+
+129
+00:05:08,900 --> 00:05:13,760
+and then push this content
+into the base template.
+
+130
+00:05:13,760 --> 00:05:15,640
+And this block content and
+
+131
+00:05:15,640 --> 00:05:20,410
+end block basically that
+tells what I want to replace.
+
+132
+00:05:20,410 --> 00:05:23,010
+You're replacing blocks
+in the base template.
+
+133
+00:05:23,010 --> 00:05:27,610
+So all the stuff in the
+cond2.html that is between
+
+134
+00:05:27,610 --> 00:05:29,630
+the block and the end
+block is what is then
+
+135
+00:05:29,630 --> 00:05:32,270
+pushed into the base
+template, and then,
+
+136
+00:05:32,270 --> 00:05:35,550
+in a sense, the base template
+with those blocks replaced,
+
+137
+00:05:35,550 --> 00:05:38,420
+is what is returned as
+a result of the render,
+
+138
+00:05:38,420 --> 00:05:42,210
+and then returned to Django
+as the HDVP response.
+
+139
+00:05:42,210 --> 00:05:43,570
+We're going to use these a lot.
+
+140
+00:05:43,570 --> 00:05:45,270
+When we start doing navigation,
+
+141
+00:05:45,270 --> 00:05:47,650
+we're going to go crazy
+with these things.
+
+142
+00:05:47,650 --> 00:05:49,490
+So up next, we
+want to talk about
+
+143
+00:05:49,490 --> 00:05:51,390
+URL mapping and reversing where
+
+144
+00:05:51,390 --> 00:05:53,290
+we have to actually
+make a link in
+
+145
+00:05:53,290 --> 00:05:56,150
+one page to a different page.

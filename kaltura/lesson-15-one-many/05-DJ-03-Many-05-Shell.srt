@@ -1,0 +1,866 @@
+1
+00:00:00,000 --> 00:00:01,100
+>> So now we're
+going to take a look
+
+2
+00:00:01,100 --> 00:00:02,380
+at the kind of Python code
+
+3
+00:00:02,380 --> 00:00:05,455
+we can write to manipulate
+these data models.
+
+4
+00:00:05,455 --> 00:00:07,410
+So to do this,
+
+5
+00:00:07,410 --> 00:00:09,790
+we're going to use what
+I call the Django shell.
+
+6
+00:00:09,790 --> 00:00:13,050
+Now, the Django shell looks
+a lot like the Python shell,
+
+7
+00:00:13,050 --> 00:00:15,450
+except that there's a whole
+bunch of stuff pre loaded.
+
+8
+00:00:15,450 --> 00:00:19,230
+You can't just run Python
+3 in interactive mode,
+
+9
+00:00:19,230 --> 00:00:20,590
+you see the chevron prompt.
+
+10
+00:00:20,590 --> 00:00:24,430
+On Linux, you see a bracket
+prompt. It's the same shell.
+
+11
+00:00:24,430 --> 00:00:26,590
+But in the Django shell,
+
+12
+00:00:26,590 --> 00:00:28,475
+what happens is
+actually reads the
+
+13
+00:00:28,475 --> 00:00:30,970
+settings.py and goes and finds
+
+14
+00:00:30,970 --> 00:00:33,310
+all the applications
+in settings.py and
+
+15
+00:00:33,310 --> 00:00:36,510
+pre-loads the applications
+and then gives you a shell.
+
+16
+00:00:36,510 --> 00:00:39,250
+So it's like there's a
+bunch of things that
+
+17
+00:00:39,250 --> 00:00:41,590
+happen that's not just a shell
+
+18
+00:00:41,590 --> 00:00:43,500
+that are done before
+you're in the shell.
+
+19
+00:00:43,500 --> 00:00:45,395
+And this statement of from
+
+20
+00:00:45,395 --> 00:00:47,360
+bookone.models import Book Lang,
+
+21
+00:00:47,360 --> 00:00:49,610
+Instance, that wouldn't work if
+
+22
+00:00:49,610 --> 00:00:51,980
+you just ran the Python
+shell by itself.
+
+23
+00:00:51,980 --> 00:00:55,070
+That's because the
+Book One application
+
+24
+00:00:55,070 --> 00:00:59,190
+was loaded by Python
+3 manage.py shell.
+
+25
+00:00:59,190 --> 00:01:02,530
+After that, you've got all
+these things pre-loaded,
+
+26
+00:01:02,530 --> 00:01:05,030
+but then you can pretty much
+run any Python that you want
+
+27
+00:01:05,030 --> 00:01:06,730
+that messes with all of
+
+28
+00:01:06,730 --> 00:01:09,870
+your Django classes and
+objects, et cetera.
+
+29
+00:01:09,870 --> 00:01:11,230
+So let's take a look at
+
+30
+00:01:11,230 --> 00:01:13,220
+the kinds of things
+that we can do.
+
+31
+00:01:13,220 --> 00:01:15,510
+So if you remember,
+
+32
+00:01:15,510 --> 00:01:18,310
+our data model was named
+Lang for language.
+
+33
+00:01:18,310 --> 00:01:21,050
+And so we can create
+a new object in
+
+34
+00:01:21,050 --> 00:01:25,095
+memory with Lang(name = 'en').
+
+35
+00:01:25,095 --> 00:01:26,770
+And that basically says,
+
+36
+00:01:26,770 --> 00:01:29,110
+give me a new
+language object and
+
+37
+00:01:29,110 --> 00:01:33,750
+set the attribute name to be en,
+
+38
+00:01:33,750 --> 00:01:36,550
+and give that to me
+back in a variable.
+
+39
+00:01:36,550 --> 00:01:38,620
+That's an object-orient
+constructor,
+
+40
+00:01:38,620 --> 00:01:40,380
+that's we're
+constructing an object
+
+41
+00:01:40,380 --> 00:01:42,290
+and that doesn't store
+it in the database.
+
+42
+00:01:42,290 --> 00:01:44,675
+That simply creates it in
+memory and gives it back.
+
+43
+00:01:44,675 --> 00:01:47,000
+So it's a Python object with
+
+44
+00:01:47,000 --> 00:01:49,480
+a attribute. It knows
+it's a language.
+
+45
+00:01:49,480 --> 00:01:50,875
+Now, the save method,
+
+46
+00:01:50,875 --> 00:01:54,240
+z.save, that is the thing
+that says, "You know what?
+
+47
+00:01:54,240 --> 00:01:55,440
+I've got this thing in memory,
+
+48
+00:01:55,440 --> 00:01:57,400
+please persist it
+to the database.
+
+49
+00:01:57,400 --> 00:02:01,240
+Write it, transmit it to the
+database, and come back."
+
+50
+00:02:01,240 --> 00:02:02,880
+Now, what's cool about that is
+
+51
+00:02:02,880 --> 00:02:05,940
+this ID column that's
+been set at that moment.
+
+52
+00:02:05,940 --> 00:02:08,760
+So we can say, what
+ID did we get.
+
+53
+00:02:08,760 --> 00:02:11,060
+So remember how every
+row that we put
+
+54
+00:02:11,060 --> 00:02:13,300
+in a model gets an ID value,
+
+55
+00:02:13,300 --> 00:02:14,920
+and we're going to
+use that ID value
+
+56
+00:02:14,920 --> 00:02:16,420
+as the handle to point to.
+
+57
+00:02:16,420 --> 00:02:18,200
+So this is the primary key,
+
+58
+00:02:18,200 --> 00:02:22,600
+which is the way we point
+to a row in a table.
+
+59
+00:02:22,600 --> 00:02:24,930
+So then what we can do
+is we can make a book.
+
+60
+00:02:24,930 --> 00:02:26,900
+So we made a language,
+
+61
+00:02:26,900 --> 00:02:28,850
+and we know what its ID is.
+
+62
+00:02:28,850 --> 00:02:30,470
+Now we're going to
+make a book, and it's
+
+63
+00:02:30,470 --> 00:02:32,670
+got a title and ISBN.
+
+64
+00:02:32,670 --> 00:02:34,330
+And what we do is we say,
+
+65
+00:02:34,330 --> 00:02:36,390
+and the language is z.
+
+66
+00:02:36,390 --> 00:02:38,190
+Now, z there is that variable.
+
+67
+00:02:38,190 --> 00:02:39,670
+Now, we don't use
+
+68
+00:02:39,670 --> 00:02:43,730
+the ID Django knows all
+about how IDs work,
+
+69
+00:02:43,730 --> 00:02:44,910
+and so it knows
+when you're saying
+
+70
+00:02:44,910 --> 00:02:46,490
+lang = z that it's going to make
+
+71
+00:02:46,490 --> 00:02:50,550
+a lang ID and put the
+ID of language row in,
+
+72
+00:02:50,550 --> 00:02:52,610
+foreign key, all that
+stuff is just done.
+
+73
+00:02:52,610 --> 00:02:54,870
+You just have to
+have a variable that
+
+74
+00:02:54,870 --> 00:02:57,450
+has an ID value
+and pass that in.
+
+75
+00:02:57,450 --> 00:02:59,270
+So what that's doing
+is that is making
+
+76
+00:02:59,270 --> 00:03:02,600
+a book and then
+connecting it to a lang.
+
+77
+00:03:02,600 --> 00:03:07,010
+Now, that's also not saved
+until you save the book.
+
+78
+00:03:07,010 --> 00:03:09,150
+The book is now transmitted
+to the database,
+
+79
+00:03:09,150 --> 00:03:10,590
+it has a foreign key in it.
+
+80
+00:03:10,590 --> 00:03:12,430
+It gets its own primary key,
+
+81
+00:03:12,430 --> 00:03:14,750
+so it's the first book
+that we've inserted,
+
+82
+00:03:14,750 --> 00:03:17,790
+so it's primary key, x.id is 1.
+
+83
+00:03:17,790 --> 00:03:21,090
+And then we can
+make an instance,
+
+84
+00:03:21,090 --> 00:03:23,650
+and the instance
+needs a due_back,
+
+85
+00:03:23,650 --> 00:03:27,430
+which is a date, and then
+it needs which book it is,
+
+86
+00:03:27,430 --> 00:03:29,010
+and we use that variable
+
+87
+00:03:29,010 --> 00:03:31,890
+x to indicate which book
+that we're talking about.
+
+88
+00:03:31,890 --> 00:03:34,250
+So that's just
+creating a link from
+
+89
+00:03:34,250 --> 00:03:35,950
+the book instance in memory
+
+90
+00:03:35,950 --> 00:03:38,155
+that we get back
+in the variable a,
+
+91
+00:03:38,155 --> 00:03:39,990
+it's a book instance
+that points to
+
+92
+00:03:39,990 --> 00:03:42,210
+the book that's in
+the variable x,
+
+93
+00:03:42,210 --> 00:03:45,330
+which is PY4E ISBN 42.
+
+94
+00:03:45,330 --> 00:03:46,740
+And then we save that,
+
+95
+00:03:46,740 --> 00:03:51,790
+[NOISE] and that has an ID.
+
+96
+00:03:51,790 --> 00:03:54,765
+So now we have created
+a language record,
+
+97
+00:03:54,765 --> 00:03:56,230
+then we created a book record
+
+98
+00:03:56,230 --> 00:03:57,550
+that linked to the
+language record,
+
+99
+00:03:57,550 --> 00:03:59,750
+and then we created a
+book instance record
+
+100
+00:03:59,750 --> 00:04:02,315
+that linked to the book record.
+
+101
+00:04:02,315 --> 00:04:08,280
+And so that is this
+whole linking thing,
+
+102
+00:04:08,280 --> 00:04:10,260
+so these are the pointers.
+
+103
+00:04:10,260 --> 00:04:12,360
+And what Django's doing in
+
+104
+00:04:12,360 --> 00:04:14,460
+this situation is
+Django's trying
+
+105
+00:04:14,460 --> 00:04:16,840
+to hide from us the whole idea
+
+106
+00:04:16,840 --> 00:04:18,370
+of the foreign keys
+and the primary keys,
+
+107
+00:04:18,370 --> 00:04:20,920
+other than me asking
+what the ID is,
+
+108
+00:04:20,920 --> 00:04:22,780
+it's not really something
+you have to do.
+
+109
+00:04:22,780 --> 00:04:24,940
+So all those asking for
+the IDs aren't necessary.
+
+110
+00:04:24,940 --> 00:04:26,200
+You just say, "Look,
+
+111
+00:04:26,200 --> 00:04:28,480
+I have a book, and its
+language is this thing.
+
+112
+00:04:28,480 --> 00:04:29,840
+I don't know what its ID is.
+
+113
+00:04:29,840 --> 00:04:31,340
+You should please make me a
+
+114
+00:04:31,340 --> 00:04:33,280
+column and do all
+this magic stuff."
+
+115
+00:04:33,280 --> 00:04:34,420
+So so much of
+
+116
+00:04:34,420 --> 00:04:36,860
+the bookkeeping of these one
+to many relationships or
+
+117
+00:04:36,860 --> 00:04:38,800
+foreign key relationships
+in general in
+
+118
+00:04:38,800 --> 00:04:42,100
+Django is just done
+automatically.
+
+119
+00:04:42,100 --> 00:04:44,560
+[NOISE] Now, we can
+retrieve these,
+
+120
+00:04:44,560 --> 00:04:47,725
+and we can walk
+through these things.
+
+121
+00:04:47,725 --> 00:04:50,660
+So here we are again samples
+and we run the shell,
+
+122
+00:04:50,660 --> 00:04:52,380
+and we import our models.
+
+123
+00:04:52,380 --> 00:04:55,925
+And we can say book.objects,
+
+124
+00:04:55,925 --> 00:04:58,540
+and book is a class
+from our models.
+
+125
+00:04:58,540 --> 00:05:01,475
+It's bookone.models.book.
+
+126
+00:05:01,475 --> 00:05:05,200
+And then a lot of the
+methods that we talk
+
+127
+00:05:05,200 --> 00:05:07,400
+to inside of these classes
+
+128
+00:05:07,400 --> 00:05:09,575
+are under the attribute.objects,
+
+129
+00:05:09,575 --> 00:05:10,840
+which you could think of it
+
+130
+00:05:10,840 --> 00:05:12,720
+as all of the rows in a sense,
+
+131
+00:05:12,720 --> 00:05:15,740
+or all the objects
+in this model,
+
+132
+00:05:15,740 --> 00:05:17,760
+all the rows in the
+table that lives there.
+
+133
+00:05:17,760 --> 00:05:21,090
+Book objects, and then get
+is, which one do you want?
+
+134
+00:05:21,090 --> 00:05:22,950
+get( pk = 1),
+
+135
+00:05:22,950 --> 00:05:24,565
+pk means primary key.
+
+136
+00:05:24,565 --> 00:05:26,170
+I don't know, I think
+it would make more
+
+137
+00:05:26,170 --> 00:05:27,610
+sense what we called this ID,
+
+138
+00:05:27,610 --> 00:05:31,610
+but ID is the name of the
+column or the primary key
+
+139
+00:05:31,610 --> 00:05:33,210
+is really just kind of
+
+140
+00:05:33,210 --> 00:05:36,050
+a convention that's
+done 98% of the time.
+
+141
+00:05:36,050 --> 00:05:38,310
+It's not required,
+it's not the truth,
+
+142
+00:05:38,310 --> 00:05:41,170
+but it's so common that
+it might as well be.
+
+143
+00:05:41,170 --> 00:05:43,250
+But pk really means primary key,
+
+144
+00:05:43,250 --> 00:05:47,030
+which nine out of ten
+times is the column ID.
+
+145
+00:05:47,030 --> 00:05:49,370
+So we're loading from
+the books table.
+
+146
+00:05:49,370 --> 00:05:51,450
+We're pulling that in, and we're
+
+147
+00:05:51,450 --> 00:05:54,410
+getting the row number
+one from the books table.
+
+148
+00:05:54,410 --> 00:05:56,310
+So if you say what
+the title is, well,
+
+149
+00:05:56,310 --> 00:06:00,030
+the title of that is PY4E.
+
+150
+00:06:00,030 --> 00:06:03,750
+Now, there's a title,
+but then there's lang.
+
+151
+00:06:03,750 --> 00:06:07,300
+Lang is that foreign key
+that points to the language.
+
+152
+00:06:07,300 --> 00:06:09,310
+And so we can say x.lang,
+
+153
+00:06:09,310 --> 00:06:11,950
+that is the entire language row,
+
+154
+00:06:11,950 --> 00:06:14,450
+but x.lang.name is within
+
+155
+00:06:14,450 --> 00:06:16,030
+that row, it's the name column.
+
+156
+00:06:16,030 --> 00:06:17,630
+So we walk down
+
+157
+00:06:17,630 --> 00:06:19,010
+the little arrow and
+
+158
+00:06:19,010 --> 00:06:21,070
+grab one of the
+elements out of that.
+
+159
+00:06:21,070 --> 00:06:23,810
+So it's like walking
+from a book to
+
+160
+00:06:23,810 --> 00:06:25,810
+the corresponding language row
+
+161
+00:06:25,810 --> 00:06:27,050
+and then pulling the name out of
+
+162
+00:06:27,050 --> 00:06:28,290
+that corresponding language row.
+
+163
+00:06:28,290 --> 00:06:30,570
+So I think that's a
+really pretty syntax,
+
+164
+00:06:30,570 --> 00:06:33,050
+and it starts to make
+sense after a while.
+
+165
+00:06:33,050 --> 00:06:35,890
+You walk through
+the little arrows.
+
+166
+00:06:35,890 --> 00:06:37,130
+And this is why the picture of
+
+167
+00:06:37,130 --> 00:06:40,070
+the data model is so
+absolutely important.
+
+168
+00:06:40,070 --> 00:06:44,050
+Oops. So now we're
+
+169
+00:06:44,050 --> 00:06:47,370
+going to go grab the
+book instance Number 1,
+
+170
+00:06:47,370 --> 00:06:49,570
+the first row of the
+book instance table.
+
+171
+00:06:49,570 --> 00:06:52,860
+So instance.objects.get(pk = 1).
+
+172
+00:06:52,860 --> 00:06:54,310
+That says give me
+that first row,
+
+173
+00:06:54,310 --> 00:06:56,210
+give it back to me
+in the variable y.
+
+174
+00:06:56,210 --> 00:06:57,890
+What is the due_back
+of this one?
+
+175
+00:06:57,890 --> 00:06:59,435
+And then you can walk it,
+
+176
+00:06:59,435 --> 00:07:01,710
+you can say, I'm at
+a book instance,
+
+177
+00:07:01,710 --> 00:07:04,650
+and I want to follow the
+foreign key to the book table
+
+178
+00:07:04,650 --> 00:07:08,355
+to get me a book and then give
+me the title of that book.
+
+179
+00:07:08,355 --> 00:07:10,110
+So from a book instance,
+
+180
+00:07:10,110 --> 00:07:11,870
+you can walk to
+the book table and
+
+181
+00:07:11,870 --> 00:07:13,830
+then get the title of the book,
+
+182
+00:07:13,830 --> 00:07:15,790
+and we get PY4E.
+
+183
+00:07:15,790 --> 00:07:19,670
+So you see this
+starting from one row,
+
+184
+00:07:19,670 --> 00:07:23,530
+walking to another
+the corresponding row
+
+185
+00:07:23,530 --> 00:07:26,190
+that's pointed to by
+this relationship,
+
+186
+00:07:26,190 --> 00:07:27,230
+and that's the essence of this.
+
+187
+00:07:27,230 --> 00:07:30,010
+[MUSIC] We're going to
+do this a whole bunch,
+
+188
+00:07:30,010 --> 00:07:31,550
+by the time we
+come back to this,
+
+189
+00:07:31,550 --> 00:07:35,700
+this will all seem pretty
+straightforward. [MUSIC]

@@ -1,0 +1,1439 @@
+1
+00:00:00,000 --> 00:00:02,620
+>> Hello. And welcome to web
+applications for everybody.
+
+2
+00:00:02,620 --> 00:00:04,760
+In this screencast,
+
+3
+00:00:04,760 --> 00:00:07,140
+we are going to play with
+some of the sample code,
+
+4
+00:00:07,140 --> 00:00:08,980
+and you can either download
+it and play with it on
+
+5
+00:00:08,980 --> 00:00:10,500
+your own computer or you
+
+6
+00:00:10,500 --> 00:00:12,120
+can look at it in
+your text editor,
+
+7
+00:00:12,120 --> 00:00:13,880
+or if you just
+want to browse it,
+
+8
+00:00:13,880 --> 00:00:16,100
+you can browse it here and
+
+9
+00:00:16,100 --> 00:00:17,720
+take a look at the
+version that I'm using.
+
+10
+00:00:17,720 --> 00:00:19,720
+It's really been intended that
+
+11
+00:00:19,720 --> 00:00:23,180
+you look at this in
+the developer tools.
+
+12
+00:00:23,180 --> 00:00:27,680
+And so you can do things
+like say, inspect element.
+
+13
+00:00:27,680 --> 00:00:30,360
+And so here we are.
+We're going to This will
+
+14
+00:00:30,360 --> 00:00:33,220
+also be a little more
+valuable even when doing CSS,
+
+15
+00:00:33,220 --> 00:00:36,275
+but you can see the
+document object model.
+
+16
+00:00:36,275 --> 00:00:37,770
+Interesting thing here is it
+
+17
+00:00:37,770 --> 00:00:39,810
+shows something
+I'm always talking
+
+18
+00:00:39,810 --> 00:00:40,970
+about is the difference between
+
+19
+00:00:40,970 --> 00:00:43,690
+the document object model
+and the source code.
+
+20
+00:00:43,690 --> 00:00:45,710
+So this is the
+document object model.
+
+21
+00:00:45,710 --> 00:00:47,115
+It's stylized.
+
+22
+00:00:47,115 --> 00:00:48,770
+If you look at the source code,
+
+23
+00:00:48,770 --> 00:00:50,910
+you have to say
+view page source.
+
+24
+00:00:50,910 --> 00:00:52,590
+And so the source code,
+
+25
+00:00:52,590 --> 00:00:55,350
+this is literally exactly
+what's in the file.
+
+26
+00:00:55,350 --> 00:00:57,230
+And if you go look at this file
+
+27
+00:00:57,230 --> 00:00:59,170
+at a text editor,
+you will see this.
+
+28
+00:00:59,170 --> 00:01:00,890
+And if you're
+looking at it here,
+
+29
+00:01:00,890 --> 00:01:03,150
+it doesn't quite look
+exactly the same,
+
+30
+00:01:03,150 --> 00:01:06,525
+and some things have been done
+a little bit differently.
+
+31
+00:01:06,525 --> 00:01:08,310
+They got this extra stuff.
+
+32
+00:01:08,310 --> 00:01:11,430
+And this is after the
+browser has looked at it.
+
+33
+00:01:11,430 --> 00:01:13,110
+And we start talking
+about JavaScript
+
+34
+00:01:13,110 --> 00:01:14,590
+and changing some of
+this dynamically,
+
+35
+00:01:14,590 --> 00:01:16,890
+you'll see this part is
+the document object model,
+
+36
+00:01:16,890 --> 00:01:18,350
+but the source never changes.
+
+37
+00:01:18,350 --> 00:01:20,570
+The source is what
+was originally
+
+38
+00:01:20,570 --> 00:01:24,090
+downloaded when the server
+sent this back to us.
+
+39
+00:01:24,090 --> 00:01:27,800
+So let's take a
+basic look at this.
+
+40
+00:01:27,800 --> 00:01:30,240
+I'll hide this unless I need it.
+
+41
+00:01:30,240 --> 00:01:32,580
+I'll go back and forth
+between the source.
+
+42
+00:01:32,580 --> 00:01:34,420
+So we have a basic document,
+
+43
+00:01:34,420 --> 00:01:38,240
+HTML with a head tag and a
+body, and then a header.
+
+44
+00:01:38,240 --> 00:01:41,180
+And of course,
+here's our header.
+
+45
+00:01:41,180 --> 00:01:43,420
+We're using default styling,
+
+46
+00:01:43,420 --> 00:01:46,545
+and paragraphs are an
+important part of things.
+
+47
+00:01:46,545 --> 00:01:49,060
+You can squeeze this up
+as much as you want.
+
+48
+00:01:49,060 --> 00:01:51,060
+Whitespace sort of
+doesn't matter.
+
+49
+00:01:51,060 --> 00:01:54,395
+So this white space
+doesn't matter here.
+
+50
+00:01:54,395 --> 00:01:56,600
+The fact that this
+has got extra space,
+
+51
+00:01:56,600 --> 00:01:58,620
+it doesn't much matter.
+
+52
+00:01:58,620 --> 00:02:02,240
+And so you can see
+an anchor strong tag
+
+53
+00:02:02,240 --> 00:02:04,445
+that leads to boldness.
+
+54
+00:02:04,445 --> 00:02:08,760
+Let's just go ahead and look
+at it here in the inspect.
+
+55
+00:02:08,760 --> 00:02:11,770
+We'll go down here and
+we'll find a strong tag.
+
+56
+00:02:11,770 --> 00:02:15,170
+That's the bold. We
+got an emphasized tag.
+
+57
+00:02:15,170 --> 00:02:16,710
+And if you look a
+little farther,
+
+58
+00:02:16,710 --> 00:02:19,190
+you'll see there
+is the anchor tag,
+
+59
+00:02:19,190 --> 00:02:21,670
+which is the whole anchor
+tag is this whole tag
+
+60
+00:02:21,670 --> 00:02:24,610
+from a to the slash,
+
+61
+00:02:24,610 --> 00:02:26,050
+a list dot HTM.
+
+62
+00:02:26,050 --> 00:02:27,710
+That's where we're
+going to go if we
+
+63
+00:02:27,710 --> 00:02:29,430
+click on this text right here.
+
+64
+00:02:29,430 --> 00:02:32,850
+And so you can see, now
+this is a relative link,
+
+65
+00:02:32,850 --> 00:02:35,510
+and it turns it into
+an absolute link,
+
+66
+00:02:35,510 --> 00:02:38,570
+and that's because the
+browser knows where we're at.
+
+67
+00:02:38,570 --> 00:02:40,970
+And so it prefixes everything up
+
+68
+00:02:40,970 --> 00:02:44,170
+to that to the relative link.
+
+69
+00:02:44,170 --> 00:02:46,790
+But that's nice because
+if we look in folders,
+
+70
+00:02:46,790 --> 00:02:50,150
+we see that these
+folders are all here.
+
+71
+00:02:50,150 --> 00:02:52,350
+Let me go find you that folder.
+
+72
+00:02:52,350 --> 00:02:54,570
+It's pretty deep in my.
+
+73
+00:02:54,650 --> 00:02:58,540
+Here we have the files.
+
+74
+00:02:58,540 --> 00:03:00,585
+And so this is index.htm,
+
+75
+00:03:00,585 --> 00:03:03,425
+and index.htm is right
+there and lists.htm.
+
+76
+00:03:03,425 --> 00:03:06,495
+And so if I click here,
+I'll go to lists.htm,
+
+77
+00:03:06,495 --> 00:03:08,630
+and that'll pull
+this other file up.
+
+78
+00:03:08,630 --> 00:03:11,610
+And so these guys are all in
+the same folder together.
+
+79
+00:03:11,610 --> 00:03:13,350
+It just means that I can
+
+80
+00:03:13,350 --> 00:03:16,675
+use relative links to
+go moving between them.
+
+81
+00:03:16,675 --> 00:03:18,780
+Tag that's really
+becomes more important,
+
+82
+00:03:18,780 --> 00:03:21,940
+especially when we're
+talking about writing code
+
+83
+00:03:21,940 --> 00:03:25,520
+inside HTM on showing
+people code is the pre tag.
+
+84
+00:03:25,520 --> 00:03:28,440
+And so the pre tag, and you
+
+85
+00:03:28,440 --> 00:03:29,700
+can just say inspect to
+
+86
+00:03:29,700 --> 00:03:31,740
+hop right down to
+where the pre tag is.
+
+87
+00:03:31,740 --> 00:03:34,480
+The pre tag respects spaces.
+
+88
+00:03:34,480 --> 00:03:37,220
+So all these spaces happen,
+the new lines happen.
+
+89
+00:03:37,220 --> 00:03:39,560
+And it also shows it
+in monospace font.
+
+90
+00:03:39,560 --> 00:03:42,860
+No, you can change all these
+things once we get to CSS.
+
+91
+00:03:42,860 --> 00:03:45,020
+But pre tag when we're printing
+
+92
+00:03:45,020 --> 00:03:47,980
+debug out from not
+in files like this,
+
+93
+00:03:47,980 --> 00:03:49,700
+but when running code,
+
+94
+00:03:49,700 --> 00:03:51,820
+sometimes it's good to print
+
+95
+00:03:52,470 --> 00:03:57,310
+debugging out in the pre tags.
+
+96
+00:03:57,310 --> 00:03:58,830
+So let's go to the next page.
+
+97
+00:03:58,830 --> 00:04:00,450
+And so here's a whole series
+
+98
+00:04:00,450 --> 00:04:02,430
+of things we're
+going to play with.
+
+99
+00:04:10,160 --> 00:04:13,100
+This whole thing is
+an unnumbered list
+
+100
+00:04:13,100 --> 00:04:14,340
+from top to bottom.
+
+101
+00:04:14,340 --> 00:04:15,720
+So when I highlight
+this, you see
+
+102
+00:04:15,720 --> 00:04:17,740
+the whole beginning
+to end of the list.
+
+103
+00:04:17,740 --> 00:04:23,220
+Then each item in the list
+has start and end li tag,
+
+104
+00:04:23,220 --> 00:04:26,000
+right down, down, down.
+
+105
+00:04:26,000 --> 00:04:28,340
+So here's this.
+
+106
+00:04:28,340 --> 00:04:30,480
+We should learn about tables,
+
+107
+00:04:30,480 --> 00:04:32,180
+and there's a href,
+
+108
+00:04:32,180 --> 00:04:33,620
+there's another relative link.
+
+109
+00:04:33,620 --> 00:04:36,360
+And so this is my
+jumping off page to
+
+110
+00:04:36,360 --> 00:04:39,260
+get to all those other things,
+
+111
+00:04:39,260 --> 00:04:43,400
+learn about tables, etc.
+So you can see these.
+
+112
+00:04:43,400 --> 00:04:45,340
+We probably use
+just to take a look
+
+113
+00:04:45,340 --> 00:04:47,860
+at the source code of this page.
+
+114
+00:04:48,260 --> 00:04:51,600
+And so that's the source
+code that I typed in.
+
+115
+00:04:51,600 --> 00:04:53,980
+And you can see the
+li tags, the p tags.
+
+116
+00:04:53,980 --> 00:04:56,940
+I'm putting Pp's inside
+of li's to get space.
+
+117
+00:04:56,940 --> 00:04:59,120
+Let's see if I can
+show you that.
+
+118
+00:04:59,120 --> 00:05:01,840
+So if you look at this,
+
+119
+00:05:01,840 --> 00:05:04,945
+and you look at the li tag,
+
+120
+00:05:04,945 --> 00:05:07,680
+the li tag is that,
+
+121
+00:05:07,680 --> 00:05:09,780
+and the paragraph
+is what actually
+
+122
+00:05:09,780 --> 00:05:12,230
+creates the vertical
+and horizontal space.
+
+123
+00:05:12,230 --> 00:05:14,000
+So that orange that
+you're seeing,
+
+124
+00:05:14,000 --> 00:05:16,200
+that's paragraph, there's space
+
+125
+00:05:16,200 --> 00:05:18,600
+that the paragraph
+tag has preset.
+
+126
+00:05:18,600 --> 00:05:22,620
+So that's how I do that,
+putting paragraphs and hf's.
+
+127
+00:05:22,620 --> 00:05:24,975
+And so that's what
+this all looks like.
+
+128
+00:05:24,975 --> 00:05:29,090
+So let's take a look
+at special characters.
+
+129
+00:05:29,090 --> 00:05:31,290
+And so this is an
+interesting thing
+
+130
+00:05:31,290 --> 00:05:32,730
+because it's not
+really what came
+
+131
+00:05:32,730 --> 00:05:35,990
+out less than requires
+ampersand lt,
+
+132
+00:05:35,990 --> 00:05:37,390
+but it's processing that.
+
+133
+00:05:37,390 --> 00:05:39,410
+So let's take a look
+at the source code to
+
+134
+00:05:39,410 --> 00:05:42,330
+this one because that'll
+be more instructive.
+
+135
+00:05:42,330 --> 00:05:44,020
+So ampersand lt,
+
+136
+00:05:44,020 --> 00:05:46,490
+ampersand gt, ampersand amp.
+
+137
+00:05:46,490 --> 00:05:49,230
+This is an ampersand in HTML,
+
+138
+00:05:49,230 --> 00:05:51,525
+and then just the
+letters amp semicolon.
+
+139
+00:05:51,525 --> 00:05:52,750
+Semicolons not special.
+
+140
+00:05:52,750 --> 00:05:55,330
+They're only really three
+truly special characters,
+
+141
+00:05:55,330 --> 00:05:57,525
+less than, greater
+than ampersand.
+
+142
+00:05:57,525 --> 00:05:59,770
+And you can put all fun stuff,
+
+143
+00:05:59,770 --> 00:06:01,530
+clubs hearts and diamonds.
+
+144
+00:06:01,530 --> 00:06:04,170
+And so you got the clubs
+hearts and diamonds,
+
+145
+00:06:04,170 --> 00:06:05,970
+some arrows, stuff like that.
+
+146
+00:06:05,970 --> 00:06:08,370
+What's nice is browsers
+just have these built in,
+
+147
+00:06:08,370 --> 00:06:10,010
+although they're not necessarily
+
+148
+00:06:10,010 --> 00:06:13,360
+the sexiest or coolest things.
+
+149
+00:06:13,360 --> 00:06:15,080
+And I think what
+happens when I go
+
+150
+00:06:15,080 --> 00:06:17,360
+back on this link is I
+go back to the list.
+
+151
+00:06:17,360 --> 00:06:19,000
+So that's just
+special characters.
+
+152
+00:06:19,000 --> 00:06:20,460
+And you'll notice that the
+
+153
+00:06:20,460 --> 00:06:23,520
+default styling that says
+we've seen this one.
+
+154
+00:06:23,520 --> 00:06:26,380
+And this is how the web
+worked 1,000 years ago,
+
+155
+00:06:26,380 --> 00:06:28,660
+back in the 90s, Oh,
+
+156
+00:06:28,660 --> 00:06:30,160
+it's kind of nice that
+it's turning purple.
+
+157
+00:06:30,160 --> 00:06:31,600
+And you'll notice
+that Google does this
+
+158
+00:06:31,600 --> 00:06:33,615
+as well when you're
+doing Google searches.
+
+159
+00:06:33,615 --> 00:06:35,000
+It actually lets the links
+
+160
+00:06:35,000 --> 00:06:37,000
+change color after
+you visited them.
+
+161
+00:06:37,000 --> 00:06:39,080
+So let's take a
+look about links.
+
+162
+00:06:39,080 --> 00:06:43,920
+We look at links. I'll use
+the source of this guy.
+
+163
+00:06:46,740 --> 00:06:52,640
+Absolute link, a
+href, and then /a.
+
+164
+00:06:52,640 --> 00:06:54,420
+This is the clickable text,
+
+165
+00:06:54,420 --> 00:06:56,720
+between the beginning
+tag and the ending tag.
+
+166
+00:06:56,720 --> 00:07:00,120
+The attributes are on
+the beginning tag.
+
+167
+00:07:00,120 --> 00:07:02,480
+Another attribute
+that you can add,
+
+168
+00:07:02,480 --> 00:07:04,995
+and I do it all the
+time is target=blank.
+
+169
+00:07:04,995 --> 00:07:08,000
+And that basically
+is the way we say,
+
+170
+00:07:08,000 --> 00:07:10,000
+open this up in a new tab,
+
+171
+00:07:10,000 --> 00:07:11,840
+so you'll pop up in a new tab.
+
+172
+00:07:11,840 --> 00:07:15,170
+And so that's where that
+one goes when it pops up.
+
+173
+00:07:15,170 --> 00:07:17,190
+And so you can decide whether
+
+174
+00:07:17,190 --> 00:07:18,810
+or not you want this to go in
+
+175
+00:07:18,810 --> 00:07:23,650
+the same page back
+or in a new page.
+
+176
+00:07:23,650 --> 00:07:25,930
+And then I got to close
+the tab to get back,
+
+177
+00:07:25,930 --> 00:07:27,635
+and now I'll go back,
+
+178
+00:07:27,635 --> 00:07:31,540
+because that's just a
+relative link to list.htm,
+
+179
+00:07:31,540 --> 00:07:34,210
+so I can go back and
+look at the next thing.
+
+180
+00:07:34,210 --> 00:07:37,255
+Let's take a look at how
+images are represented.
+
+181
+00:07:37,255 --> 00:07:47,670
+So this is just a paragraph
+that has an image in it.
+
+182
+00:07:47,670 --> 00:07:51,860
+So it's a paragraph,
+but there's the image.
+
+183
+00:07:51,860 --> 00:07:58,400
+Source=medium.jpg. If
+you look in my folder,
+
+184
+00:07:58,400 --> 00:08:01,595
+you see the image right
+there, medium.png.
+
+185
+00:08:01,595 --> 00:08:02,680
+You don't see the suffix because
+
+186
+00:08:02,680 --> 00:08:04,540
+Mac is trying to
+hide it from me.
+
+187
+00:08:04,540 --> 00:08:07,920
+And so that's just, you see
+this space here and here.
+
+188
+00:08:07,920 --> 00:08:10,040
+The image doesn't
+have any space.
+
+189
+00:08:10,040 --> 00:08:12,000
+We could add some
+with CSS later,
+
+190
+00:08:12,000 --> 00:08:14,220
+but the paragraph is
+what's adding that space.
+
+191
+00:08:14,220 --> 00:08:17,790
+Then we have just a
+regular old paragraph.
+
+192
+00:08:17,790 --> 00:08:25,090
+You're not supposed
+to use a Center tag.
+
+193
+00:08:25,090 --> 00:08:26,630
+We'll get to the How
+to center stuff,
+
+194
+00:08:26,630 --> 00:08:28,975
+so that's what that is
+saying right there.
+
+195
+00:08:28,975 --> 00:08:31,930
+And you can have an image
+that's right in the middle.
+
+196
+00:08:31,930 --> 00:08:33,650
+So you see where that image is.
+
+197
+00:08:33,650 --> 00:08:35,610
+I think of images, if
+
+198
+00:08:35,610 --> 00:08:36,810
+they're right in
+the middle of text,
+
+199
+00:08:36,810 --> 00:08:38,330
+they're like a giant character.
+
+200
+00:08:38,330 --> 00:08:41,090
+And so that's how that works.
+
+201
+00:08:41,090 --> 00:08:43,410
+And you can even stick
+
+202
+00:08:43,410 --> 00:08:45,710
+an image as the thing
+inside of a link.
+
+203
+00:08:45,710 --> 00:08:47,670
+So here's the anchor tag.
+
+204
+00:08:47,670 --> 00:08:49,350
+It's that bit right
+there, and then
+
+205
+00:08:49,350 --> 00:08:52,430
+the anchor tag body is an image.
+
+206
+00:08:52,430 --> 00:08:54,150
+And so if I click on that, it's
+
+207
+00:08:54,150 --> 00:08:55,650
+going to go back to list.htm.
+
+208
+00:08:55,650 --> 00:08:57,860
+You'll notice these all
+go back to list.htm,
+
+209
+00:08:57,860 --> 00:09:00,450
+so I can work on the next thing.
+
+210
+00:09:01,310 --> 00:09:05,770
+Tables. Again, you're
+not supposed to
+
+211
+00:09:05,770 --> 00:09:07,350
+use tables for laying out
+
+212
+00:09:07,350 --> 00:09:09,990
+like blocks of text,
+which we used to do.
+
+213
+00:09:09,990 --> 00:09:11,730
+We used to do things
+like use tables
+
+214
+00:09:11,730 --> 00:09:13,570
+to draw borders around things,
+
+215
+00:09:13,570 --> 00:09:15,330
+which you'll see in CSS.
+
+216
+00:09:15,330 --> 00:09:19,050
+But now that's totally verboten,
+
+217
+00:09:19,050 --> 00:09:21,350
+and you're supposed to look at
+
+218
+00:09:21,350 --> 00:09:25,850
+tables in a way that
+they're nice and pretty.
+
+219
+00:09:25,930 --> 00:09:29,330
+So let's do a view source here.
+
+220
+00:09:30,210 --> 00:09:32,870
+So let's see. There's our table,
+
+221
+00:09:32,870 --> 00:09:35,030
+our slash table and a table row.
+
+222
+00:09:35,030 --> 00:09:37,390
+Now let's take a
+look at the DOM.
+
+223
+00:09:37,390 --> 00:09:39,890
+So apparently I
+didn't put a tbody.
+
+224
+00:09:39,890 --> 00:09:41,410
+We're supposed to put a tbody
+
+225
+00:09:41,410 --> 00:09:43,030
+in there, and I didn't do it.
+
+226
+00:09:43,030 --> 00:09:44,290
+But this is the DOM,
+
+227
+00:09:44,290 --> 00:09:45,910
+the DOM put it in.
+
+228
+00:09:45,910 --> 00:09:48,070
+That's put in by the parsing,
+
+229
+00:09:48,070 --> 00:09:51,550
+and so clearly I made a
+little mistake in my HTML,
+
+230
+00:09:51,550 --> 00:09:53,170
+because I didn't
+put a tbody tag,
+
+231
+00:09:53,170 --> 00:09:55,050
+and so that was added
+by the browser.
+
+232
+00:09:55,050 --> 00:09:57,530
+As it was parsing and reading
+through this, like, Oh,
+
+233
+00:09:57,530 --> 00:09:58,735
+he forgot his tbody,
+
+234
+00:09:58,735 --> 00:10:00,770
+so it just like
+slapped one in for me.
+
+235
+00:10:00,770 --> 00:10:02,190
+And I think the mistake is,
+
+236
+00:10:02,190 --> 00:10:03,550
+this is my header
+row, and I think
+
+237
+00:10:03,550 --> 00:10:05,265
+that should be like a thead.
+
+238
+00:10:05,265 --> 00:10:07,170
+So there I go. Bad HTML.
+
+239
+00:10:07,170 --> 00:10:08,700
+It's the story in my life.
+
+240
+00:10:08,700 --> 00:10:10,630
+And I've got the rows,
+and you'll notice
+
+241
+00:10:10,630 --> 00:10:15,110
+that the DOM is prettier.
+Sometimes I do this.
+
+242
+00:10:15,110 --> 00:10:17,490
+The DOM is indented nicely.
+
+243
+00:10:17,490 --> 00:10:19,750
+So this isn't really
+the source code.
+
+244
+00:10:19,750 --> 00:10:24,310
+This is the data that
+represents this visual.
+
+245
+00:10:24,310 --> 00:10:26,410
+It is the thing
+that you're seeing,
+
+246
+00:10:26,410 --> 00:10:31,730
+but it read this from the
+file or from the server,
+
+247
+00:10:31,730 --> 00:10:34,370
+parsed it, and produced
+the document object model.
+
+248
+00:10:34,370 --> 00:10:37,560
+I only say that like
+a million times.
+
+249
+00:10:37,560 --> 00:10:39,610
+So back we go to the lists.
+
+250
+00:10:39,610 --> 00:10:41,650
+We're making pretty good time.
+
+251
+00:10:42,010 --> 00:10:45,165
+So here's some really bad HTML.
+
+252
+00:10:45,165 --> 00:10:46,730
+I'm going to view source on it.
+
+253
+00:10:46,730 --> 00:10:48,390
+And again, you'll
+see the difference
+
+254
+00:10:48,390 --> 00:10:49,910
+between the document
+object model.
+
+255
+00:10:49,910 --> 00:10:51,530
+When you're debugging
+these things,
+
+256
+00:10:51,530 --> 00:10:53,510
+you will have to
+sometimes view source.
+
+257
+00:10:53,510 --> 00:10:55,130
+Sometimes document object model
+
+258
+00:10:55,130 --> 00:10:56,550
+will be the only
+way to debug it,
+
+259
+00:10:56,550 --> 00:10:58,150
+and sometimes view source.
+
+260
+00:10:58,150 --> 00:11:00,230
+So this is the one
+that's got bad stuff
+
+261
+00:11:00,230 --> 00:11:03,170
+like H1 is uppercase.
+
+262
+00:11:03,170 --> 00:11:06,430
+This paragraph tag
+is not terminated.
+
+263
+00:11:06,430 --> 00:11:08,330
+This ul tag is uppercase.
+
+264
+00:11:08,330 --> 00:11:10,165
+This li is not terminated.
+
+265
+00:11:10,165 --> 00:11:11,900
+Don't have double quotes here.
+
+266
+00:11:11,900 --> 00:11:13,620
+So there's a series of mistakes
+
+267
+00:11:13,620 --> 00:11:15,320
+that I've made in this HTML,
+
+268
+00:11:15,320 --> 00:11:17,520
+but it looks pretty good.
+
+269
+00:11:17,520 --> 00:11:19,960
+And you'll notice in the
+document object model,
+
+270
+00:11:19,960 --> 00:11:21,860
+it's fixed all that.
+
+271
+00:11:21,860 --> 00:11:23,540
+Each one is lower case.
+
+272
+00:11:23,540 --> 00:11:25,860
+The ptag is finished.
+
+273
+00:11:25,860 --> 00:11:27,680
+There are double quotes, meaning
+
+274
+00:11:27,680 --> 00:11:29,440
+the document object model is
+
+275
+00:11:29,440 --> 00:11:32,415
+not just your HTML source code.
+
+276
+00:11:32,415 --> 00:11:34,990
+It's like the sensible, parsed,
+
+277
+00:11:34,990 --> 00:11:37,335
+pretty version of the
+HTML source code,
+
+278
+00:11:37,335 --> 00:11:40,030
+and so this ul tag,
+
+279
+00:11:40,030 --> 00:11:42,010
+these li tags are now done.
+
+280
+00:11:42,010 --> 00:11:43,230
+The ul is lowercase.
+
+281
+00:11:43,230 --> 00:11:44,850
+Everything's lowercase.
+So it's like,
+
+282
+00:11:44,850 --> 00:11:46,750
+I'll take care of your mess.
+
+283
+00:11:46,750 --> 00:11:49,790
+I'll patch up and fix your HTML,
+
+284
+00:11:49,790 --> 00:11:52,770
+and then I'll display it for
+me and make sense of it.
+
+285
+00:11:52,770 --> 00:11:57,610
+So the document object
+model is not the same.
+
+286
+00:11:57,610 --> 00:12:00,170
+It is like a sweet,
+
+287
+00:12:00,170 --> 00:12:02,230
+awesome, better version of it.
+
+288
+00:12:02,230 --> 00:12:04,830
+But this is what changes that.
+
+289
+00:12:04,830 --> 00:12:06,290
+So let me just show
+you something how I
+
+290
+00:12:06,290 --> 00:12:08,390
+can change the
+document object model.
+
+291
+00:12:08,390 --> 00:12:11,350
+Let me see if I can
+change this text.
+
+292
+00:12:12,240 --> 00:12:17,045
+I change the document
+object model, that changes.
+
+293
+00:12:17,045 --> 00:12:19,720
+But that doesn't change
+the source code here.
+
+294
+00:12:19,720 --> 00:12:22,520
+The source that it was
+retrieved to produce it,
+
+295
+00:12:22,520 --> 00:12:24,660
+but I can change the
+document object model.
+
+296
+00:12:24,660 --> 00:12:26,980
+And later in the class,
+we'll write code that
+
+297
+00:12:26,980 --> 00:12:29,590
+will actually change the
+document object model.
+
+298
+00:12:29,590 --> 00:12:33,695
+So we'll change this.
+We'll call this GOING
+
+299
+00:12:33,695 --> 00:12:42,140
+TO LISTS(yet again),
+
+300
+00:12:42,140 --> 00:12:44,180
+so I can change the
+document object model.
+
+301
+00:12:44,180 --> 00:12:45,980
+So you see it changed it.
+
+302
+00:12:45,980 --> 00:12:47,780
+So when we change
+document object model,
+
+303
+00:12:47,780 --> 00:12:49,380
+what we see in the
+browser changes,
+
+304
+00:12:49,380 --> 00:12:50,680
+but the source doesn't change.
+
+305
+00:12:50,680 --> 00:12:51,860
+Did I say that enough times?
+
+306
+00:12:51,860 --> 00:12:55,510
+Let's click on this
+and go back to lists.
+
+307
+00:12:55,550 --> 00:12:58,130
+So some HTML can be
+
+308
+00:12:58,130 --> 00:13:01,050
+broken so badly so that
+it doesn't render it all.
+
+309
+00:13:01,050 --> 00:13:03,810
+Oops, that didn't work so well.
+
+310
+00:13:03,810 --> 00:13:08,610
+I'll do a view source on it,
+
+311
+00:13:08,610 --> 00:13:13,410
+and then I will let you figure
+out why this doesn't work.
+
+312
+00:13:13,410 --> 00:13:15,030
+Why this doesn't show.
+
+313
+00:13:15,030 --> 00:13:16,530
+You take a look at the source.
+
+314
+00:13:16,530 --> 00:13:19,170
+You figured out. I hope this has
+
+315
+00:13:19,170 --> 00:13:23,330
+been helpful to you.
+See you on the net.

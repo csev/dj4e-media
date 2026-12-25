@@ -1,0 +1,742 @@
+1
+00:00:00,000 --> 00:00:03,960
+>> Network sockets are like
+phone calls for computers.
+
+2
+00:00:03,960 --> 00:00:05,840
+And literally in the 1960s,
+
+3
+00:00:05,840 --> 00:00:06,640
+when they were designing
+
+4
+00:00:06,640 --> 00:00:08,520
+the concept for
+network software,
+
+5
+00:00:08,520 --> 00:00:11,960
+that is the concept
+that they came up with.
+
+6
+00:00:11,960 --> 00:00:15,480
+And that is that in a
+sense we make a call,
+
+7
+00:00:15,480 --> 00:00:17,380
+we talk on the call, and
+we hang the phone up.
+
+8
+00:00:17,380 --> 00:00:19,960
+And as computers were
+going to share data,
+
+9
+00:00:19,960 --> 00:00:21,360
+and some computers
+were going to have
+
+10
+00:00:21,360 --> 00:00:23,580
+data and other computers
+were going to want data,
+
+11
+00:00:23,580 --> 00:00:25,620
+they thought the way to do this
+
+12
+00:00:25,620 --> 00:00:27,700
+is not necessarily have a
+permanent connection to
+
+13
+00:00:27,700 --> 00:00:28,860
+that data because
+there's going to be
+
+14
+00:00:28,860 --> 00:00:30,340
+so many computers and so
+
+15
+00:00:30,340 --> 00:00:32,600
+many sources of data
+
+16
+00:00:32,600 --> 00:00:34,400
+and so many computers that
+want to consume those data.
+
+17
+00:00:34,400 --> 00:00:35,720
+And of course, in 1960,
+
+18
+00:00:35,720 --> 00:00:37,900
+they had no imagination that
+there would be billions.
+
+19
+00:00:37,900 --> 00:00:40,500
+They just thought
+there would be 10,000,
+
+20
+00:00:40,500 --> 00:00:42,010
+and they thought that was a lot.
+
+21
+00:00:42,010 --> 00:00:44,610
+But they came up with a
+protocol that basically said,
+
+22
+00:00:44,610 --> 00:00:48,690
+when you don't have continuous
+permanent access to data,
+
+23
+00:00:48,690 --> 00:00:50,310
+you actually make a phone call.
+
+24
+00:00:50,310 --> 00:00:51,990
+You know where the data is at.
+
+25
+00:00:51,990 --> 00:00:54,750
+You say, you dial up,
+
+26
+00:00:54,750 --> 00:00:56,350
+you grab your stuff,
+you get it back,
+
+27
+00:00:56,350 --> 00:00:58,010
+and then you let
+the connection go.
+
+28
+00:00:58,010 --> 00:00:59,810
+And so it means that with
+
+29
+00:00:59,810 --> 00:01:02,670
+billions of computers each
+talking to each other,
+
+30
+00:01:02,670 --> 00:01:04,770
+the network isn't so complex.
+
+31
+00:01:04,770 --> 00:01:06,720
+And so there's this connect,
+
+32
+00:01:06,720 --> 00:01:09,650
+whuch you talk, disconnect.
+
+33
+00:01:09,650 --> 00:01:11,110
+Connect, talk, disconnect.
+
+34
+00:01:11,110 --> 00:01:13,490
+And it's the way
+the phone system in
+
+35
+00:01:13,490 --> 00:01:16,920
+our world scales
+to all the people,
+
+36
+00:01:16,920 --> 00:01:18,440
+and it's the way the
+Internet scales to
+
+37
+00:01:18,440 --> 00:01:20,740
+all the people that want
+to use that Internet.
+
+38
+00:01:20,740 --> 00:01:25,250
+So this is made inside of
+
+39
+00:01:25,250 --> 00:01:29,710
+software using an abstraction
+or library called sockets.
+
+40
+00:01:29,710 --> 00:01:33,970
+And sockets really are
+computer phone calls.
+
+41
+00:01:33,970 --> 00:01:36,270
+You know where you're
+going to call.
+
+42
+00:01:36,270 --> 00:01:39,490
+You can start the call,
+wait for them to answer.
+
+43
+00:01:39,490 --> 00:01:42,670
+Once they answer, there is
+a two-way communication.
+
+44
+00:01:42,670 --> 00:01:44,570
+It's like a file,
+
+45
+00:01:44,570 --> 00:01:46,830
+except that you
+can simultaneously
+
+46
+00:01:46,830 --> 00:01:48,290
+read from the file and
+write from the file.
+
+47
+00:01:48,290 --> 00:01:49,810
+Although it's important for
+
+48
+00:01:49,810 --> 00:01:51,350
+the two cooperating pieces of
+
+49
+00:01:51,350 --> 00:01:53,170
+software to know who's going to
+
+50
+00:01:53,170 --> 00:01:55,350
+read first and who's going
+to write first because
+
+51
+00:01:55,350 --> 00:01:58,410
+it's like when you pick the
+phone up after it rings,
+
+52
+00:01:58,410 --> 00:02:00,490
+we all know to say hello.
+
+53
+00:02:00,490 --> 00:02:02,510
+And that's a protocol.
+
+54
+00:02:02,510 --> 00:02:04,610
+Who talks first is a protocol.
+
+55
+00:02:04,610 --> 00:02:06,710
+And then the person
+goes, who is this?
+
+56
+00:02:06,710 --> 00:02:08,330
+And then eventually
+
+57
+00:02:08,330 --> 00:02:10,970
+conversations happen
+pretty naturally.
+
+58
+00:02:10,970 --> 00:02:13,520
+Somebody talks, listens,
+someone else talks,
+
+59
+00:02:13,520 --> 00:02:15,050
+listens, and that works.
+
+60
+00:02:15,050 --> 00:02:17,810
+But there's
+complicated protocols.
+
+61
+00:02:17,810 --> 00:02:22,170
+And you can think of this not
+necessarily as the browser
+
+62
+00:02:22,170 --> 00:02:27,050
+on your laptop or phone as
+talking to data on the server,
+
+63
+00:02:27,050 --> 00:02:29,440
+it actually is talking
+to another program.
+
+64
+00:02:29,440 --> 00:02:31,790
+So even when it's just
+retrieving a file,
+
+65
+00:02:31,790 --> 00:02:34,770
+it's talking to an
+application on that server,
+
+66
+00:02:34,770 --> 00:02:36,390
+and that application is reading
+
+67
+00:02:36,390 --> 00:02:38,010
+the file and sending it out.
+
+68
+00:02:38,010 --> 00:02:40,350
+And we'll see that
+eventually how we have to do
+
+69
+00:02:40,350 --> 00:02:43,210
+that when we're doing things
+like uploading pictures.
+
+70
+00:02:43,210 --> 00:02:44,670
+We upload pictures,
+and then we have
+
+71
+00:02:44,670 --> 00:02:46,330
+to actually serve them back out.
+
+72
+00:02:46,330 --> 00:02:47,850
+We can't just say, the pictures
+
+73
+00:02:47,850 --> 00:02:49,190
+are there, you can grab them,
+
+74
+00:02:49,190 --> 00:02:52,510
+because sometimes not everyone
+can see every picture.
+
+75
+00:02:52,510 --> 00:02:54,610
+And so part of the
+software application
+
+76
+00:02:54,610 --> 00:02:56,490
+decides if you are
+
+77
+00:02:56,490 --> 00:02:58,190
+allowed to see this
+picture, I will send it.
+
+78
+00:02:58,190 --> 00:02:59,890
+If you're not allowed
+to see the picture,
+
+79
+00:02:59,890 --> 00:03:01,010
+I will not send it.
+
+80
+00:03:01,010 --> 00:03:02,110
+And so that's where it's
+
+81
+00:03:02,110 --> 00:03:04,030
+a piece of software
+that you're talking,
+
+82
+00:03:04,030 --> 00:03:06,190
+even if you're
+looking at a picture.
+
+83
+00:03:06,190 --> 00:03:08,310
+Sometimes that software
+is really simple
+
+84
+00:03:08,310 --> 00:03:10,975
+and you barely notice it,
+
+85
+00:03:10,975 --> 00:03:12,995
+but there is
+software-in-the-loop.
+
+86
+00:03:12,995 --> 00:03:15,100
+It's not like you just
+go straight to data,
+
+87
+00:03:15,100 --> 00:03:17,030
+it is really two pieces
+
+88
+00:03:17,030 --> 00:03:19,650
+of computer software
+talking to each other,
+
+89
+00:03:19,650 --> 00:03:21,390
+and we use the Internet as
+
+90
+00:03:21,390 --> 00:03:25,125
+that intermediary to allow
+that conversation to happen.
+
+91
+00:03:25,125 --> 00:03:29,045
+So if you read my book
+about the TCP/IP,
+
+92
+00:03:29,045 --> 00:03:31,240
+you'll learn this in
+super great detail.
+
+93
+00:03:31,240 --> 00:03:36,120
+But every computer
+has an IP address.
+
+94
+00:03:36,120 --> 00:03:38,700
+It is a number. There are
+two kinds of addresses.
+
+95
+00:03:38,700 --> 00:03:41,615
+There's IPv4 and IPv6.
+
+96
+00:03:41,615 --> 00:03:43,660
+IPv4, Version 4 is
+
+97
+00:03:43,660 --> 00:03:45,775
+the one that's got
+four dotted numbers,
+
+98
+00:03:45,775 --> 00:03:51,040
+like 142.16.42.114.
+
+99
+00:03:51,040 --> 00:03:52,640
+But within each of
+those, they have
+
+100
+00:03:52,640 --> 00:03:54,735
+what's called a TCP port number.
+
+101
+00:03:54,735 --> 00:03:57,190
+And because this
+whole Internet thing
+
+102
+00:03:57,190 --> 00:03:59,310
+is applications talking
+to applications,
+
+103
+00:03:59,310 --> 00:04:01,590
+we need to have a good way
+
+104
+00:04:01,590 --> 00:04:03,390
+to know which application
+we're talking to,
+
+105
+00:04:03,390 --> 00:04:05,850
+and that's where TCP
+port numbers come in.
+
+106
+00:04:05,850 --> 00:04:09,735
+And you can think of this as
+like in a phone extension.
+
+107
+00:04:09,735 --> 00:04:11,650
+So you have a phone number,
+
+108
+00:04:11,650 --> 00:04:15,370
+and then you have
+extension 1436.
+
+109
+00:04:15,370 --> 00:04:17,630
+And so TCP port
+numbers are like that.
+
+110
+00:04:17,630 --> 00:04:19,090
+So we can not have
+
+111
+00:04:19,090 --> 00:04:22,250
+a specific address for
+every application,
+
+112
+00:04:22,250 --> 00:04:25,830
+but an application has an
+address and a port within
+
+113
+00:04:25,830 --> 00:04:27,550
+that address or a
+phone number and
+
+114
+00:04:27,550 --> 00:04:30,215
+an extension within
+that phone number.
+
+115
+00:04:30,215 --> 00:04:32,680
+And so you can look
+these things up.
+
+116
+00:04:32,680 --> 00:04:35,300
+Port 25 is used for email,
+
+117
+00:04:35,300 --> 00:04:37,020
+server to server communication.
+
+118
+00:04:37,020 --> 00:04:39,620
+In the old days, we use
+this thing called Telnet.
+
+119
+00:04:39,620 --> 00:04:42,140
+We'll talk about
+that on port 23.
+
+120
+00:04:42,140 --> 00:04:44,620
+And so the client
+
+121
+00:04:44,620 --> 00:04:47,800
+is on the right-hand
+side and it might be
+
+122
+00:04:47,800 --> 00:04:50,540
+a computer where you've got
+a keyboard and it's you or
+
+123
+00:04:50,540 --> 00:04:52,000
+it might be a server that's got
+
+124
+00:04:52,000 --> 00:04:53,700
+some mail that's being
+forwarded from somewhere.
+
+125
+00:04:53,700 --> 00:04:57,210
+Then they all talk and they
+connect to an IP address.
+
+126
+00:04:57,210 --> 00:05:00,410
+In this case, 74.208.28.177
+
+127
+00:05:00,410 --> 00:05:02,290
+is the IP address
+of this computer,
+
+128
+00:05:02,290 --> 00:05:04,830
+and then port 25
+is the extension
+
+129
+00:05:04,830 --> 00:05:08,235
+where one computer sends
+email to another computer.
+
+130
+00:05:08,235 --> 00:05:10,230
+And each of the arrows in
+
+131
+00:05:10,230 --> 00:05:12,210
+between them is a
+separate protocol.
+
+132
+00:05:12,210 --> 00:05:14,010
+So if you're talking
+to an email server,
+
+133
+00:05:14,010 --> 00:05:15,850
+you expect to talk
+an email protocol.
+
+134
+00:05:15,850 --> 00:05:17,450
+And if you're talking
+to login server,
+
+135
+00:05:17,450 --> 00:05:18,810
+you're a login protocol.
+
+136
+00:05:18,810 --> 00:05:21,610
+That's the simplest
+one. A web server
+
+137
+00:05:21,610 --> 00:05:24,030
+can be on port 80
+if it's unsecure.
+
+138
+00:05:24,030 --> 00:05:26,290
+Preferred, of course, is HTTPS,
+
+139
+00:05:26,290 --> 00:05:28,270
+which is on port 443.
+
+140
+00:05:28,270 --> 00:05:32,130
+If you have a mail
+application like say,
+
+141
+00:05:32,130 --> 00:05:34,010
+Thunderbird that's
+reading Gmail,
+
+142
+00:05:34,010 --> 00:05:36,490
+it talks to 109 or 110
+
+143
+00:05:36,490 --> 00:05:38,950
+or a couple of other
+ones that are ways for
+
+144
+00:05:38,950 --> 00:05:42,130
+a mailbox application
+to talk a protocol to
+
+145
+00:05:42,130 --> 00:05:44,370
+a server-based
+mailbox to retrieve
+
+146
+00:05:44,370 --> 00:05:45,710
+the new messages or delete
+
+147
+00:05:45,710 --> 00:05:47,830
+a message or view a
+message or whatever.
+
+148
+00:05:47,830 --> 00:05:52,350
+So there are these ports on
+servers that have protocols,
+
+149
+00:05:52,350 --> 00:05:54,390
+and then we can build software
+
+150
+00:05:54,390 --> 00:05:57,870
+on our clients that
+talk these protocols.
+
+151
+00:05:57,870 --> 00:06:00,670
+The one we're going to
+be playing with the most
+
+152
+00:06:00,670 --> 00:06:03,710
+in development mode is port
+80 and in production mode,
+
+153
+00:06:03,710 --> 00:06:07,930
+port 443 for the HTTP
+for web documents,
+
+154
+00:06:07,930 --> 00:06:10,250
+basically, and web
+application documents.
+
+155
+00:06:10,250 --> 00:06:12,490
+So next, we're going
+to take a quick look
+
+156
+00:06:12,490 --> 00:06:14,915
+at the HyperText
+Transfer Protocol.
+
+157
+00:06:14,915 --> 00:06:17,400
+I always want to call it
+Hypertext Transport Protocol
+
+158
+00:06:17,400 --> 00:06:18,890
+, HTTP,
+
+159
+00:06:18,890 --> 00:06:21,430
+and that is the protocol that we
+
+160
+00:06:21,430 --> 00:06:25,000
+talk to port 80 or
+port 443. [MUSIC]

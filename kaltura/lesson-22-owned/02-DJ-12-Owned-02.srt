@@ -1,0 +1,1137 @@
+1
+00:00:00,000 --> 00:00:01,160
+>> So now we're
+going to take a look
+
+2
+00:00:01,160 --> 00:00:03,280
+inside of a
+generic.EditView, and we
+
+3
+00:00:03,280 --> 00:00:05,060
+want to look at how it functions
+
+4
+00:00:05,060 --> 00:00:07,400
+internally so that
+we can override and
+
+5
+00:00:07,400 --> 00:00:09,965
+extend some of those
+functions so we can take the
+
+6
+00:00:09,965 --> 00:00:11,600
+generic.EditView and turn it
+
+7
+00:00:11,600 --> 00:00:14,860
+into a EditView that
+supports an owned row.
+
+8
+00:00:14,860 --> 00:00:17,200
+So this is a review. We've gone
+
+9
+00:00:17,200 --> 00:00:18,980
+back a couple of lectures.
+
+10
+00:00:18,980 --> 00:00:21,410
+This is the edit form flow.
+
+11
+00:00:21,410 --> 00:00:23,780
+And I went through this
+in great and gory detail,
+
+12
+00:00:23,780 --> 00:00:25,665
+so I'll just review
+it really quickly.
+
+13
+00:00:25,665 --> 00:00:29,500
+So you've hit the Edit button.
+
+14
+00:00:29,500 --> 00:00:33,840
+So you do a GET
+request to /1 or /15.
+
+15
+00:00:33,840 --> 00:00:41,450
+You're going to grab that
+data you're going to go in.
+
+16
+00:00:41,450 --> 00:00:45,665
+You're going to load the
+Primary Key 1 or 2 or 15.
+
+17
+00:00:45,665 --> 00:00:47,150
+If you didn't find it,
+
+18
+00:00:47,150 --> 00:00:48,970
+you're going to
+send in 404 error,
+
+19
+00:00:48,970 --> 00:00:51,230
+and then you're going to
+fill the form with old data.
+
+20
+00:00:51,230 --> 00:00:52,790
+The user is going
+to edit that data.
+
+21
+00:00:52,790 --> 00:00:54,370
+They're going to
+POST the good data.
+
+22
+00:00:54,370 --> 00:00:55,890
+Then the form is going to be
+
+23
+00:00:55,890 --> 00:00:58,290
+validated according
+to the form rules.
+
+24
+00:00:58,290 --> 00:01:00,150
+Remember, the model deals with
+
+25
+00:01:00,150 --> 00:01:03,515
+the back-end and the form
+deals with the front-end.
+
+26
+00:01:03,515 --> 00:01:06,510
+So the validation
+is a form aspect.
+
+27
+00:01:06,510 --> 00:01:08,710
+And then if there's an error,
+
+28
+00:01:08,710 --> 00:01:10,950
+it goes back and
+allows you to redo.
+
+29
+00:01:10,950 --> 00:01:14,230
+And then if there's no error
+in the submitted data,
+
+30
+00:01:14,230 --> 00:01:16,590
+then we load a new model up,
+
+31
+00:01:16,590 --> 00:01:18,790
+we reload the model, check
+
+32
+00:01:18,790 --> 00:01:20,985
+to see if that model
+is accessible,
+
+33
+00:01:20,985 --> 00:01:22,190
+and accessible is going to
+
+34
+00:01:22,190 --> 00:01:24,410
+matter a lot to us in a second.
+
+35
+00:01:24,410 --> 00:01:27,170
+If it's there and
+you can read it
+
+36
+00:01:27,170 --> 00:01:29,790
+and you're legally allowed
+to read it, great.
+
+37
+00:01:29,790 --> 00:01:31,740
+Otherwise, we're going
+to give you a 404
+
+38
+00:01:31,740 --> 00:01:33,070
+as you're submitting the data,
+
+39
+00:01:33,070 --> 00:01:35,790
+and that has to do with if
+they messed with a form or
+
+40
+00:01:35,790 --> 00:01:39,330
+something or they're submitting
+it to the wrong URL.
+
+41
+00:01:39,330 --> 00:01:41,030
+But if we can get the data,
+
+42
+00:01:41,030 --> 00:01:43,470
+we change the data and we
+store the updated data,
+
+43
+00:01:43,470 --> 00:01:45,395
+and then we do the success URL.
+
+44
+00:01:45,395 --> 00:01:49,190
+So that's the basic form
+flow. We did that before.
+
+45
+00:01:49,190 --> 00:01:51,510
+We did that with every
+one of our cruds.
+
+46
+00:01:51,510 --> 00:01:53,790
+And we also looked at
+
+47
+00:01:53,790 --> 00:01:56,775
+this documentation in
+the generic ListView.
+
+48
+00:01:56,775 --> 00:01:59,670
+It could be in some
+of the EditViews.
+
+49
+00:01:59,670 --> 00:02:02,870
+At some point, you will see
+in the Django documentation,
+
+50
+00:02:02,870 --> 00:02:05,070
+it's telling you how
+
+51
+00:02:05,070 --> 00:02:08,870
+this class is
+functioning internally,
+
+52
+00:02:08,870 --> 00:02:13,670
+how it's working its own
+magic inside itself.
+
+53
+00:02:13,670 --> 00:02:15,790
+And this is method flowchart.
+
+54
+00:02:15,790 --> 00:02:16,910
+First, it's going to call setup,
+
+55
+00:02:16,910 --> 00:02:17,940
+then it's called dispatch,
+
+56
+00:02:17,940 --> 00:02:19,510
+check to see if the
+methods allowed,
+
+57
+00:02:19,510 --> 00:02:21,510
+get its template name,
+get a query set,
+
+58
+00:02:21,510 --> 00:02:22,810
+load the data from the database,
+
+59
+00:02:22,810 --> 00:02:24,490
+get the context object name,
+
+60
+00:02:24,490 --> 00:02:26,090
+get the context data,
+
+61
+00:02:26,090 --> 00:02:27,600
+and then render to response.
+
+62
+00:02:27,600 --> 00:02:29,460
+And so you might say,
+
+63
+00:02:29,460 --> 00:02:30,820
+why are they showing
+us all this?
+
+64
+00:02:30,820 --> 00:02:32,460
+And the answer is because we
+
+65
+00:02:32,460 --> 00:02:35,540
+can get our hands in and
+mess with these things.
+
+66
+00:02:35,540 --> 00:02:38,920
+And these are our
+access points into
+
+67
+00:02:38,920 --> 00:02:41,160
+this generic ListView class
+
+68
+00:02:41,160 --> 00:02:44,380
+that allow us to dig
+in and make changes.
+
+69
+00:02:44,380 --> 00:02:46,500
+And so if we were to look at
+
+70
+00:02:46,500 --> 00:02:49,900
+that same picture and think
+of it from the point of
+
+71
+00:02:49,900 --> 00:02:52,480
+view of which methods are being
+
+72
+00:02:52,480 --> 00:02:56,280
+called at the moment
+where this generic edit,
+
+73
+00:02:56,280 --> 00:02:57,680
+in this case, it's going
+to be an EditView.
+
+74
+00:02:57,680 --> 00:02:59,480
+This generic.EditView
+is happening.
+
+75
+00:02:59,480 --> 00:03:01,610
+So here we go.
+
+76
+00:03:01,610 --> 00:03:04,420
+So the GET request comes in.
+
+77
+00:03:04,420 --> 00:03:05,860
+It's got some primary key,
+
+78
+00:03:05,860 --> 00:03:07,665
+so it does a get_query_set,
+
+79
+00:03:07,665 --> 00:03:09,240
+and it reads this thing,
+
+80
+00:03:09,240 --> 00:03:11,640
+and then it reads it
+using get_query_set.
+
+81
+00:03:11,640 --> 00:03:13,560
+It's still reading it,
+but it happens to be
+
+82
+00:03:13,560 --> 00:03:15,800
+doing it in a method
+called get_query_set.
+
+83
+00:03:15,800 --> 00:03:18,340
+And if get_query_set
+works or doesn't,
+
+84
+00:03:18,340 --> 00:03:19,755
+then it keeps on going.
+
+85
+00:03:19,755 --> 00:03:22,100
+Then as it's rendering
+the template,
+
+86
+00:03:22,100 --> 00:03:24,740
+it's going to get
+the context data by
+
+87
+00:03:24,740 --> 00:03:27,585
+calling a method called
+get_context_data.
+
+88
+00:03:27,585 --> 00:03:29,840
+That's another place that
+we're going to play with,
+
+89
+00:03:29,840 --> 00:03:31,000
+and we're going to
+
+90
+00:03:31,000 --> 00:03:33,950
+inject ourselves into
+get_context_data.
+
+91
+00:03:33,950 --> 00:03:37,180
+Then we'll do the edit,
+the POST will come in,
+
+92
+00:03:37,180 --> 00:03:39,340
+and then it's going
+to do validation,
+
+93
+00:03:39,340 --> 00:03:42,205
+but it does it in a
+method called form-valid.
+
+94
+00:03:42,205 --> 00:03:44,460
+So the first thing that
+happens upon the receipt of
+
+95
+00:03:44,460 --> 00:03:47,800
+POST is it checks to see
+if the form is valid.
+
+96
+00:03:47,800 --> 00:03:49,160
+We're going to add our own
+
+97
+00:03:49,160 --> 00:03:51,340
+little code into
+form-valid as well.
+
+98
+00:03:51,340 --> 00:03:54,500
+If it goes back,
+it does a render,
+
+99
+00:03:54,500 --> 00:03:56,640
+so it's going to use
+get_context_data.
+
+100
+00:03:56,640 --> 00:03:59,040
+If it is good, there's no error,
+
+101
+00:03:59,040 --> 00:04:00,460
+then it's going to actually call
+
+102
+00:04:00,460 --> 00:04:03,420
+get_query_set again
+to get the data,
+
+103
+00:04:03,420 --> 00:04:05,320
+and then it's going
+to modify the data,
+
+104
+00:04:05,320 --> 00:04:06,620
+and then it's going
+to store the data.
+
+105
+00:04:06,620 --> 00:04:08,700
+There's some name for this,
+but I didn't put it in.
+
+106
+00:04:08,700 --> 00:04:11,640
+The point is, each of these
+moments where there's
+
+107
+00:04:11,640 --> 00:04:14,970
+something critical
+going on, form-valid,
+
+108
+00:04:14,970 --> 00:04:18,200
+get_query_set, that's a
+place where we can extend
+
+109
+00:04:18,200 --> 00:04:20,480
+the behavior of
+this built-in class
+
+110
+00:04:20,480 --> 00:04:23,825
+without knowing too
+much about the class.
+
+111
+00:04:23,825 --> 00:04:27,570
+And I showed you at the
+end of a few lectures
+
+112
+00:04:27,570 --> 00:04:30,890
+ago this crazy override.
+
+113
+00:04:30,890 --> 00:04:33,490
+I did this crazy crazy override
+
+114
+00:04:33,490 --> 00:04:37,450
+where I made this
+weird equine view,
+
+115
+00:04:37,450 --> 00:04:41,290
+and I have a model of
+car and a template name.
+
+116
+00:04:41,290 --> 00:04:44,305
+And then I'm overriding
+get_query_set.
+
+117
+00:04:44,305 --> 00:04:47,390
+So this is extending
+generic.ListView but
+
+118
+00:04:47,390 --> 00:04:49,260
+instead of using
+the get_query_set
+
+119
+00:04:49,260 --> 00:04:50,910
+that's in generic.ListView,
+we're going
+
+120
+00:04:50,910 --> 00:04:53,030
+to call our own get_query_set.
+
+121
+00:04:53,030 --> 00:04:55,190
+So instead of
+reading car objects,
+
+122
+00:04:55,190 --> 00:04:56,890
+we're going to read
+horse objects,
+
+123
+00:04:56,890 --> 00:04:58,990
+and then we're going to
+return a list of them.
+
+124
+00:04:58,990 --> 00:05:00,870
+And that's what the
+get_query_set has to do.
+
+125
+00:05:00,870 --> 00:05:02,590
+The rule of get_query_set is you
+
+126
+00:05:02,590 --> 00:05:04,830
+get called, you have
+to return a list.
+
+127
+00:05:04,830 --> 00:05:06,550
+If we didn't write this code,
+
+128
+00:05:06,550 --> 00:05:08,190
+it would do this
+except with car.
+
+129
+00:05:08,190 --> 00:05:09,630
+But we did write this code.
+
+130
+00:05:09,630 --> 00:05:13,175
+Why? Because we wanted
+to override it.
+
+131
+00:05:13,175 --> 00:05:15,160
+Was there any logic
+to it? No, just
+
+132
+00:05:15,160 --> 00:05:17,675
+because I wanted to
+show you crazy things.
+
+133
+00:05:17,675 --> 00:05:20,660
+And so because I've overridden
+
+134
+00:05:20,660 --> 00:05:23,420
+in the generic.ListView,
+it's not calling the
+
+135
+00:05:23,420 --> 00:05:25,720
+generic.ListViews
+query set at all,
+
+136
+00:05:25,720 --> 00:05:28,540
+which would look at the
+model car, but instead,
+
+137
+00:05:28,540 --> 00:05:32,675
+it's calling mine that's
+in WackyEquineView.
+
+138
+00:05:32,675 --> 00:05:34,740
+And so when it prints out,
+
+139
+00:05:34,740 --> 00:05:37,160
+you see a list of horses,
+
+140
+00:05:37,160 --> 00:05:39,940
+not a list of cars because I
+
+141
+00:05:39,940 --> 00:05:44,120
+overrode what behavior was
+inside the ListView class,
+
+142
+00:05:44,120 --> 00:05:45,780
+which normally would
+be informed by that,
+
+143
+00:05:45,780 --> 00:05:47,620
+but my code in here ignored it.
+
+144
+00:05:47,620 --> 00:05:50,220
+Again, I have no purpose
+
+145
+00:05:50,220 --> 00:05:52,520
+for this other than
+showing you that I can
+
+146
+00:05:52,520 --> 00:05:54,660
+change the behavior of
+
+147
+00:05:54,660 --> 00:05:58,890
+the parent class while
+creating a derived class.
+
+148
+00:05:58,890 --> 00:06:01,300
+Now, sometimes, in this case,
+
+149
+00:06:01,300 --> 00:06:03,160
+I'm just completely
+overriding it,
+
+150
+00:06:03,160 --> 00:06:04,380
+and it's like, I don't
+
+151
+00:06:04,380 --> 00:06:05,980
+care what you were
+going to do before.
+
+152
+00:06:05,980 --> 00:06:07,840
+I'm going to do something
+completely different.
+
+153
+00:06:07,840 --> 00:06:09,260
+And you have to know
+what the rules are.
+
+154
+00:06:09,260 --> 00:06:10,680
+I had to know what the return.
+
+155
+00:06:10,680 --> 00:06:12,280
+It took me a while
+to write this,
+
+156
+00:06:12,280 --> 00:06:13,820
+and I might have even looked at
+
+157
+00:06:13,820 --> 00:06:15,735
+some Django source code
+to figure this out.
+
+158
+00:06:15,735 --> 00:06:18,280
+But eventually, through
+stackoverflow, I figure this out.
+
+159
+00:06:18,280 --> 00:06:21,000
+So this is not trivial to write,
+
+160
+00:06:21,000 --> 00:06:23,320
+and I'm not expecting
+you to write this.
+
+161
+00:06:23,320 --> 00:06:26,360
+I just want to show
+you the technique,
+
+162
+00:06:26,360 --> 00:06:29,480
+like this keyword args,
+that's something.
+
+163
+00:06:29,480 --> 00:06:31,840
+I'm sure at some point
+I knew what it was,
+
+164
+00:06:31,840 --> 00:06:33,460
+but I just stole that off of
+
+165
+00:06:33,460 --> 00:06:35,860
+stackoverflow like
+everybody does.
+
+166
+00:06:35,860 --> 00:06:39,405
+So in this def get_queryset,
+
+167
+00:06:39,405 --> 00:06:41,750
+you'll see that I have
+just overridden and
+
+168
+00:06:41,750 --> 00:06:45,865
+ignored the def_queryset
+from generic.ListView.
+
+169
+00:06:45,865 --> 00:06:49,630
+That's one way of
+overriding a method.
+
+170
+00:06:49,630 --> 00:06:51,150
+Another way of overriding
+
+171
+00:06:51,150 --> 00:06:53,960
+a method is this
+get_context_data.
+
+172
+00:06:53,960 --> 00:06:56,270
+So what is get_context_data
+going to do?
+
+173
+00:06:56,270 --> 00:06:58,570
+At some level,
+get_context_data is
+
+174
+00:06:58,570 --> 00:07:01,150
+what puts in this crazy,
+
+175
+00:07:01,150 --> 00:07:06,185
+this list ends up
+going into horse list.
+
+176
+00:07:06,185 --> 00:07:09,880
+So that's somehow this
+variable that I return here in
+
+177
+00:07:09,880 --> 00:07:11,365
+queryset ends up being put
+
+178
+00:07:11,365 --> 00:07:13,935
+into my context as horse_list,
+
+179
+00:07:13,935 --> 00:07:17,365
+so then I can write this loop
+that prints that stuff out.
+
+180
+00:07:17,365 --> 00:07:19,255
+And that's by convention.
+
+181
+00:07:19,255 --> 00:07:22,210
+It actually looks at the
+type of this thing and says,
+
+182
+00:07:22,210 --> 00:07:23,865
+that's a list of horses,
+
+183
+00:07:23,865 --> 00:07:27,005
+so it makes up the variable
+and puts it in the context.
+
+184
+00:07:27,005 --> 00:07:30,050
+Now, where that's being done in
+
+185
+00:07:30,050 --> 00:07:35,720
+generic.ListView is in a method
+called get_context_data.
+
+186
+00:07:35,720 --> 00:07:37,860
+And so I actually don't want to
+
+187
+00:07:37,860 --> 00:07:40,520
+completely replace
+get_context_data,
+
+188
+00:07:40,520 --> 00:07:41,720
+although I probably could,
+
+189
+00:07:41,720 --> 00:07:43,800
+if I want, because
+this is so simple.
+
+190
+00:07:43,800 --> 00:07:45,720
+What I actually want
+to do is I want
+
+191
+00:07:45,720 --> 00:07:47,480
+to augment the context,
+
+192
+00:07:47,480 --> 00:07:49,320
+and I want to throw
+something else in it.
+
+193
+00:07:49,320 --> 00:07:51,580
+So what I want to
+do is I want to run
+
+194
+00:07:51,580 --> 00:07:54,720
+the code from
+generic.ListView first.
+
+195
+00:07:54,720 --> 00:07:56,920
+I want to get the
+context back from that,
+
+196
+00:07:56,920 --> 00:07:59,360
+and then I want to add
+something to it and then
+
+197
+00:07:59,360 --> 00:08:03,290
+return this composite context.
+
+198
+00:08:04,320 --> 00:08:08,625
+The syntax is a little
+scary, but it's okay.
+
+199
+00:08:08,625 --> 00:08:12,495
+So let's take a look
+at get_context_data.
+
+200
+00:08:12,495 --> 00:08:14,590
+Just like anything,
+self is the instance,
+
+201
+00:08:14,590 --> 00:08:16,270
+self is always the instance.
+
+202
+00:08:16,270 --> 00:08:18,110
+Kwargs is just a way of taking
+
+203
+00:08:18,110 --> 00:08:20,810
+all the parameters so
+I can parse them in.
+
+204
+00:08:20,810 --> 00:08:24,250
+So what I'm going to say
+is I'm going to say, hey,
+
+205
+00:08:24,250 --> 00:08:25,930
+super, super is like
+
+206
+00:08:25,930 --> 00:08:28,680
+calling get_context_data
+in generic.ListView.
+
+207
+00:08:28,680 --> 00:08:30,545
+So go into my super class,
+
+208
+00:08:30,545 --> 00:08:32,410
+WackyEquinesView is a subclass.
+
+209
+00:08:32,410 --> 00:08:34,270
+ListView is my super class.
+
+210
+00:08:34,270 --> 00:08:36,770
+Super get_context_data and parse
+
+211
+00:08:36,770 --> 00:08:39,170
+whatever arguments we're going
+in there, we're all good.
+
+212
+00:08:39,170 --> 00:08:41,250
+So just call that, do it and
+
+213
+00:08:41,250 --> 00:08:43,710
+parse in all the arguments,
+and do whatever.
+
+214
+00:08:43,710 --> 00:08:46,425
+And that's what ends up
+putting in horse_list.
+
+215
+00:08:46,425 --> 00:08:48,750
+And so at that point,
+context is going to
+
+216
+00:08:48,750 --> 00:08:53,350
+be a dictionary that
+has horse_list in it.
+
+217
+00:08:53,350 --> 00:08:55,750
+But then I want to put
+some more stuff in.
+
+218
+00:08:55,750 --> 00:08:57,450
+So then that goes into
+
+219
+00:08:57,450 --> 00:08:59,050
+generic ListView and then comes
+
+220
+00:08:59,050 --> 00:09:00,750
+back out of generic.ListView
+and gives me.
+
+221
+00:09:00,750 --> 00:09:02,410
+And if all I did is
+return to context,
+
+222
+00:09:02,410 --> 00:09:04,330
+then I really wouldn't
+have changed anything.
+
+223
+00:09:04,330 --> 00:09:06,250
+But what I'm going to do
+is I'm going to throw in
+
+224
+00:09:06,250 --> 00:09:07,990
+this little extra key
+
+225
+00:09:07,990 --> 00:09:11,885
+called crazy_thing and put
+the string CRAZY THING in.
+
+226
+00:09:11,885 --> 00:09:13,940
+And then I return all that,
+
+227
+00:09:13,940 --> 00:09:16,100
+and then eventually it
+goes into the template,
+
+228
+00:09:16,100 --> 00:09:19,240
+and this context finds its
+way into the template.
+
+229
+00:09:19,240 --> 00:09:22,660
+And again, that's all
+inside of generic.ListView.
+
+230
+00:09:22,660 --> 00:09:24,540
+And eventually, horse_list is
+
+231
+00:09:24,540 --> 00:09:27,370
+there because of the
+call to the super,
+
+232
+00:09:27,370 --> 00:09:29,560
+and crazy_thing is there
+
+233
+00:09:29,560 --> 00:09:31,540
+just because I
+explicitly put it in.
+
+234
+00:09:31,540 --> 00:09:36,000
+And so I have augmented
+without replacing.
+
+235
+00:09:36,000 --> 00:09:38,820
+The first one I completely
+replaced to get_queryset.
+
+236
+00:09:38,820 --> 00:09:42,000
+In the second one, I
+called the parent,
+
+237
+00:09:42,000 --> 00:09:45,115
+and then I augmented the
+return value and then returned
+
+238
+00:09:45,115 --> 00:09:47,500
+the combination of
+what the ListView
+
+239
+00:09:47,500 --> 00:09:49,940
+did and what I want to
+add to the ListView.
+
+240
+00:09:49,940 --> 00:09:53,040
+So we're going to use both of
+these techniques coming up
+
+241
+00:09:53,040 --> 00:09:57,020
+when we start talking
+about the owner list,
+
+242
+00:09:57,020 --> 00:10:00,860
+the owner.py code, and
+how we can then jack
+
+243
+00:10:00,860 --> 00:10:05,040
+in to this generic code and
+implement our owner field.
+
+244
+00:10:05,040 --> 00:10:12,892
+So that's the next thing
+that we're going to do.
+
+245
+00:10:12,892 --> 00:10:18,160
+>> [MUSIC]

@@ -1,0 +1,957 @@
+1
+00:00:00,050 --> 00:00:03,160
+>> Hello, and welcome
+to another walk
+
+2
+00:00:03,160 --> 00:00:05,630
+through Django for Everybody.
+
+3
+00:00:05,630 --> 00:00:07,460
+In this walkthrough,
+we are going to talk
+
+4
+00:00:07,460 --> 00:00:10,855
+about the browser
+Debugger Console.
+
+5
+00:00:10,855 --> 00:00:12,910
+And so this is something that in
+
+6
+00:00:12,910 --> 00:00:15,430
+the old days was
+only in Firefox,
+
+7
+00:00:15,430 --> 00:00:16,950
+but eventually
+everybody built it in,
+
+8
+00:00:16,950 --> 00:00:18,660
+and you used to have
+to build a plugin.
+
+9
+00:00:18,660 --> 00:00:22,290
+And it shows up at
+different places.
+
+10
+00:00:22,290 --> 00:00:25,010
+And so in Firefox,
+it's here under Tools.
+
+11
+00:00:25,010 --> 00:00:28,390
+It turns out that you can
+go to any of these things
+
+12
+00:00:28,390 --> 00:00:33,870
+because they're just
+different tabs here.
+
+13
+00:00:33,870 --> 00:00:38,585
+In Chrome, you do
+View, Developer,
+
+14
+00:00:38,585 --> 00:00:40,630
+JavaScript Console, and then
+
+15
+00:00:40,630 --> 00:00:43,250
+you see a similar thing here.
+
+16
+00:00:43,250 --> 00:00:50,950
+So I'm going to do
+it in Firefox here.
+
+17
+00:00:50,950 --> 00:00:53,090
+And so you can see things
+
+18
+00:00:53,090 --> 00:00:55,265
+like you can see the
+Document Object Model.
+
+19
+00:00:55,265 --> 00:00:57,490
+You can see the
+JavaScript Console.
+
+20
+00:00:57,490 --> 00:00:59,130
+This little error
+hardly matters,
+
+21
+00:00:59,130 --> 00:01:00,790
+because it's such a simple page.
+
+22
+00:01:00,790 --> 00:01:02,870
+You can actually debug
+JavaScript code.
+
+23
+00:01:02,870 --> 00:01:04,330
+You can watch the network.
+
+24
+00:01:04,330 --> 00:01:09,445
+You can play with CSS, etc.
+
+25
+00:01:09,445 --> 00:01:12,270
+Performs cookies are in here.
+
+26
+00:01:12,270 --> 00:01:15,140
+So there's a lot of
+things that you can do.
+
+27
+00:01:15,140 --> 00:01:20,370
+You right now we're at
+the very beginning class.
+
+28
+00:01:20,370 --> 00:01:21,590
+So I'm just going
+to show you some of
+
+29
+00:01:21,590 --> 00:01:23,390
+the most basic things here.
+
+30
+00:01:23,390 --> 00:01:30,190
+I'm going to clear this out
+and then refresh the page.
+
+31
+00:01:30,190 --> 00:01:33,010
+And so what you see here is you
+
+32
+00:01:33,010 --> 00:01:35,680
+see each request response cycle.
+
+33
+00:01:35,680 --> 00:01:39,150
+And so I came up here
+as if I type this,
+
+34
+00:01:39,150 --> 00:01:40,750
+let me clear it
+again so you see it.
+
+35
+00:01:40,750 --> 00:01:42,930
+I'm going to type this,
+I'm going to press Enter.
+
+36
+00:01:42,930 --> 00:01:46,110
+And that tells the browser
+to go retrieve this page.
+
+37
+00:01:46,110 --> 00:01:47,845
+So it connects to the server,
+
+38
+00:01:47,845 --> 00:01:52,145
+www.dr-chuck.com and gets
+the document page1.htm.
+
+39
+00:01:52,145 --> 00:01:54,250
+This favicon.ico,
+
+40
+00:01:54,250 --> 00:01:56,690
+that's basically getting this
+little favicon right here.
+
+41
+00:01:56,690 --> 00:02:01,390
+That's the little thing that
+shows up in the tab bar.
+
+42
+00:02:01,390 --> 00:02:03,310
+And so websites can have a file,
+
+43
+00:02:03,310 --> 00:02:05,750
+and later we will
+actually make a favicon.
+
+44
+00:02:05,750 --> 00:02:07,450
+But what I want to show you from
+
+45
+00:02:07,450 --> 00:02:11,240
+a request-response cycle is
+you can see some detail here.
+
+46
+00:02:11,240 --> 00:02:13,080
+So let's go up here,
+
+47
+00:02:13,080 --> 00:02:15,200
+and you can see detail.
+
+48
+00:02:15,200 --> 00:02:17,860
+You can see that
+this was the URL.
+
+49
+00:02:17,860 --> 00:02:20,795
+We sent a request,
+a GET request.
+
+50
+00:02:20,795 --> 00:02:23,170
+We got back a status code.
+
+51
+00:02:23,170 --> 00:02:24,700
+Status is the first thing.
+
+52
+00:02:24,700 --> 00:02:26,080
+200 isn't okay,
+
+53
+00:02:26,080 --> 00:02:27,880
+404 is not found,
+
+54
+00:02:27,880 --> 00:02:31,060
+and we used HTTP Version 1.1.
+
+55
+00:02:31,060 --> 00:02:34,040
+The request headers, they always
+
+56
+00:02:34,040 --> 00:02:37,360
+show you response headers first.
+
+57
+00:02:37,360 --> 00:02:39,320
+So these request
+headers are actually
+
+58
+00:02:39,320 --> 00:02:41,400
+part of the HTTP protocol where
+
+59
+00:02:41,400 --> 00:02:46,130
+we telling things like what
+my preferred language is,
+
+60
+00:02:46,130 --> 00:02:49,620
+what documents we can handle,
+
+61
+00:02:49,810 --> 00:02:53,940
+and cookies that we're
+sending back in.
+
+62
+00:02:53,940 --> 00:02:55,620
+We'll learn more about
+all of this stuff.
+
+63
+00:02:55,620 --> 00:02:57,440
+And so this is actually when
+
+64
+00:02:57,440 --> 00:02:59,760
+the browser makes the
+connection to port 80,
+
+65
+00:02:59,760 --> 00:03:03,165
+sends the GET request to
+the URL it's interested in.
+
+66
+00:03:03,165 --> 00:03:09,755
+GET http: //
+www.dr-chuck.com/page1.htm HTTP 1.1.
+
+67
+00:03:09,755 --> 00:03:11,710
+And then after it sends these,
+
+68
+00:03:11,710 --> 00:03:13,390
+and this is pretty
+much the format
+
+69
+00:03:13,390 --> 00:03:15,890
+except colon, blah, blah, blah.
+
+70
+00:03:15,890 --> 00:03:20,430
+And then it sends an empty
+line and then it's done,
+
+71
+00:03:20,430 --> 00:03:24,775
+and then the browser sends
+back first a set of headers.
+
+72
+00:03:24,775 --> 00:03:27,510
+The content type
+is very important.
+
+73
+00:03:27,510 --> 00:03:30,145
+The size is sometimes in here,
+
+74
+00:03:30,145 --> 00:03:34,460
+gzip means that it
+compressed it on the way.
+
+75
+00:03:34,460 --> 00:03:37,110
+And so these are the
+response headers.
+
+76
+00:03:37,110 --> 00:03:47,780
+And so if I go to an
+error page, notapage.htm.
+
+77
+00:03:50,170 --> 00:03:52,775
+I'm going to clear this.
+
+78
+00:03:52,775 --> 00:03:55,445
+And what's happening here is
+
+79
+00:03:55,445 --> 00:03:59,860
+it's putting up a page
+from my hosting system,
+
+80
+00:03:59,860 --> 00:04:02,400
+but the most important
+one here is this,
+
+81
+00:04:02,400 --> 00:04:04,495
+and that is the 404 error.
+
+82
+00:04:04,495 --> 00:04:07,320
+And so it was going and
+it sent a GET request
+
+83
+00:04:07,320 --> 00:04:10,545
+to http: //
+www.dr-chuck.com/notapage.htm,
+
+84
+00:04:10,545 --> 00:04:13,445
+and it got back a 404 Not Found.
+
+85
+00:04:13,445 --> 00:04:16,240
+So that was that 404 Not
+
+86
+00:04:16,240 --> 00:04:17,740
+Found is a different status code
+
+87
+00:04:17,740 --> 00:04:19,600
+that said this thing
+that's not there.
+
+88
+00:04:19,600 --> 00:04:21,640
+500 means the server
+had an error.
+
+89
+00:04:21,640 --> 00:04:23,920
+And we'll talk about all these
+codes, but the point is,
+
+90
+00:04:23,920 --> 00:04:28,640
+as you can debug all
+this stuff quite nicely.
+
+91
+00:04:28,640 --> 00:04:31,815
+So let me go back to page1.htm.
+
+92
+00:04:31,815 --> 00:04:36,260
+So let's clear this
+
+93
+00:04:36,260 --> 00:04:38,440
+and refresh it to make
+sure we got it all right.
+
+94
+00:04:38,440 --> 00:04:40,140
+So we grabbed the page.
+
+95
+00:04:40,140 --> 00:04:42,960
+And now another thing that you
+
+96
+00:04:42,960 --> 00:04:44,520
+probably by now have figured out
+
+97
+00:04:44,520 --> 00:04:46,330
+to be able to do is
+Inspect Element.
+
+98
+00:04:46,330 --> 00:04:47,960
+So now you're actually looking
+
+99
+00:04:47,960 --> 00:04:49,985
+at this Document Object Model.
+
+100
+00:04:49,985 --> 00:04:52,760
+And so this Document
+Object Model is
+
+101
+00:04:52,760 --> 00:04:56,405
+not necessarily the code that
+came back from the server.
+
+102
+00:04:56,405 --> 00:04:58,070
+Go here to Network,
+and I click on
+
+103
+00:04:58,070 --> 00:05:00,530
+GET and I look at the response.
+
+104
+00:05:00,530 --> 00:05:03,110
+This is the response down here.
+
+105
+00:05:03,110 --> 00:05:05,990
+This is what actually came
+back from the server.
+
+106
+00:05:05,990 --> 00:05:09,030
+And then the browser
+parses this and turns it
+
+107
+00:05:09,030 --> 00:05:11,635
+into what's called the
+Document Object Model.
+
+108
+00:05:11,635 --> 00:05:12,910
+So this is the source.
+
+109
+00:05:12,910 --> 00:05:15,530
+Now, just for fun here,
+
+110
+00:05:15,530 --> 00:05:17,230
+you'll notice that I can change
+
+111
+00:05:17,230 --> 00:05:19,900
+the Document Object Model here.
+
+112
+00:05:21,410 --> 00:05:24,550
+If you are cool,
+
+113
+00:05:24,550 --> 00:05:27,510
+you can switch to
+the second page.
+
+114
+00:05:27,510 --> 00:05:29,810
+So you'll notice that Document
+Object Model changed,
+
+115
+00:05:29,810 --> 00:05:31,850
+and what I saw up
+here changed as well.
+
+116
+00:05:31,850 --> 00:05:33,915
+So this is like Inspect Element.
+
+117
+00:05:33,915 --> 00:05:36,730
+I can do something like
+I can even add here.
+
+118
+00:05:36,730 --> 00:05:39,410
+I can add some CSS style"color
+
+119
+00:05:39,410 --> 00:05:45,410
+: red;" and if all goes
+well, there you go.
+
+120
+00:05:45,410 --> 00:05:46,870
+You see I switch the color.
+
+121
+00:05:46,870 --> 00:05:48,885
+This is the Document
+Object Model.
+
+122
+00:05:48,885 --> 00:05:50,990
+Now, the server was completely
+uninvolved in that,
+
+123
+00:05:50,990 --> 00:05:52,970
+and later we're
+going to write a lot
+
+124
+00:05:52,970 --> 00:05:55,240
+of code to mess with the
+Document Object Model.
+
+125
+00:05:55,240 --> 00:05:58,310
+So the server still it
+doesn't have the red in here.
+
+126
+00:05:58,310 --> 00:06:00,110
+I didn't change this to cool.
+
+127
+00:06:00,110 --> 00:06:02,610
+So this is what we originally
+got from the server,
+
+128
+00:06:02,610 --> 00:06:05,350
+and this is what we've
+got in the browser.
+
+129
+00:06:05,350 --> 00:06:07,770
+And so once that page
+comes from the server,
+
+130
+00:06:07,770 --> 00:06:11,290
+you or JavaScript can
+mess with that page.
+
+131
+00:06:11,290 --> 00:06:14,320
+So it's pretty dang cool.
+
+132
+00:06:14,320 --> 00:06:16,980
+So I'm going to clear it,
+and I'm just going to
+
+133
+00:06:16,980 --> 00:06:19,540
+click on this second
+page, which is an anchor.
+
+134
+00:06:19,540 --> 00:06:20,760
+Let's inspect it.
+
+135
+00:06:20,760 --> 00:06:21,960
+It's an anchor tag,
+
+136
+00:06:21,960 --> 00:06:23,940
+and so it's going to do
+another GET request.
+
+137
+00:06:23,940 --> 00:06:25,980
+And so this time it
+went and grabbed page2,
+
+138
+00:06:25,980 --> 00:06:27,640
+and there's the second page,
+
+139
+00:06:27,640 --> 00:06:30,360
+and you can go back
+to the first page.
+
+140
+00:06:30,360 --> 00:06:33,700
+And so there's a lot of
+things that you can see.
+
+141
+00:06:33,740 --> 00:06:37,260
+This Persist Logs is
+an important feature.
+
+142
+00:06:37,260 --> 00:06:38,900
+That means that it keeps
+
+143
+00:06:38,900 --> 00:06:40,400
+them crossed more
+than one request,
+
+144
+00:06:40,400 --> 00:06:42,380
+and Disable Cache means that
+
+145
+00:06:42,380 --> 00:06:45,220
+sometimes the browser wants
+to keep a copy of something.
+
+146
+00:06:45,220 --> 00:06:47,240
+And you while you're
+debugging, you want to say,
+
+147
+00:06:47,240 --> 00:06:50,220
+Hey, go GET the
+original every time.
+
+148
+00:06:50,600 --> 00:06:53,600
+And so right now
+
+149
+00:06:53,600 --> 00:06:55,540
+I'm giving starting
+on very simple pages,
+
+150
+00:06:55,540 --> 00:06:58,300
+but if you take a
+more complex page
+
+151
+00:06:58,300 --> 00:07:01,360
+and I can never
+
+152
+00:07:01,360 --> 00:07:04,005
+remember where it is
+View, Developer Network.
+
+153
+00:07:04,005 --> 00:07:05,800
+Let's go here. If you take
+
+154
+00:07:05,800 --> 00:07:08,260
+a more complex page with
+a bunch of things in it,
+
+155
+00:07:08,260 --> 00:07:10,240
+and you hit Refresh
+in this page,
+
+156
+00:07:10,240 --> 00:07:12,300
+you will see that it
+does a GET request,
+
+157
+00:07:12,300 --> 00:07:14,410
+but then as it parses
+that GET request,
+
+158
+00:07:14,410 --> 00:07:17,425
+it finds all kinds of stuff.
+
+159
+00:07:17,425 --> 00:07:22,280
+So here, this took 44
+request response cycles,
+
+160
+00:07:22,280 --> 00:07:25,460
+1.6 megabytes, and it
+
+161
+00:07:25,460 --> 00:07:29,425
+took almost 1 second to
+download all that stuff.
+
+162
+00:07:29,425 --> 00:07:31,160
+It took a second to download.
+
+163
+00:07:31,160 --> 00:07:33,540
+And so if you go,
+
+164
+00:07:33,540 --> 00:07:35,020
+you scroll all the
+way up to the top.
+
+165
+00:07:35,020 --> 00:07:38,680
+The original GET request
+was to this URL,
+
+166
+00:07:38,680 --> 00:07:42,180
+which is /lesson/rrc,
+which is the URL.
+
+167
+00:07:42,180 --> 00:07:43,600
+But then if you were to look at
+
+168
+00:07:43,600 --> 00:07:46,380
+the response, and I
+don't want to see that.
+
+169
+00:07:46,380 --> 00:07:47,980
+I want to see the
+actual in each student.
+
+170
+00:07:47,980 --> 00:07:49,760
+If you look at the response, you
+
+171
+00:07:49,760 --> 00:07:54,460
+see all these URLs
+for more stuff,
+
+172
+00:07:54,460 --> 00:07:57,620
+some CSS or from JavaScript.
+So who knows what?
+
+173
+00:07:57,620 --> 00:08:00,300
+And then what you see is
+you see it then retrieving
+
+174
+00:08:00,300 --> 00:08:02,080
+all these other things that it
+
+175
+00:08:02,080 --> 00:08:04,300
+needs to actually
+construct the page,
+
+176
+00:08:04,300 --> 00:08:07,885
+some CSS, grabbed a font.
+
+177
+00:08:07,885 --> 00:08:09,310
+It grabbed jquery,
+
+178
+00:08:09,310 --> 00:08:11,940
+it grabbed time ago,
+
+179
+00:08:11,940 --> 00:08:14,210
+and then it grabbed a bunch of
+
+180
+00:08:14,210 --> 00:08:17,110
+JavaScript and fonts and
+this and then the translate.
+
+181
+00:08:17,110 --> 00:08:19,950
+So you see this little translate
+thing. It's doing that.
+
+182
+00:08:19,950 --> 00:08:23,130
+And so you'll see that's
+how it quickly builds up to
+
+183
+00:08:23,130 --> 00:08:27,190
+about 44 request-response cycles
+
+184
+00:08:27,190 --> 00:08:29,965
+to produce a page
+
+185
+00:08:29,965 --> 00:08:33,310
+so that's just my quick
+introduction to this.
+
+186
+00:08:33,310 --> 00:08:37,810
+You may not see these little
+drop-downs like this.
+
+187
+00:08:37,810 --> 00:08:40,070
+You might have to turn
+them on in preferences,
+
+188
+00:08:40,070 --> 00:08:41,750
+so you go into
+preferences somewhere.
+
+189
+00:08:41,750 --> 00:08:43,150
+I turned them on
+a long time ago.
+
+190
+00:08:43,150 --> 00:08:45,470
+I probably couldn't even find
+it, but you might see it.
+
+191
+00:08:45,470 --> 00:08:51,210
+The other thing that I would
+suggest is don't use Safari
+
+192
+00:08:51,210 --> 00:08:59,570
+because Safari is trying
+to hide too much stuff.
+
+193
+00:08:59,570 --> 00:09:00,710
+Like, it doesn't
+even show you the
+
+194
+00:09:00,710 --> 00:09:02,390
+URL unless you click on it.
+
+195
+00:09:02,390 --> 00:09:05,410
+So Safari is a pain in the neck.
+
+196
+00:09:05,410 --> 00:09:08,550
+And so I would suggest
+that for this class,
+
+197
+00:09:08,550 --> 00:09:10,970
+you either use
+Firefox or you use
+
+198
+00:09:10,970 --> 00:09:13,670
+Chrome in addition
+to using Safari.
+
+199
+00:09:13,670 --> 00:09:15,390
+Safari is fine for daily use,
+
+200
+00:09:15,390 --> 00:09:17,350
+but I just find
+it as a debugger,
+
+201
+00:09:17,350 --> 00:09:20,010
+it's bad, which is
+really sad for Safari.
+
+202
+00:09:20,010 --> 00:09:25,210
+They made Safari unfriendly
+to software developers,
+
+203
+00:09:25,210 --> 00:09:27,730
+which means we're not going
+to test our stuff on Safari,
+
+204
+00:09:27,730 --> 00:09:30,330
+which means if it
+breaks, too bad.
+
+205
+00:09:30,330 --> 00:09:34,765
+So enough of that
+little Safari diatribe.
+
+206
+00:09:34,765 --> 00:09:36,870
+Again, I hope that you found
+
+207
+00:09:36,870 --> 00:09:39,450
+this walk through for
+Django for everybody,
+
+208
+00:09:39,450 --> 00:09:42,170
+as usual. Helpful. Cheers.

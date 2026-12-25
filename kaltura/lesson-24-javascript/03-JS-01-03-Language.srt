@@ -1,0 +1,1751 @@
+1
+00:00:00,000 --> 00:00:01,740
+>> So now we're going to
+talk about JavaScript
+
+2
+00:00:01,740 --> 00:00:03,020
+as a programming language.
+
+3
+00:00:03,020 --> 00:00:05,120
+Now we're just going to
+talk about the syntax.
+
+4
+00:00:05,120 --> 00:00:07,215
+So we'll start out
+say with comments.
+
+5
+00:00:07,215 --> 00:00:09,800
+So I love the comments
+in JavaScript.
+
+6
+00:00:09,800 --> 00:00:11,080
+There are two kinds of comments,
+
+7
+00:00:11,080 --> 00:00:12,780
+and they have to do with what
+
+8
+00:00:12,780 --> 00:00:14,660
+languages did the influencing.
+
+9
+00:00:14,660 --> 00:00:19,990
+And so the * / is a
+multi=line comment,
+
+10
+00:00:19,990 --> 00:00:22,740
+so this is all comment
+
+11
+00:00:22,740 --> 00:00:24,180
+from here all the way
+
+12
+00:00:24,180 --> 00:00:25,720
+to here, and you
+can have new lines.
+
+13
+00:00:25,720 --> 00:00:27,760
+This is great for
+writing documentation.
+
+14
+00:00:27,760 --> 00:00:30,060
+That comes from the C language.
+
+15
+00:00:30,060 --> 00:00:31,880
+Java also supports it as well,
+
+16
+00:00:31,880 --> 00:00:36,865
+and then the C++ language has
+// to the end of the line.
+
+17
+00:00:36,865 --> 00:00:40,660
+That's much more like the
+pound sign comment in Python.
+
+18
+00:00:40,660 --> 00:00:42,950
+But I like both of those styles,
+
+19
+00:00:42,950 --> 00:00:44,300
+I like using these for
+
+20
+00:00:44,300 --> 00:00:45,880
+documentation sections and I
+
+21
+00:00:45,880 --> 00:00:47,410
+like these for short comments.
+
+22
+00:00:47,410 --> 00:00:50,040
+So Nice, thank you very much.
+
+23
+00:00:50,040 --> 00:00:53,365
+White space and new
+lines do not matter,
+
+24
+00:00:53,365 --> 00:00:55,550
+statements end in a semicolon.
+
+25
+00:00:55,550 --> 00:00:58,650
+It turns out that that's
+not technically true,
+
+26
+00:00:58,650 --> 00:01:00,050
+but if you just pretend that
+
+27
+00:01:00,050 --> 00:01:01,790
+all statements end
+with semicolon,
+
+28
+00:01:01,790 --> 00:01:06,890
+then if you move to Java
+or C ++ or C or PHP,
+
+29
+00:01:06,890 --> 00:01:08,945
+then you're not like, "When
+
+30
+00:01:08,945 --> 00:01:10,490
+do I have to put
+the semicolon on?"
+
+31
+00:01:10,490 --> 00:01:11,570
+Well, in those
+languages, you have to
+
+32
+00:01:11,570 --> 00:01:12,690
+put it on just about everywhere.
+
+33
+00:01:12,690 --> 00:01:15,370
+So just put semicolons at
+the end of every line,
+
+34
+00:01:15,370 --> 00:01:16,950
+and you can just pretend
+
+35
+00:01:16,950 --> 00:01:18,710
+you're writing C. And
+then when you get to C,
+
+36
+00:01:18,710 --> 00:01:20,710
+you'll be like, "This is
+just like JavaScript even
+
+37
+00:01:20,710 --> 00:01:25,385
+though on the implementation
+is very different."
+
+38
+00:01:25,385 --> 00:01:29,260
+So here's just an example of
+some really nasty JavaScript
+
+39
+00:01:29,260 --> 00:01:33,910
+where x = 3+5*4 on two lines,
+
+40
+00:01:33,910 --> 00:01:36,810
+and then lines jammed
+up and console.log.
+
+41
+00:01:36,810 --> 00:01:40,255
+That's okay. It just
+doesn't matter.
+
+42
+00:01:40,255 --> 00:01:43,130
+JavaScript and these
+C style languages
+
+43
+00:01:43,130 --> 00:01:45,290
+just don't care what
+the white space is.
+
+44
+00:01:45,290 --> 00:01:47,710
+They're looking for characters,
+
+45
+00:01:47,710 --> 00:01:51,010
+blah, blah, semicolon.
+
+46
+00:01:51,010 --> 00:01:52,370
+That must be the end
+of the line, blah,
+
+47
+00:01:52,370 --> 00:01:55,350
+blah, blah, semicolon.
+That's the end of the line.
+
+48
+00:01:55,350 --> 00:01:57,570
+So just the new
+line is just like
+
+49
+00:01:57,570 --> 00:01:59,320
+another spacelike character
+
+50
+00:01:59,320 --> 00:02:03,210
+ultimately in these languages.
+
+51
+00:02:03,510 --> 00:02:07,480
+Variable names are normal,
+
+52
+00:02:07,480 --> 00:02:09,500
+they can start with letters.
+
+53
+00:02:09,500 --> 00:02:14,510
+There letters and numbers and
+underscore and dollar sign,
+
+54
+00:02:14,510 --> 00:02:16,010
+but they're not
+supposed to start with
+
+55
+00:02:16,010 --> 00:02:18,050
+a number and they
+are case sensitive.
+
+56
+00:02:18,050 --> 00:02:20,370
+Just please, we use case
+
+57
+00:02:20,370 --> 00:02:23,625
+sometimes as a signal
+because different variables,
+
+58
+00:02:23,625 --> 00:02:27,870
+we either camel case
+them or all upper case.
+
+59
+00:02:27,870 --> 00:02:31,070
+I use case to signal things.
+
+60
+00:02:31,110 --> 00:02:34,910
+It turns out that because
+
+61
+00:02:35,150 --> 00:02:40,830
+because JavaScript saw what
+PHP and Perl looked like,
+
+62
+00:02:40,830 --> 00:02:43,570
+they allowed dollar signs
+at the beginning variables
+
+63
+00:02:43,570 --> 00:02:45,130
+PHP and Perl are the places
+
+64
+00:02:45,130 --> 00:02:46,810
+where dollar signs are allowed.
+
+65
+00:02:46,810 --> 00:02:50,830
+But when people started
+writing JavaScript,
+
+66
+00:02:50,830 --> 00:02:53,010
+they wanted to be
+more like Java.
+
+67
+00:02:53,010 --> 00:02:55,645
+Java doesn't allow dollar
+signs in variables and
+
+68
+00:02:55,645 --> 00:02:58,630
+so there was this
+unwritten rule,
+
+69
+00:02:58,630 --> 00:03:00,450
+which we will come back to.
+
+70
+00:03:00,450 --> 00:03:03,370
+Just don't start a
+variable with dollar sign,
+
+71
+00:03:03,370 --> 00:03:05,050
+even though
+JavaScript allows it.
+
+72
+00:03:05,050 --> 00:03:06,270
+Just don't do it.
+
+73
+00:03:06,270 --> 00:03:10,130
+It's not cool. String constants.
+
+74
+00:03:10,730 --> 00:03:13,030
+Single quotes and double quotes
+
+75
+00:03:13,030 --> 00:03:14,810
+function the exact same way.
+
+76
+00:03:14,810 --> 00:03:17,330
+I like that a lot.
+
+77
+00:03:17,330 --> 00:03:21,230
+Stylistically, what I tend
+to do is I tend to use
+
+78
+00:03:21,230 --> 00:03:22,910
+single quotes as much as I can
+
+79
+00:03:22,910 --> 00:03:25,650
+in JavaScript
+because ultimately,
+
+80
+00:03:25,650 --> 00:03:27,710
+double quotes are part of HTML.
+
+81
+00:03:27,710 --> 00:03:30,105
+And when I'm mixing my
+HTML in the JavaScript,
+
+82
+00:03:30,105 --> 00:03:32,490
+I tend to want to look at it
+and say that single quote is
+
+83
+00:03:32,490 --> 00:03:36,210
+a JavaScript code
+versus a HTML code.
+
+84
+00:03:36,210 --> 00:03:37,810
+So if we take a look
+at this little code,
+
+85
+00:03:37,810 --> 00:03:40,530
+you see this text
+equal JavaScript,
+
+86
+00:03:40,530 --> 00:03:42,750
+that's in double quotes,
+and it has to be.
+
+87
+00:03:42,750 --> 00:03:45,290
+So the one line and two line,
+
+88
+00:03:45,290 --> 00:03:47,630
+I could use single quotes
+or double quotes for that.
+
+89
+00:03:47,630 --> 00:03:49,710
+But for me, I try to use
+
+90
+00:03:49,710 --> 00:03:52,870
+single quotes as much as
+possible when I'm in JavaScript,
+
+91
+00:03:52,870 --> 00:03:54,790
+so I can take a look
+at this code and
+
+92
+00:03:54,790 --> 00:03:56,785
+know HTML, JavaScript.
+
+93
+00:03:56,785 --> 00:03:59,570
+If I'm in double quotes, I'm
+generally dealing with HTML.
+
+94
+00:03:59,570 --> 00:04:03,075
+And because JavaScript is
+sometimes writing HTML,
+
+95
+00:04:03,075 --> 00:04:04,920
+it's writing double quotes into
+
+96
+00:04:04,920 --> 00:04:06,700
+the document because it
+
+97
+00:04:06,700 --> 00:04:09,240
+has to because that's
+how HTML requires it.
+
+98
+00:04:09,240 --> 00:04:11,040
+So I have a single quote
+
+99
+00:04:11,040 --> 00:04:12,140
+string that has a
+double quote in
+
+100
+00:04:12,140 --> 00:04:14,875
+the middle of it because I'm
+writing HTML and JavaScript.
+
+101
+00:04:14,875 --> 00:04:16,680
+That'll make more
+sense to you later.
+
+102
+00:04:16,680 --> 00:04:19,000
+So you can do either one,
+
+103
+00:04:19,000 --> 00:04:20,400
+and you'll see examples where
+
+104
+00:04:20,400 --> 00:04:22,320
+JavaScript just
+uses double quotes,
+
+105
+00:04:22,320 --> 00:04:26,160
+but I prefer single quotes
+as much as I possibly can.
+
+106
+00:04:26,160 --> 00:04:28,300
+And numeric constants are
+
+107
+00:04:28,300 --> 00:04:31,180
+pretty much like
+every other language,
+
+108
+00:04:31,820 --> 00:04:36,940
+but there is only
+one number type.
+
+109
+00:04:36,940 --> 00:04:38,320
+In most languages,
+
+110
+00:04:38,320 --> 00:04:40,895
+there's an integer
+and a floating point,
+
+111
+00:04:40,895 --> 00:04:43,360
+sometimes there's
+double and float,
+
+112
+00:04:43,360 --> 00:04:46,200
+there's different kinds
+of long integers.
+
+113
+00:04:46,200 --> 00:04:49,000
+In JavaScript, I think in a way,
+
+114
+00:04:49,000 --> 00:04:51,360
+they were smart
+and they basically
+
+115
+00:04:51,360 --> 00:04:54,710
+made one numeric
+type called number.
+
+116
+00:04:54,710 --> 00:04:57,420
+And so for example, if
+you take five thirds,
+
+117
+00:04:57,420 --> 00:04:59,275
+that is a floating point number.
+
+118
+00:04:59,275 --> 00:05:01,580
+1.666 repeating forever.
+
+119
+00:05:01,580 --> 00:05:04,500
+If you want to turn
+that into an integer,
+
+120
+00:05:04,500 --> 00:05:07,310
+you just truncate
+it like math.trunc.
+
+121
+00:05:07,310 --> 00:05:09,610
+Math is a library
+that's in JavaScript.
+
+122
+00:05:09,610 --> 00:05:11,880
+Now when you get back in x,
+
+123
+00:05:11,880 --> 00:05:13,960
+it's still a floating
+point number.
+
+124
+00:05:13,960 --> 00:05:15,880
+It just is shown as an
+integer because you've
+
+125
+00:05:15,880 --> 00:05:18,470
+chopped off the decimal part.
+
+126
+00:05:18,470 --> 00:05:20,560
+And so you have to be careful
+
+127
+00:05:20,560 --> 00:05:23,240
+because they're really
+floating point numbers.
+
+128
+00:05:23,240 --> 00:05:25,180
+Every one of them, some of them
+
+129
+00:05:25,180 --> 00:05:27,260
+are shown as integers
+when you print them out.
+
+130
+00:05:27,260 --> 00:05:31,800
+But in general, there are
+no integers in JavaScript.
+
+131
+00:05:31,800 --> 00:05:36,000
+There's a whole bunch of
+operators plus, minus, multiply,
+
+132
+00:05:36,000 --> 00:05:38,960
+divide, truncate,
+
+133
+00:05:38,960 --> 00:05:40,920
+those are pretty much like
+
+134
+00:05:40,920 --> 00:05:43,280
+every other
+programming language.
+
+135
+00:05:44,430 --> 00:05:48,330
+More operators like
+the modulo operator,
+
+136
+00:05:48,330 --> 00:05:51,830
+modulo operator is
+the percent sign,
+
+137
+00:05:51,830 --> 00:05:53,810
+and that is the
+remainder operator.
+
+138
+00:05:53,810 --> 00:05:59,270
+So 45/7 is six remainder three.
+
+139
+00:05:59,270 --> 00:06:05,350
+And that remainder, 45/7 is six,
+
+140
+00:06:05,350 --> 00:06:09,110
+42, three, remainder three.
+
+141
+00:06:09,110 --> 00:06:11,450
+That three is what goes there.
+
+142
+00:06:11,450 --> 00:06:16,650
+So division with truncation
+will give you the six,
+
+143
+00:06:16,650 --> 00:06:19,045
+but the remainder will
+give you the three.
+
+144
+00:06:19,045 --> 00:06:23,150
+And it turns out that that
+modulo is really quant useful.
+
+145
+00:06:23,150 --> 00:06:25,370
+If you want to do
+
+146
+00:06:25,370 --> 00:06:27,550
+something every 100 times
+through an iteration,
+
+147
+00:06:27,550 --> 00:06:30,785
+you take the iteration
+counter like 1, 2, 3,
+
+148
+00:06:30,785 --> 00:06:32,450
+and if you modulo 100
+
+149
+00:06:32,450 --> 00:06:34,410
+and the result is
+zero remainder zero,
+
+150
+00:06:34,410 --> 00:06:36,215
+it's an even multiple of 100,
+
+151
+00:06:36,215 --> 00:06:38,670
+and that means every 100
+times you can do something.
+
+152
+00:06:38,670 --> 00:06:42,040
+So we like modulo.
+
+153
+00:06:42,040 --> 00:06:47,170
+There are side effect
+operators. Come back.
+
+154
+00:06:47,170 --> 00:06:49,640
+There are side effect operators.
+
+155
+00:06:49,640 --> 00:06:52,850
+K++ says retrieve k,
+
+156
+00:06:52,850 --> 00:06:54,730
+have it be part of an
+expression perhaps,
+
+157
+00:06:54,730 --> 00:06:56,530
+and then add one to
+it, store back down.
+
+158
+00:06:56,530 --> 00:06:58,965
+So if I say k++,
+
+159
+00:06:58,965 --> 00:07:01,170
+it says three, but
+then afterwards,
+
+160
+00:07:01,170 --> 00:07:02,410
+k has become four.
+
+161
+00:07:02,410 --> 00:07:04,730
+So after it retrieved
+the k and printed it,
+
+162
+00:07:04,730 --> 00:07:07,010
+then it turned it into four.
+
+163
+00:07:07,250 --> 00:07:09,800
+There's a very few
+places that we
+
+164
+00:07:09,800 --> 00:07:12,160
+actually use these and then
+we use them all the time.
+
+165
+00:07:12,160 --> 00:07:14,320
+But in general, you
+
+166
+00:07:14,320 --> 00:07:17,100
+can hurt yourself if you
+write too much of this stuff.
+
+167
+00:07:17,100 --> 00:07:21,420
+There is a pre-increment
+minus minus k, and that says,
+
+168
+00:07:21,420 --> 00:07:25,020
+subtract one from k
+and then print it out,
+
+169
+00:07:25,020 --> 00:07:27,755
+which is three and then
+the three goes back into
+
+170
+00:07:27,755 --> 00:07:32,810
+k. Then there are some
+side effect operators.
+
+171
+00:07:32,810 --> 00:07:38,410
+J += is the same as j = j+5,
+
+172
+00:07:38,410 --> 00:07:41,590
+and the same is true
+for all these things.
+
+173
+00:07:41,720 --> 00:07:45,145
+Actually, that's a typo there.
+
+174
+00:07:45,145 --> 00:07:48,980
+Slash equals. And so
+
+175
+00:07:48,980 --> 00:07:51,640
+most people do not
+use these formats.
+
+176
+00:07:51,640 --> 00:07:54,330
+I just show them to you in
+case you ever see some code.
+
+177
+00:07:54,330 --> 00:07:55,730
+I always prefer to write
+
+178
+00:07:55,730 --> 00:07:58,510
+my increments and decrements
+and divisions out.
+
+179
+00:07:58,510 --> 00:08:01,770
+It's not particularly
+faster that way.
+
+180
+00:08:01,770 --> 00:08:04,230
+It's a syntax.
+
+181
+00:08:04,230 --> 00:08:05,870
+This comes from C. All of
+
+182
+00:08:05,870 --> 00:08:09,110
+these fancy bits come
+from the C language,
+
+183
+00:08:09,110 --> 00:08:13,110
+and Java do the same thing,
+
+184
+00:08:13,110 --> 00:08:17,510
+and so those two languages
+are represented here,
+
+185
+00:08:17,510 --> 00:08:19,630
+and so that's why these
+operators are here.
+
+186
+00:08:19,630 --> 00:08:24,710
+Comparison operators.
+All C-style languages,
+
+187
+00:08:24,710 --> 00:08:27,210
+one of the trickiest things
+you got to realize is that
+
+188
+00:08:27,210 --> 00:08:28,950
+the single equal sign is
+
+189
+00:08:28,950 --> 00:08:30,270
+an assignment statement and I
+
+190
+00:08:30,270 --> 00:08:32,030
+like to think of
+that as changing,
+
+191
+00:08:32,030 --> 00:08:34,750
+so the 10 is being
+stored into the J.
+
+192
+00:08:34,750 --> 00:08:37,225
+To say, is j = 10,
+
+193
+00:08:37,225 --> 00:08:38,790
+this is like a question mark.
+
+194
+00:08:38,790 --> 00:08:41,865
+I wish this was like,
+question equals.
+
+195
+00:08:41,865 --> 00:08:43,150
+That would be like, is it
+
+196
+00:08:43,150 --> 00:08:45,210
+equal to? But that's
+not what they do.
+
+197
+00:08:45,210 --> 00:08:47,010
+They decided double equals
+
+198
+00:08:47,010 --> 00:08:48,470
+was the one that was
+the question mark.
+
+199
+00:08:48,470 --> 00:08:49,750
+And that's asking the question,
+
+200
+00:08:49,750 --> 00:08:51,530
+is j = 10,
+
+201
+00:08:51,530 --> 00:08:53,995
+and it returns a true or
+false when it's evaluated.
+
+202
+00:08:53,995 --> 00:08:55,570
+So j = 10 is true.
+
+203
+00:08:55,570 --> 00:08:59,175
+J not equal 17, that's
+exclamation equal.
+
+204
+00:08:59,175 --> 00:09:01,530
+Again, I wish this was
+question mark equal,
+
+205
+00:09:01,530 --> 00:09:03,870
+but that's going back to 1972.
+
+206
+00:09:03,870 --> 00:09:05,210
+I had to catch
+them and say, "No,
+
+207
+00:09:05,210 --> 00:09:07,635
+don't make double equals,
+make question equal."
+
+208
+00:09:07,635 --> 00:09:09,950
+Not equal, less than,
+
+209
+00:09:09,950 --> 00:09:12,825
+greater than, less
+than or equal to.
+
+210
+00:09:12,825 --> 00:09:16,230
+Now, there's a special operator,
+
+211
+00:09:16,230 --> 00:09:20,590
+and you see this in Python
+and is not operator.
+
+212
+00:09:20,590 --> 00:09:23,480
+So the double equals is
+
+213
+00:09:23,480 --> 00:09:26,740
+a comparison with
+type conversion.
+
+214
+00:09:26,740 --> 00:09:30,720
+So it says, can the left
+side of the double equals
+
+215
+00:09:30,720 --> 00:09:35,370
+the j be converted eventually
+to become equal to zero.
+
+216
+00:09:35,370 --> 00:09:38,165
+And so in this particular case,
+
+217
+00:09:38,165 --> 00:09:39,965
+j is false,
+
+218
+00:09:39,965 --> 00:09:43,355
+so it is of type boolean.
+
+219
+00:09:43,355 --> 00:09:46,660
+But a false can be
+coerced into zero,
+
+220
+00:09:46,660 --> 00:09:50,520
+so false is equal to zero
+with some conversion.
+
+221
+00:09:50,520 --> 00:09:55,650
+But then then if we want to
+
+222
+00:09:55,650 --> 00:09:58,510
+compare two things in terms of
+
+223
+00:09:58,510 --> 00:10:00,470
+both their type and their value
+
+224
+00:10:00,470 --> 00:10:02,830
+with no type implicit
+type conversion,
+
+225
+00:10:02,830 --> 00:10:06,400
+if I say is j
+tripple equal zero,
+
+226
+00:10:06,400 --> 00:10:11,970
+that says is j the same type
+as zero which is a number,
+
+227
+00:10:11,970 --> 00:10:13,570
+and has the same value?
+
+228
+00:10:13,570 --> 00:10:16,350
+Well, j is a boolean
+because it's true or false,
+
+229
+00:10:16,350 --> 00:10:18,245
+and so this turns
+out to be false.
+
+230
+00:10:18,245 --> 00:10:21,610
+So j is not triple equals
+
+231
+00:10:21,610 --> 00:10:24,030
+and j is not triple equals true.
+
+232
+00:10:24,030 --> 00:10:27,790
+So you have triple equals
+and it's not equal equal,
+
+233
+00:10:27,790 --> 00:10:30,520
+but I call it not triple equals.
+
+234
+00:10:31,640 --> 00:10:33,870
+So there's a whole series of
+
+235
+00:10:33,870 --> 00:10:35,630
+logical operators much like that
+
+236
+00:10:35,630 --> 00:10:39,215
+that return for you
+true and falses,
+
+237
+00:10:39,215 --> 00:10:41,230
+and so we've got
+our greater than.
+
+238
+00:10:41,230 --> 00:10:44,600
+So we've got double
+ampersand, which is and.
+
+239
+00:10:44,600 --> 00:10:47,180
+So for the whole operation,
+
+240
+00:10:47,180 --> 00:10:48,650
+for the whole
+expression to be true,
+
+241
+00:10:48,650 --> 00:10:50,170
+both sides have to be true.
+
+242
+00:10:50,170 --> 00:10:53,850
+So is k greater than
+one and j less than 10?
+
+243
+00:10:53,850 --> 00:10:55,750
+In this case, the answer is yes.
+
+244
+00:10:55,750 --> 00:10:58,100
+Is k greater than 10?
+
+245
+00:10:58,100 --> 00:11:00,860
+No. And is j greater than 10?
+
+246
+00:11:00,860 --> 00:11:03,070
+So that's true, but
+this one's false.
+
+247
+00:11:03,070 --> 00:11:06,135
+False and true become false.
+
+248
+00:11:06,135 --> 00:11:10,890
+Or is k greater than 10
+or j greater than 10?
+
+249
+00:11:10,890 --> 00:11:12,210
+No, neither are true,
+
+250
+00:11:12,210 --> 00:11:14,185
+so the result is false.
+
+251
+00:11:14,185 --> 00:11:16,310
+And then there is a unary
+
+252
+00:11:16,310 --> 00:11:18,530
+not operator that you
+can put in front.
+
+253
+00:11:18,530 --> 00:11:20,270
+That's like saying, k greater
+
+254
+00:11:20,270 --> 00:11:21,530
+than 10, well, that's false,
+
+255
+00:11:21,530 --> 00:11:25,580
+but then if I apply a knot
+to it, it becomes true.
+
+256
+00:11:25,580 --> 00:11:29,450
+String concatenation is a
+little different than Python.
+
+257
+00:11:29,450 --> 00:11:31,890
+It uses the plus operator,
+
+258
+00:11:31,890 --> 00:11:35,435
+but it will convert
+things to string.
+
+259
+00:11:35,435 --> 00:11:38,710
+So x = 12 is a number,
+
+260
+00:11:38,710 --> 00:11:40,950
+and I'm adding a
+number to a string,
+
+261
+00:11:40,950 --> 00:11:43,775
+and it's like, "I'll convert
+that into a string."
+
+262
+00:11:43,775 --> 00:11:45,090
+And so that 12 becomes
+
+263
+00:11:45,090 --> 00:11:46,510
+a string and you end
+up with a string
+
+264
+00:11:46,510 --> 00:11:49,750
+that's hello 12 people
+with 1, 2 characters.
+
+265
+00:11:49,750 --> 00:11:51,970
+The number 12 is long
+gone at that point.
+
+266
+00:11:51,970 --> 00:11:53,630
+So there is a conversion.
+
+267
+00:11:53,630 --> 00:11:55,430
+Normally, if this
+were in Python,
+
+268
+00:11:55,430 --> 00:11:57,450
+you'd say stir parentheses.
+
+269
+00:11:57,450 --> 00:11:58,810
+To force it to a string,
+
+270
+00:11:58,810 --> 00:12:01,885
+the plus is smart enough to
+automatically convert it.
+
+271
+00:12:01,885 --> 00:12:05,610
+You can debate which of
+those things you prefer,
+
+272
+00:12:05,620 --> 00:12:08,500
+and I can come down
+on either side of it.
+
+273
+00:12:08,500 --> 00:12:10,340
+There is something
+to respect about
+
+274
+00:12:10,340 --> 00:12:13,020
+Python that basically says if
+you want it to be a string,
+
+275
+00:12:13,020 --> 00:12:14,860
+you as the programmer
+should say it.
+
+276
+00:12:14,860 --> 00:12:17,740
+Languages that are
+loosey goosey,
+
+277
+00:12:17,740 --> 00:12:19,460
+that do things to make it most
+
+278
+00:12:19,460 --> 00:12:21,680
+convenient like PHP
+and JavaScript,
+
+279
+00:12:21,680 --> 00:12:23,920
+sometimes can get
+you into a trouble.
+
+280
+00:12:23,920 --> 00:12:29,765
+And this is where you
+can always tell NaN.
+
+281
+00:12:29,765 --> 00:12:31,660
+If you see NaN in
+a user interface
+
+282
+00:12:31,660 --> 00:12:32,980
+anywhere in the
+web, you're like,
+
+283
+00:12:32,980 --> 00:12:35,360
+"Somebody did a
+JavaScript calculation
+
+284
+00:12:35,360 --> 00:12:38,660
+just like this and
+something went wrong."
+
+285
+00:12:38,660 --> 00:12:44,300
+Because that's what happens
+when additions go wrong.
+
+286
+00:12:44,300 --> 00:12:46,360
+We'll see that in a second.
+
+287
+00:12:46,360 --> 00:12:49,800
+So variable typing is
+
+288
+00:12:49,800 --> 00:12:53,040
+a little confusing
+because we're using plus,
+
+289
+00:12:53,040 --> 00:12:54,780
+sometimes we're using
+it for concatenation,
+
+290
+00:12:54,780 --> 00:12:56,700
+sometimes we're using
+it for addition.
+
+291
+00:12:56,700 --> 00:12:58,060
+So in this particular case,
+
+292
+00:12:58,060 --> 00:13:00,560
+where we take the string
+"123" and add 10 to it,
+
+293
+00:13:00,560 --> 00:13:02,180
+it sees that as a concatenation
+
+294
+00:13:02,180 --> 00:13:03,800
+and gives us back a string.
+
+295
+00:13:03,800 --> 00:13:07,120
+But if we say the
+string "123" times one,
+
+296
+00:13:07,120 --> 00:13:09,080
+then it converts that to
+
+297
+00:13:09,080 --> 00:13:12,180
+an integer times
+one, and that's 10.
+
+298
+00:13:12,180 --> 00:13:15,410
+So it becomes 133,
+but that is a number.
+
+299
+00:13:15,410 --> 00:13:16,780
+But what happens if we
+
+300
+00:13:16,780 --> 00:13:18,900
+take something that's
+not even a number?
+
+301
+00:13:18,900 --> 00:13:21,300
+Well, multiply it by one.
+
+302
+00:13:21,300 --> 00:13:23,660
+That is not a number.
+
+303
+00:13:23,660 --> 00:13:26,380
+And then we add 10 to it,
+and it's still not a number,
+
+304
+00:13:26,380 --> 00:13:27,920
+and this is not a number.
+
+305
+00:13:27,920 --> 00:13:31,945
+And that's why you see NaN
+on all these webpages.
+
+306
+00:13:31,945 --> 00:13:34,805
+Percent complete, NaN.
+
+307
+00:13:34,805 --> 00:13:37,580
+That's because it was adding
+one to something like
+
+308
+00:13:37,580 --> 00:13:39,560
+a fall that wasn't a number and
+
+309
+00:13:39,560 --> 00:13:40,960
+couldn't be conversed
+into a number,
+
+310
+00:13:40,960 --> 00:13:42,900
+like a string or something.
+
+311
+00:13:43,750 --> 00:13:46,360
+And once you get
+something that's a NaN,
+
+312
+00:13:46,360 --> 00:13:48,740
+it's very sticky.
+
+313
+00:13:48,740 --> 00:13:51,260
+But it doesn't blow
+up. It just keeps
+
+314
+00:13:51,260 --> 00:13:54,745
+running and shows you NaN
+in your user interface.
+
+315
+00:13:54,745 --> 00:13:58,720
+So if a string
+can't be converted,
+
+316
+00:13:58,720 --> 00:14:01,940
+because of mathematical
+operation, you get a NaN.
+
+317
+00:14:01,940 --> 00:14:03,435
+There is a function called
+
+318
+00:14:03,435 --> 00:14:06,450
+isNaN that gives
+you a true false.
+
+319
+00:14:06,450 --> 00:14:08,890
+Is there a NaN? NaN is a value.
+
+320
+00:14:08,890 --> 00:14:10,590
+It's not the lack of a value.
+
+321
+00:14:10,590 --> 00:14:15,030
+Something like null would be
+a lack of a value or empty,
+
+322
+00:14:15,030 --> 00:14:17,095
+and Python would be
+the lack of a value.
+
+323
+00:14:17,095 --> 00:14:18,910
+IsNaN is an actual value?
+
+324
+00:14:18,910 --> 00:14:21,650
+It's just a value
+that's the indication
+
+325
+00:14:21,650 --> 00:14:25,170
+within a number
+that it's a number.
+
+326
+00:14:25,170 --> 00:14:27,090
+If you divide by two, you get
+
+327
+00:14:27,090 --> 00:14:29,370
+another value that's
+not really a value.
+
+328
+00:14:29,370 --> 00:14:31,230
+It's a special value
+called infinity.
+
+329
+00:14:31,230 --> 00:14:34,140
+And if you add one to infinity,
+you still get infinity.
+
+330
+00:14:34,140 --> 00:14:35,670
+If you subtract
+one from infinity,
+
+331
+00:14:35,670 --> 00:14:36,750
+you still get infinity.
+
+332
+00:14:36,750 --> 00:14:38,370
+There's no amount of ones that
+
+333
+00:14:38,370 --> 00:14:40,030
+you can subtract
+from infinity to
+
+334
+00:14:40,030 --> 00:14:43,755
+get anything less than infinity
+because it's infinity,
+
+335
+00:14:43,755 --> 00:14:46,280
+and there's a function called
+isinfinity that lets you
+
+336
+00:14:46,280 --> 00:14:50,240
+know if the variable you're
+working with is infinity.
+
+337
+00:14:51,340 --> 00:14:56,655
+So this seems silly,
+
+338
+00:14:56,655 --> 00:14:59,020
+but it turns out that
+in some ways JavaScript
+
+339
+00:14:59,020 --> 00:15:03,040
+has one of the coolest number
+classes because it uses
+
+340
+00:15:03,040 --> 00:15:10,480
+this internal number format
+called EEE 455 or something,
+
+341
+00:15:10,480 --> 00:15:13,040
+and it's actually
+the scientifically
+
+342
+00:15:13,040 --> 00:15:14,480
+thought out really good way
+
+343
+00:15:14,480 --> 00:15:15,920
+to do number calculations.
+
+344
+00:15:15,920 --> 00:15:18,680
+And so in some ways,
+it does a better job
+
+345
+00:15:18,680 --> 00:15:19,960
+of flowing point numbers than
+
+346
+00:15:19,960 --> 00:15:21,560
+some other programming
+languages that
+
+347
+00:15:21,560 --> 00:15:24,720
+just do unpredictable
+things at things like
+
+348
+00:15:24,720 --> 00:15:26,440
+infinity and dividing by
+
+349
+00:15:26,440 --> 00:15:29,335
+zero or multiplying by an
+undefined or something.
+
+350
+00:15:29,335 --> 00:15:33,810
+So you got to respect
+JavaScript because they
+
+351
+00:15:33,810 --> 00:15:35,370
+stuck to their guns on
+
+352
+00:15:35,370 --> 00:15:39,000
+numeric calculations,
+and they're pure.
+
+353
+00:15:39,000 --> 00:15:41,090
+Computer science researchers
+
+354
+00:15:41,090 --> 00:15:42,490
+suggest this is
+the way you do it,
+
+355
+00:15:42,490 --> 00:15:44,070
+and that's exactly
+the way you do it.
+
+356
+00:15:44,070 --> 00:15:45,750
+Seems a little weird.
+I make a little fun
+
+357
+00:15:45,750 --> 00:15:48,130
+of it, but it's
+actually pretty cool.
+
+358
+00:15:48,220 --> 00:15:50,800
+If you're in untyped
+language and
+
+359
+00:15:50,800 --> 00:15:52,615
+you're passed in a variable
+and you want to know,
+
+360
+00:15:52,615 --> 00:15:53,340
+is this a string,
+
+361
+00:15:53,340 --> 00:15:55,320
+or is this an array
+or is this an object,
+
+362
+00:15:55,320 --> 00:15:58,240
+there is a unary function,
+
+363
+00:15:58,240 --> 00:16:01,050
+which is just takes
+one parameter tipeof,
+
+364
+00:16:01,050 --> 00:16:04,280
+that's T-I-P-E-O-F.
+That's the function.
+
+365
+00:16:04,280 --> 00:16:06,800
+That's like multiplication
+or minus sign,
+
+366
+00:16:06,800 --> 00:16:08,220
+type of x,
+
+367
+00:16:08,220 --> 00:16:10,080
+and that returns a string.
+
+368
+00:16:10,080 --> 00:16:12,660
+So type a number is
+the string number.
+
+369
+00:16:12,660 --> 00:16:14,540
+If we say what is y,
+
+370
+00:16:14,540 --> 00:16:17,710
+well, the string
+wy it's a string.
+
+371
+00:16:17,710 --> 00:16:21,030
+And you can ask for a variable
+that doesn't exist yet,
+
+372
+00:16:21,030 --> 00:16:23,150
+and that will be undefined.
+
+373
+00:16:23,150 --> 00:16:24,410
+So you can say, is this variable
+
+374
+00:16:24,410 --> 00:16:26,190
+defined yet? Well,
+it's not defined yet.
+
+375
+00:16:26,190 --> 00:16:28,330
+So this is where you're
+writing code and
+
+376
+00:16:28,330 --> 00:16:30,690
+maybe past a parameter and
+you don't know what it is,
+
+377
+00:16:30,690 --> 00:16:33,270
+and you say, is it a string,
+is it an array or whatever?
+
+378
+00:16:33,270 --> 00:16:36,730
+So it's good to be able
+in an untyped environment
+
+379
+00:16:36,730 --> 00:16:38,630
+to take a variable that
+you might have been
+
+380
+00:16:38,630 --> 00:16:41,550
+given by somebody else
+and check its type.
+
+381
+00:16:42,150 --> 00:16:44,310
+So up next, we're going to talk
+
+382
+00:16:44,310 --> 00:16:47,110
+about functions and arrays.

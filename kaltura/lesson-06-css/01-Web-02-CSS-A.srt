@@ -1,0 +1,1415 @@
+1
+00:00:00,000 --> 00:00:02,100
+>> Hello, everybody, and
+welcome to our lecture
+
+2
+00:00:02,100 --> 00:00:04,380
+on cascading style sheets, CSS.
+
+3
+00:00:04,380 --> 00:00:05,820
+Of course, this follows right on
+
+4
+00:00:05,820 --> 00:00:08,320
+the heels of our HTML lecture.
+
+5
+00:00:08,320 --> 00:00:10,900
+And I'm going to use a bunch of
+
+6
+00:00:10,900 --> 00:00:13,880
+examples from web applications
+foreverybody.com,
+
+7
+00:00:13,880 --> 00:00:17,040
+and you can just bring
+these up in your browser.
+
+8
+00:00:17,040 --> 00:00:20,160
+I love to place
+everything that we
+
+9
+00:00:20,160 --> 00:00:22,840
+talk about in the context of
+the request response cycle,
+
+10
+00:00:22,840 --> 00:00:25,400
+because that's the whole web
+applications for everybody.
+
+11
+00:00:25,400 --> 00:00:27,565
+You course a route here.
+
+12
+00:00:27,565 --> 00:00:31,120
+You do a click. It
+sends a HTTP request.
+
+13
+00:00:31,120 --> 00:00:32,560
+It maybe talks to a database,
+
+14
+00:00:32,560 --> 00:00:34,980
+get some stuff back,
+send some stuff back.
+
+15
+00:00:34,980 --> 00:00:37,240
+This is the request
+response cycle right here.
+
+16
+00:00:37,240 --> 00:00:39,690
+And the thing that
+comes back is HTML.
+
+17
+00:00:39,690 --> 00:00:41,250
+And then that is parsed,
+
+18
+00:00:41,250 --> 00:00:43,395
+put into the document
+object model.
+
+19
+00:00:43,395 --> 00:00:44,810
+And the thing that you then see,
+
+20
+00:00:44,810 --> 00:00:46,730
+the pixels you see
+on your screen
+
+21
+00:00:46,730 --> 00:00:49,010
+are from the document
+object model.
+
+22
+00:00:49,010 --> 00:00:51,010
+So that's what we've
+been doing so far.
+
+23
+00:00:51,010 --> 00:00:53,650
+And so far, then
+at HTML lecture,
+
+24
+00:00:53,650 --> 00:00:55,030
+we just talked about this, what
+
+25
+00:00:55,030 --> 00:00:57,970
+the format was when you
+parse the response.
+
+26
+00:00:57,970 --> 00:01:00,170
+So what we're going
+to talk about today,
+
+27
+00:01:00,170 --> 00:01:01,930
+is we're going to talk
+about, in addition to that,
+
+28
+00:01:01,930 --> 00:01:03,710
+we're going to go and
+pull another file,
+
+29
+00:01:03,710 --> 00:01:06,725
+a CSS file, and
+
+30
+00:01:06,725 --> 00:01:08,910
+that is going to inform
+the document object model,
+
+31
+00:01:08,910 --> 00:01:11,245
+and it's going to change
+how things look out here.
+
+32
+00:01:11,245 --> 00:01:14,960
+And so we'll have
+some CSS in the HTML,
+
+33
+00:01:14,960 --> 00:01:17,340
+but we'll also have some
+CSS and separate files
+
+34
+00:01:17,340 --> 00:01:20,220
+that make separate
+request response cycles.
+
+35
+00:01:20,220 --> 00:01:21,920
+So we're going to be
+putting files like
+
+36
+00:01:21,920 --> 00:01:25,100
+our HTM files in here and
+our CSS files in here.
+
+37
+00:01:25,100 --> 00:01:27,360
+So we're going to be
+serving them a little bit.
+
+38
+00:01:27,360 --> 00:01:31,760
+But mostly what we're
+worried about is the form,
+
+39
+00:01:31,760 --> 00:01:33,500
+how to make the DOM look pretty.
+
+40
+00:01:33,500 --> 00:01:36,200
+And that's what
+CSS is all about.
+
+41
+00:01:36,200 --> 00:01:39,460
+So in addition, I
+would like you to
+
+42
+00:01:39,460 --> 00:01:43,480
+install this thing called
+
+43
+00:01:43,480 --> 00:01:45,840
+Web Developer from
+Chris Pedrick.
+
+44
+00:01:45,840 --> 00:01:48,120
+Chris Pedrick has been
+doing this a long time
+
+45
+00:01:48,120 --> 00:01:52,040
+before there were even
+developer consoles in browsers.
+
+46
+00:01:52,040 --> 00:01:54,040
+And it's funny that
+
+47
+00:01:54,040 --> 00:01:56,215
+developer consoles don't
+do what this does.
+
+48
+00:01:56,215 --> 00:01:58,970
+I don't use all of its features,
+
+49
+00:01:58,970 --> 00:02:01,590
+but it has some wonderful
+features for CSS,
+
+50
+00:02:01,590 --> 00:02:03,910
+in particular, turning on
+and off various styles.
+
+51
+00:02:03,910 --> 00:02:06,550
+And so it's a great
+way to dig through
+
+52
+00:02:06,550 --> 00:02:09,870
+CSS issues in addition to
+the web developer console.
+
+53
+00:02:09,870 --> 00:02:12,270
+And you can do a lot
+of fine debugging,
+
+54
+00:02:12,270 --> 00:02:14,050
+but there's some real nice
+stuff for web developer.
+
+55
+00:02:14,050 --> 00:02:17,570
+It's just a plug in
+for your Safari or
+
+56
+00:02:17,570 --> 00:02:21,050
+your Chrome or your
+Mozilla browser
+
+57
+00:02:21,050 --> 00:02:22,970
+or whatever. So
+please install that.
+
+58
+00:02:22,970 --> 00:02:25,230
+I recommend it, and some of
+
+59
+00:02:25,230 --> 00:02:27,470
+the assignments
+actually require it.
+
+60
+00:02:27,470 --> 00:02:32,020
+So like I said in
+the HTML lecture,
+
+61
+00:02:32,020 --> 00:02:35,170
+HTML started out with,
+
+62
+00:02:35,170 --> 00:02:37,565
+we were just amazed in
+
+63
+00:02:37,565 --> 00:02:39,560
+1995 when we could see
+
+64
+00:02:39,560 --> 00:02:42,000
+a page with a gray
+background and blue links,
+
+65
+00:02:42,000 --> 00:02:44,840
+and it was long lists of links.
+
+66
+00:02:44,840 --> 00:02:48,610
+The links turned purple,
+
+67
+00:02:48,610 --> 00:02:50,150
+and we would click on a link,
+
+68
+00:02:50,150 --> 00:02:51,630
+and another page would
+come up and we'd like,
+
+69
+00:02:51,630 --> 00:02:53,390
+Holy mackerel, this
+is the future.
+
+70
+00:02:53,390 --> 00:02:55,215
+And we were so happy.
+
+71
+00:02:55,215 --> 00:02:58,970
+And our curiosity was peaked.
+
+72
+00:02:58,970 --> 00:03:00,335
+We did interesting things.
+
+73
+00:03:00,335 --> 00:03:03,770
+But in the 10, 15,
+
+74
+00:03:03,770 --> 00:03:08,370
+almost 20 years since all
+that, it's become a business.
+
+75
+00:03:08,370 --> 00:03:10,010
+And in business, the look and
+
+76
+00:03:10,010 --> 00:03:12,790
+feel for the average
+non-nerd user,
+
+77
+00:03:12,790 --> 00:03:15,910
+they don't care that there's
+a request response cycle.
+
+78
+00:03:15,910 --> 00:03:17,370
+They just want to do a thing,
+
+79
+00:03:17,370 --> 00:03:18,820
+talk to their friends or look up
+
+80
+00:03:18,820 --> 00:03:21,100
+information, or whatever.
+
+81
+00:03:21,100 --> 00:03:27,570
+And so the CSS in the
+middle of this time frame,
+
+82
+00:03:27,570 --> 00:03:29,970
+the ability to
+precisely lay things
+
+83
+00:03:29,970 --> 00:03:32,600
+out and make pages beautiful,
+
+84
+00:03:32,600 --> 00:03:35,370
+became super important
+for the web to
+
+85
+00:03:35,370 --> 00:03:38,490
+take its leap into
+commercial dum.
+
+86
+00:03:38,490 --> 00:03:40,470
+So if you look at
+the Yahoo web page,
+
+87
+00:03:40,470 --> 00:03:42,110
+for example, this is
+
+88
+00:03:42,110 --> 00:03:43,730
+just a screenshot I
+took a while back.
+
+89
+00:03:43,730 --> 00:03:45,610
+They do studies as to
+
+90
+00:03:45,610 --> 00:03:48,750
+how much white space is in
+between those two pieces.
+
+91
+00:03:48,750 --> 00:03:50,630
+And they'll add a
+pixel and take away
+
+92
+00:03:50,630 --> 00:03:52,830
+a pixel and they'll see
+how their revenue goes.
+
+93
+00:03:52,830 --> 00:03:55,730
+And so these user experiences,
+
+94
+00:03:55,730 --> 00:03:58,435
+these visual looks and feels
+
+95
+00:03:58,435 --> 00:04:02,580
+are highly tuned and
+highly taken care of.
+
+96
+00:04:02,580 --> 00:04:05,220
+And so CSS needed to be able to
+
+97
+00:04:05,220 --> 00:04:08,760
+precisely have a pixel perfect
+layout in every browser.
+
+98
+00:04:08,760 --> 00:04:11,420
+And so CSS is a very,
+very precise thing.
+
+99
+00:04:11,420 --> 00:04:13,580
+HTML has become precise,
+
+100
+00:04:13,580 --> 00:04:17,380
+but we don't want to do our
+markup and layout in HTML.
+
+101
+00:04:17,380 --> 00:04:19,020
+I showed you tables previously,
+
+102
+00:04:19,020 --> 00:04:21,080
+and in really early
+versions of HTML,
+
+103
+00:04:21,080 --> 00:04:23,620
+used tables to create
+look and feel.
+
+104
+00:04:23,620 --> 00:04:25,765
+And that was never good.
+
+105
+00:04:25,765 --> 00:04:27,750
+So one of the things
+you can do with
+
+106
+00:04:27,750 --> 00:04:30,120
+the Chris Pedrick web
+developer plugin,
+
+107
+00:04:30,120 --> 00:04:32,710
+is you can show a
+page without CSS.
+
+108
+00:04:32,710 --> 00:04:36,170
+And what you should expect
+when you see a page without
+
+109
+00:04:36,170 --> 00:04:40,130
+CSS is it's beautiful,
+even without CSS.
+
+110
+00:04:40,130 --> 00:04:43,130
+It's beautiful in a
+logical in a structure.
+
+111
+00:04:43,130 --> 00:04:46,510
+And so here's my web applications
+for everybody website.
+
+112
+00:04:46,510 --> 00:04:47,910
+It's got cool stuff.
+
+113
+00:04:47,910 --> 00:04:50,290
+It's got these little
+things that go over there.
+
+114
+00:04:50,290 --> 00:04:51,790
+It's got a little border.
+
+115
+00:04:51,790 --> 00:04:53,990
+The color is gray here, and
+it's a little lighter gray,
+
+116
+00:04:53,990 --> 00:04:56,880
+and this wraps around and
+looks really awesome.
+
+117
+00:04:57,440 --> 00:05:01,010
+Turn CSS off, and you
+
+118
+00:05:01,010 --> 00:05:02,370
+should still see a page that
+
+119
+00:05:02,370 --> 00:05:04,130
+you could effectively navigate.
+
+120
+00:05:04,130 --> 00:05:07,610
+It's like going back in
+time to a simpler time of,
+
+121
+00:05:07,610 --> 00:05:09,350
+okay, I want to see this.
+
+122
+00:05:09,350 --> 00:05:11,750
+This is really a list of
+links at the end of the day.
+
+123
+00:05:11,750 --> 00:05:13,410
+And there you go.
+It's a list of links.
+
+124
+00:05:13,410 --> 00:05:15,930
+And the default is I've
+already clicked on Lessons,
+
+125
+00:05:15,930 --> 00:05:17,530
+so Lessons is purple now.
+
+126
+00:05:17,530 --> 00:05:19,490
+And here's this video.
+
+127
+00:05:19,490 --> 00:05:20,850
+And if you scroll up
+and down on this,
+
+128
+00:05:20,850 --> 00:05:24,375
+it's really fun to
+go to a website and
+
+129
+00:05:24,375 --> 00:05:27,460
+turn CSS off and see how good
+
+130
+00:05:27,460 --> 00:05:30,100
+their HTML developers are
+and how pretty it is.
+
+131
+00:05:30,100 --> 00:05:33,500
+And so it's supposed to be
+pretty in a simple way.
+
+132
+00:05:33,500 --> 00:05:35,200
+And what's nice about this is it
+
+133
+00:05:35,200 --> 00:05:37,200
+really leads to
+good accessibility,
+
+134
+00:05:37,200 --> 00:05:40,980
+meaning some people do
+not see the graphics,
+
+135
+00:05:40,980 --> 00:05:42,680
+they hear the page read to them.
+
+136
+00:05:42,680 --> 00:05:45,320
+And this way, this
+is how it's read.
+
+137
+00:05:45,320 --> 00:05:46,880
+And the simpler
+and more beautiful
+
+138
+00:05:46,880 --> 00:05:48,620
+and elegant your HTML is,
+
+139
+00:05:48,620 --> 00:05:51,470
+the easier it is for a person
+
+140
+00:05:52,240 --> 00:05:55,860
+who has reduced visual ability
+to understand your sight.
+
+141
+00:05:55,860 --> 00:05:59,300
+And that is, I remember
+the joy of hearing
+
+142
+00:05:59,300 --> 00:06:00,660
+from people who were
+
+143
+00:06:00,660 --> 00:06:04,460
+using the web and Gopher
+in the early days,
+
+144
+00:06:04,460 --> 00:06:06,440
+how they all of a sudden
+
+145
+00:06:06,440 --> 00:06:08,100
+could go anywhere and
+see anything and do
+
+146
+00:06:08,100 --> 00:06:11,280
+anything in a way that
+visually-impaired people
+
+147
+00:06:11,280 --> 00:06:14,920
+could never do for hundreds
+of thousands of years.
+
+148
+00:06:14,920 --> 00:06:16,510
+And it's joyful.
+
+149
+00:06:16,510 --> 00:06:18,110
+And then what happened
+was is we ended
+
+150
+00:06:18,110 --> 00:06:19,790
+up with this really
+nasty markup,
+
+151
+00:06:19,790 --> 00:06:21,550
+and then it was like,
+
+152
+00:06:21,550 --> 00:06:23,170
+the web was simple,
+and they loved it.
+
+153
+00:06:23,170 --> 00:06:24,450
+And then the web became ugly and
+
+154
+00:06:24,450 --> 00:06:26,230
+nasty and HTML became nasty.
+
+155
+00:06:26,230 --> 00:06:28,840
+And they're like, the
+world is horrible,
+
+156
+00:06:28,840 --> 00:06:31,050
+because now you go to
+all these cool websites,
+
+157
+00:06:31,050 --> 00:06:32,610
+but I can't go to
+these cool websites
+
+158
+00:06:32,610 --> 00:06:34,370
+because I'm visually impaired.
+
+159
+00:06:34,370 --> 00:06:36,230
+And now we're back.
+We're back to that.
+
+160
+00:06:36,230 --> 00:06:39,430
+We're back to beautiful
+HTML, simple HTML.
+
+161
+00:06:39,430 --> 00:06:42,970
+And then beautiful web pages
+and CSS is like, okay,
+
+162
+00:06:42,970 --> 00:06:45,170
+I think I've done
+enough advertising for
+
+163
+00:06:45,170 --> 00:06:48,855
+CSS and accessibility
+and beautiful HTML.
+
+164
+00:06:48,855 --> 00:06:51,430
+So ultimately, if you
+
+165
+00:06:51,430 --> 00:06:53,670
+look at how this thing is
+assembled in your browser,
+
+166
+00:06:53,670 --> 00:06:57,810
+there is an HTML page
+that is pulled down,
+
+167
+00:06:57,810 --> 00:06:59,495
+and then there is CSS,
+
+168
+00:06:59,495 --> 00:07:00,930
+both inside the document.
+
+169
+00:07:00,930 --> 00:07:02,650
+Sometimes there's
+CSS in the document.
+
+170
+00:07:02,650 --> 00:07:04,090
+If you look at this,
+not that it matters.
+
+171
+00:07:04,090 --> 00:07:06,030
+There's a little bit of
+CSS in that document,
+
+172
+00:07:06,030 --> 00:07:07,750
+and then a whole
+bunch of other CSS
+
+173
+00:07:07,750 --> 00:07:09,650
+that brings all the
+beauty to this.
+
+174
+00:07:09,650 --> 00:07:12,410
+Sometimes it even takes some
+JavaScript and whatever.
+
+175
+00:07:12,410 --> 00:07:13,570
+And so we understand that
+
+176
+00:07:13,570 --> 00:07:15,850
+the HTML does not have
+the beauty in it.
+
+177
+00:07:15,850 --> 00:07:18,670
+The beauty comes from the CSS.
+
+178
+00:07:18,670 --> 00:07:22,260
+And that is part of what we
+try to do, is learn CSS.
+
+179
+00:07:22,260 --> 00:07:23,970
+So if you're going
+to be like a coder
+
+180
+00:07:23,970 --> 00:07:25,410
+and you're not going to
+be a graphic designer,
+
+181
+00:07:25,410 --> 00:07:27,250
+you still need to
+know enough CSS
+
+182
+00:07:27,250 --> 00:07:29,370
+so that you don't
+write horrible HTML,
+
+183
+00:07:29,370 --> 00:07:30,610
+so that you know what
+
+184
+00:07:30,610 --> 00:07:32,550
+a really good CSS developer
+
+185
+00:07:32,550 --> 00:07:34,710
+is capable of doing
+on your behalf.
+
+186
+00:07:34,710 --> 00:07:37,490
+And on large projects,
+
+187
+00:07:37,490 --> 00:07:40,205
+including like Sakai project,
+
+188
+00:07:40,205 --> 00:07:42,995
+which is an open-source
+learning management system.
+
+189
+00:07:42,995 --> 00:07:45,750
+This allows separation
+of concerns,
+
+190
+00:07:45,750 --> 00:07:48,150
+and you can have people
+that specialize in
+
+191
+00:07:48,150 --> 00:07:51,680
+the back-end and the HTML.
+
+192
+00:07:53,160 --> 00:07:55,760
+If you think of the developer
+
+193
+00:07:55,760 --> 00:07:57,565
+usually, there's a back-end.
+
+194
+00:07:57,565 --> 00:07:59,560
+And then from the back-end,
+
+195
+00:07:59,560 --> 00:08:00,760
+they generate the HTML,
+
+196
+00:08:00,760 --> 00:08:03,780
+and then the designer
+will build the CSS.
+
+197
+00:08:03,780 --> 00:08:06,635
+The designer will often
+have skill enough to
+
+198
+00:08:06,635 --> 00:08:10,900
+tweak the HTML if the
+developer built bad HTML.
+
+199
+00:08:10,900 --> 00:08:13,080
+So they meet in the
+middle at the HTML,
+
+200
+00:08:13,080 --> 00:08:15,120
+with a developer mostly
+being responsible for
+
+201
+00:08:15,120 --> 00:08:18,340
+building the back-end developer.
+
+202
+00:08:18,340 --> 00:08:20,975
+And then the front-end
+designer can
+
+203
+00:08:20,975 --> 00:08:25,240
+then tweak the HTML a little
+and then tweak the CSS.
+
+204
+00:08:25,240 --> 00:08:26,980
+And so the HTML is where
+
+205
+00:08:26,980 --> 00:08:28,160
+the back-end developer and
+
+206
+00:08:28,160 --> 00:08:30,520
+the front-end developer
+come together,
+
+207
+00:08:30,520 --> 00:08:35,370
+but it means that you can
+
+208
+00:08:35,370 --> 00:08:38,150
+have lots of people
+working and you can
+
+209
+00:08:38,150 --> 00:08:41,990
+develop highly specialized
+skill sets in larger projects.
+
+210
+00:08:41,990 --> 00:08:45,510
+I know that my skill
+set is in this side.
+
+211
+00:08:45,510 --> 00:08:47,775
+I am not skilled in this side.
+
+212
+00:08:47,775 --> 00:08:50,430
+I can clunk my way through CSS,
+
+213
+00:08:50,430 --> 00:08:53,070
+and everything that
+you'll see is my CSS,
+
+214
+00:08:53,070 --> 00:08:55,150
+and you'll be like,
+that's not very good.
+
+215
+00:08:55,150 --> 00:08:56,650
+And if it even looks
+pretty of mine,
+
+216
+00:08:56,650 --> 00:08:57,770
+I'd probably use bootstrap,
+
+217
+00:08:57,770 --> 00:08:59,790
+and I cheated and
+found a CSS framework.
+
+218
+00:08:59,790 --> 00:09:01,730
+And I didn't build
+it, I just did it.
+
+219
+00:09:01,730 --> 00:09:05,255
+There are people who are smart
+enough to build bootstrap.
+
+220
+00:09:05,255 --> 00:09:08,450
+And they can build such
+gorgeous websites.
+
+221
+00:09:08,450 --> 00:09:11,410
+And my job is to build
+beautiful HTML that then
+
+222
+00:09:11,410 --> 00:09:15,370
+they can add CSS to and
+make it super gorgeous.
+
+223
+00:09:15,370 --> 00:09:19,145
+So the CSS basic syntax
+is different than HTML.
+
+224
+00:09:19,145 --> 00:09:21,250
+HTML has less than's
+and greater than's.
+
+225
+00:09:21,250 --> 00:09:23,490
+CSS has curly braces.
+
+226
+00:09:23,490 --> 00:09:26,970
+I don't really know who
+invented the first.
+
+227
+00:09:26,970 --> 00:09:29,430
+I should find that out and
+go videotape that person.
+
+228
+00:09:29,430 --> 00:09:31,550
+But it has curly
+braces and semicolons,
+
+229
+00:09:31,550 --> 00:09:33,050
+so it looks like a little bit of
+
+230
+00:09:33,050 --> 00:09:36,600
+C. And it's really
+a set of rules.
+
+231
+00:09:36,600 --> 00:09:39,140
+And it's not sequential,
+
+232
+00:09:39,140 --> 00:09:41,340
+although the order does matter,
+
+233
+00:09:41,340 --> 00:09:43,260
+because what comes later has
+
+234
+00:09:43,260 --> 00:09:45,880
+more importance than what
+comes earlier in CSS.
+
+235
+00:09:45,880 --> 00:09:48,620
+But it's not like
+code that gets run.
+
+236
+00:09:48,620 --> 00:09:50,960
+And so the anatomy of
+
+237
+00:09:50,960 --> 00:09:54,660
+a CSS rule is that there is
+some kind of a selector.
+
+238
+00:09:54,660 --> 00:09:56,800
+And in this case, the
+simplest selector
+
+239
+00:09:56,800 --> 00:09:59,200
+is the tag that we
+want to effect.
+
+240
+00:09:59,200 --> 00:10:00,620
+We want to affect the body tag.
+
+241
+00:10:00,620 --> 00:10:02,320
+Now, there's only one body tag,
+
+242
+00:10:02,320 --> 00:10:04,140
+but you could have a P
+for a P tag and say,
+
+243
+00:10:04,140 --> 00:10:06,100
+I would like to do
+this to all P tags.
+
+244
+00:10:06,100 --> 00:10:08,020
+And so it's implicit,
+
+245
+00:10:08,020 --> 00:10:09,900
+kind of like SQL, in that
+
+246
+00:10:09,900 --> 00:10:12,300
+a body tag means
+for all body tags.
+
+247
+00:10:12,300 --> 00:10:14,770
+There's an implicit loop
+for the whole document.
+
+248
+00:10:14,770 --> 00:10:16,940
+And we'll see how to
+reduce that later to it,
+
+249
+00:10:16,940 --> 00:10:18,540
+so it's not always
+the whole document.
+
+250
+00:10:18,540 --> 00:10:22,540
+But for now, a tag
+
+251
+00:10:22,540 --> 00:10:25,400
+there by itself means every
+tag in this document.
+
+252
+00:10:25,400 --> 00:10:27,600
+And then there's a
+series of rules.
+
+253
+00:10:27,600 --> 00:10:31,140
+And so this is really
+when to apply.
+
+254
+00:10:31,140 --> 00:10:34,240
+This is what aspect?
+
+255
+00:10:34,240 --> 00:10:36,820
+And there's a whole list of
+aspects that you can have.
+
+256
+00:10:36,820 --> 00:10:38,180
+And then what you want to do?
+
+257
+00:10:38,180 --> 00:10:39,920
+I want to make the
+font size 100%.
+
+258
+00:10:39,920 --> 00:10:42,100
+I want to use arial
+and then sans-serif
+
+259
+00:10:42,100 --> 00:10:45,060
+, etc. Holy mackerel.
+
+260
+00:10:45,060 --> 00:10:48,955
+My little pen is undoing itself.
+
+261
+00:10:48,955 --> 00:10:50,780
+And so then these end
+in the semicolon,
+
+262
+00:10:50,780 --> 00:10:51,890
+and you can have
+a bunch of these.
+
+263
+00:10:51,890 --> 00:10:53,610
+You can have just one.
+You can have more.
+
+264
+00:10:53,610 --> 00:10:55,050
+But that's the basic idea,
+
+265
+00:10:55,050 --> 00:10:56,750
+is the CSS rule is go
+
+266
+00:10:56,750 --> 00:10:59,270
+find a part of this
+document and paint it.
+
+267
+00:10:59,270 --> 00:11:00,810
+I'd like to think
+of this as like,
+
+268
+00:11:00,810 --> 00:11:03,670
+go find a thing and then run
+a paintbrush over top of it.
+
+269
+00:11:03,670 --> 00:11:04,990
+That is this paint brush.
+
+270
+00:11:04,990 --> 00:11:06,250
+That is the paint brush that you
+
+271
+00:11:06,250 --> 00:11:08,070
+go select a piece
+of the document and
+
+272
+00:11:08,070 --> 00:11:11,270
+then paint it yellow or
+paint it bold or whatever.
+
+273
+00:11:11,270 --> 00:11:13,350
+That's how I think about it.
+
+274
+00:11:13,350 --> 00:11:22,110
+Now, I'll admit I'm a really
+very weak CSS developer,
+
+275
+00:11:22,110 --> 00:11:23,530
+and I need a cheat sheet.
+
+276
+00:11:23,530 --> 00:11:25,145
+And if I'm going to do CSS,
+
+277
+00:11:25,145 --> 00:11:28,050
+having even a single
+page cheat sheet
+
+278
+00:11:28,050 --> 00:11:29,470
+is super helpful for me,
+
+279
+00:11:29,470 --> 00:11:31,425
+just because I don't
+use it all the time.
+
+280
+00:11:31,425 --> 00:11:35,230
+And so the attributes
+
+281
+00:11:35,230 --> 00:11:38,970
+like background color and
+the border dash bottom,
+
+282
+00:11:38,970 --> 00:11:42,910
+for me, they're all
+very self-explanatory.
+
+283
+00:11:42,910 --> 00:11:44,950
+They're really easy
+to understand.
+
+284
+00:11:44,950 --> 00:11:46,550
+Or if you don't understand them,
+
+285
+00:11:46,550 --> 00:11:48,450
+you just Google and
+you go stack overflow.
+
+286
+00:11:48,450 --> 00:11:49,950
+But for me, I'm like,
+
+287
+00:11:49,950 --> 00:11:52,860
+is it border bottom
+or bottom border?
+
+288
+00:11:52,860 --> 00:11:54,810
+I just can't
+remember that stuff.
+
+289
+00:11:54,810 --> 00:11:58,130
+And so I just have to have a
+cheat sheet whenever I work.
+
+290
+00:11:58,130 --> 00:12:01,130
+And this is one cheat sheet
+that I happen to have.
+
+291
+00:12:01,130 --> 00:12:03,530
+And these are the
+properties that we're
+
+292
+00:12:03,530 --> 00:12:06,170
+going to be playing with,
+the background color,
+
+293
+00:12:06,170 --> 00:12:08,670
+how to align it vertically,
+how to align it horizontally,
+
+294
+00:12:08,670 --> 00:12:12,175
+padding, which is space
+on the sides, etc.
+
+295
+00:12:12,175 --> 00:12:14,430
+So there's just tons
+of CSS properties,
+
+296
+00:12:14,430 --> 00:12:16,850
+and there's tons of great
+documentation on each of
+
+297
+00:12:16,850 --> 00:12:18,310
+these CSS properties with
+
+298
+00:12:18,310 --> 00:12:19,870
+little samples all
+over the place.
+
+299
+00:12:19,870 --> 00:12:21,250
+And I have my own samples as
+
+300
+00:12:21,250 --> 00:12:25,370
+well that I'll do some
+recordings and show you,
+
+301
+00:12:25,370 --> 00:12:28,530
+walk you through line by line
+on my sample code as well.
+
+302
+00:12:28,530 --> 00:12:30,110
+But this is the stuff that we're
+
+303
+00:12:30,110 --> 00:12:31,905
+going to play with in CSS.
+
+304
+00:12:31,905 --> 00:12:33,850
+So up next, we're going
+to talk about how
+
+305
+00:12:33,850 --> 00:12:37,390
+we connect CSS and
+HTML together.

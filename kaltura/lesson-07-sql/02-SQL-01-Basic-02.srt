@@ -1,0 +1,1418 @@
+1
+00:00:00,000 --> 00:00:01,780
+>> Okay, so now we're going
+to actually play with
+
+2
+00:00:01,780 --> 00:00:04,620
+a little bit of structured
+query language, SQL.
+
+3
+00:00:04,620 --> 00:00:07,500
+Now, at this URL,
+
+4
+00:00:07,500 --> 00:00:09,220
+you can grab the instructions
+
+5
+00:00:09,220 --> 00:00:11,680
+that I'm using so you
+can cut and paste it in.
+
+6
+00:00:11,680 --> 00:00:14,180
+Now, the key thing
+that you've got to
+
+7
+00:00:14,180 --> 00:00:16,400
+do is you've got to find
+your way to a shell.
+
+8
+00:00:16,400 --> 00:00:18,200
+If you're using something
+like PythonAnywhere,
+
+9
+00:00:18,200 --> 00:00:20,765
+you go ahead and
+open a command line.
+
+10
+00:00:20,765 --> 00:00:23,050
+Now, for using PythonAnywhere,
+
+11
+00:00:23,050 --> 00:00:25,330
+most of what we're doing is
+running Django applications,
+
+12
+00:00:25,330 --> 00:00:26,570
+but you can really just use
+
+13
+00:00:26,570 --> 00:00:32,770
+PythonAnywhere as
+a Unix platform.
+
+14
+00:00:32,770 --> 00:00:34,990
+And so get to $1 sign prompt.
+
+15
+00:00:34,990 --> 00:00:36,450
+These commands can run on a Mac.
+
+16
+00:00:36,450 --> 00:00:38,930
+I don't know if you can get
+them working on Windows,
+
+17
+00:00:38,930 --> 00:00:40,210
+but any Linux
+system, but you can
+
+18
+00:00:40,210 --> 00:00:41,940
+also run on PythonAnywhere.
+
+19
+00:00:41,940 --> 00:00:45,140
+So there's a command to
+Linux called SQLite3,
+
+20
+00:00:45,140 --> 00:00:46,200
+and then you give
+it a file name.
+
+21
+00:00:46,200 --> 00:00:47,660
+So SQLite, as I mentioned,
+
+22
+00:00:47,660 --> 00:00:49,020
+is a very simple database
+
+23
+00:00:49,020 --> 00:00:51,620
+because it does all of
+its work in one file.
+
+24
+00:00:51,620 --> 00:00:54,100
+It's not a slouch as a database
+
+25
+00:00:54,100 --> 00:00:55,860
+in terms of its performance
+and scalability.
+
+26
+00:00:55,860 --> 00:00:57,540
+What it's not good at is
+
+27
+00:00:57,540 --> 00:01:00,240
+handling hundreds of people
+hitting it at the same time
+
+28
+00:01:00,240 --> 00:01:02,380
+and having the database software
+
+29
+00:01:02,380 --> 00:01:05,985
+resolve all those
+simultaneous accesses.
+
+30
+00:01:05,985 --> 00:01:08,190
+But if you type SQLite,
+
+31
+00:01:08,190 --> 00:01:10,640
+you end up in a command line
+where you get this prompt,
+
+32
+00:01:10,640 --> 00:01:14,415
+SQLite arrow, and there's
+commands you can type,
+
+33
+00:01:14,415 --> 00:01:17,170
+like.tables, says, Hey,
+
+34
+00:01:17,170 --> 00:01:18,350
+in this database, which is,
+
+35
+00:01:18,350 --> 00:01:20,405
+in this case, zip.sqlite3,
+
+36
+00:01:20,405 --> 00:01:22,570
+in this database,
+what tables exist?
+
+37
+00:01:22,570 --> 00:01:24,230
+And it says, There
+are no tables.
+
+38
+00:01:24,230 --> 00:01:26,370
+And then you create some tables.
+
+39
+00:01:26,370 --> 00:01:29,170
+Now, this is our
+first SQL statement.
+
+40
+00:01:29,170 --> 00:01:31,590
+And so you learn
+something about SQL,
+
+41
+00:01:31,590 --> 00:01:32,850
+as it looks a little different
+
+42
+00:01:32,850 --> 00:01:34,090
+than other programming
+languages.
+
+43
+00:01:34,090 --> 00:01:37,910
+And so you say CREATE TABLE;
+that's one statement.
+
+44
+00:01:37,910 --> 00:01:39,530
+You can create things
+other than tables,
+
+45
+00:01:39,530 --> 00:01:40,830
+and then you have a table name.
+
+46
+00:01:40,830 --> 00:01:43,040
+And then you have
+some parentheses,
+
+47
+00:01:43,040 --> 00:01:45,290
+and then you have a series of
+
+48
+00:01:45,290 --> 00:01:48,595
+statements about the table
+that you're working with.
+
+49
+00:01:48,595 --> 00:01:50,880
+And so there's this
+little language,
+
+50
+00:01:50,880 --> 00:01:53,520
+and there's a name of a column.
+
+51
+00:01:53,520 --> 00:01:55,960
+So these are three columns
+that we're putting in ID,
+
+52
+00:01:55,960 --> 00:01:57,560
+name, and email.
+
+53
+00:01:57,560 --> 00:02:00,840
+And we have a type.
+This is an integer.
+
+54
+00:02:00,840 --> 00:02:03,865
+VARCHAR means a
+variable-length string field.
+
+55
+00:02:03,865 --> 00:02:06,040
+NOT NULL means it's required.
+
+56
+00:02:06,040 --> 00:02:09,000
+PRIMARY KEY means that
+it's an auto-increment,
+
+57
+00:02:09,000 --> 00:02:10,680
+mean it's going to be
+supplied by the database.
+
+58
+00:02:10,680 --> 00:02:13,585
+It gives us, like, a
+handle for every row.
+
+59
+00:02:13,585 --> 00:02:18,000
+And then (VARCHAR) 128 says
+it's up to 128 characters.
+
+60
+00:02:18,000 --> 00:02:23,480
+Now, a key to this is that
+we're making a contract here.
+
+61
+00:02:23,480 --> 00:02:25,260
+And so when we say, you've got
+
+62
+00:02:25,260 --> 00:02:27,300
+to do this with 128 characters,
+
+63
+00:02:27,300 --> 00:02:29,400
+you can't put 129 in.
+
+64
+00:02:29,400 --> 00:02:31,100
+You can put up to 128.
+
+65
+00:02:31,100 --> 00:02:35,560
+And if you put to 129, your
+database query blows up.
+
+66
+00:02:35,560 --> 00:02:37,940
+And you're like, Oh,
+that's not very nice.
+
+67
+00:02:37,940 --> 00:02:40,300
+And the answer is,
+well, you told it 128,
+
+68
+00:02:40,300 --> 00:02:41,640
+so it could optimize how it's
+
+69
+00:02:41,640 --> 00:02:43,060
+going to store the data on disk.
+
+70
+00:02:43,060 --> 00:02:44,740
+If you made it this 1,000,
+
+71
+00:02:44,740 --> 00:02:46,320
+it might store it
+in a different way
+
+72
+00:02:46,320 --> 00:02:48,400
+than if you store 128.
+
+73
+00:02:48,400 --> 00:02:52,460
+And so the key is you can
+make any contract you want,
+
+74
+00:02:52,460 --> 00:02:54,400
+but you've got to live by
+the contract that you make.
+
+75
+00:02:54,400 --> 00:02:56,120
+And so it's not the
+database hates you.
+
+76
+00:02:56,120 --> 00:02:58,740
+It's you said, I'm going to
+do 128, and when you do 29,
+
+77
+00:02:58,740 --> 00:03:00,620
+it says, You're
+violating our contract.
+
+78
+00:03:00,620 --> 00:03:02,375
+And so it's up to you.
+
+79
+00:03:02,375 --> 00:03:05,770
+This whole CREATE TABLE
+ending in a semicolon,
+
+80
+00:03:05,770 --> 00:03:07,550
+that is a single SQL statement.
+
+81
+00:03:07,550 --> 00:03:09,170
+And so we can type it in.
+
+82
+00:03:09,170 --> 00:03:10,770
+We can type it in
+multiple lines,
+
+83
+00:03:10,770 --> 00:03:13,010
+and you can see how
+SQLite is using this dot,
+
+84
+00:03:13,010 --> 00:03:15,570
+dot, dot thing to tell you
+that it's in a continuation.
+
+85
+00:03:15,570 --> 00:03:17,490
+And then finally,
+you finish it all,
+
+86
+00:03:17,490 --> 00:03:20,090
+and you put a semicolon at
+the end, then it does it.
+
+87
+00:03:20,090 --> 00:03:22,290
+And then we can
+ask using.tables;
+
+88
+00:03:22,290 --> 00:03:24,250
+we can say, Oh,
+is there a table?
+
+89
+00:03:24,250 --> 00:03:26,430
+And yes, it says,
+Yes, it's users.
+
+90
+00:03:26,430 --> 00:03:30,180
+And then there's an SQLite
+command called.schema,
+
+91
+00:03:30,180 --> 00:03:32,770
+and that says, Tell me
+the schema of users.
+
+92
+00:03:32,770 --> 00:03:34,550
+Now, that's in case you hadn't
+
+93
+00:03:34,550 --> 00:03:36,585
+just typed in the
+CREATE statement.
+
+94
+00:03:36,585 --> 00:03:38,790
+It tells you what CREATE
+statement it would be.
+
+95
+00:03:38,790 --> 00:03:41,990
+And so part of what the
+database stores in this file
+
+96
+00:03:41,990 --> 00:03:44,020
+SQLite is not only
+
+97
+00:03:44,020 --> 00:03:45,260
+the data for this table called
+
+98
+00:03:45,260 --> 00:03:46,760
+users that you just created,
+
+99
+00:03:46,760 --> 00:03:48,140
+but it also stores the schema.
+
+100
+00:03:48,140 --> 00:03:50,760
+And so you can say,
+Hey, what schema is it?
+
+101
+00:03:50,760 --> 00:03:53,260
+So if I sent you
+one of these files,
+
+102
+00:03:53,260 --> 00:03:55,060
+like you might upload
+to my Autograder,
+
+103
+00:03:55,060 --> 00:03:58,520
+for example, I can inquire
+into that file using SQLite,
+
+104
+00:03:58,520 --> 00:04:00,360
+and I say, What schema?
+What tables are here?
+
+105
+00:04:00,360 --> 00:04:01,860
+And then I can start
+looking at the tables.
+
+106
+00:04:01,860 --> 00:04:03,640
+As a matter of fact,
+that's how I grade
+
+107
+00:04:03,640 --> 00:04:06,980
+these assignments
+inside of the computer.
+
+108
+00:04:07,320 --> 00:04:10,300
+And so this is just
+going through some.
+
+109
+00:04:10,300 --> 00:04:11,680
+There's a lot of SQL,
+
+110
+00:04:11,680 --> 00:04:12,880
+but the basics is actually
+
+111
+00:04:12,880 --> 00:04:14,640
+surprisingly easy to understand.
+
+112
+00:04:14,640 --> 00:04:18,120
+And so, insert into
+one of the things
+
+113
+00:04:18,120 --> 00:04:23,050
+that SQL does is it tends
+to use more than one word.
+
+114
+00:04:23,050 --> 00:04:24,880
+And it wants to be something.
+
+115
+00:04:24,880 --> 00:04:28,080
+I've met people who have
+used SQL in their jobs,
+
+116
+00:04:28,080 --> 00:04:29,560
+and they just type it,
+
+117
+00:04:29,560 --> 00:04:32,920
+and they don't realize how
+amazing what they're doing is.
+
+118
+00:04:32,920 --> 00:04:34,600
+They're like, Well,
+I just insert,
+
+119
+00:04:34,600 --> 00:04:35,840
+or I delete some stuff,
+
+120
+00:04:35,840 --> 00:04:37,860
+or I Select it to read it.
+
+121
+00:04:37,860 --> 00:04:39,700
+So it was designed to be
+
+122
+00:04:39,700 --> 00:04:42,780
+easy because if you go
+back to the basics of SQL,
+
+123
+00:04:42,780 --> 00:04:43,920
+it was like, Look,
+
+124
+00:04:43,920 --> 00:04:45,300
+there's a lot of
+complexity down there.
+
+125
+00:04:45,300 --> 00:04:46,680
+We want to hide that complexity.
+
+126
+00:04:46,680 --> 00:04:48,660
+We want to hand
+something easy to users.
+
+127
+00:04:48,660 --> 00:04:50,940
+And I write a lot of
+very complex SQL,
+
+128
+00:04:50,940 --> 00:04:53,080
+and it's a very
+sophisticated skill.
+
+129
+00:04:53,080 --> 00:04:55,000
+But simple SQL is something I
+
+130
+00:04:55,000 --> 00:04:57,420
+think literally everybody
+should know how to do.
+
+131
+00:04:57,420 --> 00:04:59,800
+So INSERT INTO, then
+you have a table name,
+
+132
+00:04:59,800 --> 00:05:02,560
+and then you have a parentheses
+list of the columns.
+
+133
+00:05:02,560 --> 00:05:03,940
+Now, these are the
+columns that you
+
+134
+00:05:03,940 --> 00:05:05,500
+named in your create state.
+
+135
+00:05:05,500 --> 00:05:06,960
+Then VALUES is a keyword,
+
+136
+00:05:06,960 --> 00:05:08,940
+and then there's a
+one-to-one correspondence
+
+137
+00:05:08,940 --> 00:05:10,440
+between the values that
+
+138
+00:05:10,440 --> 00:05:11,560
+you're going to put
+in the columns.
+
+139
+00:05:11,560 --> 00:05:12,840
+And these happen to be strings.
+
+140
+00:05:12,840 --> 00:05:14,220
+So we have little
+quotes around them.
+
+141
+00:05:14,220 --> 00:05:16,160
+They could be integers;
+they could be dates.
+
+142
+00:05:16,160 --> 00:05:17,340
+They could be all
+kinds of things,
+
+143
+00:05:17,340 --> 00:05:19,300
+floating-point numbers, etc.
+
+144
+00:05:19,300 --> 00:05:21,000
+And then this has
+to meet the schema.
+
+145
+00:05:21,000 --> 00:05:22,880
+You can't go putting
+a number into
+
+146
+00:05:22,880 --> 00:05:25,460
+a string field or a string
+into a number field.
+
+147
+00:05:25,460 --> 00:05:26,980
+And again, so that
+would blow up.
+
+148
+00:05:26,980 --> 00:05:29,340
+You can make all
+kinds of errors;
+
+149
+00:05:29,340 --> 00:05:30,660
+you can either have
+syntax errors,
+
+150
+00:05:30,660 --> 00:05:32,280
+like you forget the
+word into or something,
+
+151
+00:05:32,280 --> 00:05:34,180
+or you can have
+errors that are bad,
+
+152
+00:05:34,180 --> 00:05:35,635
+that your data is bad.
+
+153
+00:05:35,635 --> 00:05:38,310
+So that's the INSERT statement,
+
+154
+00:05:38,310 --> 00:05:41,240
+and that adds a row to
+the end of a table.
+
+155
+00:05:41,240 --> 00:05:43,545
+The DELETE statement says,
+
+156
+00:05:43,545 --> 00:05:46,090
+DELETE FROM and then
+
+157
+00:05:46,090 --> 00:05:47,830
+a table name, and
+then a WHERE clause.
+
+158
+00:05:47,830 --> 00:05:50,790
+We're going to see WHERE
+clauses a lot in SQL.
+
+159
+00:05:53,690 --> 00:05:56,190
+I mentioned at the
+very beginning that
+
+160
+00:05:56,190 --> 00:05:57,930
+there's no loops in SQL,
+
+161
+00:05:57,930 --> 00:05:59,070
+and that's one of
+the reasons that we
+
+162
+00:05:59,070 --> 00:06:02,130
+love SQL is you don't
+have to write loops.
+
+163
+00:06:02,130 --> 00:06:03,750
+And that's because there's
+
+164
+00:06:03,750 --> 00:06:06,550
+an implied loop at the
+beginning of these commands.
+
+165
+00:06:06,550 --> 00:06:08,310
+So when you say
+DELETE FROM Users,
+
+166
+00:06:08,310 --> 00:06:16,260
+that means delete
+all rows from Users.
+
+167
+00:06:16,260 --> 00:06:19,750
+Delete all rows. Delete
+everything from users.
+
+168
+00:06:19,750 --> 00:06:21,790
+So if you don't put
+this WHERE clause on,
+
+169
+00:06:21,790 --> 00:06:23,330
+if you don't put that
+WHERE clause on,
+
+170
+00:06:23,330 --> 00:06:25,310
+it actually deletes
+everything in there,
+
+171
+00:06:25,310 --> 00:06:27,970
+because it's like delete
+all the rows from users.
+
+172
+00:06:27,970 --> 00:06:30,670
+That's the way you can
+phrase it that way.
+
+173
+00:06:30,670 --> 00:06:32,140
+Delete all rows from users.
+
+174
+00:06:32,140 --> 00:06:34,350
+Now the all rows part
+isn't really there,
+
+175
+00:06:34,350 --> 00:06:37,970
+but that just means that it's
+really important to have
+
+176
+00:06:37,970 --> 00:06:39,610
+a WHERE clause so that
+
+177
+00:06:39,610 --> 00:06:41,550
+you're not actually
+deleting all the rows.
+
+178
+00:06:41,550 --> 00:06:43,650
+It's saying Delete
+all the rows from
+
+179
+00:06:43,650 --> 00:06:47,190
+users where the
+email='ted@umich.edu'.
+
+180
+00:06:47,190 --> 00:06:49,120
+And so what that is is there's
+
+181
+00:06:49,120 --> 00:06:52,340
+an implied loop of all rows
+on this DELETE statement,
+
+182
+00:06:52,340 --> 00:06:54,220
+and the WHERE
+clause reduces that
+
+183
+00:06:54,220 --> 00:06:56,420
+down to actually one
+or a couple of rows,
+
+184
+00:06:56,420 --> 00:06:58,060
+depending on those rows
+
+185
+00:06:58,060 --> 00:07:00,040
+where this is like
+an if statement.
+
+186
+00:07:00,040 --> 00:07:01,360
+So this whole thing is like
+
+187
+00:07:01,360 --> 00:07:03,860
+a loop with an IF inside of it.
+
+188
+00:07:03,860 --> 00:07:05,280
+That's how it works.
+
+189
+00:07:05,280 --> 00:07:06,780
+And this is why a
+lot of people like
+
+190
+00:07:06,780 --> 00:07:08,100
+it is because you
+don't have to write
+
+191
+00:07:08,100 --> 00:07:10,880
+loops because these
+things, like our loops.
+
+192
+00:07:10,880 --> 00:07:12,960
+They have loops built in.
+
+193
+00:07:12,960 --> 00:07:15,880
+But this would delete
+one or a couple of rows,
+
+194
+00:07:15,880 --> 00:07:18,480
+depending on whether we
+had more than one row
+
+195
+00:07:18,480 --> 00:07:22,250
+in this where the email
+was 'ted@umich.edu'.
+
+196
+00:07:22,400 --> 00:07:25,020
+updates really cool.
+
+197
+00:07:25,020 --> 00:07:26,140
+You can really zero in.
+
+198
+00:07:26,140 --> 00:07:28,500
+You can zero into
+rows and columns.
+
+199
+00:07:28,500 --> 00:07:30,765
+And again, UPDATE Users,
+
+200
+00:07:30,765 --> 00:07:32,115
+which is the name of the table,
+
+201
+00:07:32,115 --> 00:07:34,840
+SET is, and then name equals,
+
+202
+00:07:34,840 --> 00:07:37,820
+which is the field
+name and new value.
+
+203
+00:07:37,820 --> 00:07:41,100
+And so you can do
+all the columns.
+
+204
+00:07:41,100 --> 00:07:42,500
+You can do one of
+the columns. You can
+
+205
+00:07:42,500 --> 00:07:43,900
+really zone in on this.
+
+206
+00:07:43,900 --> 00:07:45,820
+And then there's a WHERE
+clause, because if you don't
+
+207
+00:07:45,820 --> 00:07:47,500
+put a WHERE clause
+on the UPDATE,
+
+208
+00:07:47,500 --> 00:07:51,180
+it implies that this
+is for all rows,
+
+209
+00:07:51,180 --> 00:07:52,440
+and you don't really
+want to set the name
+
+210
+00:07:52,440 --> 00:07:53,860
+to be Charles for all the rows;
+
+211
+00:07:53,860 --> 00:07:54,915
+you just want to
+set the name to be
+
+212
+00:07:54,915 --> 00:07:56,820
+Charles where this is true.
+
+213
+00:07:56,820 --> 00:07:59,220
+Because again, you
+could think of this as,
+
+214
+00:07:59,220 --> 00:08:02,620
+like, update all rows.
+
+215
+00:08:02,620 --> 00:08:07,030
+All rows in users set WHERE.
+
+216
+00:08:07,030 --> 00:08:10,180
+And so you just always
+got to be thinking that.
+
+217
+00:08:11,660 --> 00:08:15,045
+So the reading is
+done with SELECT.
+
+218
+00:08:15,045 --> 00:08:18,870
+I wish that it would be
+create, read, update, delete.
+
+219
+00:08:18,870 --> 00:08:21,190
+The creators insert,
+read select,
+
+220
+00:08:21,190 --> 00:08:23,010
+Update is update, and
+Delete is delete.
+
+221
+00:08:23,010 --> 00:08:25,030
+Select is the way that
+we read stuff out.
+
+222
+00:08:25,030 --> 00:08:29,225
+And so SELECT basically
+takes a list of columns,
+
+223
+00:08:29,225 --> 00:08:32,325
+like SELECT name,
+email, or SELECT *.
+
+224
+00:08:32,325 --> 00:08:34,330
+And then a table name.
+
+225
+00:08:34,330 --> 00:08:36,610
+So this SELECT * FROM Users is
+
+226
+00:08:36,610 --> 00:08:39,560
+quite almost always the
+first thing you type.
+
+227
+00:08:39,560 --> 00:08:41,315
+SELECT * FROM, SELECT *
+
+228
+00:08:41,315 --> 00:08:43,620
+FROM Books, SELECT*
+FROM whatever.
+
+229
+00:08:43,620 --> 00:08:45,610
+You can also put
+a WHERE clause on
+
+230
+00:08:45,610 --> 00:08:47,330
+a SELECT because this,
+
+231
+00:08:47,330 --> 00:08:48,570
+again, has this implied
+
+232
+00:08:48,570 --> 00:08:50,790
+all-rows kind of
+a thing going on.
+
+233
+00:08:50,790 --> 00:08:52,730
+And so select all rows
+
+234
+00:08:52,730 --> 00:08:55,040
+from users were
+email='csev@umich.edu'.
+
+235
+00:08:55,040 --> 00:08:57,890
+And that reads much
+better when you
+
+236
+00:08:57,890 --> 00:09:01,015
+kind of add that
+all-rows logic to it.
+
+237
+00:09:01,015 --> 00:09:05,610
+Databases are good at searching.
+
+238
+00:09:05,610 --> 00:09:07,460
+We can do things
+like add indexes to
+
+239
+00:09:07,460 --> 00:09:08,980
+the databases that make
+
+240
+00:09:08,980 --> 00:09:11,440
+searching and
+ordering even better.
+
+241
+00:09:11,440 --> 00:09:13,040
+So we might say that, email,
+
+242
+00:09:13,040 --> 00:09:14,800
+please, while you're
+maintaining this data,
+
+243
+00:09:14,800 --> 00:09:16,500
+in addition to
+maintaining the data,
+
+244
+00:09:16,500 --> 00:09:18,020
+maintain an index that has
+
+245
+00:09:18,020 --> 00:09:19,580
+a sense of the order
+of these records.
+
+246
+00:09:19,580 --> 00:09:21,980
+So if I want to sort them
+ascending or descending,
+
+247
+00:09:21,980 --> 00:09:23,600
+then I can get that,
+
+248
+00:09:23,600 --> 00:09:25,920
+and I can get that
+to be efficient.
+
+249
+00:09:25,920 --> 00:09:28,620
+And so, the ORDER
+
+250
+00:09:28,620 --> 00:09:30,340
+BY is just a thing
+you throw on the end.
+
+251
+00:09:30,340 --> 00:09:32,100
+You can add a WHERE
+clause here as well,
+
+252
+00:09:32,100 --> 00:09:33,440
+and you can have ascending and
+
+253
+00:09:33,440 --> 00:09:35,640
+descending sorts,
+and it works great.
+
+254
+00:09:35,640 --> 00:09:43,060
+So this is the first 60% of
+any SQL is the basic insert,
+
+255
+00:09:43,060 --> 00:09:45,100
+delete, update, and read.
+
+256
+00:09:45,100 --> 00:09:47,260
+And so that it's not hard.
+
+257
+00:09:47,260 --> 00:09:50,740
+And the beauty is
+this essence of SQL,
+
+258
+00:09:50,740 --> 00:09:52,330
+the middle part of SQL,
+
+259
+00:09:52,330 --> 00:09:53,640
+is portable across
+
+260
+00:09:53,640 --> 00:09:55,700
+all the databases that
+I just described,
+
+261
+00:09:55,700 --> 00:09:58,040
+because every one of
+those databases- that's,
+
+262
+00:09:58,040 --> 00:09:59,200
+a modern database was
+
+263
+00:09:59,200 --> 00:10:02,220
+invented after the
+invention of SQL.
+
+264
+00:10:02,220 --> 00:10:04,520
+And so life is pretty good.
+
+265
+00:10:04,520 --> 00:10:05,980
+Now, there are differences
+
+266
+00:10:05,980 --> 00:10:08,200
+because when they
+first built SQL in,
+
+267
+00:10:08,200 --> 00:10:10,295
+I think '87,
+
+268
+00:10:10,295 --> 00:10:12,610
+I don't know, I forgot the time.
+
+269
+00:10:12,610 --> 00:10:14,190
+But when they first built it,
+
+270
+00:10:14,190 --> 00:10:17,690
+they did not realize how
+powerful they were going to be.
+
+271
+00:10:17,690 --> 00:10:19,810
+And so there's a
+bunch of features
+
+272
+00:10:19,810 --> 00:10:21,970
+that got added by the vendors
+that were extensions,
+
+273
+00:10:21,970 --> 00:10:24,860
+and some of them
+were standardized.
+
+274
+00:10:24,860 --> 00:10:26,710
+There's another round
+of standardization,
+
+275
+00:10:26,710 --> 00:10:27,650
+but then there's
+a whole bunch of
+
+276
+00:10:27,650 --> 00:10:29,835
+features that are a
+little different.
+
+277
+00:10:29,835 --> 00:10:32,070
+Because of
+competition, they have
+
+278
+00:10:32,070 --> 00:10:33,530
+conceptually the same ideas,
+
+279
+00:10:33,530 --> 00:10:35,830
+like there's a LIMIT clause that
+
+280
+00:10:35,830 --> 00:10:37,170
+limits the number of rows or
+
+281
+00:10:37,170 --> 00:10:38,870
+starts after a certain
+number of rows.
+
+282
+00:10:38,870 --> 00:10:40,030
+And it's a little different
+
+283
+00:10:40,030 --> 00:10:41,450
+from one database to the other.
+
+284
+00:10:41,450 --> 00:10:43,010
+But this is just a summary.
+
+285
+00:10:43,010 --> 00:10:44,530
+You should know this.
+You should just
+
+286
+00:10:44,530 --> 00:10:46,290
+know this forever
+and ever and ever.
+
+287
+00:10:46,290 --> 00:10:48,610
+And then as you run into
+a different database,
+
+288
+00:10:48,610 --> 00:10:50,930
+then you'll learn different
+features for that.
+
+289
+00:10:50,930 --> 00:10:53,650
+A tool that you might
+want to install on
+
+290
+00:10:53,650 --> 00:10:56,090
+your laptop if you want
+to start playing with
+
+291
+00:10:56,090 --> 00:10:58,150
+these SQLite files
+and not just using
+
+292
+00:10:58,150 --> 00:10:59,670
+the command line is called
+
+293
+00:10:59,670 --> 00:11:01,510
+SQLite Browser. You
+can download it.
+
+294
+00:11:01,510 --> 00:11:03,330
+It runs on lots of
+different systems.
+
+295
+00:11:03,330 --> 00:11:06,040
+You can then open
+these.SQLite3 files,
+
+296
+00:11:06,040 --> 00:11:07,970
+and you can do stuff
+to it, including
+
+297
+00:11:07,970 --> 00:11:10,870
+execute the SQL commands
+right in there.
+
+298
+00:11:10,870 --> 00:11:13,370
+And so a lot of people
+find this a more
+
+299
+00:11:13,370 --> 00:11:17,600
+interesting and easy way to
+interact with these files.
+
+300
+00:11:17,600 --> 00:11:19,390
+And so that sums up
+
+301
+00:11:19,390 --> 00:11:22,750
+our really quick introduction
+to Single-Table SQL.
+
+302
+00:11:22,750 --> 00:11:24,510
+Up next, we'll talk
+a little bit about
+
+303
+00:11:24,510 --> 00:11:26,990
+Multiple-Table SQL
+and relationships.
+
+304
+00:11:26,990 --> 00:11:30,210
+And then we'll also talk
+about how we connect this all
+
+305
+00:11:30,210 --> 00:11:33,130
+to Django through an
+object-relational mapper.
+
+306
+00:11:33,130 --> 00:11:35,030
+So see you soon.

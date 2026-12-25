@@ -1,0 +1,2125 @@
+1
+00:00:00,000 --> 00:00:03,210
+>> Another video walkthrough
+for Django for everybody.
+
+2
+00:00:03,210 --> 00:00:04,840
+In this particular sample,
+
+3
+00:00:04,840 --> 00:00:10,400
+we're going to do JSON and
+Fetch. So here we are.
+
+4
+00:00:10,400 --> 00:00:13,580
+The first thing to
+observe is that
+
+5
+00:00:13,580 --> 00:00:17,790
+JSON is really just the syntax.
+
+6
+00:00:17,790 --> 00:00:20,200
+So let's view source here.
+
+7
+00:00:20,680 --> 00:00:22,860
+And then we're also going to
+
+8
+00:00:22,860 --> 00:00:25,080
+view the console in this one.
+
+9
+00:00:25,080 --> 00:00:28,060
+Let's turn a console on.
+
+10
+00:00:28,060 --> 00:00:33,230
+And then move up a bit.
+
+11
+00:00:33,230 --> 00:00:35,370
+Come on. Move up a bit.
+
+12
+00:00:35,370 --> 00:00:37,630
+So here's the source code.
+
+13
+00:00:37,630 --> 00:00:39,930
+This is just JavaScript.
+
+14
+00:00:39,930 --> 00:00:41,790
+There's no JSON coming
+from the server.
+
+15
+00:00:41,790 --> 00:00:42,860
+It's just JavaScript.
+
+16
+00:00:42,860 --> 00:00:44,635
+And I'm doing an
+assignment statement.
+
+17
+00:00:44,635 --> 00:00:51,590
+This is the syntax for a
+JavaScript object constant,
+
+18
+00:00:51,590 --> 00:00:54,830
+open curly brace, and
+then a series of string,
+
+19
+00:00:54,830 --> 00:00:56,780
+key value, key value, key value.
+
+20
+00:00:56,780 --> 00:00:58,310
+And the values can be strings;
+
+21
+00:00:58,310 --> 00:00:59,360
+they can be numbers,
+
+22
+00:00:59,360 --> 00:01:03,405
+they can be Booleans,
+
+23
+00:01:03,405 --> 00:01:05,220
+they can be arrays,
+and the object,
+
+24
+00:01:05,220 --> 00:01:07,895
+you can even have an
+object within the object.
+
+25
+00:01:07,895 --> 00:01:11,140
+And so all we're doing
+here is creating
+
+26
+00:01:11,140 --> 00:01:12,610
+a variable called who in
+
+27
+00:01:12,610 --> 00:01:15,260
+JavaScript and then
+console logging it.
+
+28
+00:01:15,260 --> 00:01:17,360
+And son of a gun,
+
+29
+00:01:17,360 --> 00:01:20,575
+if that object, this
+is a parsed object.
+
+30
+00:01:20,575 --> 00:01:21,960
+That is the JavaScript.
+
+31
+00:01:21,960 --> 00:01:23,700
+I could have made a
+syntax error in here,
+
+32
+00:01:23,700 --> 00:01:25,880
+and then JavaScript
+would say syntax error.
+
+33
+00:01:25,880 --> 00:01:27,620
+But if that syntax is correct,
+
+34
+00:01:27,620 --> 00:01:33,870
+that is just the syntax for a
+JavaScript object constant.
+
+35
+00:01:33,870 --> 00:01:37,840
+And so the brilliance
+of JSON was: let's
+
+36
+00:01:37,840 --> 00:01:43,465
+send that exact syntax back
+and forth across the network.
+
+37
+00:01:43,465 --> 00:01:45,970
+That was the brilliance of it.
+
+38
+00:01:45,970 --> 00:01:50,750
+So let's actually do that in
+the simplest possible way.
+
+39
+00:01:50,750 --> 00:01:57,880
+So it means that we can build
+views inside the browser.
+
+40
+00:01:58,170 --> 00:02:00,720
+Let me load this in the browser,
+
+41
+00:02:00,720 --> 00:02:03,110
+and let me turn on the console
+
+42
+00:02:03,110 --> 00:02:05,460
+so you can see what's
+going on here.
+
+43
+00:02:05,460 --> 00:02:07,900
+Let's start with web
+developer tools.
+
+44
+00:02:07,900 --> 00:02:10,420
+Favicon, favicon, whatever.
+
+45
+00:02:10,420 --> 00:02:13,565
+Let's go ahead and do
+that network here.
+
+46
+00:02:13,565 --> 00:02:15,360
+So one of the things going on,
+
+47
+00:02:15,360 --> 00:02:16,920
+let's take a look
+at this view here.
+
+48
+00:02:16,920 --> 00:02:19,115
+This is the jsonfun view.
+
+49
+00:02:19,115 --> 00:02:22,180
+And so this jsonfun view
+that we're hitting,
+
+50
+00:02:22,180 --> 00:02:24,960
+it does a time sleep, which
+is actually quite foolish.
+
+51
+00:02:24,960 --> 00:02:27,620
+But I do that so
+you can see when
+
+52
+00:02:27,620 --> 00:02:30,600
+things start and then
+when things finish.
+
+53
+00:02:30,600 --> 00:02:33,720
+And so we have sitting
+here; this is Python now.
+
+54
+00:02:33,720 --> 00:02:36,260
+And the ironic thing
+is the syntax for
+
+55
+00:02:36,260 --> 00:02:38,800
+a Python dictionary
+is the same as
+
+56
+00:02:38,800 --> 00:02:42,070
+the syntax for a
+JavaScript object.
+
+57
+00:02:42,070 --> 00:02:45,710
+I'd love to know how
+explicitly that was.
+
+58
+00:02:45,710 --> 00:02:48,650
+Both syntax, it's
+a sensible syntax.
+
+59
+00:02:48,650 --> 00:02:50,130
+If I was inventing a language,
+
+60
+00:02:50,130 --> 00:02:52,010
+I might use this
+exact same syntax.
+
+61
+00:02:52,010 --> 00:02:55,890
+And so it's beautiful that
+JavaScript object syntax
+
+62
+00:02:55,890 --> 00:02:59,490
+and Python constants for
+
+63
+00:02:59,490 --> 00:03:02,130
+dictionaries are pretty
+much the same thing.
+
+64
+00:03:02,130 --> 00:03:04,450
+And so we simply
+serialize these things,
+
+65
+00:03:04,450 --> 00:03:06,630
+send them out, and
+deserialize them.
+
+66
+00:03:06,630 --> 00:03:09,210
+So what's going on in
+this jsonfun is we're
+
+67
+00:03:09,210 --> 00:03:11,315
+sending back a JsonResponse.
+
+68
+00:03:11,315 --> 00:03:13,930
+In the normal situation, in
+
+69
+00:03:13,930 --> 00:03:16,110
+this home view, home
+view, of course,
+
+70
+00:03:16,110 --> 00:03:18,710
+is this view right here,
+
+71
+00:03:18,710 --> 00:03:23,600
+this render request is sending
+back an HTTP response.
+
+72
+00:03:23,600 --> 00:03:26,070
+I'm not going to import
+it, but I don't use it.
+
+73
+00:03:26,070 --> 00:03:28,455
+The return value from render,
+
+74
+00:03:28,455 --> 00:03:30,460
+which takes the
+request object's fetch
+
+75
+00:03:30,460 --> 00:03:32,080
+and optional context,
+
+76
+00:03:32,080 --> 00:03:34,885
+that is an HTTP response.
+
+77
+00:03:34,885 --> 00:03:36,560
+And so it knows that it HTML.
+
+78
+00:03:36,560 --> 00:03:39,500
+And so if we do a view
+source on this one.
+
+79
+00:03:39,500 --> 00:03:41,540
+No, not view source.
+Let's do this.
+
+80
+00:03:41,540 --> 00:03:44,420
+Browser Tools, web
+developer tools.
+
+81
+00:03:44,420 --> 00:03:45,760
+Let's go to the Network tab.
+
+82
+00:03:45,760 --> 00:03:47,680
+Let's hit "Refresh" on this one.
+
+83
+00:03:47,680 --> 00:03:50,880
+And if we take a look at
+the request-response cycle,
+
+84
+00:03:50,880 --> 00:03:54,375
+the response headers
+are like text HTML.
+
+85
+00:03:54,375 --> 00:03:58,330
+And that's because this
+view, the home view,
+
+86
+00:03:58,330 --> 00:04:00,910
+is returning an HTTP response,
+
+87
+00:04:00,910 --> 00:04:03,710
+and in that Django is
+
+88
+00:04:03,710 --> 00:04:05,770
+setting all these things
+like Content-Length
+
+89
+00:04:05,770 --> 00:04:07,085
+and Content-Type.
+
+90
+00:04:07,085 --> 00:04:10,675
+But now we're going to
+send back a JSONResponse.
+
+91
+00:04:10,675 --> 00:04:16,750
+So we're telling Django that
+we want to send back JSON.
+
+92
+00:04:16,750 --> 00:04:18,680
+And here's our
+dictionary in Python.
+
+93
+00:04:18,680 --> 00:04:23,170
+So please serialize
+that as JSON,
+
+94
+00:04:23,170 --> 00:04:26,270
+send it back, and set
+the headers correctly.
+
+95
+00:04:26,270 --> 00:04:28,390
+So if we look at this one
+
+96
+00:04:28,390 --> 00:04:30,835
+and go into the Network
+tab and we hit "Refresh",
+
+97
+00:04:30,835 --> 00:04:33,850
+we see that there
+is a GET request.
+
+98
+00:04:33,960 --> 00:04:37,300
+And the response headers
+now are quite different.
+
+99
+00:04:37,300 --> 00:04:40,880
+Application JSON. It's got
+a content length, etc.
+
+100
+00:04:40,880 --> 00:04:43,700
+And if we look at
+the response, now,
+
+101
+00:04:43,700 --> 00:04:45,160
+my browser is doing, like,
+
+102
+00:04:45,160 --> 00:04:46,660
+clever stuff, making it pretty,
+
+103
+00:04:46,660 --> 00:04:48,180
+but let's just look
+at the raw thing.
+
+104
+00:04:48,180 --> 00:04:52,680
+This is the serialized
+key-value store.
+
+105
+00:04:52,680 --> 00:04:54,240
+This is literally the text
+
+106
+00:04:54,240 --> 00:04:56,205
+that came back from the browser.
+
+107
+00:04:56,205 --> 00:04:58,170
+Our browsers are
+trying to help us out.
+
+108
+00:04:58,170 --> 00:04:59,790
+They're parsing it
+and turning it into
+
+109
+00:04:59,790 --> 00:05:03,390
+a JavaScript object
+and showing it to us.
+
+110
+00:05:03,390 --> 00:05:06,130
+And so raw, and up here,
+
+111
+00:05:06,130 --> 00:05:07,870
+you can see it says raw as well.
+
+112
+00:05:07,870 --> 00:05:10,465
+You can go back and forth and
+see what's actually sent.
+
+113
+00:05:10,465 --> 00:05:15,950
+So this string is created by
+JSONResponse when past that.
+
+114
+00:05:15,950 --> 00:05:19,170
+Now, that's serialization,
+deserialization.
+
+115
+00:05:19,170 --> 00:05:21,990
+And I guess I call
+attention to it,
+
+116
+00:05:21,990 --> 00:05:23,610
+but you can almost
+ignore it because it
+
+117
+00:05:23,610 --> 00:05:27,545
+works so amazingly smoothly.
+
+118
+00:05:27,545 --> 00:05:31,150
+And so that is the
+basic mechanisms
+
+119
+00:05:31,150 --> 00:05:34,060
+of retrieving and producing.
+
+120
+00:05:34,060 --> 00:05:39,630
+We produce the JSON
+inside our Python code,
+
+121
+00:05:39,630 --> 00:05:42,430
+inside our view, and then we
+send it back to the browser.
+
+122
+00:05:42,430 --> 00:05:44,170
+And in this case,
+
+123
+00:05:44,170 --> 00:05:47,235
+when we're doing just
+mere plain old JSON fun,
+
+124
+00:05:47,235 --> 00:05:51,845
+we're doing a GET
+request in the browser.
+
+125
+00:05:51,845 --> 00:05:54,440
+But that's not typically
+how it's done.
+
+126
+00:05:54,440 --> 00:05:56,080
+We do this to debug stuff.
+
+127
+00:05:56,080 --> 00:05:59,180
+We go to these JSON URLs to
+see if they're blowing up.
+
+128
+00:05:59,180 --> 00:06:01,360
+Because if the
+JSON URL blows up,
+
+129
+00:06:01,360 --> 00:06:03,240
+let me see if I can
+make it blow up.
+
+130
+00:06:03,240 --> 00:06:04,640
+Let's see if I can
+make it blow up.
+
+131
+00:06:04,640 --> 00:06:08,430
+I don't know. Let me
+take this comma out.
+
+132
+00:06:08,430 --> 00:06:11,300
+I'll take this
+comma out. So that
+
+133
+00:06:11,300 --> 00:06:13,920
+means I'm going to
+have a syntax error.
+
+134
+00:06:14,640 --> 00:06:18,120
+Oh, my server was so bad;
+
+135
+00:06:18,120 --> 00:06:19,200
+my server won't write.
+
+136
+00:06:19,200 --> 00:06:26,880
+I can't make a mistake if I try.
+
+137
+00:06:26,880 --> 00:06:28,320
+Let's see if my server starts.
+
+138
+00:06:28,320 --> 00:06:30,560
+At least my server
+restarted on that one.
+
+139
+00:06:30,560 --> 00:06:33,415
+So now maybe I'll get a
+500 error or something.
+
+140
+00:06:33,415 --> 00:06:41,640
+Oops. So here's a key.
+
+141
+00:06:41,640 --> 00:06:43,590
+So what you're going to find is
+
+142
+00:06:43,590 --> 00:06:46,690
+that when this fetch happens,
+
+143
+00:06:46,690 --> 00:06:48,570
+you're going to get a 500 error,
+
+144
+00:06:48,570 --> 00:06:49,810
+and this is the output of it.
+
+145
+00:06:49,810 --> 00:06:51,410
+It goes bad.
+
+146
+00:06:51,410 --> 00:06:53,670
+Now, the problem is,
+you're going to have
+
+147
+00:06:53,670 --> 00:06:56,930
+trouble later when we're
+doing JSON using fetch.
+
+148
+00:06:56,930 --> 00:06:58,790
+When things go wrong,
+
+149
+00:06:58,790 --> 00:07:01,570
+you need to be able to
+find this response.
+
+150
+00:07:01,570 --> 00:07:03,130
+It won't show up
+in your browser.
+
+151
+00:07:03,130 --> 00:07:06,330
+It shows up in your debugger,
+
+152
+00:07:06,330 --> 00:07:09,450
+and so the point is,
+
+153
+00:07:09,450 --> 00:07:10,710
+these are harder to debug,
+
+154
+00:07:10,710 --> 00:07:13,530
+but sometimes you go
+to the URL explicitly,
+
+155
+00:07:13,530 --> 00:07:15,330
+and at least you see its output.
+
+156
+00:07:15,330 --> 00:07:19,160
+And this is an output
+where I made a mistake.
+
+157
+00:07:19,610 --> 00:07:22,230
+So let's just fix
+it all. Make sure
+
+158
+00:07:22,230 --> 00:07:24,230
+it's working. So the
+rest of it works.
+
+159
+00:07:24,230 --> 00:07:25,870
+Is it working? Yes,
+
+160
+00:07:25,870 --> 00:07:28,820
+it's working. So you got that.
+
+161
+00:07:28,820 --> 00:07:33,120
+So there's a special view
+and a special response type,
+
+162
+00:07:33,120 --> 00:07:37,080
+a JSONResponse, and we
+pass it a key-value store,
+
+163
+00:07:37,080 --> 00:07:40,480
+which in Python is a dictionary.
+
+164
+00:07:40,790 --> 00:07:44,285
+Enough of going directly.
+
+165
+00:07:44,285 --> 00:07:46,080
+Now we're going to
+use the Fetch API,
+
+166
+00:07:46,080 --> 00:07:47,460
+because that's really
+what we want to do.
+
+167
+00:07:47,460 --> 00:07:48,920
+We want to fetch this data,
+
+168
+00:07:48,920 --> 00:07:50,500
+and then we want to
+do something with it,
+
+169
+00:07:50,500 --> 00:07:53,400
+perhaps show it in
+the user interface.
+
+170
+00:07:53,400 --> 00:07:56,505
+So I have a couple of
+different bits of code here.
+
+171
+00:07:56,505 --> 00:07:58,160
+There's two ways to do this.
+
+172
+00:07:58,160 --> 00:08:00,680
+If you look at Fetch,
+there's promised syntax,
+
+173
+00:08:00,680 --> 00:08:03,740
+and there is async/await.
+
+174
+00:08:03,740 --> 00:08:08,100
+And you can have a
+good time if you go to
+
+175
+00:08:08,100 --> 00:08:10,240
+your search engine
+and type: which is
+
+176
+00:08:10,240 --> 00:08:12,725
+better, promises or async/await?
+
+177
+00:08:12,725 --> 00:08:14,700
+And the answer is,
+you have a lot
+
+178
+00:08:14,700 --> 00:08:16,680
+of reading to do because
+there's a lot of
+
+179
+00:08:16,680 --> 00:08:20,790
+opinions as to whether promise
+syntax or async/await.
+
+180
+00:08:20,790 --> 00:08:24,245
+So let's take a quick
+look at this code.
+
+181
+00:08:24,245 --> 00:08:29,180
+My opinion is, this is
+the promise syntax,
+
+182
+00:08:29,180 --> 00:08:31,960
+where you start an
+asynchronous action,
+
+183
+00:08:31,960 --> 00:08:33,560
+and it returns a promise,
+
+184
+00:08:33,560 --> 00:08:36,240
+and then you wait for when
+the promise resolves,
+
+185
+00:08:36,240 --> 00:08:37,680
+you run some code,
+
+186
+00:08:37,680 --> 00:08:40,740
+and that code itself might
+return another promise.
+
+187
+00:08:40,740 --> 00:08:43,180
+And then when that
+second promise resolves,
+
+188
+00:08:43,180 --> 00:08:45,600
+it runs some more code.
+
+189
+00:08:46,020 --> 00:08:48,980
+And then we have,
+like,.catch to say,
+
+190
+00:08:48,980 --> 00:08:51,980
+if something goes wrong in
+any of these three things,
+
+191
+00:08:51,980 --> 00:08:55,380
+the starting, the first
+asynchronous step,
+
+192
+00:08:55,380 --> 00:08:56,840
+the second asynchronous step,
+
+193
+00:08:56,840 --> 00:08:58,970
+catch it and then
+give us an error.
+
+194
+00:08:58,970 --> 00:09:02,250
+And so a lot of
+people tend to use
+
+195
+00:09:02,250 --> 00:09:07,795
+this syntax here
+because it's sync.
+
+196
+00:09:07,795 --> 00:09:10,730
+The async code, I think,
+
+197
+00:09:10,730 --> 00:09:12,290
+is way more powerful,
+
+198
+00:09:12,290 --> 00:09:13,970
+feels more powerful to me,
+
+199
+00:09:13,970 --> 00:09:19,130
+because what you do
+is you do the fetch,
+
+200
+00:09:19,130 --> 00:09:21,310
+and you get back a value.
+
+201
+00:09:21,310 --> 00:09:25,150
+Now, that just means
+the fetch has started,
+
+202
+00:09:25,150 --> 00:09:28,190
+but you can check
+for the error on
+
+203
+00:09:28,190 --> 00:09:31,770
+that fetch with a catch there
+and do something there and,
+
+204
+00:09:31,770 --> 00:09:34,590
+like, quit and stop and
+not do the rest of it.
+
+205
+00:09:34,590 --> 00:09:37,090
+Again, it's doing effectively
+a simple thing here.
+
+206
+00:09:37,090 --> 00:09:39,110
+So you notice here I
+can console log it.
+
+207
+00:09:39,110 --> 00:09:40,930
+That doesn't mean the
+fetch is finished.
+
+208
+00:09:40,930 --> 00:09:43,530
+But now what I can do is
+I can use await to say,
+
+209
+00:09:43,530 --> 00:09:45,790
+wait a second, finish this.
+
+210
+00:09:45,790 --> 00:09:47,070
+I'm going to just wait.
+
+211
+00:09:47,070 --> 00:09:51,015
+Now, this is making it.
+
+212
+00:09:51,015 --> 00:09:54,990
+I've said before that you're
+in a threaded environment;
+
+213
+00:09:54,990 --> 00:09:58,300
+you can't wait inside
+of JavaScript code.
+
+214
+00:09:58,300 --> 00:09:59,560
+This is not really waiting.
+
+215
+00:09:59,560 --> 00:10:01,980
+What this is doing,
+when you see the await,
+
+216
+00:10:01,980 --> 00:10:03,300
+it's almost like
+the code has been
+
+217
+00:10:03,300 --> 00:10:04,960
+broken into two halves.
+
+218
+00:10:04,960 --> 00:10:08,900
+It runs this half, and
+then when you say await,
+
+219
+00:10:08,900 --> 00:10:10,700
+it holds on to this half.
+
+220
+00:10:10,700 --> 00:10:12,140
+It grabs the rest of
+
+221
+00:10:12,140 --> 00:10:15,780
+the code and makes that
+be an event to be run.
+
+222
+00:10:15,780 --> 00:10:17,840
+And so this await syntax
+
+223
+00:10:17,840 --> 00:10:20,150
+does all that splitting of code,
+
+224
+00:10:20,150 --> 00:10:22,600
+creating the event,
+
+225
+00:10:22,600 --> 00:10:24,980
+indicating that the last half of
+
+226
+00:10:24,980 --> 00:10:27,300
+this code is supposed to be
+run as a result of the event.
+
+227
+00:10:27,300 --> 00:10:31,120
+So it's basically a way to
+split this code in half,
+
+228
+00:10:31,120 --> 00:10:32,960
+and then when the event
+
+229
+00:10:32,960 --> 00:10:34,740
+finishes, it's going
+to pick up here.
+
+230
+00:10:34,740 --> 00:10:36,700
+But we get to pretend
+it's procedural.
+
+231
+00:10:36,700 --> 00:10:39,220
+We get to pretend
+we're in Python,
+
+232
+00:10:39,220 --> 00:10:41,560
+and we get to pretend
+that we are doing
+
+233
+00:10:41,560 --> 00:10:44,730
+an input and waiting for
+the user to type whatever,
+
+234
+00:10:44,730 --> 00:10:48,360
+or urlrequest.retrieve
+or whatever.
+
+235
+00:10:48,360 --> 00:10:50,980
+The key thing this await says,
+
+236
+00:10:50,980 --> 00:10:53,080
+I understand that
+what I'm about to do
+
+237
+00:10:53,080 --> 00:10:56,220
+is I've got an
+effective promise,
+
+238
+00:10:56,220 --> 00:10:58,640
+and it's started
+but not finished,
+
+239
+00:10:58,640 --> 00:11:00,060
+but I want to stop
+
+240
+00:11:00,060 --> 00:11:04,610
+my current line of execution
+until it finishes.
+
+241
+00:11:04,610 --> 00:11:08,140
+So there are two ways to do
+it. You can do promises.
+
+242
+00:11:08,140 --> 00:11:10,100
+You just look at this,
+and you see that
+
+243
+00:11:10,100 --> 00:11:13,340
+the await is a much
+longer bit of code,
+
+244
+00:11:13,340 --> 00:11:17,410
+partly because I put a lot
+more error checking into it,
+
+245
+00:11:17,410 --> 00:11:19,710
+and I got a lot of
+console logs, etc.
+
+246
+00:11:19,710 --> 00:11:22,330
+And if you're doing
+something like React or
+
+247
+00:11:22,330 --> 00:11:26,430
+Vue or some a progressive
+web application,
+
+248
+00:11:26,430 --> 00:11:27,990
+you want the control;
+
+249
+00:11:27,990 --> 00:11:30,370
+I think that await does.
+
+250
+00:11:30,370 --> 00:11:32,350
+But in a normal thing,
+
+251
+00:11:32,350 --> 00:11:34,170
+it's like, do this thing.
+
+252
+00:11:34,170 --> 00:11:37,270
+It works 99.99% of the time.
+
+253
+00:11:37,270 --> 00:11:38,690
+And there's a message.
+
+254
+00:11:38,690 --> 00:11:40,310
+All you're going to do
+is put up an alert box.
+
+255
+00:11:40,310 --> 00:11:44,110
+So again, you can
+really argue both ways,
+
+256
+00:11:44,110 --> 00:11:48,250
+whether the promise pattern
+or the async/await pattern.
+
+257
+00:11:48,250 --> 00:11:50,010
+Works better.
+
+258
+00:11:50,010 --> 00:11:55,070
+So let's just look through
+this code right now.
+
+259
+00:11:55,070 --> 00:11:58,650
+How come my developer
+console is not here?
+
+260
+00:11:58,650 --> 00:12:01,390
+Developer console.
+
+261
+00:12:01,390 --> 00:12:08,030
+Let's go into the
+console. Here we go.
+
+262
+00:12:08,030 --> 00:12:13,420
+Console. And so what
+we're doing here is,
+
+263
+00:12:13,420 --> 00:12:16,070
+so this is just doing load URL,
+
+264
+00:12:16,070 --> 00:12:17,815
+and it's doing a
+bunch of errors.
+
+265
+00:12:17,815 --> 00:12:23,610
+And when things fail,
+it sends messages.
+
+266
+00:12:23,610 --> 00:12:28,490
+And so I'm calling
+
+267
+00:12:28,490 --> 00:12:31,590
+this first with a
+completely broken URL
+
+268
+00:12:31,590 --> 00:12:33,440
+that is not HTTP,
+
+269
+00:12:33,440 --> 00:12:35,070
+which means the fetch blows
+
+270
+00:12:35,070 --> 00:12:37,715
+up before it starts the request.
+
+271
+00:12:37,715 --> 00:12:41,430
+Now, /broken is a valid URL.
+
+272
+00:12:41,430 --> 00:12:44,590
+So that means that the
+fetch is going to start,
+
+273
+00:12:44,590 --> 00:12:47,740
+but we're going to get a 404.
+
+274
+00:12:47,910 --> 00:12:50,850
+Let me just make a new tab here.
+
+275
+00:12:50,850 --> 00:12:53,040
+So if I go to broken,
+
+276
+00:12:54,340 --> 00:13:00,100
+you get a 404, and so when
+we're doing a broken,
+
+277
+00:13:00,100 --> 00:13:02,020
+I'm going to get back a 404.
+
+278
+00:13:02,020 --> 00:13:03,120
+And the question is, how does
+
+279
+00:13:03,120 --> 00:13:05,495
+my error checking handle a 404?
+
+280
+00:13:05,495 --> 00:13:08,260
+Now, if I go to fetch:main,
+
+281
+00:13:08,260 --> 00:13:10,310
+which is this page,
+
+282
+00:13:10,310 --> 00:13:12,860
+I'm going to get a 200,
+
+283
+00:13:12,860 --> 00:13:14,300
+except I'm not getting JSON.
+
+284
+00:13:14,300 --> 00:13:16,560
+And so then I'm going to
+get a JSON parse failure.
+
+285
+00:13:16,560 --> 00:13:18,920
+So I'm trying to simulate
+all the kinds of
+
+286
+00:13:18,920 --> 00:13:22,180
+errors that could
+happen: a bad URL,
+
+287
+00:13:22,180 --> 00:13:26,045
+a 404, a 200 with
+the wrong data.
+
+288
+00:13:26,045 --> 00:13:29,200
+And then finally, we're
+going to get the good stuff,
+
+289
+00:13:29,200 --> 00:13:30,550
+and the good stuff is going to
+
+290
+00:13:30,550 --> 00:13:33,785
+say it's going to actually
+change the thing.
+
+291
+00:13:33,785 --> 00:13:36,260
+So, I'm trying to
+
+292
+00:13:36,260 --> 00:13:39,860
+show all the possible error
+checking that can happen.
+
+293
+00:13:39,860 --> 00:13:42,740
+So let's go ahead and,
+without further ado,
+
+294
+00:13:42,740 --> 00:13:48,415
+let's try to fetch a
+URL with bad syntax.
+
+295
+00:13:48,415 --> 00:13:50,215
+So I get this TypeError.
+
+296
+00:13:50,215 --> 00:13:54,490
+So that means that
+the catch happened.
+
+297
+00:13:54,490 --> 00:13:56,330
+The error happened up here in
+
+298
+00:13:56,330 --> 00:13:57,990
+fetch. The catch happened there.
+
+299
+00:13:57,990 --> 00:14:00,685
+Now I'm going to do a 404.
+
+300
+00:14:00,685 --> 00:14:04,685
+Now, this is weird
+because the 404,
+
+301
+00:14:04,685 --> 00:14:06,920
+I did get a response.
+
+302
+00:14:06,920 --> 00:14:09,560
+I did get a response,
+
+303
+00:14:09,560 --> 00:14:12,575
+and then it was a 404 response,
+
+304
+00:14:12,575 --> 00:14:13,880
+but it also had some data,
+
+305
+00:14:13,880 --> 00:14:16,220
+and then I tried to
+parse the data as JSON.
+
+306
+00:14:16,220 --> 00:14:20,015
+And then this blew up
+that ran the catch.
+
+307
+00:14:20,015 --> 00:14:22,160
+So I got a 404,
+
+308
+00:14:22,160 --> 00:14:25,440
+and then it blew up trying
+to turn it into JSON,
+
+309
+00:14:25,440 --> 00:14:27,100
+and then this catch triggered.
+
+310
+00:14:27,100 --> 00:14:30,450
+Now, this time;
+
+311
+00:14:30,450 --> 00:14:33,900
+I'm going to go to a good URL
+
+312
+00:14:33,900 --> 00:14:35,780
+that's not a 404,
+so I get a 200.
+
+313
+00:14:35,780 --> 00:14:36,880
+If I go to the network,
+
+314
+00:14:36,880 --> 00:14:39,040
+you can see that I went
+to fetch and got a 200.
+
+315
+00:14:39,040 --> 00:14:40,485
+Broken was a 404.
+
+316
+00:14:40,485 --> 00:14:45,100
+Fetch is: if I look
+at the response,
+
+317
+00:14:45,100 --> 00:14:47,360
+you see that that's a 404.
+
+318
+00:14:47,360 --> 00:14:49,200
+So you got to come down
+here, and you got to say,
+
+319
+00:14:49,200 --> 00:14:51,960
+Oh, I did a fetch,
+
+320
+00:14:51,960 --> 00:14:53,685
+and it got a bad page.
+
+321
+00:14:53,685 --> 00:14:56,880
+So I've got some a bug here.
+
+322
+00:14:56,900 --> 00:15:01,515
+So fetch gave me a
+200, but it's HTML.
+
+323
+00:15:01,515 --> 00:15:03,820
+If I look at it in
+raw, that's HTML.
+
+324
+00:15:03,820 --> 00:15:05,160
+And so I couldn't parse it.
+
+325
+00:15:05,160 --> 00:15:06,700
+And so the code that blew up in
+
+326
+00:15:06,700 --> 00:15:10,390
+this situation was
+this: response.JSON.
+
+327
+00:15:10,390 --> 00:15:13,580
+Converting the response
+to JSON blew up,
+
+328
+00:15:13,580 --> 00:15:15,430
+and so then I had a failure.
+
+329
+00:15:15,430 --> 00:15:16,620
+Now, the weird thing is, I can't
+
+330
+00:15:16,620 --> 00:15:17,675
+really tell the
+difference between
+
+331
+00:15:17,675 --> 00:15:20,120
+404 and just bad JSON,
+
+332
+00:15:20,120 --> 00:15:22,780
+because this 404 sent
+me back text as well.
+
+333
+00:15:22,780 --> 00:15:25,240
+If you look at broken,
+it got text back.
+
+334
+00:15:25,240 --> 00:15:29,030
+It just wasn't JSON. Now
+we're going to run through,
+
+335
+00:15:29,030 --> 00:15:31,510
+and the code that's
+finally going to run
+
+336
+00:15:31,510 --> 00:15:35,080
+is we're going to
+take this first.
+
+337
+00:15:35,080 --> 00:15:37,770
+Let's retrieve the data.
+I'll clear all this out.
+
+338
+00:15:37,770 --> 00:15:39,670
+I'm going to retrieve the data.
+
+339
+00:15:39,670 --> 00:15:41,150
+I'm going to get a 200.
+
+340
+00:15:41,150 --> 00:15:43,650
+Now, you'll notice it took
+two seconds because of
+
+341
+00:15:43,650 --> 00:15:46,800
+that view that
+waits two seconds,
+
+342
+00:15:46,800 --> 00:15:48,390
+but then I got a 200.
+
+343
+00:15:48,390 --> 00:15:52,830
+I got JSON, and the
+response was valid JSON.
+
+344
+00:15:52,830 --> 00:15:58,560
+And so now I'm in my code,
+
+345
+00:15:58,560 --> 00:16:01,800
+and data is that key-value pair.
+
+346
+00:16:01,800 --> 00:16:03,645
+And so I can say
+
+347
+00:16:03,645 --> 00:16:07,510
+data.first retrieved
+my data with promise;
+
+348
+00:16:07,510 --> 00:16:09,310
+it's green. It's all good.
+
+349
+00:16:09,310 --> 00:16:12,000
+So you can also see
+in the console that I
+
+350
+00:16:12,000 --> 00:16:14,710
+had the data object.
+
+351
+00:16:14,710 --> 00:16:18,965
+So that's the data object that
+I put out in console.log.
+
+352
+00:16:18,965 --> 00:16:23,960
+So that's a walkthrough of
+the promised version of this.
+
+353
+00:16:23,960 --> 00:16:26,480
+Again, I think you
+will probably tend to
+
+354
+00:16:26,480 --> 00:16:28,900
+use the promised
+version of this.
+
+355
+00:16:28,900 --> 00:16:30,220
+But the async/await,
+
+356
+00:16:30,220 --> 00:16:32,020
+if you're a more
+sophisticated programmer,
+
+357
+00:16:32,020 --> 00:16:34,895
+I feel like I get a lot more
+control in async/awake.
+
+358
+00:16:34,895 --> 00:16:41,100
+Let's do the exact same
+thing with now async/await.
+
+359
+00:16:41,100 --> 00:16:43,360
+We look at the top
+code. This top code
+
+360
+00:16:43,360 --> 00:16:45,480
+is pretty much the same.
+
+361
+00:16:46,220 --> 00:16:49,340
+First, we're going to
+trigger a syntax error,
+
+362
+00:16:49,340 --> 00:16:51,620
+which means the fetch
+itself is going to fail.
+
+363
+00:16:51,620 --> 00:16:55,145
+Then we're going
+to trigger a 404,
+
+364
+00:16:55,145 --> 00:16:57,240
+and then we're
+going to get a 200
+
+365
+00:16:57,240 --> 00:16:59,640
+that doesn't give us JSON,
+
+366
+00:16:59,640 --> 00:17:01,620
+so it's going to fail
+the JSON parsing,
+
+367
+00:17:01,620 --> 00:17:04,155
+and then we're going
+to make it successful.
+
+368
+00:17:04,155 --> 00:17:08,435
+And so that's what
+these buttons all do.
+
+369
+00:17:08,435 --> 00:17:10,520
+So let's take a look at this.
+
+370
+00:17:10,520 --> 00:17:13,480
+And so they're all
+calling this load URL.
+
+371
+00:17:17,750 --> 00:17:20,525
+So this is cool.
+
+372
+00:17:20,525 --> 00:17:23,510
+And so now what I can
+do is I can start
+
+373
+00:17:23,510 --> 00:17:26,830
+the request and catch
+the error in the fetch,
+
+374
+00:17:26,830 --> 00:17:29,370
+and this is the one
+I couldn't do here.
+
+375
+00:17:29,370 --> 00:17:31,670
+So, could not start fetch URL,
+
+376
+00:17:31,670 --> 00:17:32,870
+and then I print the error.
+
+377
+00:17:32,870 --> 00:17:36,740
+So let's run that, and then
+what's cool is I can quit.
+
+378
+00:17:36,740 --> 00:17:39,820
+I can stop. I don't have
+to, like, run the catch.
+
+379
+00:17:39,820 --> 00:17:42,105
+So this is nice.
+
+380
+00:17:42,105 --> 00:17:46,245
+It tells me exactly
+what happened.
+
+381
+00:17:46,245 --> 00:17:51,685
+Now, if I make a 404,
+
+382
+00:17:51,685 --> 00:17:54,620
+that means that this
+fetch got a valid URL,
+
+383
+00:17:54,620 --> 00:17:57,620
+and you'll see this console
+log request come out,
+
+384
+00:17:57,620 --> 00:17:59,340
+and then it's going
+to do the await,
+
+385
+00:17:59,340 --> 00:18:02,405
+and that await is going to
+take two seconds because,
+
+386
+00:18:02,405 --> 00:18:04,900
+actually, no,
+
+387
+00:18:04,900 --> 00:18:07,130
+we're not doing the one
+that waits two seconds.
+
+388
+00:18:07,130 --> 00:18:09,000
+This await is going
+to parse the code,
+
+389
+00:18:09,000 --> 00:18:12,155
+and then we're going to see
+the console log response.
+
+390
+00:18:12,155 --> 00:18:18,115
+And then we're going
+to try to parse this.
+
+391
+00:18:18,115 --> 00:18:20,520
+We're going to be
+
+392
+00:18:20,520 --> 00:18:22,200
+able to check to see
+that we didn't get a
+
+393
+00:18:22,200 --> 00:18:26,310
+200 and then come up with
+an error message there.
+
+394
+00:18:26,310 --> 00:18:28,640
+So let's do a 404.
+
+395
+00:18:28,640 --> 00:18:30,120
+Let's clear this console,
+
+396
+00:18:30,120 --> 00:18:31,875
+and let's make a 404 happen.
+
+397
+00:18:31,875 --> 00:18:35,480
+Boom. So we got a response.
+
+398
+00:18:35,480 --> 00:18:38,015
+The status was a 404,
+
+399
+00:18:38,015 --> 00:18:41,540
+and then we were able
+to process this,
+
+400
+00:18:41,540 --> 00:18:43,460
+but the responses not okay.
+
+401
+00:18:43,460 --> 00:18:46,500
+And I was able to handle
+
+402
+00:18:46,500 --> 00:18:50,825
+the exact same error with
+some response statuses.
+
+403
+00:18:50,825 --> 00:18:52,980
+I knew this is
+
+404
+00:18:52,980 --> 00:18:56,500
+a 404 versus just something
+went wrong in general,
+
+405
+00:18:56,500 --> 00:18:59,025
+which we did in the
+previous example.
+
+406
+00:18:59,025 --> 00:19:02,620
+Okay, so now what we're going
+to do is we've got this.
+
+407
+00:19:02,620 --> 00:19:04,060
+If the response is okay,
+
+408
+00:19:04,060 --> 00:19:07,160
+we're going to do another
+await, and we're breaking it.
+
+409
+00:19:07,160 --> 00:19:09,240
+And again, this breaks the code
+
+410
+00:19:09,240 --> 00:19:10,620
+into a stuff above it and
+
+411
+00:19:10,620 --> 00:19:12,200
+the stuff below it and
+the stuff below it.
+
+412
+00:19:12,200 --> 00:19:15,170
+In effect, is an error,
+
+413
+00:19:15,170 --> 00:19:16,590
+and we can catch this one, too.
+
+414
+00:19:16,590 --> 00:19:19,650
+And that means that
+this ResponseJSON
+
+415
+00:19:19,650 --> 00:19:21,010
+can either succeed,
+
+416
+00:19:21,010 --> 00:19:22,930
+at which point this
+code is going to run,
+
+417
+00:19:22,930 --> 00:19:24,410
+or it's going to fail,
+
+418
+00:19:24,410 --> 00:19:27,070
+at this code is going to run.
+
+419
+00:19:27,070 --> 00:19:32,870
+And so now we are
+going to go to a URL.
+
+420
+00:19:32,870 --> 00:19:34,450
+Let's go clear here.
+
+421
+00:19:34,450 --> 00:19:36,170
+And let's look at the network.
+
+422
+00:19:36,170 --> 00:19:37,800
+Let's clear this one.
+
+423
+00:19:37,800 --> 00:19:41,825
+And let's go to a URL
+that is a 200 URL.
+
+424
+00:19:41,825 --> 00:19:44,200
+But it is not JSON.
+
+425
+00:19:44,200 --> 00:19:47,005
+So we retrieve it.
+We go to /fetch.
+
+426
+00:19:47,005 --> 00:19:49,875
+We look at the response,
+and that is HTML.
+
+427
+00:19:49,875 --> 00:19:52,385
+It's HTML in that response.
+
+428
+00:19:52,385 --> 00:19:56,020
+And so this happens to
+be this page right here,
+
+429
+00:19:56,020 --> 00:19:59,400
+so don't get too
+worried about that.
+
+430
+00:19:59,400 --> 00:20:02,080
+And then if we look at
+our console, we see that,
+
+431
+00:20:02,080 --> 00:20:03,740
+we got a response,
+
+432
+00:20:03,740 --> 00:20:06,520
+and the response had a 200,
+
+433
+00:20:06,520 --> 00:20:09,620
+and we haven't yet
+used the body,
+
+434
+00:20:09,620 --> 00:20:12,315
+but then this code right here,
+
+435
+00:20:12,315 --> 00:20:18,455
+await ResponseJSON, runs and
+then eventually blows up.
+
+436
+00:20:18,455 --> 00:20:22,160
+And so then that blows
+up, and we can quit.
+
+437
+00:20:22,160 --> 00:20:26,160
+We can leave, and
+so there we go.
+
+438
+00:20:26,160 --> 00:20:28,825
+So now let's do it successfully.
+
+439
+00:20:28,825 --> 00:20:31,860
+Let me clear this.
+
+440
+00:20:31,860 --> 00:20:35,720
+Let me go to the URL.
+
+441
+00:20:35,720 --> 00:20:39,380
+So eventually, when
+it's all said and done,
+
+442
+00:20:39,380 --> 00:20:42,380
+when we're happy
+with our object,
+
+443
+00:20:42,380 --> 00:20:45,140
+we're going to change
+this to a green thing,
+
+444
+00:20:45,140 --> 00:20:47,220
+but also watch for
+that two-second thing
+
+445
+00:20:47,220 --> 00:20:51,940
+because let's watch the console.
+
+446
+00:20:51,940 --> 00:20:53,160
+So I'll try to call out when
+
+447
+00:20:53,160 --> 00:20:55,200
+that two-second
+delay is happening.
+
+448
+00:20:55,200 --> 00:21:02,330
+So here we go. Got a click
+here: 1,000, 1002, see?
+
+449
+00:21:02,330 --> 00:21:05,330
+And so what happened was we
+were starting the fetch.
+
+450
+00:21:05,330 --> 00:21:08,550
+We got a promise with
+a state of pending.
+
+451
+00:21:08,550 --> 00:21:11,810
+Then we got a response
+with body used false,
+
+452
+00:21:11,810 --> 00:21:13,250
+but a status of 200.
+
+453
+00:21:13,250 --> 00:21:15,390
+And then we parse the JSON data.
+
+454
+00:21:15,390 --> 00:21:17,470
+And we got the object
+
+455
+00:21:17,470 --> 00:21:21,530
+exactly the way we did
+in the first thing.
+
+456
+00:21:21,530 --> 00:21:24,870
+And then we ran
+the success code,
+
+457
+00:21:24,870 --> 00:21:27,310
+meaning that we parse
+the object data,
+
+458
+00:21:27,310 --> 00:21:29,450
+we see it, we grab the data,
+
+459
+00:21:29,450 --> 00:21:32,150
+and we put it into first thing.
+
+460
+00:21:32,150 --> 00:21:35,900
+So that is a quick run-through.
+
+461
+00:21:35,900 --> 00:21:40,400
+Again, I encourage you to
+ask the Internet whether or
+
+462
+00:21:40,400 --> 00:21:46,095
+not you should use
+promises or async/await,
+
+463
+00:21:46,095 --> 00:21:49,160
+and enjoy the discussion
+
+464
+00:21:49,160 --> 00:21:50,620
+and the learning
+that you'll have.
+
+465
+00:21:50,620 --> 00:21:53,840
+I think there's a place
+for both of them. Cheers.

@@ -1,0 +1,1827 @@
+1
+00:00:00,170 --> 00:00:02,910
+>> So build a browser in Python;
+
+2
+00:00:02,910 --> 00:00:06,010
+it's time to build a
+web server in Python.
+
+3
+00:00:06,010 --> 00:00:08,910
+So remember that what
+we've got here is
+
+4
+00:00:08,910 --> 00:00:12,310
+we've got the browser
+is an application.
+
+5
+00:00:12,310 --> 00:00:14,350
+We've made this a
+Python application
+
+6
+00:00:14,350 --> 00:00:16,450
+now that sends this get request.
+
+7
+00:00:16,450 --> 00:00:18,130
+So we have effectively,
+
+8
+00:00:18,130 --> 00:00:20,470
+like I said, built the
+world's simplest browser,
+
+9
+00:00:20,470 --> 00:00:23,030
+and that sends a get request,
+
+10
+00:00:23,030 --> 00:00:24,490
+the server does
+something, and then
+
+11
+00:00:24,490 --> 00:00:26,570
+it sends the response back.
+
+12
+00:00:26,570 --> 00:00:30,110
+And now we're going
+to change this.
+
+13
+00:00:30,110 --> 00:00:32,150
+We're going to assume
+the browser exists,
+
+14
+00:00:32,150 --> 00:00:35,690
+and it's okay because we're
+going to be the server folks,
+
+15
+00:00:35,690 --> 00:00:37,510
+now we're going to look in
+
+16
+00:00:37,510 --> 00:00:41,630
+greater detail at what
+goes on in the server.
+
+17
+00:00:41,630 --> 00:00:44,910
+And so here is a very
+simple web server.
+
+18
+00:00:44,910 --> 00:00:47,830
+It's a few more lines than
+
+19
+00:00:47,830 --> 00:00:50,610
+the simplest web browser
+because we have to put
+
+20
+00:00:50,610 --> 00:00:51,730
+a little bit of
+error checking in
+
+21
+00:00:51,730 --> 00:00:53,510
+with some tries and accepts.
+
+22
+00:00:53,510 --> 00:00:56,835
+So let's walk through
+what this code does.
+
+23
+00:00:56,835 --> 00:01:01,090
+Let me change the
+color again to black.
+
+24
+00:01:02,130 --> 00:01:06,870
+If you're from Microsoft
+and you can tell
+
+25
+00:01:06,870 --> 00:01:11,530
+them to make a key to change
+the color on the scribbler,
+
+26
+00:01:11,530 --> 00:01:13,210
+I'd greatly appreciate it.
+
+27
+00:01:13,210 --> 00:01:16,080
+And then I went down to Page 2.
+
+28
+00:01:16,080 --> 00:01:19,350
+So we're going to pull
+in some more stuff from
+
+29
+00:01:19,350 --> 00:01:23,610
+the socket right here.
+
+30
+00:01:23,610 --> 00:01:26,090
+And so we're going to make
+
+31
+00:01:26,090 --> 00:01:27,610
+a function called CreateServer
+
+32
+00:01:27,610 --> 00:01:29,195
+that we're going to
+call right down here,
+
+33
+00:01:29,195 --> 00:01:31,290
+and it's going to
+print out how you're
+
+34
+00:01:31,290 --> 00:01:33,250
+supposed to access it and
+then start the server.
+
+35
+00:01:33,250 --> 00:01:35,670
+The whole idea of the server is
+
+36
+00:01:35,670 --> 00:01:40,370
+the server is woke up to wait
+for incoming connections.
+
+37
+00:01:40,370 --> 00:01:41,980
+So the server already exists.
+
+38
+00:01:41,980 --> 00:01:43,690
+So when you start
+talking to a web server,
+
+39
+00:01:43,690 --> 00:01:46,550
+that servers in that
+computer already,
+
+40
+00:01:46,550 --> 00:01:49,090
+the server software
+is already running,
+
+41
+00:01:49,090 --> 00:01:51,690
+registering its interest
+in incoming request.
+
+42
+00:01:51,690 --> 00:01:55,050
+So that's what we do. So when
+this Python program starts,
+
+43
+00:01:55,050 --> 00:01:56,290
+it's going to sit there and
+
+44
+00:01:56,290 --> 00:02:00,510
+wait in an infinite loop
+for incoming requests.
+
+45
+00:02:00,510 --> 00:02:03,710
+So the first thing we do is
+we're going to make a socket.
+
+46
+00:02:03,710 --> 00:02:05,870
+This looks very much
+like the time we made.
+
+47
+00:02:05,870 --> 00:02:07,130
+It's an endpoint. It's not
+
+48
+00:02:07,130 --> 00:02:08,770
+actually making the phone call.
+
+49
+00:02:08,770 --> 00:02:13,285
+Remember, I said, this socket
+call is making the phone.
+
+50
+00:02:13,285 --> 00:02:15,930
+So we're saying, we're
+going to make a phone.
+
+51
+00:02:15,930 --> 00:02:18,100
+And it's up to us later to
+
+52
+00:02:18,100 --> 00:02:19,180
+decide if we're going
+to make a phone
+
+53
+00:02:19,180 --> 00:02:20,640
+call or receive phone calls.
+
+54
+00:02:20,640 --> 00:02:23,820
+And then this next thing
+is like to connect,
+
+55
+00:02:23,820 --> 00:02:26,440
+except this is I am
+
+56
+00:02:26,440 --> 00:02:29,340
+willing on Port 90 to
+receive the phone calls.
+
+57
+00:02:29,340 --> 00:02:31,580
+It turns out there's
+only one program on
+
+58
+00:02:31,580 --> 00:02:32,780
+Port 90 that can
+
+59
+00:02:32,780 --> 00:02:34,860
+receive phone calls.
+So this might blow up.
+
+60
+00:02:34,860 --> 00:02:37,140
+You might try to do this,
+
+61
+00:02:37,140 --> 00:02:38,355
+I mean Port 9,000,
+
+62
+00:02:38,355 --> 00:02:40,000
+and if you run
+this twice and you
+
+63
+00:02:40,000 --> 00:02:41,740
+can do it in two windows
+on your computer,
+
+64
+00:02:41,740 --> 00:02:43,160
+the second one will
+blow up and say,
+
+65
+00:02:43,160 --> 00:02:44,760
+you can't have port
+
+66
+00:02:44,760 --> 00:02:47,080
+9,000 because another
+piece of software has it.
+
+67
+00:02:47,080 --> 00:02:49,880
+But as long as there's only
+one running, away you go.
+
+68
+00:02:49,880 --> 00:02:51,380
+And that's part of this
+whole tri-accept thing
+
+69
+00:02:51,380 --> 00:02:53,380
+because if you run this twice,
+
+70
+00:02:53,380 --> 00:02:54,700
+going to blow up the second time
+
+71
+00:02:54,700 --> 00:02:56,160
+because you cannot receive
+
+72
+00:02:56,160 --> 00:02:58,100
+phone calls on this server on
+
+73
+00:02:58,100 --> 00:03:00,160
+Port 9,000 with
+two applications.
+
+74
+00:03:00,160 --> 00:03:01,860
+One application gets
+the phone calls.
+
+75
+00:03:01,860 --> 00:03:03,600
+That's what Socket Listen says.
+
+76
+00:03:03,600 --> 00:03:05,760
+The five on there says,
+
+77
+00:03:05,760 --> 00:03:08,285
+Dear operating system,
+
+78
+00:03:08,285 --> 00:03:11,040
+if I'm busy handling
+one phone call,
+
+79
+00:03:11,040 --> 00:03:14,400
+you can hold on to four
+more and queue them,
+
+80
+00:03:14,400 --> 00:03:16,020
+and then I'll come back
+and get them for you.
+
+81
+00:03:16,020 --> 00:03:18,280
+And that you're asking
+the operating system
+
+82
+00:03:18,280 --> 00:03:19,640
+to queue incoming calls.
+
+83
+00:03:19,640 --> 00:03:21,560
+Don't just say, you're
+busy, shut down.
+
+84
+00:03:21,560 --> 00:03:23,730
+If you didn't say
+this, Listen 5,
+
+85
+00:03:23,730 --> 00:03:26,000
+if you're busy writing
+
+86
+00:03:26,000 --> 00:03:29,525
+the data for Phone Call 1
+and Phone Call 2 came in,
+
+87
+00:03:29,525 --> 00:03:31,870
+and you weren't ready for
+it right that instant,
+
+88
+00:03:31,870 --> 00:03:33,610
+it would just deny
+the phone call.
+
+89
+00:03:33,610 --> 00:03:36,590
+So that's what Listen says
+is, do your operating system,
+
+90
+00:03:36,590 --> 00:03:38,890
+hold those temporarily, I'll get
+
+91
+00:03:38,890 --> 00:03:41,250
+back to you, which
+is how it works.
+
+92
+00:03:41,250 --> 00:03:44,070
+And then what happens is
+we go into this except.
+
+93
+00:03:44,070 --> 00:03:48,470
+This except is I'm at the phone,
+
+94
+00:03:48,470 --> 00:03:49,790
+I've registered what my number
+
+95
+00:03:49,790 --> 00:03:51,290
+is and what my extension is,
+
+96
+00:03:51,290 --> 00:03:53,870
+and I'm ready to pick the
+phone up. Let me know.
+
+97
+00:03:53,870 --> 00:03:55,850
+So this except is blocking.
+
+98
+00:03:55,850 --> 00:03:58,310
+It stops, and it
+just sits there.
+
+99
+00:03:58,310 --> 00:04:01,070
+And it can sit there forever.
+
+100
+00:04:01,070 --> 00:04:03,940
+Just literally forever.
+
+101
+00:04:03,940 --> 00:04:06,080
+If nobody calls it,
+nothing happens.
+
+102
+00:04:06,080 --> 00:04:08,020
+The next line never
+
+103
+00:04:08,020 --> 00:04:11,760
+runs until you blow it up,
+or the server goes down.
+
+104
+00:04:11,760 --> 00:04:13,860
+So that except is a blocking.
+
+105
+00:04:13,860 --> 00:04:15,985
+And the reason we
+do this except,
+
+106
+00:04:15,985 --> 00:04:18,850
+well, we have to establish
+the phone call first.
+
+107
+00:04:18,850 --> 00:04:21,360
+So then this next line
+
+108
+00:04:21,360 --> 00:04:24,760
+runs only when a phone
+call is received.
+
+109
+00:04:24,760 --> 00:04:26,940
+So that means that
+on the browser side,
+
+110
+00:04:26,940 --> 00:04:29,295
+we already connected,
+
+111
+00:04:29,295 --> 00:04:31,160
+you know, we made
+the phone call.
+
+112
+00:04:31,160 --> 00:04:33,020
+We haven't sent any data yet.
+
+113
+00:04:33,020 --> 00:04:36,160
+And so this is just
+now at this point,
+
+114
+00:04:36,160 --> 00:04:38,020
+somewhere out there's a piece of
+
+115
+00:04:38,020 --> 00:04:42,065
+client software that has
+done a socket.connect,
+
+116
+00:04:42,065 --> 00:04:43,820
+and we have done accept,
+
+117
+00:04:43,820 --> 00:04:45,660
+and our accept is
+succeeded in the server,
+
+118
+00:04:45,660 --> 00:04:48,400
+the connect is succeeded,
+and we are ready to talk.
+
+119
+00:04:48,400 --> 00:04:49,980
+So the phone call has been made.
+
+120
+00:04:49,980 --> 00:04:53,080
+The question is, who
+is going to say hello?
+
+121
+00:04:53,080 --> 00:04:57,080
+And this is where the HTTP
+protocol solves our problem.
+
+122
+00:04:57,080 --> 00:05:00,000
+The server knows that the
+client must speak first.
+
+123
+00:05:00,000 --> 00:05:02,260
+So it just does a receive.
+
+124
+00:05:02,260 --> 00:05:05,240
+You'll notice the receive
+and the send are the same
+
+125
+00:05:05,240 --> 00:05:09,370
+function calls because
+it's a two-way thing.
+
+126
+00:05:09,370 --> 00:05:11,490
+Whatever the browser is sending,
+
+127
+00:05:11,490 --> 00:05:13,310
+the server is receiving.
+
+128
+00:05:13,310 --> 00:05:15,520
+And whatever the server
+sends, the browser receives.
+
+129
+00:05:15,520 --> 00:05:17,450
+And they can do
+it simultaneously
+
+130
+00:05:17,450 --> 00:05:19,180
+if they can figure it out.
+
+131
+00:05:19,180 --> 00:05:20,890
+But usually, you say,
+
+132
+00:05:20,890 --> 00:05:22,310
+it's your turn to
+listen and my turn
+
+133
+00:05:22,310 --> 00:05:23,730
+to send, and then I'll listen.
+
+134
+00:05:23,730 --> 00:05:27,405
+And usually they
+go back and forth.
+
+135
+00:05:27,405 --> 00:05:29,940
+In this, there's only one step.
+
+136
+00:05:29,940 --> 00:05:31,880
+The server listens, gets
+
+137
+00:05:31,880 --> 00:05:34,420
+the get request,
+sends the data back.
+
+138
+00:05:34,420 --> 00:05:39,340
+And so then we're going
+to read some data,
+
+139
+00:05:39,340 --> 00:05:41,020
+and we're going to get
+
+140
+00:05:41,020 --> 00:05:42,760
+5,000 characters. We're going
+to get the whole thing.
+
+141
+00:05:42,760 --> 00:05:45,300
+Remember, it's one line, it
+has a get request in it.
+
+142
+00:05:45,300 --> 00:05:47,660
+It has the optional
+parameters in it.
+
+143
+00:05:47,660 --> 00:05:49,450
+And so we're going to split it,
+
+144
+00:05:49,450 --> 00:05:52,235
+now again, we've
+received it as UTF-8.
+
+145
+00:05:52,235 --> 00:06:00,210
+We've got to decode it for
+Unicode inside of Python,
+
+146
+00:06:00,210 --> 00:06:02,370
+and then we split it
+based on new lines
+
+147
+00:06:02,370 --> 00:06:04,470
+because the get request
+is on one line,
+
+148
+00:06:04,470 --> 00:06:06,530
+the header, head or header,
+
+149
+00:06:06,530 --> 00:06:07,750
+and then the blank line to
+
+150
+00:06:07,750 --> 00:06:09,175
+tell us that we're
+into the headers.
+
+151
+00:06:09,175 --> 00:06:13,470
+And in this, we're just going
+to look at that first line.
+
+152
+00:06:13,470 --> 00:06:15,190
+We're not going to
+do anything with it.
+
+153
+00:06:15,190 --> 00:06:17,310
+Most servers actually, look at
+
+154
+00:06:17,310 --> 00:06:19,490
+the line to figure out
+what document to send.
+
+155
+00:06:19,490 --> 00:06:21,130
+It's a very simple
+server. It sends
+
+156
+00:06:21,130 --> 00:06:22,910
+the same document, no
+matter what the URL is.
+
+157
+00:06:22,910 --> 00:06:24,750
+All we do with the URL is we
+
+158
+00:06:24,750 --> 00:06:27,130
+print it out to prove
+that we got it.
+
+159
+00:06:27,130 --> 00:06:30,100
+And then we construct
+a response.
+
+160
+00:06:30,100 --> 00:06:32,070
+And in this response, again,
+
+161
+00:06:32,070 --> 00:06:34,435
+go back to RFC 2616,
+
+162
+00:06:34,435 --> 00:06:35,190
+and it will tell you what
+
+163
+00:06:35,190 --> 00:06:37,090
+this response is
+supposed to look like.
+
+164
+00:06:37,090 --> 00:06:39,610
+It sends back a 200 okay.
+
+165
+00:06:39,610 --> 00:06:41,070
+Remember, this all
+the stuff we saw,
+
+166
+00:06:41,070 --> 00:06:44,030
+probably I cut and pasted
+it from a working thing.
+
+167
+00:06:44,030 --> 00:06:46,430
+We tell it that we're
+sending it back
+
+168
+00:06:46,430 --> 00:06:49,330
+in content type text HTML,
+
+169
+00:06:49,330 --> 00:06:50,770
+the character set UTF-8.
+
+170
+00:06:50,770 --> 00:06:52,210
+Remember, I was
+telling you that,
+
+171
+00:06:52,210 --> 00:06:55,740
+a blank line, and
+then some HTML.
+
+172
+00:06:55,740 --> 00:06:58,430
+HTML, body, hello world, body.
+
+173
+00:06:58,430 --> 00:07:00,790
+I'm throwing in these \r\ns,
+
+174
+00:07:00,790 --> 00:07:04,430
+which is the networks
+version of new lines.
+
+175
+00:07:04,430 --> 00:07:07,610
+Then you will notice that
+I encode it before I
+
+176
+00:07:07,610 --> 00:07:10,775
+send it because it's
+Unicode inside of Python,
+
+177
+00:07:10,775 --> 00:07:14,530
+and it needs to be sent as
+UTF-8 because the phone,
+
+178
+00:07:14,530 --> 00:07:15,690
+when you're in a socket,
+
+179
+00:07:15,690 --> 00:07:17,310
+the thing that's going
+across the socket
+
+180
+00:07:17,310 --> 00:07:19,695
+almost always is
+supposed to be UTF-8.
+
+181
+00:07:19,695 --> 00:07:21,530
+So we encode it.
+
+182
+00:07:21,530 --> 00:07:24,410
+And then because the
+protocol says so,
+
+183
+00:07:24,410 --> 00:07:26,945
+as soon as we send the data,
+we close the connection.
+
+184
+00:07:26,945 --> 00:07:28,990
+Remember, the client had to
+
+185
+00:07:28,990 --> 00:07:31,310
+close the connection
+too. So we close it.
+
+186
+00:07:31,310 --> 00:07:32,450
+It's half closed, and then the
+
+187
+00:07:32,450 --> 00:07:33,930
+client gets all of its data,
+
+188
+00:07:33,930 --> 00:07:35,430
+gets the indication
+that it closed,
+
+189
+00:07:35,430 --> 00:07:36,810
+knows it's finished
+all the data,
+
+190
+00:07:36,810 --> 00:07:38,450
+and then the client
+shuts it side down.
+
+191
+00:07:38,450 --> 00:07:40,175
+And so there are two hang-ups.
+
+192
+00:07:40,175 --> 00:07:42,000
+It's like a phone call.
+
+193
+00:07:42,000 --> 00:07:43,560
+The person hangs up,
+
+194
+00:07:43,560 --> 00:07:44,820
+and then click you hang up.
+
+195
+00:07:44,820 --> 00:07:46,960
+You can't really keep talking,
+
+196
+00:07:46,960 --> 00:07:49,100
+but you do want to have
+both sides hang up.
+
+197
+00:07:49,100 --> 00:07:51,460
+And that shutdown
+is what's going on.
+
+198
+00:07:51,460 --> 00:07:53,200
+And then the rest of this is
+
+199
+00:07:53,200 --> 00:07:55,200
+all try except for
+various things,
+
+200
+00:07:55,200 --> 00:07:56,840
+so we clean up our socket,
+
+201
+00:07:56,840 --> 00:07:58,340
+so we don't have to restart
+
+202
+00:07:58,340 --> 00:08:00,260
+our server when our
+software blows up,
+
+203
+00:08:00,260 --> 00:08:02,220
+and so the rest of
+it's pretty simple.
+
+204
+00:08:02,220 --> 00:08:05,575
+And then, so this While 1,
+
+205
+00:08:05,575 --> 00:08:07,380
+the first browser will talk,
+
+206
+00:08:07,380 --> 00:08:09,180
+and then it'll send some data,
+
+207
+00:08:09,180 --> 00:08:11,395
+and then it'll go back and
+wait for the next phone call.
+
+208
+00:08:11,395 --> 00:08:13,910
+And that's what's going on.
+The next phone call comes in,
+
+209
+00:08:13,910 --> 00:08:15,650
+it sees a get request,
+
+210
+00:08:15,650 --> 00:08:17,090
+it sends the data back, then
+
+211
+00:08:17,090 --> 00:08:18,970
+goes as waits for
+another phone call.
+
+212
+00:08:18,970 --> 00:08:20,670
+So this is an infinite loop
+
+213
+00:08:20,670 --> 00:08:22,930
+that sits and waits for
+incoming phone calls,
+
+214
+00:08:22,930 --> 00:08:25,330
+and it answers the same thing.
+
+215
+00:08:25,330 --> 00:08:27,530
+So it's like you call
+this phone number,
+
+216
+00:08:27,530 --> 00:08:29,550
+and it goes, and you go,
+
+217
+00:08:29,550 --> 00:08:31,570
+I would like a pizza.
+
+218
+00:08:31,570 --> 00:08:34,230
+And it says, Hello
+world. And then click.
+
+219
+00:08:34,230 --> 00:08:37,400
+And then you called up and
+say, I would like a car.
+
+220
+00:08:37,400 --> 00:08:38,915
+And it says, Hello world.
+
+221
+00:08:38,915 --> 00:08:41,100
+Click. And then you say,
+
+222
+00:08:41,100 --> 00:08:43,320
+I would like to register
+for this class.
+
+223
+00:08:43,320 --> 00:08:44,880
+And it says, Hello world, click.
+
+224
+00:08:44,880 --> 00:08:47,060
+So this is not a very
+flexible server.
+
+225
+00:08:47,060 --> 00:08:49,980
+You will build far
+more flexible servers.
+
+226
+00:08:49,980 --> 00:08:52,400
+But it's the one I
+could build and fit on
+
+227
+00:08:52,400 --> 00:08:55,620
+a single page in a slide deck.
+
+228
+00:08:55,620 --> 00:09:00,300
+So to run this, if you
+download this code,
+
+229
+00:09:00,300 --> 00:09:02,380
+and it's a tiny bit of
+code, and you run it,
+
+230
+00:09:02,380 --> 00:09:04,400
+so you go somewhere, maybe
+
+231
+00:09:04,400 --> 00:09:07,395
+your laptop, maybe
+PythonAnywhere.
+
+232
+00:09:07,395 --> 00:09:09,000
+I don't know if it
+works on Python.
+
+233
+00:09:09,000 --> 00:09:10,520
+Probably doesn't work
+on PythonAnywhere
+
+234
+00:09:10,520 --> 00:09:12,095
+because you can't
+actually talk to ports.
+
+235
+00:09:12,095 --> 00:09:15,040
+But let's just run
+this on your laptop,
+
+236
+00:09:15,040 --> 00:09:19,650
+and you start the
+server up somewhere,
+
+237
+00:09:19,650 --> 00:09:22,910
+get ahold of my sample code
+or download it from here,
+
+238
+00:09:22,910 --> 00:09:25,050
+server.py, and it's telling
+
+239
+00:09:25,050 --> 00:09:27,550
+you this is just output
+from the server.
+
+240
+00:09:27,550 --> 00:09:31,015
+And this is the moment
+at which it's waiting.
+
+241
+00:09:31,015 --> 00:09:33,950
+The server could wait
+for hours at this point.
+
+242
+00:09:33,950 --> 00:09:36,170
+But I just give you this
+in a print statement.
+
+243
+00:09:36,170 --> 00:09:38,250
+So you can copy that and
+put it into your browser.
+
+244
+00:09:38,250 --> 00:09:41,430
+So you paste Local Host
+9,000 into your browser,
+
+245
+00:09:41,430 --> 00:09:44,530
+and then the server is
+printing that it got
+
+246
+00:09:44,530 --> 00:09:49,350
+a get request for the
+/document from this browser.
+
+247
+00:09:49,350 --> 00:09:50,670
+That's what the browser send.
+
+248
+00:09:50,670 --> 00:09:54,230
+We're talking from
+Firefox browser
+
+249
+00:09:54,230 --> 00:09:56,715
+to the little web server
+that we just built.
+
+250
+00:09:56,715 --> 00:09:59,080
+Now there's a second
+get request that
+
+251
+00:09:59,080 --> 00:10:01,500
+you don't even know because
+you didn't ask for it,
+
+252
+00:10:01,500 --> 00:10:04,160
+and that's because the browser
+is built in to ask for
+
+253
+00:10:04,160 --> 00:10:07,245
+a URL called favicon.ico,
+
+254
+00:10:07,245 --> 00:10:09,000
+so that it can make an icon,
+
+255
+00:10:09,000 --> 00:10:10,780
+and that icon ends up in
+
+256
+00:10:10,780 --> 00:10:12,760
+the tab or wherever
+in your browser.
+
+257
+00:10:12,760 --> 00:10:15,120
+And so that's like an
+icon for the website.
+
+258
+00:10:15,120 --> 00:10:17,840
+So you didn't ask the
+browser to do this,
+
+259
+00:10:17,840 --> 00:10:19,220
+but it's a thing browsers do.
+
+260
+00:10:19,220 --> 00:10:21,680
+And you'll see when you're
+looking at your debug logs,
+
+261
+00:10:21,680 --> 00:10:23,745
+when you're building stuff
+that it's a favicon.
+
+262
+00:10:23,745 --> 00:10:26,720
+And so this happens
+like blink link,
+
+263
+00:10:26,720 --> 00:10:28,200
+and now it's waiting again.
+
+264
+00:10:28,200 --> 00:10:29,760
+And you could hit refresh,
+
+265
+00:10:29,760 --> 00:10:31,800
+or you could start a
+different browser,
+
+266
+00:10:31,800 --> 00:10:33,040
+and you would see
+these get requests.
+
+267
+00:10:33,040 --> 00:10:34,175
+Every get request
+you're going to
+
+268
+00:10:34,175 --> 00:10:38,190
+see in your browser
+and your server.
+
+269
+00:10:38,190 --> 00:10:40,590
+So it's working, and
+it works really well,
+
+270
+00:10:40,590 --> 00:10:41,890
+and you're welcome to go
+
+271
+00:10:41,890 --> 00:10:44,170
+ahead and play with it
+and try it all out.
+
+272
+00:10:44,170 --> 00:10:47,370
+So now we're going to do is
+build a simple web client,
+
+273
+00:10:47,370 --> 00:10:49,425
+and then it'll talk
+to our server.
+
+274
+00:10:49,425 --> 00:10:53,995
+So the other web client we
+made, talk to data.pr4e.org.
+
+275
+00:10:53,995 --> 00:10:57,040
+This one is going to
+talk to yourself.
+
+276
+00:10:57,040 --> 00:11:03,700
+So it almost looks identical.
+We're making a phone.
+
+277
+00:11:03,700 --> 00:11:05,505
+We're going to
+connect to localhost
+
+278
+00:11:05,505 --> 00:11:08,680
+127.0.0.1 is the
+IPv4 connection,
+
+279
+00:11:08,680 --> 00:11:10,900
+what's called loopback
+right to the same host.
+
+280
+00:11:10,900 --> 00:11:12,780
+We're talking to Port 9,000
+
+281
+00:11:12,780 --> 00:11:14,980
+because that's where we've
+got our web server running,
+
+282
+00:11:14,980 --> 00:11:16,780
+that little web
+server we just wrote.
+
+283
+00:11:16,780 --> 00:11:18,400
+And then we're going
+to send a get request,
+
+284
+00:11:18,400 --> 00:11:20,360
+a valid get request
+to this thing,
+
+285
+00:11:20,360 --> 00:11:22,260
+HTTP 1.0, and then
+two new lines,
+
+286
+00:11:22,260 --> 00:11:23,240
+and we're going
+to encode it into
+
+287
+00:11:23,240 --> 00:11:24,880
+UTF-8 before we send it.
+
+288
+00:11:24,880 --> 00:11:26,010
+Then we send it,
+
+289
+00:11:26,010 --> 00:11:28,300
+and then we just have a loop
+to that prints it all out.
+
+290
+00:11:28,300 --> 00:11:32,020
+And then when the
+socket gets closed,
+
+291
+00:11:32,020 --> 00:11:34,620
+we hit a break, and then we
+close our end of the socket.
+
+292
+00:11:34,620 --> 00:11:37,200
+So the server clicks the phone,
+
+293
+00:11:37,200 --> 00:11:39,620
+and then we know we're
+done with our data,
+
+294
+00:11:39,620 --> 00:11:41,000
+but we've already
+printed it out, and
+
+295
+00:11:41,000 --> 00:11:43,060
+then we hang up the
+phone on our end to
+
+296
+00:11:43,060 --> 00:11:44,880
+clean everything up all
+
+297
+00:11:44,880 --> 00:11:46,880
+the way in between
+everything else.
+
+298
+00:11:46,880 --> 00:11:49,000
+So this is a very
+simple web client.
+
+299
+00:11:49,000 --> 00:11:51,320
+And so now you can run
+
+300
+00:11:51,320 --> 00:11:54,720
+the web server just
+like we did before.
+
+301
+00:11:54,720 --> 00:11:58,305
+And instead of talking in a
+browser, we run this client.
+
+302
+00:11:58,305 --> 00:12:01,265
+This client gets a
+header of HTTP 1.
+
+303
+00:12:01,265 --> 00:12:03,530
+It's content type HTML.
+
+304
+00:12:03,530 --> 00:12:06,190
+It gets a new line and then
+the body, and we're done.
+
+305
+00:12:06,190 --> 00:12:07,750
+Now it's not a browser,
+
+306
+00:12:07,750 --> 00:12:10,265
+but it is client
+that's talking HTTP.
+
+307
+00:12:10,265 --> 00:12:12,370
+And so now, you'll notice that
+
+308
+00:12:12,370 --> 00:12:17,050
+this server sits and
+waits for incoming calls.
+
+309
+00:12:17,050 --> 00:12:19,630
+You could run this over
+and over on the client.
+
+310
+00:12:19,630 --> 00:12:21,805
+Run the client over
+and over again.
+
+311
+00:12:21,805 --> 00:12:25,490
+And then you would
+see more requests.
+
+312
+00:12:25,490 --> 00:12:26,970
+But in general, the server is
+
+313
+00:12:26,970 --> 00:12:28,910
+destined to just
+sit and wait for
+
+314
+00:12:28,910 --> 00:12:33,010
+hours potentially until
+a client connects to it.
+
+315
+00:12:33,010 --> 00:12:35,870
+Then at some point, you'll
+just abort this server,
+
+316
+00:12:35,870 --> 00:12:38,010
+and then if you
+Control C or blow
+
+317
+00:12:38,010 --> 00:12:40,450
+this up somehow, this will fail.
+
+318
+00:12:40,450 --> 00:12:41,930
+The client will fail,
+
+319
+00:12:41,930 --> 00:12:48,010
+and it will fail in
+this connect code.
+
+320
+00:12:48,010 --> 00:12:49,850
+So if you want to
+play with it, try to
+
+321
+00:12:49,850 --> 00:12:51,770
+run this client without
+running the server,
+
+322
+00:12:51,770 --> 00:12:53,270
+and you'll see that the connect,
+
+323
+00:12:53,270 --> 00:12:56,470
+which is the part of actually
+making the phone call.
+
+324
+00:12:56,470 --> 00:12:58,130
+This will continue
+to work, which is
+
+325
+00:12:58,130 --> 00:13:00,350
+make me a phone on
+my current computer,
+
+326
+00:13:00,350 --> 00:13:02,170
+and then connect
+is make a call to
+
+327
+00:13:02,170 --> 00:13:04,290
+the remote computer.
+That will blow up.
+
+328
+00:13:04,290 --> 00:13:05,610
+And then if you wanted
+to play with this,
+
+329
+00:13:05,610 --> 00:13:07,570
+you could put some try
+and accepts around it.
+
+330
+00:13:07,570 --> 00:13:11,340
+Say, remote computer is not
+responding on Port 9,000.
+
+331
+00:13:11,340 --> 00:13:12,730
+That's if you blew up,
+
+332
+00:13:12,730 --> 00:13:14,890
+put a try, and
+accept around that.
+
+333
+00:13:14,890 --> 00:13:19,060
+But I'm not doing it because
+it don't fit on my slides.
+
+334
+00:13:19,060 --> 00:13:23,230
+So here is an even simpler
+web client that we can use.
+
+335
+00:13:23,230 --> 00:13:26,950
+And again, you can get this
+code from my sample code.
+
+336
+00:13:26,950 --> 00:13:32,305
+We don't talk. There's
+a higher-level thing.
+
+337
+00:13:32,305 --> 00:13:35,850
+So the previous client
+talked to sockets,
+
+338
+00:13:35,850 --> 00:13:37,310
+so I can show you the low level.
+
+339
+00:13:37,310 --> 00:13:40,330
+But because we spend so much
+time talking about to URLs,
+
+340
+00:13:40,330 --> 00:13:42,490
+we then have a urllib.
+
+341
+00:13:42,490 --> 00:13:44,125
+So I'm just going to use urllib.
+
+342
+00:13:44,125 --> 00:13:48,520
+And this could be a local
+host, or it could be whatever.
+
+343
+00:13:48,520 --> 00:13:52,070
+I'm just going to make a
+four-line urllib call.
+
+344
+00:13:52,070 --> 00:13:55,760
+And so I just do a
+urlopen of that same URL.
+
+345
+00:13:55,760 --> 00:13:58,280
+We're operating
+at the HTTP level
+
+346
+00:13:58,280 --> 00:14:01,350
+because the concept of URL
+is not a socket concept,
+
+347
+00:14:01,350 --> 00:14:03,800
+concept of URL is HTTP concept.
+
+348
+00:14:03,800 --> 00:14:05,480
+And we just get in
+
+349
+00:14:05,480 --> 00:14:07,400
+effect what looks like
+a file handle to us,
+
+350
+00:14:07,400 --> 00:14:09,520
+and we loop through it
+and print it all out.
+
+351
+00:14:09,520 --> 00:14:13,760
+So we run our server, and the
+server says this and waits.
+
+352
+00:14:13,760 --> 00:14:15,600
+And then we run our client,
+
+353
+00:14:15,600 --> 00:14:17,290
+it basically hits our server,
+
+354
+00:14:17,290 --> 00:14:18,660
+and we can see in
+the server window.
+
+355
+00:14:18,660 --> 00:14:21,600
+You got to do these two
+things in two windows.
+
+356
+00:14:21,600 --> 00:14:23,640
+You got to do these things
+in two separate windows.
+
+357
+00:14:23,640 --> 00:14:25,940
+So in the server window,
+it'll sit and wait,
+
+358
+00:14:25,940 --> 00:14:28,360
+and then in the client
+window, when it runs,
+
+359
+00:14:28,360 --> 00:14:29,300
+you'll see the client will
+
+360
+00:14:29,300 --> 00:14:30,520
+make the request to the server,
+
+361
+00:14:30,520 --> 00:14:33,140
+or blow up if the
+server is not running,
+
+362
+00:14:33,140 --> 00:14:35,060
+and the server will
+see the get request,
+
+363
+00:14:35,060 --> 00:14:36,600
+and then the data will
+come back to the client.
+
+364
+00:14:36,600 --> 00:14:38,900
+So you do this in two things,
+
+365
+00:14:38,900 --> 00:14:41,620
+and you can run the client
+over and over again,
+
+366
+00:14:41,620 --> 00:14:43,800
+and you'll see every
+time you run the client,
+
+367
+00:14:43,800 --> 00:14:46,120
+the server sees it,
+
+368
+00:14:46,120 --> 00:14:47,780
+responds, and away you go.
+
+369
+00:14:47,780 --> 00:14:49,360
+And again, our server always
+
+370
+00:14:49,360 --> 00:14:50,860
+says hello world,
+no matter what,
+
+371
+00:14:50,860 --> 00:14:55,660
+which is delightful and
+classic. It's a classic.
+
+372
+00:14:55,710 --> 00:15:01,550
+So you actually can watch
+when you're running Django.
+
+373
+00:15:01,550 --> 00:15:03,870
+There will be a way
+for you to see when
+
+374
+00:15:03,870 --> 00:15:07,150
+you're running Django locally,
+you start the server up.
+
+375
+00:15:07,150 --> 00:15:11,240
+Do this later. Manage
+pie.runserver,
+
+376
+00:15:11,240 --> 00:15:12,810
+and then you talk to it, and
+
+377
+00:15:12,810 --> 00:15:14,490
+you will see all
+the get requests.
+
+378
+00:15:14,490 --> 00:15:16,990
+And so Django when
+you run it local,
+
+379
+00:15:16,990 --> 00:15:19,440
+you can debug a lot
+of what's going on.
+
+380
+00:15:19,440 --> 00:15:23,310
+You can see the favicon
+that it's asking for,
+
+381
+00:15:23,310 --> 00:15:27,570
+and that is five or
+six HTTP requests
+
+382
+00:15:27,570 --> 00:15:30,330
+to produce that little
+Django webpage.
+
+383
+00:15:30,330 --> 00:15:32,250
+And so that will be something
+
+384
+00:15:32,250 --> 00:15:34,930
+that you will learn how to do.
+
+385
+00:15:34,930 --> 00:15:40,190
+And so that sums up what
+we're doing in this.
+
+386
+00:15:40,560 --> 00:15:43,630
+At the beginning, you
+look at it very simply.
+
+387
+00:15:43,630 --> 00:15:44,990
+Pretty soon you'll
+just be looking
+
+388
+00:15:44,990 --> 00:15:46,290
+at the developer console,
+
+389
+00:15:46,290 --> 00:15:47,650
+and it all makes sense to you.
+
+390
+00:15:47,650 --> 00:15:49,050
+I want you to be able to
+
+391
+00:15:49,050 --> 00:15:51,050
+know that you can dig
+as deep as you want
+
+392
+00:15:51,050 --> 00:15:52,830
+to and understand all of
+
+393
+00:15:52,830 --> 00:15:55,460
+these protocols that are
+going back and forth.
+
+394
+00:15:55,460 --> 00:16:08,200
+Cheers.

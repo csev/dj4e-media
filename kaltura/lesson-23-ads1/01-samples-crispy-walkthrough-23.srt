@@ -1,0 +1,931 @@
+1
+00:00:00,000 --> 00:00:02,060
+>> Through for Django
+for everybody.
+
+2
+00:00:02,060 --> 00:00:03,380
+In this particular walk through,
+
+3
+00:00:03,380 --> 00:00:06,780
+we're going to be playing
+with the Crispy form sample.
+
+4
+00:00:06,780 --> 00:00:08,805
+And so at a high level,
+
+5
+00:00:08,805 --> 00:00:10,880
+we've been working on
+forms for a while.
+
+6
+00:00:10,880 --> 00:00:12,460
+Forms are some markup,
+
+7
+00:00:12,460 --> 00:00:15,120
+and we make a form object,
+
+8
+00:00:15,120 --> 00:00:17,480
+and then we render that form
+
+9
+00:00:17,480 --> 00:00:21,320
+in using the built in Django
+form rendering capability.
+
+10
+00:00:21,320 --> 00:00:22,600
+And if we look at the page,
+
+11
+00:00:22,600 --> 00:00:24,850
+we do some View Source,
+
+12
+00:00:24,850 --> 00:00:27,800
+we can see that here's the form.
+
+13
+00:00:27,800 --> 00:00:29,860
+It generates all
+this stuff for us.
+
+14
+00:00:29,860 --> 00:00:32,250
+We didn't write this.
+
+15
+00:00:32,450 --> 00:00:34,900
+And so what's cool about this is
+
+16
+00:00:34,900 --> 00:00:36,920
+when we're using a form object,
+
+17
+00:00:36,920 --> 00:00:38,060
+let's take a look here.
+
+18
+00:00:38,060 --> 00:00:40,040
+Form object, and then,
+
+19
+00:00:40,040 --> 00:00:42,920
+in our view, we're passing
+that into the template.
+
+20
+00:00:42,920 --> 00:00:44,840
+We create the form object,
+
+21
+00:00:44,840 --> 00:00:46,540
+put some old data into it,
+
+22
+00:00:46,540 --> 00:00:49,850
+and then we send it
+into the template,
+
+23
+00:00:49,860 --> 00:00:53,160
+and then we create a table tag,
+
+24
+00:00:53,160 --> 00:00:55,780
+and then we issue
+the form as a table.
+
+25
+00:00:55,780 --> 00:00:57,610
+All this form as table,
+
+26
+00:00:57,610 --> 00:01:00,100
+creates, the table
+tag starts here,
+
+27
+00:01:00,100 --> 00:01:04,090
+but then form as table is
+all these trs and tds,
+
+28
+00:01:04,090 --> 00:01:06,450
+etc down to /table.
+
+29
+00:01:06,450 --> 00:01:10,160
+So from line 69 in
+my source code here,
+
+30
+00:01:10,160 --> 00:01:11,725
+source code be different.
+
+31
+00:01:11,725 --> 00:01:15,100
+39-69 all comes from
+this form as table.
+
+32
+00:01:15,100 --> 00:01:20,020
+And this is because we're
+creating a form object and then
+
+33
+00:01:20,020 --> 00:01:23,020
+letting the templates and
+
+34
+00:01:23,020 --> 00:01:27,050
+the built in Django
+capabilities render that form.
+
+35
+00:01:27,050 --> 00:01:31,100
+Now, what's really cool is
+
+36
+00:01:31,100 --> 00:01:34,600
+that because this
+object is well defined,
+
+37
+00:01:34,600 --> 00:01:35,740
+this is just an example of
+
+38
+00:01:35,740 --> 00:01:38,760
+object-oriented programming,
+allowing for flexibility.
+
+39
+00:01:38,760 --> 00:01:42,300
+We can substitute the code that
+
+40
+00:01:42,300 --> 00:01:47,260
+goes from this object
+and renders to a form.
+
+41
+00:01:47,620 --> 00:01:52,160
+Let's go back here.
+That is form as table.
+
+42
+00:01:52,160 --> 00:01:54,440
+That is as tables and
+methods that's built into
+
+43
+00:01:54,440 --> 00:01:57,210
+the form object that's
+built into Django.
+
+44
+00:01:57,210 --> 00:02:00,480
+But we can extend Django
+and say, you know what,
+
+45
+00:02:00,480 --> 00:02:03,175
+we don't want to use your
+built in form rendering,
+
+46
+00:02:03,175 --> 00:02:07,010
+we would rather use Crispy.
+
+47
+00:02:07,010 --> 00:02:09,550
+And Crispy is a library
+that we add to it.
+
+48
+00:02:09,550 --> 00:02:12,510
+So if we just take
+the exact same form
+
+49
+00:02:12,510 --> 00:02:14,850
+and we take a look at it,
+
+50
+00:02:14,850 --> 00:02:17,130
+it's like, Look how
+pretty this is.
+
+51
+00:02:17,130 --> 00:02:19,650
+It's got some curve boundaries,
+
+52
+00:02:19,650 --> 00:02:22,090
+and it's got this
+blue highlight,
+
+53
+00:02:22,090 --> 00:02:25,110
+and it tells you what things
+are required with asterisks,
+
+54
+00:02:25,110 --> 00:02:26,810
+and it takes the whole width up.
+
+55
+00:02:26,810 --> 00:02:29,010
+And that's a lot
+of HTML and CSS.
+
+56
+00:02:29,010 --> 00:02:30,610
+And if we do a view
+source of this,
+
+57
+00:02:30,610 --> 00:02:34,090
+we'll see that at some point,
+
+58
+00:02:34,090 --> 00:02:37,065
+we have this big div.
+
+59
+00:02:37,065 --> 00:02:38,930
+There's this big div, and
+
+60
+00:02:38,930 --> 00:02:41,250
+all that form there
+is this markup,
+
+61
+00:02:41,250 --> 00:02:43,475
+asterisk and all that stuff.
+
+62
+00:02:43,475 --> 00:02:47,255
+And there's CSS that
+makes all this work, etc.
+
+63
+00:02:47,255 --> 00:02:52,190
+But we didn't write a single
+line of this HTML or CSS.
+
+64
+00:02:52,190 --> 00:02:56,760
+This group called the
+Crispy Form People,
+
+65
+00:02:58,600 --> 00:03:00,830
+let's take a look at the Crispy.
+
+66
+00:03:00,830 --> 00:03:02,880
+So the people that
+built this library,
+
+67
+00:03:02,880 --> 00:03:05,860
+and all we have to do is
+make use of this library,
+
+68
+00:03:05,860 --> 00:03:08,650
+and then we can make
+our forms look pretty.
+
+69
+00:03:08,650 --> 00:03:10,340
+Now, we have to do a
+little bit of work.
+
+70
+00:03:10,340 --> 00:03:12,620
+But the key thing that's
+not going to change is
+
+71
+00:03:12,620 --> 00:03:14,920
+if we take a look
+at our views.py,
+
+72
+00:03:14,920 --> 00:03:18,820
+in between, this
+view is the same.
+
+73
+00:03:18,820 --> 00:03:21,325
+And so if you look at urls.py,
+
+74
+00:03:21,325 --> 00:03:23,720
+you see that we're
+using the same view,
+
+75
+00:03:23,720 --> 00:03:26,060
+my view, and we're just
+switching templates.
+
+76
+00:03:26,060 --> 00:03:29,230
+We're going to run the boring
+
+77
+00:03:29,230 --> 00:03:30,750
+template and the
+awesome template.
+
+78
+00:03:30,750 --> 00:03:32,555
+We looked at the
+boring template,
+
+79
+00:03:32,555 --> 00:03:34,405
+we've done this before,
+
+80
+00:03:34,405 --> 00:03:35,730
+and we're saying we're going
+
+81
+00:03:35,730 --> 00:03:37,810
+to give it a table tag and then
+
+82
+00:03:37,810 --> 00:03:39,870
+render the form object
+
+83
+00:03:39,870 --> 00:03:42,950
+as a table using
+the built in stuff.
+
+84
+00:03:42,960 --> 00:03:46,690
+But if we're going
+to do awesome,
+
+85
+00:03:46,690 --> 00:03:50,870
+we're going to use
+the exact same view,
+
+86
+00:03:50,870 --> 00:03:54,550
+and we're going to render
+a different template.
+
+87
+00:03:54,550 --> 00:03:56,850
+In this case, we're going
+to render this template.
+
+88
+00:03:56,850 --> 00:04:02,945
+Now, this template
+is very similar.
+
+89
+00:04:02,945 --> 00:04:04,890
+The main thing that's
+different here in
+
+90
+00:04:04,890 --> 00:04:07,690
+the middle is we just
+take the form object,
+
+91
+00:04:07,690 --> 00:04:09,630
+which is the same
+form object that came
+
+92
+00:04:09,630 --> 00:04:12,970
+in right here in our context,
+
+93
+00:04:12,970 --> 00:04:15,685
+it's same form object,
+
+94
+00:04:15,685 --> 00:04:18,610
+and we say form
+vertical bar Crispy.
+
+95
+00:04:18,610 --> 00:04:20,170
+Now, if you read the
+Crispy documentation,
+
+96
+00:04:20,170 --> 00:04:23,930
+this is how they have registered
+what's called a filter,
+
+97
+00:04:23,930 --> 00:04:27,930
+and there's a vertical bar
+as a Linux pipe operator.
+
+98
+00:04:27,930 --> 00:04:29,090
+So we're piping.
+
+99
+00:04:29,090 --> 00:04:30,870
+We're taking the form
+object and sending
+
+100
+00:04:30,870 --> 00:04:33,370
+it through the Crispy library.
+
+101
+00:04:33,370 --> 00:04:35,300
+And then that Crispy,
+
+102
+00:04:35,300 --> 00:04:36,490
+so you got CSRF token,
+
+103
+00:04:36,490 --> 00:04:38,130
+and then you got input
+type equals submit.
+
+104
+00:04:38,130 --> 00:04:40,010
+And if we take a look
+at the source code,
+
+105
+00:04:40,010 --> 00:04:41,890
+the CSRF token is there,
+
+106
+00:04:41,890 --> 00:04:43,490
+and input type equals submit.
+
+107
+00:04:43,490 --> 00:04:46,790
+And everything from
+Lines 40 through
+
+108
+00:04:46,790 --> 00:04:50,750
+46 is coming from
+the Crispy library.
+
+109
+00:04:50,750 --> 00:04:54,040
+But we did not change
+how we defined our form,
+
+110
+00:04:54,040 --> 00:04:55,500
+we did not change how
+
+111
+00:04:55,500 --> 00:04:57,545
+we passed the form
+into the context,
+
+112
+00:04:57,545 --> 00:05:00,880
+we simply changed
+the template to say,
+
+113
+00:05:00,880 --> 00:05:02,560
+I would like to render
+this particular
+
+114
+00:05:02,560 --> 00:05:05,200
+form object as a Crispy form.
+
+115
+00:05:05,200 --> 00:05:07,180
+Now, there's a couple of
+things that we have to do
+
+116
+00:05:07,180 --> 00:05:09,815
+as prerequisites to
+making this happen.
+
+117
+00:05:09,815 --> 00:05:12,140
+So first off, you have
+to do this load thing,
+
+118
+00:05:12,140 --> 00:05:14,340
+and that's just part
+of Django to say,
+
+119
+00:05:14,340 --> 00:05:16,760
+I want the Crispy
+Forms tag library to
+
+120
+00:05:16,760 --> 00:05:19,240
+be present in this
+particular template.
+
+121
+00:05:19,240 --> 00:05:21,260
+And so we have to
+do this somewhere
+
+122
+00:05:21,260 --> 00:05:24,590
+above where we access it.
+
+123
+00:05:24,590 --> 00:05:26,650
+So that's the thing we have
+to do in the template.
+
+124
+00:05:26,650 --> 00:05:29,100
+I mean, literally,
+these two lines,
+
+125
+00:05:29,100 --> 00:05:32,980
+load Crispy form tags and
+the load Crispy form tags,
+
+126
+00:05:32,980 --> 00:05:35,780
+you see, that doesn't
+actually generate any markup.
+
+127
+00:05:35,780 --> 00:05:39,120
+That just prepares
+the template engine
+
+128
+00:05:39,120 --> 00:05:42,495
+to handle this form
+vertical bar Crispy.
+
+129
+00:05:42,495 --> 00:05:44,960
+Now, there's a couple
+of other things
+
+130
+00:05:44,960 --> 00:05:47,700
+that we have to do
+to make this work.
+
+131
+00:05:47,700 --> 00:05:53,600
+So the first thing we have
+to do is in our settings.py,
+
+132
+00:05:53,600 --> 00:05:55,340
+in our installed apps,
+
+133
+00:05:55,340 --> 00:05:57,840
+we have to tell it that
+we need the Crispy forms,
+
+134
+00:05:57,840 --> 00:05:59,945
+and we're using the Bootstrap 5.
+
+135
+00:05:59,945 --> 00:06:01,720
+There's a number of different
+
+136
+00:06:01,720 --> 00:06:03,780
+I don't know if I can find
+it quick enough here.
+
+137
+00:06:03,780 --> 00:06:06,820
+There's somewhere here.
+
+138
+00:06:06,820 --> 00:06:09,455
+Let's go find the documentation.
+
+139
+00:06:09,455 --> 00:06:12,120
+Template packs. And
+you'll see there's
+
+140
+00:06:12,120 --> 00:06:14,715
+a series of template packs
+that are for Crispy,
+
+141
+00:06:14,715 --> 00:06:18,400
+and for now, we're using the
+Bootstrap 5 template pack.
+
+142
+00:06:18,400 --> 00:06:20,295
+And then there's a
+couple of variables.
+
+143
+00:06:20,295 --> 00:06:22,740
+And again, you go read
+the Crispy documentation,
+
+144
+00:06:22,740 --> 00:06:24,380
+but you need these
+two variables.
+
+145
+00:06:24,380 --> 00:06:26,400
+And that when you're doing
+
+146
+00:06:26,400 --> 00:06:28,700
+your web reload or your run
+
+147
+00:06:28,700 --> 00:06:30,910
+server or your managed Pycheck,
+
+148
+00:06:30,910 --> 00:06:35,885
+that's enough to get Crispy
+working in your instance.
+
+149
+00:06:35,885 --> 00:06:38,940
+So that's necessary.
+Now, one other
+
+150
+00:06:38,940 --> 00:06:41,220
+thing that is necessary,
+
+151
+00:06:41,580 --> 00:06:44,500
+let's see where we're at.
+
+152
+00:06:45,410 --> 00:06:49,000
+One other thing that's
+necessary is there's a series
+
+153
+00:06:49,000 --> 00:06:51,660
+of things that you
+
+154
+00:06:51,660 --> 00:06:55,200
+installed a long time
+ago using a PIP command.
+
+155
+00:06:55,200 --> 00:06:58,460
+And so we installed the
+Crispy Bootstrap library.
+
+156
+00:06:58,460 --> 00:07:01,200
+This is PIP installs
+Python Extensions,
+
+157
+00:07:01,200 --> 00:07:04,240
+and somewhere else, there's
+the Crispy Bootstrap,
+
+158
+00:07:04,240 --> 00:07:06,580
+and then I think
+we'll find something.
+
+159
+00:07:06,580 --> 00:07:09,180
+Let's just search for Crispy.
+
+160
+00:07:10,760 --> 00:07:13,550
+So we installed Crispy Forms,
+
+161
+00:07:13,550 --> 00:07:18,455
+and then we installed the
+render library for Bootstrap 5.
+
+162
+00:07:18,455 --> 00:07:21,370
+And so you may not recall
+when you did this,
+
+163
+00:07:21,370 --> 00:07:23,210
+but back in a long,
+
+164
+00:07:23,210 --> 00:07:26,610
+long time ago, in the
+very first assignment,
+
+165
+00:07:26,610 --> 00:07:29,410
+when you're setting things
+up, one of the things I
+
+166
+00:07:29,410 --> 00:07:32,450
+had you do is I had
+you run PIP install,
+
+167
+00:07:32,450 --> 00:07:33,510
+and the assignment may be a
+
+168
+00:07:33,510 --> 00:07:34,730
+little different
+because over time,
+
+169
+00:07:34,730 --> 00:07:37,610
+we have different versions of
+Django and all that stuff.
+
+170
+00:07:37,610 --> 00:07:41,150
+But this read this
+requirements file,
+
+171
+00:07:41,150 --> 00:07:44,815
+and it installed in your
+Python virtual environment,
+
+172
+00:07:44,815 --> 00:07:48,130
+the Django environment
+or the.v environment,
+
+173
+00:07:48,130 --> 00:07:49,970
+and installed all
+these libraries.
+
+174
+00:07:49,970 --> 00:07:51,830
+And then in the settings,
+
+175
+00:07:51,830 --> 00:07:54,810
+we activate these libraries,
+
+176
+00:07:54,810 --> 00:07:58,700
+activate the library, and then
+we configure the library.
+
+177
+00:07:58,700 --> 00:08:00,850
+And again, how did I
+figure all this out?
+
+178
+00:08:00,850 --> 00:08:04,365
+I go read the Crispy
+documentation.
+
+179
+00:08:04,365 --> 00:08:06,650
+It told me how to
+do all this stuff,
+
+180
+00:08:06,650 --> 00:08:08,465
+and it talks about
+the Crispy tag,
+
+181
+00:08:08,465 --> 00:08:10,790
+etc, the Crispy filter.
+
+182
+00:08:10,790 --> 00:08:12,930
+I mean, it just stuff, it says,
+
+183
+00:08:12,930 --> 00:08:15,630
+Crispy filter, take your form,
+
+184
+00:08:15,630 --> 00:08:17,510
+but in load Crispy form tags.
+
+185
+00:08:17,510 --> 00:08:19,310
+I mean, documentations
+not too hard.
+
+186
+00:08:19,310 --> 00:08:23,800
+And again, I guess
+the key to this thing
+
+187
+00:08:23,800 --> 00:08:29,120
+is that it is an example
+of once we make an object,
+
+188
+00:08:29,120 --> 00:08:30,920
+we could have written
+a bunch of strings.
+
+189
+00:08:30,920 --> 00:08:33,040
+We could have made our form
+be a bunch of strings.
+
+190
+00:08:33,040 --> 00:08:36,270
+But instead, we
+follow the Django
+
+191
+00:08:36,270 --> 00:08:41,240
+way and make a form object
+that extends forms.form,
+
+192
+00:08:41,240 --> 00:08:45,000
+and then we pass that form
+object into our render.
+
+193
+00:08:45,000 --> 00:08:48,600
+And away we go. And
+then we can then
+
+194
+00:08:48,600 --> 00:08:50,340
+leverage because this is now
+
+195
+00:08:50,340 --> 00:08:52,760
+a standard within Django
+what forms look like,
+
+196
+00:08:52,760 --> 00:08:54,980
+someone can go ahead and write
+
+197
+00:08:54,980 --> 00:09:00,800
+a crazy and wonderful Crispy
+Form library that drops in.
+
+198
+00:09:00,800 --> 00:09:03,020
+And so that's one
+of the beauties of
+
+199
+00:09:03,020 --> 00:09:06,740
+making Django so
+object-oriented.
+
+200
+00:09:06,740 --> 00:09:09,820
+So I think I'll stop there,
+
+201
+00:09:09,820 --> 00:09:14,710
+and there is our introduction
+to Crispy Forms. Cheers.

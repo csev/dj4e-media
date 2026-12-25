@@ -1,0 +1,863 @@
+1
+00:00:00,000 --> 00:00:01,960
+>> Let's talk about
+browser events.
+
+2
+00:00:01,960 --> 00:00:04,740
+We've been talking
+about events all along.
+
+3
+00:00:04,740 --> 00:00:07,080
+We have done an onclick handler,
+
+4
+00:00:07,080 --> 00:00:08,940
+which is a shortcut to,
+
+5
+00:00:08,940 --> 00:00:11,370
+in effect register a
+click event handler,
+
+6
+00:00:11,370 --> 00:00:13,040
+but we're just doing
+it with a shortcut
+
+7
+00:00:13,040 --> 00:00:14,500
+of the onclick attribute.
+
+8
+00:00:14,500 --> 00:00:16,480
+And then when we
+do a set timeout,
+
+9
+00:00:16,480 --> 00:00:19,700
+we're actually creating
+a timer event.
+
+10
+00:00:19,700 --> 00:00:21,900
+So the timer starts and then
+when the timer expires,
+
+11
+00:00:21,900 --> 00:00:24,220
+the event fires and
+our code is run.
+
+12
+00:00:24,220 --> 00:00:26,560
+So we've been doing
+this all along.
+
+13
+00:00:26,560 --> 00:00:29,460
+But there is an entire
+event registration system
+
+14
+00:00:29,460 --> 00:00:30,900
+inside the browser.
+
+15
+00:00:30,900 --> 00:00:32,540
+And we can say,
+
+16
+00:00:32,540 --> 00:00:34,040
+I would like to register
+
+17
+00:00:34,040 --> 00:00:37,160
+an event for something
+to happen on this tag,
+
+18
+00:00:37,160 --> 00:00:40,080
+and we can hook things
+in all over the place.
+
+19
+00:00:40,080 --> 00:00:43,465
+And there's a separate
+event registration system.
+
+20
+00:00:43,465 --> 00:00:46,760
+Onclick is like a shortcut.
+
+21
+00:00:46,760 --> 00:00:48,640
+Using an attribute that
+
+22
+00:00:48,640 --> 00:00:50,840
+eventually registers the
+event on our behalf.
+
+23
+00:00:50,840 --> 00:00:52,240
+And that's why you
+see the little event
+
+24
+00:00:52,240 --> 00:00:54,020
+when you do the inspect element.
+
+25
+00:00:54,020 --> 00:00:57,280
+So if we take a look
+at the code here,
+
+26
+00:00:57,280 --> 00:00:58,920
+we're going to do the same thing
+
+27
+00:00:58,920 --> 00:01:01,025
+that we did in o3event.htm,
+
+28
+00:01:01,025 --> 00:01:02,820
+which we've seen before,
+and then we're going to do
+
+29
+00:01:02,820 --> 00:01:06,120
+it again in 10-event.htm.
+
+30
+00:01:06,120 --> 00:01:10,480
+And we're going to show the
+more generic way of doing it.
+
+31
+00:01:10,480 --> 00:01:13,400
+So in o3-event.htm,
+
+32
+00:01:13,400 --> 00:01:14,740
+we have an onclick method.
+
+33
+00:01:14,740 --> 00:01:16,620
+We've done this before, and it
+
+34
+00:01:16,620 --> 00:01:19,020
+calls myFunc when that
+method is clicked.
+
+35
+00:01:19,020 --> 00:01:20,500
+If you do an inspect element,
+
+36
+00:01:20,500 --> 00:01:25,140
+you see that that anchor
+tag has an event on it.
+
+37
+00:01:25,140 --> 00:01:28,860
+The more pure way to do it,
+
+38
+00:01:28,860 --> 00:01:31,560
+where we're really explicitly
+registering the event,
+
+39
+00:01:31,560 --> 00:01:34,600
+these two things are for
+intents and purposes equivalent
+
+40
+00:01:34,600 --> 00:01:36,860
+is we're going to instead
+
+41
+00:01:36,860 --> 00:01:38,940
+of having the onclick
+method on the anchor tag,
+
+42
+00:01:38,940 --> 00:01:40,670
+we're going to have an id=zap.
+
+43
+00:01:40,670 --> 00:01:42,660
+Again, we have to put
+the id on so we can get
+
+44
+00:01:42,660 --> 00:01:45,860
+our hands on it
+inside JavaScript.
+
+45
+00:01:45,860 --> 00:01:49,990
+We create an h1 and a paragraph
+with an anchor tag in it.
+
+46
+00:01:49,990 --> 00:01:52,360
+Then we start our JavaScript,
+
+47
+00:01:52,360 --> 00:01:53,760
+and the JavaScript starts by
+
+48
+00:01:53,760 --> 00:01:55,640
+defining a function,
+doesn't do anything.
+
+49
+00:01:55,640 --> 00:01:57,080
+It just defines the function.
+
+50
+00:01:57,080 --> 00:01:59,210
+And then we call
+document.getElementById('zap').
+
+51
+00:02:00,360 --> 00:02:04,360
+Now, that is grabbing
+that anchor tag.
+
+52
+00:02:04,360 --> 00:02:07,460
+And then it calls
+an element method
+
+53
+00:02:07,460 --> 00:02:09,395
+called addEventListener,
+
+54
+00:02:09,395 --> 00:02:11,020
+and it's got two parameters.
+
+55
+00:02:11,020 --> 00:02:13,160
+The first parameter is, I'm
+
+56
+00:02:13,160 --> 00:02:14,400
+interested in the click event.
+
+57
+00:02:14,400 --> 00:02:17,080
+I want to listen
+for click events.
+
+58
+00:02:17,080 --> 00:02:21,120
+And when click events
+happen, call myFunc.
+
+59
+00:02:21,120 --> 00:02:23,280
+Now, again, first
+class functions,
+
+60
+00:02:23,280 --> 00:02:24,960
+there's no parenthes on myFunc.
+
+61
+00:02:24,960 --> 00:02:26,720
+That is a function reference
+
+62
+00:02:26,720 --> 00:02:29,525
+that we defined
+three lines earlier.
+
+63
+00:02:29,525 --> 00:02:32,220
+And so it accomplishes
+the same thing.
+
+64
+00:02:32,220 --> 00:02:35,500
+And if we look at 10-event.htm
+and we take a look at it,
+
+65
+00:02:35,500 --> 00:02:38,620
+you see that the anchor
+tag with the idea of zap,
+
+66
+00:02:38,620 --> 00:02:40,060
+doesn't have an onclick on it,
+
+67
+00:02:40,060 --> 00:02:41,680
+but it has a registered event.
+
+68
+00:02:41,680 --> 00:02:43,180
+And that's because we registered
+
+69
+00:02:43,180 --> 00:02:46,075
+the event using JavaScript.
+
+70
+00:02:46,075 --> 00:02:48,840
+Now, if we click on it, it
+does the exact same thing.
+
+71
+00:02:48,840 --> 00:02:51,700
+That event is triggered,
+it looks up and says,
+
+72
+00:02:51,700 --> 00:02:52,860
+"Well, when a click happens,
+
+73
+00:02:52,860 --> 00:02:54,180
+I'm supposed to call myFunc."
+
+74
+00:02:54,180 --> 00:02:58,140
+And so this notion of
+adding event listeners
+
+75
+00:02:58,140 --> 00:03:02,900
+is a more general purpose
+notion than simply onclick.
+
+76
+00:03:02,900 --> 00:03:04,120
+I like to think of onclick as
+
+77
+00:03:04,120 --> 00:03:06,240
+a shortcut to registering it.
+
+78
+00:03:06,240 --> 00:03:09,520
+Now, you might say,
+it's a lot shorter.
+
+79
+00:03:09,520 --> 00:03:11,140
+And one thing about JavaScript
+
+80
+00:03:11,140 --> 00:03:13,140
+is it's a bit wordy at times.
+
+81
+00:03:13,140 --> 00:03:15,480
+document.getElementById,
+
+82
+00:03:15,480 --> 00:03:18,360
+addEventListener, a
+lot of JavaScript.
+
+83
+00:03:18,360 --> 00:03:22,120
+But it does what
+you need it to do.
+
+84
+00:03:22,120 --> 00:03:24,820
+I'm not saying you
+shouldn't use onclick,
+
+85
+00:03:24,820 --> 00:03:28,820
+but I want to show you the
+more general way of doing it.
+
+86
+00:03:28,820 --> 00:03:33,020
+There are other kinds of
+events that we can connect to.
+
+87
+00:03:33,020 --> 00:03:35,740
+In this case, I'm going to
+
+88
+00:03:35,740 --> 00:03:38,260
+just have a header
+and no paragraph.
+
+89
+00:03:38,260 --> 00:03:41,120
+Then in my JavaScript, I'm
+going to create a function,
+
+90
+00:03:41,120 --> 00:03:42,640
+and in that function,
+
+91
+00:03:42,640 --> 00:03:44,700
+I'm going to log
+the current height
+
+92
+00:03:44,700 --> 00:03:46,790
+and width of the window.
+
+93
+00:03:46,790 --> 00:03:49,070
+When this function is called,
+
+94
+00:03:49,070 --> 00:03:50,780
+it's only going to log it.
+
+95
+00:03:50,780 --> 00:03:55,430
+Now remember,
+
+96
+00:03:55,430 --> 00:03:58,455
+document.addEventListener,
+that's a different thing.
+
+97
+00:03:58,455 --> 00:04:03,100
+Window.addEventListener is
+adding an event to the window.
+
+98
+00:04:03,100 --> 00:04:05,250
+Remember how the window
+is the thing that gets
+
+99
+00:04:05,250 --> 00:04:08,125
+larger and smaller and
+has scroll bars, etc.
+
+100
+00:04:08,125 --> 00:04:11,600
+So I'm saying I would
+like to register a bit of
+
+101
+00:04:11,600 --> 00:04:16,300
+my code to be called every
+time the window is resized.
+
+102
+00:04:16,300 --> 00:04:18,325
+That's what quote
+resize code is.
+
+103
+00:04:18,325 --> 00:04:20,480
+Myfunc is the thing to call.
+
+104
+00:04:20,480 --> 00:04:23,280
+So now what happens
+is you display this,
+
+105
+00:04:23,280 --> 00:04:26,380
+and then you start changing
+the size of the window.
+
+106
+00:04:26,380 --> 00:04:28,650
+And on your console
+log, it's booh,
+
+107
+00:04:28,650 --> 00:04:32,700
+zoom, window height,
+135, 136, 137.
+
+108
+00:04:32,700 --> 00:04:35,995
+So as you're making that
+window larger and smaller,
+
+109
+00:04:35,995 --> 00:04:38,820
+your code is being
+called every time.
+
+110
+00:04:38,820 --> 00:04:41,340
+Now, why might you
+want to do this?
+
+111
+00:04:41,340 --> 00:04:43,120
+Well, one of the big things in
+
+112
+00:04:43,120 --> 00:04:46,220
+website design is to do what's
+called responsive design.
+
+113
+00:04:46,220 --> 00:04:47,880
+And that's as the thing gets
+
+114
+00:04:47,880 --> 00:04:50,360
+narrower or higher or smaller,
+
+115
+00:04:50,360 --> 00:04:53,845
+like mobile, you want
+to change the UI.
+
+116
+00:04:53,845 --> 00:04:55,420
+In a big screen,
+
+117
+00:04:55,420 --> 00:04:56,960
+you might have a more complex UI
+
+118
+00:04:56,960 --> 00:04:57,920
+and then on a small screen,
+
+119
+00:04:57,920 --> 00:05:00,620
+you might want to have
+a more narrow UI.
+
+120
+00:05:00,620 --> 00:05:02,220
+Now often things like bootstrap
+
+121
+00:05:02,220 --> 00:05:04,840
+take care of all this for us.
+
+122
+00:05:04,840 --> 00:05:07,320
+But still, bootstrap
+needs to get
+
+123
+00:05:07,320 --> 00:05:09,660
+their hands on the resize
+event so they know,
+
+124
+00:05:09,660 --> 00:05:11,660
+whoa, the screen size changed,
+
+125
+00:05:11,660 --> 00:05:14,380
+so I need to tweak the
+markup a little bit.
+
+126
+00:05:14,380 --> 00:05:15,820
+So this is an example of
+
+127
+00:05:15,820 --> 00:05:18,940
+a window event
+that allows you to
+
+128
+00:05:18,940 --> 00:05:20,820
+render an opinion as
+to what you want to
+
+129
+00:05:20,820 --> 00:05:23,780
+happen every time
+the screen resizes.
+
+130
+00:05:23,780 --> 00:05:26,400
+Now, another issue that's
+
+131
+00:05:26,400 --> 00:05:28,320
+an important event to
+know about is what's
+
+132
+00:05:28,320 --> 00:05:31,185
+called the content
+load complete event.
+
+133
+00:05:31,185 --> 00:05:35,025
+Modern webpages are
+very, very complex.
+
+134
+00:05:35,025 --> 00:05:37,070
+The things I've
+been showing you in
+
+135
+00:05:37,070 --> 00:05:38,330
+this series of lectures are
+
+136
+00:05:38,330 --> 00:05:40,050
+simple because I want you
+
+137
+00:05:40,050 --> 00:05:41,810
+to be able to see
+them on a slide.
+
+138
+00:05:41,810 --> 00:05:43,650
+But real webpages with menus
+
+139
+00:05:43,650 --> 00:05:46,610
+and pretty pictures and
+colors and spinners,
+
+140
+00:05:46,610 --> 00:05:48,950
+all that stuff, there's
+so many things.
+
+141
+00:05:48,950 --> 00:05:50,350
+You got to download the HTML,
+
+142
+00:05:50,350 --> 00:05:51,710
+then you got a bunch of CSS and
+
+143
+00:05:51,710 --> 00:05:53,680
+some images and
+JavaScript libraries.
+
+144
+00:05:53,680 --> 00:05:56,030
+So sometimes you're
+going to just get
+
+145
+00:05:56,030 --> 00:05:59,050
+100 assets when you
+download a page.
+
+146
+00:05:59,050 --> 00:06:01,145
+The first one is the HTML.
+
+147
+00:06:01,145 --> 00:06:04,160
+And so the problem is
+it can take a while for
+
+148
+00:06:04,160 --> 00:06:06,860
+all these things to get
+orchestrated by the browser.
+
+149
+00:06:06,860 --> 00:06:10,180
+It reads the HTML, it sees
+a CSS, it loads the CSS.
+
+150
+00:06:10,180 --> 00:06:11,620
+It sees a JavaScript thing,
+
+151
+00:06:11,620 --> 00:06:13,580
+loads the JavaScript
+da da da da,
+
+152
+00:06:13,580 --> 00:06:14,920
+and then it's got some images,
+
+153
+00:06:14,920 --> 00:06:16,620
+and it takes some
+time, and it does this
+
+154
+00:06:16,620 --> 00:06:19,940
+all interleaved and in parallel.
+
+155
+00:06:19,940 --> 00:06:21,720
+And eventually, you
+want to know, are you
+
+156
+00:06:21,720 --> 00:06:23,860
+done yet? Are you done?
+
+157
+00:06:23,860 --> 00:06:25,200
+And so if we take a look at
+
+158
+00:06:25,200 --> 00:06:28,220
+a typical page of
+Django for Everybody,
+
+159
+00:06:28,220 --> 00:06:31,545
+we see about 30 requests.
+
+160
+00:06:31,545 --> 00:06:33,570
+And many requests.
+
+161
+00:06:33,570 --> 00:06:36,150
+And you'd like to know
+when that's all done,
+
+162
+00:06:36,150 --> 00:06:38,460
+because you can't write
+
+163
+00:06:38,460 --> 00:06:42,025
+JavaScript that references a
+tag that doesn't exist yet.
+
+164
+00:06:42,025 --> 00:06:45,570
+Or if you want to write
+JavaScript that does something to
+
+165
+00:06:45,570 --> 00:06:47,310
+an image like
+changes its size or
+
+166
+00:06:47,310 --> 00:06:49,790
+checks something or
+hides it or shows it,
+
+167
+00:06:49,790 --> 00:06:51,270
+you got to wait till
+the image is there
+
+168
+00:06:51,270 --> 00:06:53,475
+before you start
+messing with it.
+
+169
+00:06:53,475 --> 00:06:56,470
+So there is a special
+event. It's pretty simple.
+
+170
+00:06:56,470 --> 00:06:57,890
+And in this, you use
+
+171
+00:06:57,890 --> 00:07:01,320
+a script tag near the
+end of your body.
+
+172
+00:07:01,320 --> 00:07:05,890
+So we have a function, myFunc.
+
+173
+00:07:05,890 --> 00:07:07,290
+And in that function,
+
+174
+00:07:07,290 --> 00:07:09,890
+we'll console.log
+(The Dom has landed),
+
+175
+00:07:09,890 --> 00:07:11,950
+and then we're going
+to add event listener.
+
+176
+00:07:11,950 --> 00:07:13,930
+And this is a document event
+
+177
+00:07:13,930 --> 00:07:16,020
+because this is
+DOMContentLoaded,
+
+178
+00:07:16,020 --> 00:07:17,530
+not Window, but DOMContent.
+
+179
+00:07:17,530 --> 00:07:19,190
+Document.addEventListener,
+
+180
+00:07:19,190 --> 00:07:21,715
+the event name is
+DOMContentLoaded.
+
+181
+00:07:21,715 --> 00:07:23,170
+That's a hard coded string.
+
+182
+00:07:23,170 --> 00:07:24,510
+And I say, Please call
+
+183
+00:07:24,510 --> 00:07:26,865
+my function when all
+the files have been
+
+184
+00:07:26,865 --> 00:07:30,960
+loaded and the user
+can see the page.
+
+185
+00:07:30,960 --> 00:07:32,800
+And so in this one
+it's really short.
+
+186
+00:07:32,800 --> 00:07:35,640
+It's just that that console,
+
+187
+00:07:35,640 --> 00:07:39,220
+the myFunc happens after
+the content is loaded,
+
+188
+00:07:39,220 --> 00:07:41,900
+and after all the
+derivative things
+
+189
+00:07:41,900 --> 00:07:44,590
+have been loaded, etc.

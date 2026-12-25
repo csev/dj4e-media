@@ -1,0 +1,647 @@
+1
+00:00:00,000 --> 00:00:02,920
+>> Hello, and welcome
+to our lecture on HTML,
+
+2
+00:00:02,920 --> 00:00:04,900
+the hypertext markup language.
+
+3
+00:00:04,900 --> 00:00:06,920
+So we're going to place
+this in the context
+
+4
+00:00:06,920 --> 00:00:09,600
+of our request
+response cycle and
+
+5
+00:00:09,600 --> 00:00:11,620
+hears us in the request
+response cycle and
+
+6
+00:00:11,620 --> 00:00:14,100
+our browser and what we're
+seeing. We make a click.
+
+7
+00:00:14,100 --> 00:00:15,300
+It goes across the network to
+
+8
+00:00:15,300 --> 00:00:16,640
+the web server, runs some code,
+
+9
+00:00:16,640 --> 00:00:18,140
+maybe talks to a database,
+
+10
+00:00:18,140 --> 00:00:19,600
+formats up some new stuff,
+
+11
+00:00:19,600 --> 00:00:20,840
+and we get the response,
+
+12
+00:00:20,840 --> 00:00:22,960
+then HTML comes out,
+
+13
+00:00:22,960 --> 00:00:25,120
+and then that's parsed
+to make the DOM.
+
+14
+00:00:25,120 --> 00:00:28,635
+And what we see is the
+document object model.
+
+15
+00:00:28,635 --> 00:00:31,910
+And we're going to ignore
+most of that in this lecture.
+
+16
+00:00:31,910 --> 00:00:34,530
+We are really only going to
+talk about this part here,
+
+17
+00:00:34,530 --> 00:00:36,310
+and that is what
+this response is.
+
+18
+00:00:36,310 --> 00:00:40,110
+It's HTML, and it is parsed
+and it's read through,
+
+19
+00:00:40,110 --> 00:00:41,550
+and it's used to construct
+
+20
+00:00:41,550 --> 00:00:45,625
+the document object model
+which then shows what we see.
+
+21
+00:00:45,625 --> 00:00:50,300
+And so HTML is just
+a technique of using
+
+22
+00:00:50,300 --> 00:00:52,160
+some special characters
+less than and greater
+
+23
+00:00:52,160 --> 00:00:55,560
+than to add tags to indicate
+what we want to see,
+
+24
+00:00:55,560 --> 00:00:57,920
+like the paragraph tag.
+
+25
+00:00:57,920 --> 00:01:01,895
+The paragraph tag,
+that's a paragraph tag.
+
+26
+00:01:01,895 --> 00:01:04,160
+Strong tag makes things bold,
+
+27
+00:01:04,160 --> 00:01:06,700
+emphasize tag and
+a paragraph tag.
+
+28
+00:01:06,700 --> 00:01:08,440
+And so we have these tags,
+
+29
+00:01:08,440 --> 00:01:11,260
+and we just mark up, we're
+communicating meaning.
+
+30
+00:01:11,260 --> 00:01:13,420
+If you're old
+enough to remember,
+
+31
+00:01:13,420 --> 00:01:15,800
+word processors used to
+have ways to look at
+
+32
+00:01:15,800 --> 00:01:17,380
+the actual codes that were
+
+33
+00:01:17,380 --> 00:01:19,790
+being stored in the
+word processor file.
+
+34
+00:01:19,790 --> 00:01:24,500
+So the web is the HTML and
+Hypertext Transfer Protocol
+
+35
+00:01:24,500 --> 00:01:27,440
+and all that stuff is a
+relatively recent invention,
+
+36
+00:01:27,440 --> 00:01:29,480
+and we're doing so many
+cool things with it.
+
+37
+00:01:29,480 --> 00:01:31,900
+It's continuously evolving and
+
+38
+00:01:31,900 --> 00:01:37,085
+really we're less
+than 20-years-old,
+
+39
+00:01:37,085 --> 00:01:39,160
+but we're doing so much with it.
+
+40
+00:01:39,160 --> 00:01:40,460
+It's continuously evolving.
+
+41
+00:01:40,460 --> 00:01:44,460
+So HTML and CSS are
+really at the edge.
+
+42
+00:01:44,460 --> 00:01:46,520
+Looking back in the early days,
+
+43
+00:01:46,520 --> 00:01:50,140
+if we take a look at what HTML
+was really intended to do,
+
+44
+00:01:50,140 --> 00:01:53,480
+it worked on a NEC computer
+in the early 1990s.
+
+45
+00:01:53,480 --> 00:01:57,925
+And so this is the next
+browser which came from CERN,
+
+46
+00:01:57,925 --> 00:01:59,990
+and it had everything
+in a new window.
+
+47
+00:01:59,990 --> 00:02:02,870
+Images were not shown inline.
+
+48
+00:02:02,870 --> 00:02:05,550
+And then there was the
+NCSA Mosaic browser,
+
+49
+00:02:05,550 --> 00:02:07,970
+which was the first browser
+that was universally
+
+50
+00:02:07,970 --> 00:02:11,570
+available on Unix,
+Windows and McIntosh.
+
+51
+00:02:11,570 --> 00:02:15,210
+And you see things like
+gray background and
+
+52
+00:02:15,210 --> 00:02:17,730
+blue links and highlighted links
+
+53
+00:02:17,730 --> 00:02:19,570
+that you visited in purple.
+
+54
+00:02:19,570 --> 00:02:21,050
+And so in the early days,
+
+55
+00:02:21,050 --> 00:02:24,030
+it was nothing like
+what we see today.
+
+56
+00:02:24,030 --> 00:02:25,410
+In the early days,
+
+57
+00:02:25,410 --> 00:02:27,710
+we were just amazed and
+happy that we could
+
+58
+00:02:27,710 --> 00:02:28,870
+see a link and you'd click
+
+59
+00:02:28,870 --> 00:02:30,955
+a link and something
+would happen.
+
+60
+00:02:30,955 --> 00:02:33,560
+But today, money is to be
+
+61
+00:02:33,560 --> 00:02:36,000
+made based on making
+stuff super beautiful and
+
+62
+00:02:36,000 --> 00:02:38,360
+the number of pixels
+and how things line
+
+63
+00:02:38,360 --> 00:02:39,580
+up and how things are shoved
+
+64
+00:02:39,580 --> 00:02:41,180
+over and how navigation looks.
+
+65
+00:02:41,180 --> 00:02:45,240
+And so today we need to
+create beautiful webpages,
+
+66
+00:02:45,240 --> 00:02:46,520
+whereas in the old days,
+
+67
+00:02:46,520 --> 00:02:47,960
+we were just amazed to have
+
+68
+00:02:47,960 --> 00:02:50,020
+webpages that worked
+in the first place.
+
+69
+00:02:50,020 --> 00:02:52,100
+And of course, computers
+have gotten much
+
+70
+00:02:52,100 --> 00:02:54,760
+faster capable of handling
+video and images,
+
+71
+00:02:54,760 --> 00:02:57,940
+back in the old days,
+images were costly both
+
+72
+00:02:57,940 --> 00:02:59,260
+for network bandwidth and for
+
+73
+00:02:59,260 --> 00:03:01,100
+the time it took your
+computer to display them.
+
+74
+00:03:01,100 --> 00:03:04,040
+And so that just
+affected how we did it.
+
+75
+00:03:04,040 --> 00:03:06,060
+And it's fun to use
+the wayback machine,
+
+76
+00:03:06,060 --> 00:03:08,120
+otherwise known as
+the Internet Archive
+
+77
+00:03:08,120 --> 00:03:09,580
+to go back and look at some of
+
+78
+00:03:09,580 --> 00:03:11,800
+these older web pages and
+
+79
+00:03:11,800 --> 00:03:13,440
+realize it's still amazing
+
+80
+00:03:13,440 --> 00:03:15,400
+that a lot of them
+pretty much work.
+
+81
+00:03:15,400 --> 00:03:20,880
+The good old days,
+HTML was a wild west.
+
+82
+00:03:20,880 --> 00:03:23,060
+The browsers did not want to
+
+83
+00:03:23,060 --> 00:03:26,100
+show broken HTML as broken HTML,
+
+84
+00:03:26,100 --> 00:03:27,940
+and so they compensated for it.
+
+85
+00:03:27,940 --> 00:03:29,520
+And so in the old days,
+
+86
+00:03:29,520 --> 00:03:32,660
+we had things like tags
+that could be uppercase.
+
+87
+00:03:32,660 --> 00:03:35,740
+We would have a paragraph
+tag that didn't finish.
+
+88
+00:03:35,740 --> 00:03:39,160
+We would have LI tags
+that didn't finish.
+
+89
+00:03:39,160 --> 00:03:41,080
+We would have attributes
+
+90
+00:03:41,080 --> 00:03:43,000
+that didn't even have
+double quotes in them.
+
+91
+00:03:43,000 --> 00:03:44,720
+So there was all kinds of stuff,
+
+92
+00:03:44,720 --> 00:03:47,180
+and literally you can
+take this bad page
+
+93
+00:03:47,180 --> 00:03:49,020
+and you could put it
+into a web browser
+
+94
+00:03:49,020 --> 00:03:50,720
+and it will still display.
+
+95
+00:03:50,720 --> 00:03:54,300
+So HTML wallet technically
+is a very precise language,
+
+96
+00:03:54,300 --> 00:03:55,870
+and you can make syntax errors,
+
+97
+00:03:55,870 --> 00:03:59,680
+browsers are extremely flexible
+in terms of parsing it.
+
+98
+00:03:59,680 --> 00:04:01,060
+Now you're not going to get
+
+99
+00:04:01,060 --> 00:04:02,740
+predictable results the browsers
+
+100
+00:04:02,740 --> 00:04:05,040
+can go into what's
+called quirks mode.
+
+101
+00:04:05,040 --> 00:04:07,160
+And so in order to create
+
+102
+00:04:07,160 --> 00:04:08,620
+the standards environment that
+
+103
+00:04:08,620 --> 00:04:10,260
+we have today, Tim Berners Lee,
+
+104
+00:04:10,260 --> 00:04:12,860
+one of the original founders
+of the Worldwide Web,
+
+105
+00:04:12,860 --> 00:04:14,880
+helped found an
+organization called
+
+106
+00:04:14,880 --> 00:04:17,580
+the Worldwide Web
+Consortium or the w3c.
+
+107
+00:04:17,580 --> 00:04:20,420
+And it really decided that
+instead of just letting
+
+108
+00:04:20,420 --> 00:04:21,760
+people write a
+browser and having
+
+109
+00:04:21,760 --> 00:04:23,740
+WHATWG defined by the browser,
+
+110
+00:04:23,740 --> 00:04:26,360
+instead they would write
+a spec for what HTML was,
+
+111
+00:04:26,360 --> 00:04:29,960
+and then multiple vendors could
+produce the the browsers.
+
+112
+00:04:29,960 --> 00:04:33,580
+And it took a while for
+this to become successful,
+
+113
+00:04:33,580 --> 00:04:35,760
+but there was a need
+
+114
+00:04:35,760 --> 00:04:38,180
+for every vendor to
+build a web browser,
+
+115
+00:04:38,180 --> 00:04:40,780
+and so they worked with the
+Worldwide Web consortium.
+
+116
+00:04:40,780 --> 00:04:43,180
+And like the mid and late '90s,
+
+117
+00:04:43,180 --> 00:04:44,680
+'95, '96,
+
+118
+00:04:44,680 --> 00:04:46,960
+'94 through e '98 '99,
+
+119
+00:04:46,960 --> 00:04:49,180
+the World Wide Web
+consortium created
+
+120
+00:04:49,180 --> 00:04:52,570
+a lot of wonderful standards
+around the worldwide web.
+
+121
+00:04:52,570 --> 00:04:55,700
+Now once we started
+having rules,
+
+122
+00:04:55,700 --> 00:04:58,480
+then we tend to want
+to follow those rules.
+
+123
+00:04:58,480 --> 00:05:01,460
+And so tags need
+to be lower case,
+
+124
+00:05:01,460 --> 00:05:04,060
+attributes like this
+image source equals,
+
+125
+00:05:04,060 --> 00:05:05,920
+if you have to have double
+quotes around them.
+
+126
+00:05:05,920 --> 00:05:10,345
+You have to have open
+tags and closed tags.
+
+127
+00:05:10,345 --> 00:05:12,040
+And so there's a set of rules,
+
+128
+00:05:12,040 --> 00:05:14,880
+and now we are much more
+precise about our HTML,
+
+129
+00:05:14,880 --> 00:05:16,660
+and we try to write
+it as precise as we
+
+130
+00:05:16,660 --> 00:05:19,460
+can so that we get the
+best performance and
+
+131
+00:05:19,460 --> 00:05:22,590
+the best rendering out of
+the browsers that we can
+
+132
+00:05:22,590 --> 00:05:26,150
+possibly get because if you
+don't write precise HTML,
+
+133
+00:05:26,150 --> 00:05:27,590
+then the browsers
+are going to make
+
+134
+00:05:27,590 --> 00:05:29,370
+decisions as to how
+to render things.
+
+135
+00:05:29,370 --> 00:05:31,410
+Whereas if you
+write precise HTML,
+
+136
+00:05:31,410 --> 00:05:33,030
+then you really are in control
+
+137
+00:05:33,030 --> 00:05:34,970
+of how the browser
+lays things out.
+
+138
+00:05:34,970 --> 00:05:38,230
+So next, we're going to
+talk about HTML itself,
+
+139
+00:05:38,230 --> 00:05:40,210
+look at some HTML documents
+
+140
+00:05:40,210 --> 00:05:43,550
+and take a look at
+the syntax of HTML.

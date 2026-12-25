@@ -1,0 +1,291 @@
+1
+00:00:00,000 --> 00:00:02,200
+>> So now what we're going
+to do is we're going to talk
+
+2
+00:00:02,200 --> 00:00:05,160
+about how we can represent
+links in a database.
+
+3
+00:00:05,160 --> 00:00:06,800
+And so up till now,
+
+4
+00:00:06,800 --> 00:00:08,140
+I've just been
+drawing arrows and
+
+5
+00:00:08,140 --> 00:00:09,700
+just assuming that you
+know how to do them.
+
+6
+00:00:09,700 --> 00:00:11,680
+And so here's some
+arrows, we got
+
+7
+00:00:11,680 --> 00:00:13,100
+some book instance rows that
+
+8
+00:00:13,100 --> 00:00:14,660
+can somehow magically connect
+
+9
+00:00:14,660 --> 00:00:17,040
+to some book rows and
+some book rows that can
+
+10
+00:00:17,040 --> 00:00:20,340
+magically connect
+to a language row.
+
+11
+00:00:20,340 --> 00:00:22,880
+And so there's a way
+that we do this,
+
+12
+00:00:22,880 --> 00:00:25,960
+and we put what we
+call a key column
+
+13
+00:00:25,960 --> 00:00:29,140
+in every one of our
+tables, key column.
+
+14
+00:00:29,140 --> 00:00:30,660
+We call this the primary key,
+
+15
+00:00:30,660 --> 00:00:34,410
+and we often call the name
+of the column, the ID.
+
+16
+00:00:34,410 --> 00:00:36,930
+There is a way in the database
+to make it what's called
+
+17
+00:00:36,930 --> 00:00:38,130
+auto increment and
+
+18
+00:00:38,130 --> 00:00:40,870
+primary key index it,
+so it's really fast.
+
+19
+00:00:40,870 --> 00:00:43,770
+And so that then
+becomes the handle.
+
+20
+00:00:43,770 --> 00:00:45,250
+The primary keys are like
+
+21
+00:00:45,250 --> 00:00:48,080
+the destination
+endpoint of the arrows.
+
+22
+00:00:48,080 --> 00:00:54,430
+So that's how we say English
+becomes language number one,
+
+23
+00:00:54,430 --> 00:00:57,250
+and Wisdom of Crowds
+is book number one,
+
+24
+00:00:57,250 --> 00:01:00,130
+and introduction to networking
+is book number two.
+
+25
+00:01:00,130 --> 00:01:02,490
+And so the ID is something that
+
+26
+00:01:02,490 --> 00:01:05,070
+we then can use throughout
+the rest of the system.
+
+27
+00:01:05,070 --> 00:01:08,680
+Integer replication
+is not a problem.
+
+28
+00:01:08,680 --> 00:01:11,500
+And so then what we do is we put
+
+29
+00:01:11,500 --> 00:01:14,360
+columns in that we
+call foreign keys.
+
+30
+00:01:14,360 --> 00:01:17,100
+And so those foreign keys
+are the starting point of
+
+31
+00:01:17,100 --> 00:01:19,980
+the arrows, so book_id.
+
+32
+00:01:19,980 --> 00:01:21,640
+Now, by convention, we
+
+33
+00:01:21,640 --> 00:01:24,180
+name these by the
+name of the table,
+
+34
+00:01:24,180 --> 00:01:26,820
+followed by an underscore,
+followed by the word ID.
+
+35
+00:01:26,820 --> 00:01:29,920
+These are called foreign keys.
+
+36
+00:01:30,620 --> 00:01:33,060
+And so by having
+
+37
+00:01:33,060 --> 00:01:35,940
+a foreign key everywhere
+we need to start an arrow,
+
+38
+00:01:35,940 --> 00:01:38,740
+and a primary key everywhere
+we need to end an arrow.
+
+39
+00:01:38,740 --> 00:01:40,080
+Now, really, we pretty much put
+
+40
+00:01:40,080 --> 00:01:41,460
+primary keys on every table
+
+41
+00:01:41,460 --> 00:01:44,560
+so that every row of every
+table has a primary key.
+
+42
+00:01:44,560 --> 00:01:46,100
+Now in this example, I've
+
+43
+00:01:46,100 --> 00:01:47,560
+just got one foreign
+key per table,
+
+44
+00:01:47,560 --> 00:01:49,480
+but you can have more than
+one foreign key per table.
+
+45
+00:01:49,480 --> 00:01:50,900
+There could be
+another column here
+
+46
+00:01:50,900 --> 00:01:52,820
+that points off
+to another table.
+
+47
+00:01:52,820 --> 00:01:54,680
+But that's it,
+that's how we do it.
+
+48
+00:01:54,680 --> 00:01:57,340
+We just simply add
+these integer numbers,
+
+49
+00:01:57,340 --> 00:02:01,675
+and then we maintain them
+and put them all together.
+
+50
+00:02:01,675 --> 00:02:04,510
+So, like I said,
+the primary key is
+
+51
+00:02:04,510 --> 00:02:07,390
+that column that we add,
+
+52
+00:02:07,390 --> 00:02:10,050
+and that is our
+handle for the rows.
+
+53
+00:02:10,050 --> 00:02:12,350
+And then the foreign key
+is the column that we
+
+54
+00:02:12,350 --> 00:02:15,730
+add to a table so that we
+can point to something.
+
+55
+00:02:15,730 --> 00:02:18,090
+So basically, once we create
+
+56
+00:02:18,090 --> 00:02:21,570
+these foreign key columns
+and the primary key columns,
+
+57
+00:02:21,570 --> 00:02:24,950
+we start being able to
+build using these links,
+
+58
+00:02:24,950 --> 00:02:26,650
+we can build the
+links that replicate
+
+59
+00:02:26,650 --> 00:02:29,620
+the data model that ends
+up being our picture.
+
+60
+00:02:29,620 --> 00:02:31,570
+So that's how they work.
+
+61
+00:02:31,570 --> 00:02:33,710
+Up next, we're going
+to talk about how we
+
+62
+00:02:33,710 --> 00:02:37,120
+represent these links
+in Django. [MUSIC]

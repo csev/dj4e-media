@@ -1,0 +1,1228 @@
+1
+00:00:00,000 --> 00:00:02,220
+>> Hello, and welcome to
+
+2
+00:00:02,220 --> 00:00:05,025
+another walk through for
+Django for Everybody.
+
+3
+00:00:05,025 --> 00:00:08,810
+Today, what we're going to
+talk about is the autograder.
+
+4
+00:00:08,810 --> 00:00:11,210
+So you just finished
+your assignment,
+
+5
+00:00:11,210 --> 00:00:14,270
+and you are looking at
+needing to earn a grade.
+
+6
+00:00:14,270 --> 00:00:16,830
+So you have drchuck.anywhere.com
+
+7
+00:00:16,830 --> 00:00:19,370
+after the install of
+the first assignment,
+
+8
+00:00:19,370 --> 00:00:23,150
+and it's working and you've
+got a URL, and away it goes.
+
+9
+00:00:23,150 --> 00:00:24,930
+And now you launch from
+
+10
+00:00:24,930 --> 00:00:26,510
+your learning management
+system to earn
+
+11
+00:00:26,510 --> 00:00:28,550
+a grade and you're
+presented with this page.
+
+12
+00:00:28,550 --> 00:00:31,270
+This is an autograder page.
+
+13
+00:00:31,270 --> 00:00:33,190
+So you'll notice it
+has the instructions
+
+14
+00:00:33,190 --> 00:00:35,185
+for that assignment that
+you just completed.
+
+15
+00:00:35,185 --> 00:00:36,830
+So you go to the autograder.
+
+16
+00:00:36,830 --> 00:00:38,950
+It usually tells you where
+the instructions are.
+
+17
+00:00:38,950 --> 00:00:41,270
+And so there's rules
+in these instructions,
+
+18
+00:00:41,270 --> 00:00:44,260
+and we went through these in
+a completely separate video.
+
+19
+00:00:44,260 --> 00:00:45,740
+And you got to follow those, and
+
+20
+00:00:45,740 --> 00:00:47,940
+sometimes there are little
+details down here about
+
+21
+00:00:47,940 --> 00:00:49,980
+characters you're supposed
+to do or ways you're
+
+22
+00:00:49,980 --> 00:00:52,520
+supposed to do things.
+That gets checked for.
+
+23
+00:00:52,520 --> 00:00:55,580
+But then the autograder
+has its own set of rules.
+
+24
+00:00:55,580 --> 00:00:58,740
+And so it puts these
+codes in various places,
+
+25
+00:00:58,740 --> 00:01:01,300
+that's one of the ways
+the autograder tracks
+
+26
+00:01:01,300 --> 00:01:04,080
+whether or not stuff is
+moved between students.
+
+27
+00:01:04,080 --> 00:01:06,980
+And so that you're grading
+your version of this,
+
+28
+00:01:06,980 --> 00:01:10,055
+not someone else's application.
+
+29
+00:01:10,055 --> 00:01:13,960
+So let me show you a
+little bit about what
+
+30
+00:01:13,960 --> 00:01:15,540
+happens right when
+you're going to
+
+31
+00:01:15,540 --> 00:01:17,760
+press this Evaluate button.
+
+32
+00:01:17,760 --> 00:01:20,020
+So this is a couple of
+slides I have on how
+
+33
+00:01:20,020 --> 00:01:22,280
+the autograder works.
+So what is it?
+
+34
+00:01:22,280 --> 00:01:24,200
+So the autograder is a
+piece of software that
+
+35
+00:01:24,200 --> 00:01:27,135
+I wrote on www.dj4e.com.
+
+36
+00:01:27,135 --> 00:01:28,300
+It's launched from Canvas or
+
+37
+00:01:28,300 --> 00:01:31,340
+Coursera that is going to
+grade your assignment,
+
+38
+00:01:31,340 --> 00:01:33,280
+check to make sure it's okay.
+
+39
+00:01:33,280 --> 00:01:35,300
+And it's a very simple program.
+
+40
+00:01:35,300 --> 00:01:37,260
+If you took Python
+for everybody,
+
+41
+00:01:37,260 --> 00:01:39,760
+you wrote a program
+that does web crawling.
+
+42
+00:01:39,760 --> 00:01:42,960
+So what this is is just
+a smart web crawler that
+
+43
+00:01:42,960 --> 00:01:45,100
+decides if your page
+
+44
+00:01:45,100 --> 00:01:46,040
+meets a certain set of
+
+45
+00:01:46,040 --> 00:01:47,700
+specifications and
+then gives it a grade.
+
+46
+00:01:47,700 --> 00:01:50,060
+So it sends a request
+to the webpage,
+
+47
+00:01:50,060 --> 00:01:52,260
+and it checks the response to
+make sure that it's right,
+
+48
+00:01:52,260 --> 00:01:54,200
+then continues to the next page.
+
+49
+00:01:54,200 --> 00:01:57,240
+And if it makes it all the
+way through all of the tests,
+
+50
+00:01:57,240 --> 00:02:00,600
+then a correct grade is
+sent back to Canvas.
+
+51
+00:02:00,600 --> 00:02:02,780
+So I have a philosophy
+and approach.
+
+52
+00:02:02,780 --> 00:02:04,220
+I'm trying to make these simple.
+
+53
+00:02:04,220 --> 00:02:06,520
+Sometimes there's autograders
+that try to trick you.
+
+54
+00:02:06,520 --> 00:02:08,640
+I want to keep it as
+simple as possible.
+
+55
+00:02:08,640 --> 00:02:09,840
+I want to just check to see did
+
+56
+00:02:09,840 --> 00:02:11,000
+you follow the instructions.
+
+57
+00:02:11,000 --> 00:02:13,100
+And you'll make lots
+of little mistakes,
+
+58
+00:02:13,100 --> 00:02:14,840
+and this autograder is
+going to catch them.
+
+59
+00:02:14,840 --> 00:02:16,520
+I give you a lot of feedback.
+
+60
+00:02:16,520 --> 00:02:19,360
+I try not to make the
+autograder mysterious.
+
+61
+00:02:19,360 --> 00:02:22,700
+Although you will think I'm
+doing that, it is not true.
+
+62
+00:02:22,700 --> 00:02:25,260
+All it does is, did you
+check the instructions?
+
+63
+00:02:25,260 --> 00:02:27,840
+It's doing the simplest
+thing it can possibly can,
+
+64
+00:02:27,840 --> 00:02:29,440
+which is not always
+super simple.
+
+65
+00:02:29,440 --> 00:02:31,580
+So there's no guarantee
+that the AI generated
+
+66
+00:02:31,580 --> 00:02:32,840
+code that looks
+good in the browser
+
+67
+00:02:32,840 --> 00:02:34,360
+is going to pass the autograder.
+
+68
+00:02:34,360 --> 00:02:36,560
+And so you can't
+come and say, "Look,
+
+69
+00:02:36,560 --> 00:02:40,025
+it has a button, and it
+says the word hello world."
+
+70
+00:02:40,025 --> 00:02:42,820
+It might be that it's the
+wrong button or you're
+
+71
+00:02:42,820 --> 00:02:44,380
+using an anchor tag
+or a button tag
+
+72
+00:02:44,380 --> 00:02:45,675
+because AI just did it.
+
+73
+00:02:45,675 --> 00:02:48,820
+Because AI can build code
+an infinite number of ways.
+
+74
+00:02:48,820 --> 00:02:50,420
+If you follow my instructions,
+
+75
+00:02:50,420 --> 00:02:51,980
+you tend to build it one way.
+
+76
+00:02:51,980 --> 00:02:54,700
+And that's what the
+autograder is looking for.
+
+77
+00:02:54,700 --> 00:02:56,860
+Did you follow the instructions?
+
+78
+00:02:56,860 --> 00:02:59,300
+Following the instructions,
+doing your own work,
+
+79
+00:02:59,300 --> 00:03:01,760
+and then the autograder is
+going to take you to the bugs,
+
+80
+00:03:01,760 --> 00:03:03,500
+give you a grade when
+you fix those bugs,
+
+81
+00:03:03,500 --> 00:03:04,780
+and it should be
+straightforward.
+
+82
+00:03:04,780 --> 00:03:07,980
+I'm not saying you can't
+use AI on the way.
+
+83
+00:03:07,980 --> 00:03:12,260
+So here's a block diagram
+of how this process works.
+
+84
+00:03:12,260 --> 00:03:13,940
+So you're developing, say
+
+85
+00:03:13,940 --> 00:03:17,015
+your website on
+drchuck.pythonanywhere.com,
+
+86
+00:03:17,015 --> 00:03:19,520
+using a browser, and
+you're clicking on it,
+
+87
+00:03:19,520 --> 00:03:21,620
+and you're hitting "Refresh"
+and you're getting errors,
+
+88
+00:03:21,620 --> 00:03:22,600
+and you're fixing the errors
+
+89
+00:03:22,600 --> 00:03:24,100
+and reloading your application.
+
+90
+00:03:24,100 --> 00:03:27,000
+So that top process of just
+
+91
+00:03:27,000 --> 00:03:29,920
+developing and testing
+is really important.
+
+92
+00:03:29,920 --> 00:03:31,820
+And some of the autograders
+
+93
+00:03:31,820 --> 00:03:33,900
+or assignments will give
+you manual testing,
+
+94
+00:03:33,900 --> 00:03:35,580
+and I think it's
+really important
+
+95
+00:03:35,580 --> 00:03:37,620
+for you to manually test first.
+
+96
+00:03:37,620 --> 00:03:39,260
+And then, hopefully, when it all
+
+97
+00:03:39,260 --> 00:03:40,800
+works and you've
+manually tested it,
+
+98
+00:03:40,800 --> 00:03:42,950
+then it's time to send
+it to the autograder.
+
+99
+00:03:42,950 --> 00:03:46,190
+And so you go in from your
+learning management system,
+
+100
+00:03:46,190 --> 00:03:50,380
+launches into
+Djangoforeverybody.com.
+
+101
+00:03:50,380 --> 00:03:52,650
+With an LTI token,
+
+102
+00:03:52,650 --> 00:03:54,930
+and then you press
+the Evaluate button.
+
+103
+00:03:54,930 --> 00:03:56,570
+And then what happens is
+
+104
+00:03:56,570 --> 00:04:01,250
+dj4e.com makes its own
+connections to your website,
+
+105
+00:04:01,250 --> 00:04:02,990
+and it sends requests,
+
+106
+00:04:02,990 --> 00:04:04,590
+and it receives HTML back,
+
+107
+00:04:04,590 --> 00:04:06,070
+and it reads that HTML.
+
+108
+00:04:06,070 --> 00:04:07,570
+And based on what that HTML is,
+
+109
+00:04:07,570 --> 00:04:10,070
+it either says, "Whoops,
+I got the wrong thing."
+
+110
+00:04:10,070 --> 00:04:13,810
+Or it goes on and
+then eventually,
+
+111
+00:04:13,810 --> 00:04:15,670
+using learning tools
+interoperability,
+
+112
+00:04:15,670 --> 00:04:19,250
+it sends a grade back
+to Canvas or Coursera.
+
+113
+00:04:19,250 --> 00:04:21,530
+In the first autograde
+
+114
+00:04:21,530 --> 00:04:23,530
+that we're going to show here,
+it really just does one,
+
+115
+00:04:23,530 --> 00:04:25,850
+but you can get
+toward the end and
+
+116
+00:04:25,850 --> 00:04:30,020
+dj4e.com will make up to 50
+request response cycles.
+
+117
+00:04:30,020 --> 00:04:32,660
+And it's got a lot
+of debug output,
+
+118
+00:04:32,660 --> 00:04:34,580
+and so you're going to
+have to scroll down.
+
+119
+00:04:34,580 --> 00:04:36,320
+I'll probably make
+another video in
+
+120
+00:04:36,320 --> 00:04:37,840
+the second half so
+you can see some of
+
+121
+00:04:37,840 --> 00:04:39,320
+the techniques when
+the autograder
+
+122
+00:04:39,320 --> 00:04:41,740
+gets a lot more sophisticated.
+
+123
+00:04:41,740 --> 00:04:44,620
+So now, last thing to
+do before we go to
+
+124
+00:04:44,620 --> 00:04:48,800
+the autograder demonstration
+is to basically say,
+
+125
+00:04:48,800 --> 00:04:50,000
+"Wdoes it look like?"
+
+126
+00:04:50,000 --> 00:04:52,430
+So it's written in a programming
+language called PHP.
+
+127
+00:04:52,430 --> 00:04:55,280
+It's all up in GitHub.
+
+128
+00:04:55,280 --> 00:04:56,940
+It's all open source.
+
+129
+00:04:56,940 --> 00:04:58,560
+If you really want to get
+
+130
+00:04:58,560 --> 00:05:01,040
+smart or if you want
+to train your AI bot,
+
+131
+00:05:01,040 --> 00:05:03,425
+you can look at the
+autograder code.
+
+132
+00:05:03,425 --> 00:05:05,570
+And AI would understand this.
+
+133
+00:05:05,570 --> 00:05:07,670
+And so you might say,
+"I'm doing this homework.
+
+134
+00:05:07,670 --> 00:05:11,450
+I'm submitting to this
+autograder, and it's not working.
+
+135
+00:05:11,450 --> 00:05:13,010
+Help me fix my code."
+
+136
+00:05:13,010 --> 00:05:15,890
+That is not a good
+strategy, but it's okay.
+
+137
+00:05:15,890 --> 00:05:18,170
+So look here, it's got
+a couple lines of code.
+
+138
+00:05:18,170 --> 00:05:21,510
+So it's got some URL, probably
+a URL that you pass in,
+
+139
+00:05:21,510 --> 00:05:24,290
+and then it makes a connection.
+
+140
+00:05:24,290 --> 00:05:25,810
+And this code uses
+
+141
+00:05:25,810 --> 00:05:28,850
+a library that emulates a
+browser with things like
+
+142
+00:05:28,850 --> 00:05:30,950
+cookies and get requests and put
+
+143
+00:05:30,950 --> 00:05:34,325
+post requests and
+responses, etc.
+
+144
+00:05:34,325 --> 00:05:36,960
+And this is just Spatie crawler.
+
+145
+00:05:36,960 --> 00:05:38,700
+And then I get the HTML
+
+146
+00:05:38,700 --> 00:05:40,660
+back and I search for
+the string hello.
+
+147
+00:05:40,660 --> 00:05:42,440
+And then in the next line,
+
+148
+00:05:42,440 --> 00:05:44,260
+I'm checking to
+see if you've got
+
+149
+00:05:44,260 --> 00:05:46,480
+the code that I wanted
+you to put in correctly,
+
+150
+00:05:46,480 --> 00:05:48,820
+and it finds it, and
+then you got your grade,
+
+151
+00:05:48,820 --> 00:05:50,540
+otherwise, it says,
+"I didn't find it.
+
+152
+00:05:50,540 --> 00:05:51,800
+No score sent."
+
+153
+00:05:51,800 --> 00:05:56,080
+So this autograder is
+very, very simple."
+
+154
+00:05:56,080 --> 00:05:58,440
+That's pretty much the core code
+
+155
+00:05:58,440 --> 00:06:01,215
+if this autograder is
+like 12 lines of code.
+
+156
+00:06:01,215 --> 00:06:04,070
+It's an easy one. So you want
+to read this stuff closely.
+
+157
+00:06:04,070 --> 00:06:07,230
+I understand the temptation
+
+158
+00:06:07,230 --> 00:06:09,220
+to just hit this
+Evaluate button.
+
+159
+00:06:09,220 --> 00:06:10,790
+But we've got to make a change,
+
+160
+00:06:10,790 --> 00:06:12,510
+but I'm not going to make
+that change right now.
+
+161
+00:06:12,510 --> 00:06:13,670
+So this is going to grade
+
+162
+00:06:13,670 --> 00:06:17,725
+drchuck.pythonanywhere.com/polls.
+
+163
+00:06:17,725 --> 00:06:19,470
+Now, you'll notice
+that I always give
+
+164
+00:06:19,470 --> 00:06:21,830
+you a reference implementation.
+
+165
+00:06:21,830 --> 00:06:23,810
+And so this is just a thing.
+
+166
+00:06:23,810 --> 00:06:27,970
+If you go up here,
+djtutorial.dj4e.com/polls,
+
+167
+00:06:27,970 --> 00:06:29,950
+you see I have a
+reference implementation.
+
+168
+00:06:29,950 --> 00:06:31,630
+And I have this here so
+
+169
+00:06:31,630 --> 00:06:33,310
+that you don't have to
+put yours in first,
+
+170
+00:06:33,310 --> 00:06:35,170
+you can see how the
+autograder works.
+
+171
+00:06:35,170 --> 00:06:36,670
+So I'm going to
+press "Evaluate."
+
+172
+00:06:36,670 --> 00:06:38,270
+Now, it didn't take long,
+
+173
+00:06:38,270 --> 00:06:40,025
+but all those requests,
+
+174
+00:06:40,025 --> 00:06:41,700
+and I mentioned that it's
+
+175
+00:06:41,700 --> 00:06:43,440
+trying to tell you
+what's going on.
+
+176
+00:06:43,440 --> 00:06:44,980
+You got to scroll to the bottom.
+
+177
+00:06:44,980 --> 00:06:46,460
+It said, "No score sent."
+
+178
+00:06:46,460 --> 00:06:48,160
+If you check in your
+learning management system,
+
+179
+00:06:48,160 --> 00:06:49,660
+you didn't get a score.
+
+180
+00:06:49,660 --> 00:06:52,560
+And it's like, okay, it
+found a hello. That's good.
+
+181
+00:06:52,560 --> 00:06:53,960
+But it didn't find this.
+
+182
+00:06:53,960 --> 00:06:56,460
+Now, there's two
+things you can do.
+
+183
+00:06:56,460 --> 00:06:58,200
+You can open this URL.
+
+184
+00:06:58,200 --> 00:07:00,140
+That's the URL it went
+to, and you're like, "Oh,
+
+185
+00:07:00,140 --> 00:07:02,670
+okay, that is what this URL is.
+
+186
+00:07:02,670 --> 00:07:05,680
+Cool." Or you can
+just see the page.
+
+187
+00:07:05,680 --> 00:07:07,820
+If you look at it,
+what it's showing you
+
+188
+00:07:07,820 --> 00:07:10,100
+is it's showing you
+it made a request,
+
+189
+00:07:10,100 --> 00:07:12,620
+and it's showing you the
+page that it got back.
+
+190
+00:07:12,620 --> 00:07:14,620
+And then it looks at
+that page that got back.
+
+191
+00:07:14,620 --> 00:07:16,760
+And when it looks at the
+page that came back and
+
+192
+00:07:16,760 --> 00:07:19,080
+it doesn't like it, it
+tells you about that.
+
+193
+00:07:19,080 --> 00:07:20,460
+And this goes down to I'm
+
+194
+00:07:20,460 --> 00:07:22,340
+trying to give you
+as much feedback.
+
+195
+00:07:22,340 --> 00:07:24,860
+Now, a lot of
+students just don't
+
+196
+00:07:24,860 --> 00:07:27,260
+go down to the bottom,
+say something went wrong,
+
+197
+00:07:27,260 --> 00:07:28,480
+and then hit
+"Show/Hide Retrieved
+
+198
+00:07:28,480 --> 00:07:30,240
+Page" on the thing right before
+
+199
+00:07:30,240 --> 00:07:33,920
+everything blew up because
+it was looking in this HTML.
+
+200
+00:07:33,920 --> 00:07:36,520
+So we got no score.
+So here's the thing.
+
+201
+00:07:36,520 --> 00:07:38,180
+It's like, "Okay, it wanted
+
+202
+00:07:38,180 --> 00:07:39,580
+me. I didn't listen to this."
+
+203
+00:07:39,580 --> 00:07:42,640
+So it says, "You might want
+to put this on your views.py.
+
+204
+00:07:42,640 --> 00:07:45,310
+So let's go put that
+in my views.py.
+
+205
+00:07:45,310 --> 00:07:47,020
+So here I am as Dr.
+Chuck, logged in.
+
+206
+00:07:47,020 --> 00:07:49,025
+Let's go into my Files.
+
+207
+00:07:49,025 --> 00:07:52,140
+Take a look at Django projects,
+
+208
+00:07:52,140 --> 00:07:56,475
+mysite, polls, views.py.
+
+209
+00:07:56,475 --> 00:07:57,940
+And here's that code.
+
+210
+00:07:57,940 --> 00:08:01,460
+And look, the autograder gave
+me an exact thing to paste.
+
+211
+00:08:01,460 --> 00:08:04,040
+Now, I got to get my
+indentation right.
+
+212
+00:08:04,040 --> 00:08:05,740
+And if I save it and I introduce
+
+213
+00:08:05,740 --> 00:08:08,040
+a Python syntax. Oh, wait a sec.
+
+214
+00:08:08,040 --> 00:08:09,680
+Let's introduce a Python syntax.
+
+215
+00:08:09,680 --> 00:08:11,220
+So I'm working on this,
+
+216
+00:08:11,220 --> 00:08:14,440
+and I mess up and
+I make a mistake.
+
+217
+00:08:14,440 --> 00:08:17,760
+Watch all say "Save" and it
+goes like, but that's okay.
+
+218
+00:08:17,760 --> 00:08:19,500
+Then I'm going to reload it.
+
+219
+00:08:19,500 --> 00:08:22,805
+Important, important,
+very important.
+
+220
+00:08:22,805 --> 00:08:25,010
+I've saved it, and I can reload
+
+221
+00:08:25,010 --> 00:08:26,990
+the entire Python application
+
+222
+00:08:26,990 --> 00:08:29,010
+on Python Anywhere by
+clicking right there.
+
+223
+00:08:29,010 --> 00:08:30,650
+It's got the little
+spinner. You got
+
+224
+00:08:30,650 --> 00:08:32,020
+to wait till the
+spinner happens.
+
+225
+00:08:32,020 --> 00:08:35,350
+The spinner completes,
+keep going. Keep going.
+
+226
+00:08:35,350 --> 00:08:38,110
+Happy little spinner,
+happy little spinner,
+
+227
+00:08:38,110 --> 00:08:40,990
+got to wait. We got to wait.
+
+228
+00:08:40,990 --> 00:08:45,270
+Python Anywhere is a big shared
+system. Spinner finished.
+
+229
+00:08:45,270 --> 00:08:50,300
+Now I can go back to my
+drchuck.pythonanywhere.com/polls.
+
+230
+00:08:50,300 --> 00:08:53,810
+And now what happens is I
+see the change that I made.
+
+231
+00:08:54,290 --> 00:09:00,135
+Something went wrong. So
+what happened is it blew up.
+
+232
+00:09:00,135 --> 00:09:02,110
+Now that's because
+I made a mistake.
+
+233
+00:09:02,110 --> 00:09:04,150
+I'm going to write a whole video
+
+234
+00:09:04,150 --> 00:09:06,470
+about making mistakes
+and fixing them.
+
+235
+00:09:06,470 --> 00:09:08,410
+So I'm just going to
+fix this mistake,
+
+236
+00:09:08,410 --> 00:09:11,130
+and I'm going to make
+the Python correct,
+
+237
+00:09:11,530 --> 00:09:16,690
+save it, and reload
+the application.
+
+238
+00:09:16,690 --> 00:09:19,390
+Again, this is taking
+the new source code and
+
+239
+00:09:19,390 --> 00:09:24,150
+reconnecting it to
+drchuck.pythonanywhere.com.
+
+240
+00:09:24,150 --> 00:09:25,550
+So the first thing I always
+
+241
+00:09:25,550 --> 00:09:27,570
+do is check to see if it worked.
+
+242
+00:09:27,570 --> 00:09:29,430
+And so this is the new output,
+
+243
+00:09:29,430 --> 00:09:32,265
+and then I can go back
+to the autograder.
+
+244
+00:09:32,265 --> 00:09:34,220
+Now it's got this
+thing I'll hide this.
+
+245
+00:09:34,220 --> 00:09:35,620
+It's got this re run test.
+
+246
+00:09:35,620 --> 00:09:38,320
+So it's rerunning the same
+test to the same URL.
+
+247
+00:09:38,320 --> 00:09:40,140
+Now the test runs.
+
+248
+00:09:40,140 --> 00:09:43,760
+Wait a second.
+Show/Hide Retrieved.
+
+249
+00:09:43,760 --> 00:09:48,950
+Wait a second. Look, it's
+running the sample application.
+
+250
+00:09:48,950 --> 00:09:51,560
+So now I got to
+relaunch this thing.
+
+251
+00:09:51,560 --> 00:09:54,760
+I'll relaunch it here
+and so that I can type
+
+252
+00:09:54,760 --> 00:09:55,980
+it in because I don't want it to
+
+253
+00:09:55,980 --> 00:09:57,840
+do my reference implementation.
+
+254
+00:09:57,840 --> 00:10:03,000
+I got to paste in
+drchuckanywhere.com/polls.
+
+255
+00:10:03,000 --> 00:10:05,260
+And students will come
+
+256
+00:10:05,260 --> 00:10:07,480
+into my office doing
+exactly what I just did,
+
+257
+00:10:07,480 --> 00:10:09,100
+and that is keep grading
+
+258
+00:10:09,100 --> 00:10:12,040
+the reference implementation.
+So now it's that one.
+
+259
+00:10:12,040 --> 00:10:15,060
+And look, that's the page that's
+
+260
+00:10:15,060 --> 00:10:17,545
+coming back from
+drchuck.pythonanywhere.com.
+
+261
+00:10:17,545 --> 00:10:19,395
+I can open the URL.
+I can see the page.
+
+262
+00:10:19,395 --> 00:10:23,280
+It found "Hello" and it
+found my code in there.
+
+263
+00:10:23,280 --> 00:10:26,115
+And then the grade was
+sent to the server.
+
+264
+00:10:26,115 --> 00:10:28,720
+So I hope this has
+been helpful to
+
+265
+00:10:28,720 --> 00:10:32,880
+you how to use the
+autograder. Cheers.

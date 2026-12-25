@@ -1,0 +1,769 @@
+1
+00:00:00,000 --> 00:00:01,280
+>> Hello, and welcome to
+
+2
+00:00:01,280 --> 00:00:03,840
+this lecture on the structure
+of a Django application.
+
+3
+00:00:03,840 --> 00:00:06,500
+It's a little early to be
+going through all the detail,
+
+4
+00:00:06,500 --> 00:00:07,300
+and there'll be some things
+
+5
+00:00:07,300 --> 00:00:08,240
+that we're not really going to
+
+6
+00:00:08,240 --> 00:00:10,440
+understand until a little
+bit later in the course.
+
+7
+00:00:10,440 --> 00:00:12,600
+But I wanted to show you
+
+8
+00:00:12,600 --> 00:00:15,160
+the lay of the land so
+that as we add features,
+
+9
+00:00:15,160 --> 00:00:18,760
+you realize that there's
+a method to the madness.
+
+10
+00:00:18,760 --> 00:00:23,120
+And so Django is a way of
+building web applications.
+
+11
+00:00:23,120 --> 00:00:26,135
+Django has a pattern
+within itself
+
+12
+00:00:26,135 --> 00:00:29,000
+that organizes folders in
+
+13
+00:00:29,000 --> 00:00:31,600
+a certain way and puts
+files in certain places.
+
+14
+00:00:31,600 --> 00:00:33,920
+And we're going to build
+
+15
+00:00:33,920 --> 00:00:36,100
+these projects and applications,
+
+16
+00:00:36,100 --> 00:00:38,180
+and you're like, why
+
+17
+00:00:38,180 --> 00:00:40,640
+are these things organized
+the way they are?
+
+18
+00:00:40,640 --> 00:00:42,620
+Well, it has to do with the
+fact that if you go from
+
+19
+00:00:42,620 --> 00:00:45,080
+one Django project to
+another Django project,
+
+20
+00:00:45,080 --> 00:00:47,200
+you can fit right
+
+21
+00:00:47,200 --> 00:00:49,100
+in and understand how
+things are going to work.
+
+22
+00:00:49,100 --> 00:00:51,255
+So the important terminology
+
+23
+00:00:51,255 --> 00:00:53,200
+that's a bit frustrating
+
+24
+00:00:53,200 --> 00:00:55,390
+is there is projects
+and applications,
+
+25
+00:00:55,390 --> 00:01:00,640
+and Django has this notion
+of you have applications,
+
+26
+00:01:00,640 --> 00:01:02,260
+and you might have a project,
+
+27
+00:01:02,260 --> 00:01:04,105
+which is really
+basically a website,
+
+28
+00:01:04,105 --> 00:01:06,450
+and then some applications.
+
+29
+00:01:06,450 --> 00:01:07,730
+But if you had two projects,
+
+30
+00:01:07,730 --> 00:01:09,610
+you could share
+applications between them.
+
+31
+00:01:09,610 --> 00:01:14,010
+And so it's one or more
+applications per project with
+
+32
+00:01:14,010 --> 00:01:15,350
+the ability to potentially
+
+33
+00:01:15,350 --> 00:01:18,990
+reuse application across
+multiple projects.
+
+34
+00:01:18,990 --> 00:01:22,345
+And so we're going to work
+with my dj4e-samples,
+
+35
+00:01:22,345 --> 00:01:24,130
+which I hope you have
+downloaded somewhere,
+
+36
+00:01:24,130 --> 00:01:26,130
+at least so that you
+can look at the files,
+
+37
+00:01:26,130 --> 00:01:28,150
+look at the folders, look
+at the names of the files,
+
+38
+00:01:28,150 --> 00:01:29,710
+and look at the
+contents of the files.
+
+39
+00:01:29,710 --> 00:01:31,230
+This will all make more sense
+
+40
+00:01:31,230 --> 00:01:33,605
+when you get a little
+farther down the road.
+
+41
+00:01:33,605 --> 00:01:36,450
+So here is an ls statement:
+
+42
+00:01:36,450 --> 00:01:39,280
+ls -l dj4e-samples and hello.
+
+43
+00:01:39,280 --> 00:01:42,325
+This is within the
+folder dj4e-samples.
+
+44
+00:01:42,325 --> 00:01:44,200
+There are two basic folders.
+
+45
+00:01:44,200 --> 00:01:47,300
+One is, in effect, the
+project-wide settings,
+
+46
+00:01:47,300 --> 00:01:50,920
+which is the same name as
+the folder that we're in.
+
+47
+00:01:50,920 --> 00:01:55,275
+So it's
+dj4e-samples/dj4e-samples.
+
+48
+00:01:55,275 --> 00:01:58,845
+And then there's the first
+application, which is hello.
+
+49
+00:01:58,845 --> 00:02:02,665
+And there's a couple of things
+here, like the __init.py.
+
+50
+00:02:02,665 --> 00:02:04,175
+You'll notice it's
+an empty file.
+
+51
+00:02:04,175 --> 00:02:08,100
+It's just some bookkeeping
+that helps Python know that
+
+52
+00:02:08,100 --> 00:02:12,920
+there are files that contain
+classes and objects in here.
+
+53
+00:02:12,920 --> 00:02:15,960
+Settings.py and urls.py and
+
+54
+00:02:15,960 --> 00:02:20,680
+wgsi.py is like the traffic cop
+
+55
+00:02:20,680 --> 00:02:24,000
+for this entire application
+that routes things coming in
+
+56
+00:02:24,000 --> 00:02:26,260
+to this entire project
+
+57
+00:02:26,260 --> 00:02:28,060
+that routes things to
+the right application.
+
+58
+00:02:28,060 --> 00:02:31,100
+And then within the application,
+we have some files.
+
+59
+00:02:31,100 --> 00:02:33,640
+And you really are going
+to learn a lot about
+
+60
+00:02:33,640 --> 00:02:35,160
+object-oriented
+programming because
+
+61
+00:02:35,160 --> 00:02:37,580
+all these files contain objects.
+
+62
+00:02:37,580 --> 00:02:40,820
+So Django is a large
+piece of software,
+
+63
+00:02:40,820 --> 00:02:43,480
+and you change its behavior
+by defining objects
+
+64
+00:02:43,480 --> 00:02:45,280
+that accomplish
+things and effect
+
+65
+00:02:45,280 --> 00:02:46,320
+registering those objects.
+
+66
+00:02:46,320 --> 00:02:48,615
+So a common thing will
+be to take something
+
+67
+00:02:48,615 --> 00:02:53,200
+like admin.py or models.py,
+create a data model,
+
+68
+00:02:53,200 --> 00:02:56,000
+and then tell the admin
+user interface that you
+
+69
+00:02:56,000 --> 00:02:59,360
+didn't write how to
+show your model,
+
+70
+00:02:59,360 --> 00:03:02,120
+and so you write
+stuff in admin.py to
+
+71
+00:03:02,120 --> 00:03:05,500
+communicate into the
+admin user interface,
+
+72
+00:03:05,500 --> 00:03:08,500
+how your data model that
+Django currently knows nothing
+
+73
+00:03:08,500 --> 00:03:11,610
+about is supposed
+to be shown, etc.
+
+74
+00:03:11,610 --> 00:03:13,180
+So there's a lot of files,
+
+75
+00:03:13,180 --> 00:03:16,195
+and we will talk
+through these files.
+
+76
+00:03:16,195 --> 00:03:20,490
+Now, this is an example
+of a request response.
+
+77
+00:03:20,490 --> 00:03:21,780
+It's a web application,
+
+78
+00:03:21,780 --> 00:03:23,990
+and so what we'll talk
+
+79
+00:03:23,990 --> 00:03:26,730
+about is once a request
+makes it into the server,
+
+80
+00:03:26,730 --> 00:03:28,990
+it's going to do some work
+and then produce a response.
+
+81
+00:03:28,990 --> 00:03:30,710
+But in that, we're
+going to look at
+
+82
+00:03:30,710 --> 00:03:33,270
+all of the work that
+goes back and forth.
+
+83
+00:03:33,270 --> 00:03:36,690
+And there's effectively
+a routing step where
+
+84
+00:03:36,690 --> 00:03:37,830
+it picks what part of
+
+85
+00:03:37,830 --> 00:03:40,390
+your application to
+run this request to.
+
+86
+00:03:40,390 --> 00:03:42,730
+There is a view part,
+
+87
+00:03:42,730 --> 00:03:46,950
+which is going to receive it
+and potentially store data.
+
+88
+00:03:46,950 --> 00:03:49,135
+Someone called that the model.
+
+89
+00:03:49,135 --> 00:03:51,460
+The storing of the data
+is certainly the model,
+
+90
+00:03:51,460 --> 00:03:54,300
+but the receiving of the
+possibly new input data
+
+91
+00:03:54,300 --> 00:03:55,720
+like you're going to
+create a new thing,
+
+92
+00:03:55,720 --> 00:03:57,080
+that would be the model.
+
+93
+00:03:57,080 --> 00:03:59,300
+And then the view,
+at some point,
+
+94
+00:03:59,300 --> 00:04:01,500
+you got to finish it and
+send something back out.
+
+95
+00:04:01,500 --> 00:04:03,540
+And that's the
+purpose of the view.
+
+96
+00:04:03,540 --> 00:04:05,820
+We call this pattern for
+
+97
+00:04:05,820 --> 00:04:08,840
+building web applications,
+model-view-controller.
+
+98
+00:04:08,840 --> 00:04:10,260
+And it's not like
+you can't build
+
+99
+00:04:10,260 --> 00:04:11,820
+applications any other way,
+
+100
+00:04:11,820 --> 00:04:13,880
+it's just by saying it's
+
+101
+00:04:13,880 --> 00:04:16,040
+a terminology that I
+can say going forward,
+
+102
+00:04:16,040 --> 00:04:18,100
+that's the model,
+that's the view,
+
+103
+00:04:18,100 --> 00:04:19,680
+and that's a
+controller function.
+
+104
+00:04:19,680 --> 00:04:21,320
+And you don't have to
+
+105
+00:04:21,320 --> 00:04:22,920
+know it right now,
+but these are words,
+
+106
+00:04:22,920 --> 00:04:25,560
+they're loaded and have
+
+107
+00:04:25,560 --> 00:04:27,960
+valuable meaning to
+us to be able to do.
+
+108
+00:04:27,960 --> 00:04:30,000
+So at some point in
+
+109
+00:04:30,000 --> 00:04:32,550
+this picture on the left
+side, we have a browser.
+
+110
+00:04:32,550 --> 00:04:35,300
+DOM stands for the
+document object model,
+
+111
+00:04:35,300 --> 00:04:36,760
+and at some point,
+
+112
+00:04:36,760 --> 00:04:38,520
+the person clicks somewhere
+
+113
+00:04:38,520 --> 00:04:40,800
+in the current webpage
+they're looking at,
+
+114
+00:04:40,800 --> 00:04:44,935
+and the web browser
+intercepts that and says,
+
+115
+00:04:44,935 --> 00:04:46,860
+I've got your click right here.
+
+116
+00:04:46,860 --> 00:04:49,180
+The web browser
+intercepts it and
+
+117
+00:04:49,180 --> 00:04:51,620
+then makes a socket connection
+across the Internet,
+
+118
+00:04:51,620 --> 00:04:54,460
+which we've seen before, and
+then does a GET request,
+
+119
+00:04:54,460 --> 00:04:57,380
+and that is what then
+goes into the server.
+
+120
+00:04:57,380 --> 00:05:00,280
+And so the three functions
+are the routing,
+
+121
+00:05:00,280 --> 00:05:02,520
+the views, and the models.
+
+122
+00:05:02,520 --> 00:05:05,500
+And there is a overall
+configuration file,
+
+123
+00:05:05,500 --> 00:05:06,705
+the settings.py,
+
+124
+00:05:06,705 --> 00:05:09,100
+which is how you just say,
+
+125
+00:05:09,100 --> 00:05:10,720
+here's my view files,
+
+126
+00:05:10,720 --> 00:05:12,880
+read these view files,
+read these model files.
+
+127
+00:05:12,880 --> 00:05:15,860
+So the settings.py
+controls everything.
+
+128
+00:05:15,860 --> 00:05:17,860
+But when a request
+first comes in,
+
+129
+00:05:17,860 --> 00:05:20,520
+it consults urls.py,
+
+130
+00:05:20,520 --> 00:05:22,780
+and then for the project,
+
+131
+00:05:22,780 --> 00:05:24,425
+and then it will include
+
+132
+00:05:24,425 --> 00:05:27,515
+urls.pys from each
+of the applications.
+
+133
+00:05:27,515 --> 00:05:30,700
+So once it's chosen
+what view to run,
+
+134
+00:05:30,700 --> 00:05:32,040
+it looks at the URL,
+
+135
+00:05:32,040 --> 00:05:33,720
+pulls out the pieces of the URL,
+
+136
+00:05:33,720 --> 00:05:36,805
+and finds the views in views.py.
+
+137
+00:05:36,805 --> 00:05:38,560
+That's a Python file that
+
+138
+00:05:38,560 --> 00:05:43,020
+has the destinations for
+these incoming URLs.
+
+139
+00:05:43,020 --> 00:05:44,990
+There's a file called forms.py,
+
+140
+00:05:44,990 --> 00:05:46,680
+which we'll see later that
+
+141
+00:05:46,680 --> 00:05:49,760
+is used to make
+the forms aspect,
+
+142
+00:05:49,760 --> 00:05:52,800
+the part that you fill in
+as pretty as possible.
+
+143
+00:05:52,800 --> 00:05:55,960
+And then we take the
+resulting data that we're
+
+144
+00:05:55,960 --> 00:05:57,500
+going to send back
+and we merge that
+
+145
+00:05:57,500 --> 00:05:59,485
+in through what's
+called a template.
+
+146
+00:05:59,485 --> 00:06:02,790
+And then if there's any
+data that we need stored,
+
+147
+00:06:02,790 --> 00:06:05,710
+we call the model and we
+store that in a database,
+
+148
+00:06:05,710 --> 00:06:08,605
+and there's this file
+called model.py,
+
+149
+00:06:08,605 --> 00:06:11,950
+which informs how we store
+data in the database.
+
+150
+00:06:11,950 --> 00:06:14,010
+And then when that's all done,
+
+151
+00:06:14,010 --> 00:06:17,350
+we read potentially new
+data from the database,
+
+152
+00:06:17,350 --> 00:06:19,070
+merge that into a template,
+
+153
+00:06:19,070 --> 00:06:22,010
+and then send a response
+back to the browser,
+
+154
+00:06:22,010 --> 00:06:25,530
+and then that response is
+all shown to the end user.
+
+155
+00:06:25,530 --> 00:06:28,470
+And so that really
+is the request
+
+156
+00:06:28,470 --> 00:06:31,330
+into the server through
+a Django application,
+
+157
+00:06:31,330 --> 00:06:33,130
+pulling data from
+various places,
+
+158
+00:06:33,130 --> 00:06:34,915
+merging a template back in,
+
+159
+00:06:34,915 --> 00:06:42,060
+and then sending a response
+back to the application.
+
+160
+00:06:42,060 --> 00:06:44,600
+So up next, we're going to
+talk about virtual hosting.
+
+161
+00:06:44,600 --> 00:06:45,560
+Now, in general, you're not
+
+162
+00:06:45,560 --> 00:06:46,600
+going to have to
+worry about this.
+
+163
+00:06:46,600 --> 00:06:50,240
+It just explains how
+something like PythonAnywhere
+
+164
+00:06:50,240 --> 00:06:52,060
+is able to manage a whole lot
+
+165
+00:06:52,060 --> 00:06:53,820
+of domains on a single system.
+
+166
+00:06:53,820 --> 00:06:54,960
+[MUSIC]

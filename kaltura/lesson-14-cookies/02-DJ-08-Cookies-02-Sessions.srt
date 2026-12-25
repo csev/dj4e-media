@@ -1,0 +1,1395 @@
+1
+00:00:00,000 --> 00:00:02,640
+>> So now we talked
+about cookies and how
+
+2
+00:00:02,640 --> 00:00:04,260
+the server can set cookies
+
+3
+00:00:04,260 --> 00:00:05,920
+in the browser and how the
+browser has to give you back.
+
+4
+00:00:05,920 --> 00:00:07,660
+Now we're going to actually
+do something useful with it,
+
+5
+00:00:07,660 --> 00:00:09,620
+and that is we're going
+to build sessions.
+
+6
+00:00:09,620 --> 00:00:11,260
+And sessions is a place on
+
+7
+00:00:11,260 --> 00:00:13,680
+the server we record
+things like this user,
+
+8
+00:00:13,680 --> 00:00:15,120
+such and so of user has logged
+
+9
+00:00:15,120 --> 00:00:17,180
+in. So let's take
+a look at this.
+
+10
+00:00:17,180 --> 00:00:20,240
+So inside the server,
+
+11
+00:00:20,240 --> 00:00:22,660
+there is some code
+that we've enabled in
+
+12
+00:00:22,660 --> 00:00:25,100
+Django called
+session middleware.
+
+13
+00:00:25,100 --> 00:00:26,460
+And what it basically does is it
+
+14
+00:00:26,460 --> 00:00:28,500
+grabs every incoming request
+
+15
+00:00:28,500 --> 00:00:32,440
+right before it
+comes in to urls.py,
+
+16
+00:00:32,440 --> 00:00:36,740
+and it injects itself
+before urls.py runs.
+
+17
+00:00:36,740 --> 00:00:38,220
+And what it does is it uses
+
+18
+00:00:38,220 --> 00:00:40,945
+the particular cookie
+value, maybe 3e,
+
+19
+00:00:40,945 --> 00:00:43,600
+comes in as a cookie, and
+then it actually grabs
+
+20
+00:00:43,600 --> 00:00:45,280
+the particular session and
+
+21
+00:00:45,280 --> 00:00:47,040
+associates it with our request.
+
+22
+00:00:47,040 --> 00:00:49,795
+And so by the time
+you're coming into one
+
+23
+00:00:49,795 --> 00:00:54,110
+of your views from urls.py,
+
+24
+00:00:54,110 --> 00:00:56,180
+what you find is the
+cookies have all been set,
+
+25
+00:00:56,180 --> 00:00:57,640
+the session has been set up.
+
+26
+00:00:57,640 --> 00:01:00,140
+It's made a session
+if necessary,
+
+27
+00:01:00,140 --> 00:01:02,400
+it's looked up old
+session if necessary,
+
+28
+00:01:02,400 --> 00:01:04,660
+and so there's a whole
+bunch of sessions,
+
+29
+00:01:04,660 --> 00:01:07,520
+and these sessions are stored in
+
+30
+00:01:07,520 --> 00:01:10,880
+the database or on
+files or other places,
+
+31
+00:01:10,880 --> 00:01:14,060
+and there is pretty
+much one session object
+
+32
+00:01:14,060 --> 00:01:16,460
+for each distinct browser
+that's out there,
+
+33
+00:01:16,460 --> 00:01:18,540
+and we look them
+up by knowing what
+
+34
+00:01:18,540 --> 00:01:20,840
+the cookie value
+was that we set.
+
+35
+00:01:20,840 --> 00:01:23,360
+And so one of the things that
+session middleware does is,
+
+36
+00:01:23,360 --> 00:01:25,560
+if it doesn't see a
+cookie coming in,
+
+37
+00:01:25,560 --> 00:01:28,895
+it actually like, I'll pick
+a large random number,
+
+38
+00:01:28,895 --> 00:01:32,520
+I will create a new session,
+
+39
+00:01:32,520 --> 00:01:33,960
+and I'll send the cookie back,
+
+40
+00:01:33,960 --> 00:01:36,060
+and then I'll be able to
+look that session up on
+
+41
+00:01:36,060 --> 00:01:38,860
+all of the future requests.
+
+42
+00:01:38,860 --> 00:01:43,240
+So usually we just go
+ahead and start sessions.
+
+43
+00:01:43,240 --> 00:01:45,200
+When we need a new
+browser, it's simpler.
+
+44
+00:01:45,200 --> 00:01:47,060
+You can sometimes delay
+
+45
+00:01:47,060 --> 00:01:48,620
+it to save a little
+bit of resources,
+
+46
+00:01:48,620 --> 00:01:51,520
+but often for most
+applications, right away,
+
+47
+00:01:51,520 --> 00:01:52,820
+you start using sessions,
+
+48
+00:01:52,820 --> 00:01:55,300
+and then later you've
+logged a person in.
+
+49
+00:01:55,300 --> 00:01:57,360
+You are going to
+mark each browser
+
+50
+00:01:57,360 --> 00:01:58,800
+with some unique random number,
+
+51
+00:01:58,800 --> 00:02:00,580
+and then when that cookie
+is sent back to us,
+
+52
+00:02:00,580 --> 00:02:02,020
+then we can reassociate
+
+53
+00:02:02,020 --> 00:02:04,380
+the session with the
+incoming request.
+
+54
+00:02:04,380 --> 00:02:08,140
+So Django middleware handles
+the creation, deletion,
+
+55
+00:02:08,140 --> 00:02:10,400
+the inserting of data,
+the deleting of data,
+
+56
+00:02:10,400 --> 00:02:13,040
+and the updating of
+data in these sessions.
+
+57
+00:02:13,040 --> 00:02:16,340
+This session identifier is a
+large random number that we
+
+58
+00:02:16,340 --> 00:02:19,310
+put in a browser cookie first
+time we meet a browser,
+
+59
+00:02:19,310 --> 00:02:22,220
+and then we store using
+that same number,
+
+60
+00:02:22,220 --> 00:02:23,440
+a bit of data on the server,
+
+61
+00:02:23,440 --> 00:02:24,980
+and then later when
+that cookie comes
+
+62
+00:02:24,980 --> 00:02:27,400
+back in on an upcoming request,
+
+63
+00:02:27,400 --> 00:02:28,880
+we basically look up to
+
+64
+00:02:28,880 --> 00:02:31,320
+session data and then
+reassociate it with request
+
+65
+00:02:31,320 --> 00:02:35,965
+before we go through
+urls.py and into our views.
+
+66
+00:02:35,965 --> 00:02:38,450
+So we have to enable
+this. And if you
+
+67
+00:02:38,450 --> 00:02:41,450
+use Django Admin to
+
+68
+00:02:41,450 --> 00:02:43,250
+create your project,
+this is already there.
+
+69
+00:02:43,250 --> 00:02:45,580
+You can go ahead and
+look in your settings.py
+
+70
+00:02:45,580 --> 00:02:46,730
+and you'll see that it's there.
+
+71
+00:02:46,730 --> 00:02:47,990
+And you'll also notice that
+
+72
+00:02:47,990 --> 00:02:49,510
+by now you've
+probably done a bunch
+
+73
+00:02:49,510 --> 00:02:51,310
+of make migrations and
+
+74
+00:02:51,310 --> 00:02:53,610
+migrates and you see it
+making a session table.
+
+75
+00:02:53,610 --> 00:02:55,450
+So there's all kind
+of defaults that
+
+76
+00:02:55,450 --> 00:02:57,250
+are set up so that most of
+
+77
+00:02:57,250 --> 00:02:59,650
+your first Django
+applications are set up to
+
+78
+00:02:59,650 --> 00:03:03,010
+A support sessions and B store
+sessions in the database,
+
+79
+00:03:03,010 --> 00:03:04,450
+which is a fine way to go
+
+80
+00:03:04,450 --> 00:03:07,170
+for small to medium sized sites.
+
+81
+00:03:07,170 --> 00:03:08,630
+So like I said, they're
+
+82
+00:03:08,630 --> 00:03:09,790
+going to be stored
+in the database.
+
+83
+00:03:09,790 --> 00:03:11,610
+You do this migration
+and you see that it's
+
+84
+00:03:11,610 --> 00:03:13,940
+creating a sessions table for
+
+85
+00:03:13,940 --> 00:03:21,010
+you in your db.sqlite3 database.
+
+86
+00:03:21,010 --> 00:03:23,280
+So here we go.
+
+87
+00:03:23,280 --> 00:03:25,280
+We have, as I said, out there,
+
+88
+00:03:25,280 --> 00:03:26,600
+we've met these browsers.
+
+89
+00:03:26,600 --> 00:03:29,640
+We've made a session
+object in our database,
+
+90
+00:03:29,640 --> 00:03:32,360
+and we've put a
+cookie in each one.
+
+91
+00:03:32,360 --> 00:03:34,160
+So there's some kind of a cookie
+
+92
+00:03:34,160 --> 00:03:36,640
+that they're all named the same.
+
+93
+00:03:36,640 --> 00:03:40,520
+So we'll name these cookies
+Sess ID or something.
+
+94
+00:03:40,520 --> 00:03:43,780
+And so we've picked random
+numbers and we've marked them.
+
+95
+00:03:43,780 --> 00:03:45,800
+And so what happens is that
+
+96
+00:03:45,800 --> 00:03:51,640
+a browser sends a request
+
+97
+00:03:51,640 --> 00:03:53,600
+in and they send their
+cookie along with it.
+
+98
+00:03:53,600 --> 00:03:55,840
+The Django middleware
+looks among
+
+99
+00:03:55,840 --> 00:03:57,480
+all the sessions and then
+
+100
+00:03:57,480 --> 00:03:59,920
+connects it up and
+then does the request.
+
+101
+00:03:59,920 --> 00:04:01,780
+So there's many browsers,
+
+102
+00:04:01,780 --> 00:04:03,040
+each with a different number,
+
+103
+00:04:03,040 --> 00:04:04,360
+and then there's many sessions,
+
+104
+00:04:04,360 --> 00:04:05,660
+each with a different number.
+
+105
+00:04:05,660 --> 00:04:09,720
+And part of connecting
+is creating it.
+
+106
+00:04:09,720 --> 00:04:12,520
+Now, if we look at
+this from the point of
+
+107
+00:04:12,520 --> 00:04:16,100
+view of one browser and
+one session object,
+
+108
+00:04:16,100 --> 00:04:18,870
+one session storage area,
+
+109
+00:04:18,870 --> 00:04:21,150
+at some point we come in,
+
+110
+00:04:21,150 --> 00:04:24,170
+and it reassociates the
+session and we're doing
+
+111
+00:04:24,170 --> 00:04:25,810
+some work and we're
+writing some stuff into
+
+112
+00:04:25,810 --> 00:04:27,950
+the session, and
+then we respond.
+
+113
+00:04:27,950 --> 00:04:29,790
+We go to another request.
+
+114
+00:04:29,790 --> 00:04:31,630
+We can read what we wrote.
+
+115
+00:04:31,630 --> 00:04:33,170
+So we write stuff
+into the session,
+
+116
+00:04:33,170 --> 00:04:34,770
+we can read it from another one.
+
+117
+00:04:34,770 --> 00:04:37,750
+And then here, we can read
+that same information.
+
+118
+00:04:37,750 --> 00:04:39,750
+And then here we get a post.
+
+119
+00:04:39,750 --> 00:04:41,150
+We read a bunch of information,
+
+120
+00:04:41,150 --> 00:04:42,810
+but we write some
+more information.
+
+121
+00:04:42,810 --> 00:04:45,210
+And so you can think ultimately
+
+122
+00:04:45,210 --> 00:04:48,850
+just at some level relax about
+
+123
+00:04:48,850 --> 00:04:51,830
+all the detail and realize
+that this session is
+
+124
+00:04:51,830 --> 00:04:53,590
+a variable that lasts
+
+125
+00:04:53,590 --> 00:04:56,730
+across many request
+response cycles.
+
+126
+00:04:56,730 --> 00:04:59,610
+The cookie variable also
+
+127
+00:04:59,610 --> 00:05:02,590
+last across many request
+response cycles.
+
+128
+00:05:02,590 --> 00:05:04,870
+The GET and the POST
+data, they vanish.
+
+129
+00:05:04,870 --> 00:05:07,790
+So the GET data for each one,
+
+130
+00:05:07,790 --> 00:05:11,070
+you use it and you consume it
+or you store in a database,
+
+131
+00:05:11,070 --> 00:05:12,550
+but the GET data from
+
+132
+00:05:12,550 --> 00:05:15,170
+one request is not available
+on the next request.
+
+133
+00:05:15,170 --> 00:05:18,910
+So we have to use things like
+sessions sometimes to store
+
+134
+00:05:18,910 --> 00:05:20,410
+little bits of information
+
+135
+00:05:20,410 --> 00:05:23,690
+so that in a later request,
+we can get it back.
+
+136
+00:05:23,870 --> 00:05:26,510
+So the request object has
+
+137
+00:05:26,510 --> 00:05:28,670
+this little attribute
+called request.session,
+
+138
+00:05:28,670 --> 00:05:30,310
+which is basically a dictionary.
+
+139
+00:05:30,310 --> 00:05:31,770
+We can put keys in it.
+
+140
+00:05:31,770 --> 00:05:33,450
+We can delete those keys.
+
+141
+00:05:33,450 --> 00:05:34,990
+We can update those keys.
+
+142
+00:05:34,990 --> 00:05:36,950
+We can call.get and
+retrieve a key to
+
+143
+00:05:36,950 --> 00:05:39,175
+see if it's there, etc.
+
+144
+00:05:39,175 --> 00:05:41,615
+And so in a sense, we just take
+
+145
+00:05:41,615 --> 00:05:44,470
+request.session and treat
+it as a magical dictionary.
+
+146
+00:05:44,470 --> 00:05:45,930
+Now, we have to remember
+
+147
+00:05:45,930 --> 00:05:48,590
+that each browser has
+its own dictionary,
+
+148
+00:05:48,590 --> 00:05:51,890
+but when we're in
+a view function,
+
+149
+00:05:51,890 --> 00:05:53,450
+we're only dealing
+with one browser,
+
+150
+00:05:53,450 --> 00:05:54,650
+and so that session is the one
+
+151
+00:05:54,650 --> 00:05:56,090
+associated with that browser.
+
+152
+00:05:56,090 --> 00:06:00,580
+So it's this persistent data
+
+153
+00:06:00,580 --> 00:06:02,910
+that lasts across
+all these things.
+
+154
+00:06:02,910 --> 00:06:05,710
+So here's a real
+tiny view function,
+
+155
+00:06:05,710 --> 00:06:09,830
+and you can see in
+this view function,
+
+156
+00:06:09,830 --> 00:06:12,515
+what we're going to do
+is request.session.
+
+157
+00:06:12,515 --> 00:06:17,190
+Request.session is where
+you see the session data.
+
+158
+00:06:17,190 --> 00:06:18,450
+It's basically a dictionary,
+
+159
+00:06:18,450 --> 00:06:19,810
+so we can say.get.
+
+160
+00:06:19,810 --> 00:06:22,380
+Then we have a key, and we
+have zero is the default.
+
+161
+00:06:22,380 --> 00:06:23,950
+Num_visits is the key.
+
+162
+00:06:23,950 --> 00:06:25,650
+Zero is the default value.
+
+163
+00:06:25,650 --> 00:06:27,490
+And then we're going
+to get that and add
+
+164
+00:06:27,490 --> 00:06:29,985
+one to it and then store that.
+
+165
+00:06:29,985 --> 00:06:33,300
+And this is how we do counting.
+
+166
+00:06:33,300 --> 00:06:35,940
+If we get it, if it
+was four before,
+
+167
+00:06:35,940 --> 00:06:38,720
+we're going to go to
++1 and get to five.
+
+168
+00:06:39,080 --> 00:06:41,340
+If it's not there, we just
+
+169
+00:06:41,340 --> 00:06:42,900
+set it to zero, so
+we set it to one.
+
+170
+00:06:42,900 --> 00:06:45,040
+So somehow num_visits is either
+
+171
+00:06:45,040 --> 00:06:48,180
+one or one more than what
+was previously there.
+
+172
+00:06:48,180 --> 00:06:50,440
+And so then what we see
+is we see the line that
+
+173
+00:06:50,440 --> 00:06:52,860
+actually just stores it
+back into the session.
+
+174
+00:06:52,860 --> 00:06:54,280
+That's it. It's a dictionary.
+
+175
+00:06:54,280 --> 00:06:55,650
+It's a magic dictionary.
+
+176
+00:06:55,650 --> 00:06:57,600
+It existed before it came in,
+
+177
+00:06:57,600 --> 00:06:59,180
+and we're just going
+to leave it there,
+
+178
+00:06:59,180 --> 00:07:01,220
+and somehow magic
+things take care
+
+179
+00:07:01,220 --> 00:07:03,500
+of updating all this stuff.
+
+180
+00:07:03,500 --> 00:07:05,500
+And so, the other thing
+that we're going to do
+
+181
+00:07:05,500 --> 00:07:07,620
+is we're going to have
+this go up by one,
+
+182
+00:07:07,620 --> 00:07:09,260
+and if it gets over, we're
+
+183
+00:07:09,260 --> 00:07:11,200
+going over four, then we're
+going to wipe it out.
+
+184
+00:07:11,200 --> 00:07:13,335
+So we'll count 1, 2,
+
+185
+00:07:13,335 --> 00:07:14,910
+3, 4, 1,
+
+186
+00:07:14,910 --> 00:07:17,170
+2, 3, 4.
+
+187
+00:07:19,130 --> 00:07:23,460
+And so this del is just
+the standard Python syntax
+
+188
+00:07:23,460 --> 00:07:30,280
+to remove an entry
+from a dictionary,
+
+189
+00:07:30,280 --> 00:07:32,600
+and then we just print
+out the number of visits
+
+190
+00:07:32,600 --> 00:07:36,080
+in our little string
+and our response.
+
+191
+00:07:36,080 --> 00:07:38,480
+And so if we go, we start,
+
+192
+00:07:38,480 --> 00:07:40,130
+we have no cookie,
+
+193
+00:07:40,130 --> 00:07:42,770
+it means that we also
+then have no session.
+
+194
+00:07:42,770 --> 00:07:44,150
+And then we go into
+
+195
+00:07:44,150 --> 00:07:45,830
+the session code and you
+
+196
+00:07:45,830 --> 00:07:48,330
+see that it has set
+a session cookie.
+
+197
+00:07:48,330 --> 00:07:51,775
+So we see a session
+cookie called sessid.
+
+198
+00:07:51,775 --> 00:07:53,870
+It's got an expiration date,
+
+199
+00:07:53,870 --> 00:07:58,330
+which it's not expire when the
+browser goes away session,
+
+200
+00:07:58,330 --> 00:08:00,460
+and it's got some big,
+long random number.
+
+201
+00:08:00,460 --> 00:08:01,530
+And that is basically
+
+202
+00:08:01,530 --> 00:08:04,870
+the session ID until
+we get a new session.
+
+203
+00:08:04,870 --> 00:08:07,190
+And as a side effect of that,
+
+204
+00:08:07,190 --> 00:08:09,170
+we've also stored the value
+
+205
+00:08:09,170 --> 00:08:12,775
+one inside the session in the
+server and printed it out.
+
+206
+00:08:12,775 --> 00:08:15,160
+So we came in,
+
+207
+00:08:15,160 --> 00:08:17,280
+we established a session.
+
+208
+00:08:17,280 --> 00:08:18,500
+We didn't do any of that.
+
+209
+00:08:18,500 --> 00:08:20,040
+If we look at our view here, we
+
+210
+00:08:20,040 --> 00:08:21,500
+didn't establish the session.
+
+211
+00:08:21,500 --> 00:08:23,720
+All we did is grab
+something out of it.
+
+212
+00:08:23,720 --> 00:08:26,000
+And that's because the
+establishment of the session
+
+213
+00:08:26,000 --> 00:08:28,760
+happens in the middleware
+that's outside of us.
+
+214
+00:08:28,760 --> 00:08:30,640
+And so the middleware happens
+
+215
+00:08:30,640 --> 00:08:34,360
+before our code starts and
+after our code is done.
+
+216
+00:08:34,360 --> 00:08:36,360
+And so the session
+stuff is just taken
+
+217
+00:08:36,360 --> 00:08:39,260
+care of when we do that.
+
+218
+00:08:39,830 --> 00:08:42,400
+So view count is one.
+
+219
+00:08:42,400 --> 00:08:44,140
+And then what happens is,
+
+220
+00:08:44,140 --> 00:08:46,020
+when we just hit refresh,
+
+221
+00:08:46,020 --> 00:08:49,620
+it's going to send the cookie
+in for that session ID,
+
+222
+00:08:49,620 --> 00:08:54,550
+it's going to load up the
+session that's gj2233,
+
+223
+00:08:54,550 --> 00:08:57,060
+and then our code is going to
+add one to that number and
+
+224
+00:08:57,060 --> 00:08:58,800
+store it back into the session,
+
+225
+00:08:58,800 --> 00:08:59,720
+and then it's going to be two.
+
+226
+00:08:59,720 --> 00:09:01,605
+And if we kept
+refresh, it would say,
+
+227
+00:09:01,605 --> 00:09:05,660
+3, 4, then it would
+do a reset, be one.
+
+228
+00:09:05,660 --> 00:09:07,260
+And so in this code,
+
+229
+00:09:07,260 --> 00:09:09,440
+we just say request.session and
+
+230
+00:09:09,440 --> 00:09:11,800
+put stuff in it and
+read stuff out of it.
+
+231
+00:09:11,800 --> 00:09:15,530
+And the cookie is the
+thing that looks that up.
+
+232
+00:09:15,530 --> 00:09:17,240
+Now if we wanted to take a look
+
+233
+00:09:17,240 --> 00:09:19,180
+at what's in the session table,
+
+234
+00:09:19,180 --> 00:09:21,060
+it's really just a session and
+
+235
+00:09:21,060 --> 00:09:22,860
+you can see that it gets created
+
+236
+00:09:22,860 --> 00:09:27,780
+by you migrate and
+you make migrations.
+
+237
+00:09:27,780 --> 00:09:29,775
+So we can go right
+into the database,
+
+238
+00:09:29,775 --> 00:09:31,320
+we can ask for the tables,
+
+239
+00:09:31,320 --> 00:09:34,285
+we can see the django_session,
+
+240
+00:09:34,285 --> 00:09:38,925
+and then we can say, select
+* from django_session.
+
+241
+00:09:38,925 --> 00:09:42,160
+And that will show us
+the data that's there.
+
+242
+00:09:42,160 --> 00:09:45,420
+And so what we're going
+to see is the key,
+
+243
+00:09:45,420 --> 00:09:48,920
+which is that session
+key and then a time,
+
+244
+00:09:48,920 --> 00:09:50,240
+and that's used to expire
+
+245
+00:09:50,240 --> 00:09:52,900
+the session because these
+sessions don't last forever.
+
+246
+00:09:52,900 --> 00:09:56,440
+The Django middleware cleans
+these up after a while.
+
+247
+00:09:56,440 --> 00:09:58,540
+Otherwise, you'd have sessions
+
+248
+00:09:58,540 --> 00:10:00,965
+that just lasted
+forever and ever.
+
+249
+00:10:00,965 --> 00:10:05,210
+And then the actual data
+is this big, long string.
+
+250
+00:10:05,210 --> 00:10:08,390
+So what this is is this is
+actually an encoded string.
+
+251
+00:10:08,390 --> 00:10:10,270
+And if you really
+want to look at it,
+
+252
+00:10:10,270 --> 00:10:14,290
+it's encoded using a
+technique called Base64.
+
+253
+00:10:14,290 --> 00:10:16,940
+And there's a Base64
+parsing library.
+
+254
+00:10:16,940 --> 00:10:19,830
+Base64 is a way of
+taking arbitrary data
+
+255
+00:10:19,830 --> 00:10:21,630
+and coding it in
+
+256
+00:10:21,630 --> 00:10:24,190
+basically letters and numbers
+upper and lower case.
+
+257
+00:10:24,190 --> 00:10:26,430
+It's a little less dense.
+
+258
+00:10:26,430 --> 00:10:27,900
+It expands.
+
+259
+00:10:27,900 --> 00:10:28,970
+It's not like a compression.
+
+260
+00:10:28,970 --> 00:10:30,885
+It's the opposite
+of compression.
+
+261
+00:10:30,885 --> 00:10:33,140
+It expands it, but it
+
+262
+00:10:33,140 --> 00:10:38,000
+expands the data when
+it's encoded into Base64,
+
+263
+00:10:38,000 --> 00:10:39,860
+but it also means that
+then you can store.
+
+264
+00:10:39,860 --> 00:10:41,900
+You have to worry about
+any special characters
+
+265
+00:10:41,900 --> 00:10:44,040
+because sometimes when
+you're going pasting,
+
+266
+00:10:44,040 --> 00:10:45,600
+single quotes and
+double quotes, mess up,
+
+267
+00:10:45,600 --> 00:10:48,060
+all that kind of stuff, by
+saying, here's this string,
+
+268
+00:10:48,060 --> 00:10:50,035
+I'm going to encode
+it in Base64,
+
+269
+00:10:50,035 --> 00:10:52,660
+I basically am guaranteed
+that there will be
+
+270
+00:10:52,660 --> 00:10:55,020
+no weird characters that
+
+271
+00:10:55,020 --> 00:10:58,680
+will cause some problem
+further on down the line.
+
+272
+00:10:59,310 --> 00:11:03,590
+So if we take a look
+at our thing and we
+
+273
+00:11:03,590 --> 00:11:05,490
+grab the little thing that's
+
+274
+00:11:05,490 --> 00:11:08,385
+the Base64 encoded variable,
+
+275
+00:11:08,385 --> 00:11:12,410
+if you decode this, we're
+going to Base64 decode it,
+
+276
+00:11:12,410 --> 00:11:14,630
+you see that ultimately
+it's just like
+
+277
+00:11:14,630 --> 00:11:16,730
+a little key value pair
+
+278
+00:11:16,730 --> 00:11:18,610
+that looks pretty much
+like a dictionary.
+
+279
+00:11:18,610 --> 00:11:20,810
+It's a serialized
+version of a dictionary.
+
+280
+00:11:20,810 --> 00:11:22,690
+It's a dictionary
+that has been put
+
+281
+00:11:22,690 --> 00:11:25,290
+into a serialized form.
+
+282
+00:11:25,290 --> 00:11:27,650
+And it's in also JSON format,
+
+283
+00:11:27,650 --> 00:11:30,430
+and so we can actually sort
+of tear this apart and use
+
+284
+00:11:30,430 --> 00:11:34,670
+the JSON library to load it
+up and see what we've got.
+
+285
+00:11:34,670 --> 00:11:36,680
+So so that's there.
+
+286
+00:11:36,680 --> 00:11:38,240
+You don't have to worry
+too much about that.
+
+287
+00:11:38,240 --> 00:11:40,880
+It's just somehow
+this big long thing
+
+288
+00:11:40,880 --> 00:11:43,120
+is being read and written
+and read and written on
+
+289
+00:11:43,120 --> 00:11:45,115
+every request response cycle
+
+290
+00:11:45,115 --> 00:11:48,420
+that is certainly read on
+every request response cycle.
+
+291
+00:11:48,420 --> 00:11:51,505
+And it's written when you
+modify the data in the session.
+
+292
+00:11:51,505 --> 00:11:53,830
+So this has been a
+quick set of lectures.
+
+293
+00:11:53,830 --> 00:11:55,110
+We talked about cookies,
+
+294
+00:11:55,110 --> 00:11:57,890
+a way of marking each browser
+with a big random number,
+
+295
+00:11:57,890 --> 00:12:00,710
+and then sessions,
+which are a bit of
+
+296
+00:12:00,710 --> 00:12:02,610
+data that's stored
+in a database index
+
+297
+00:12:02,610 --> 00:12:04,030
+by that large random number.
+
+298
+00:12:04,030 --> 00:12:06,010
+And then each request comes in,
+
+299
+00:12:06,010 --> 00:12:08,510
+we get the cookie back, and
+then we look up the session.
+
+300
+00:12:08,510 --> 00:12:11,950
+The session data,
+key value pairs,
+
+301
+00:12:11,950 --> 00:12:14,350
+basically a dictionary
+is all stored in there.
+
+302
+00:12:14,350 --> 00:12:15,810
+And so we talked a
+little bit about
+
+303
+00:12:15,810 --> 00:12:18,170
+how we do request.session in
+
+304
+00:12:18,170 --> 00:12:21,730
+Django to access
+session capabilities
+
+305
+00:12:21,730 --> 00:12:29,176
+in our Django applications.
+
+306
+00:12:29,176 --> 00:12:33,910
+[MUSIC]

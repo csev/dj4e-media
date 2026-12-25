@@ -1,0 +1,748 @@
+1
+00:00:08,570 --> 00:00:12,090
+>> Hello. I have a
+confession to make.
+
+2
+00:00:12,090 --> 00:00:15,170
+Perhaps you've taken a
+class for me where I misled
+
+3
+00:00:15,170 --> 00:00:18,990
+you on what's going
+on in Python.
+
+4
+00:00:19,310 --> 00:00:23,010
+But first, we got to take
+a look into the past.
+
+5
+00:00:23,010 --> 00:00:26,475
+The following two slides
+from Chapter 2 of
+
+6
+00:00:26,475 --> 00:00:29,530
+my Python for Everybody textbook
+
+7
+00:00:29,530 --> 00:00:32,130
+and course that's available
+all over the place.
+
+8
+00:00:32,130 --> 00:00:35,270
+It's introduced more
+people to programming in
+
+9
+00:00:35,270 --> 00:00:38,490
+the millions than any
+other course in the world.
+
+10
+00:00:38,490 --> 00:00:40,270
+These slides are misleading,
+
+11
+00:00:40,270 --> 00:00:43,970
+and at worst, they
+are 100% wrong.
+
+12
+00:00:43,970 --> 00:00:45,930
+Let's take a look at
+the slides and see
+
+13
+00:00:45,930 --> 00:00:48,570
+why. Here's a slide.
+
+14
+00:00:48,570 --> 00:00:51,190
+It's like the fifth
+slide of that class.
+
+15
+00:00:51,190 --> 00:00:52,910
+A variable is a named place
+
+16
+00:00:52,910 --> 00:00:54,250
+in memory where a programmer can
+
+17
+00:00:54,250 --> 00:00:55,650
+store data and then later
+
+18
+00:00:55,650 --> 00:00:57,790
+retrieve it using the
+name of the variable.
+
+19
+00:00:57,790 --> 00:01:00,070
+Programmers get to choose
+the names of the variables.
+
+20
+00:01:00,070 --> 00:01:01,770
+They're like labels
+in memory location,
+
+21
+00:01:01,770 --> 00:01:03,270
+and you can change
+the contents of
+
+22
+00:01:03,270 --> 00:01:05,450
+a variable in a later statement.
+
+23
+00:01:05,450 --> 00:01:06,890
+So X equals 12,
+
+24
+00:01:06,890 --> 00:01:09,795
+takes a little drawer, labels
+it X, puts a 12 in there.
+
+25
+00:01:09,795 --> 00:01:14,470
+Y equals 14, puts a 14 in
+a drawer and labels it Y.
+
+26
+00:01:14,470 --> 00:01:18,650
+But then if you change it
+like X equals 100 later,
+
+27
+00:01:18,650 --> 00:01:23,985
+that replaces the value
+12.2 with the value 100.
+
+28
+00:01:23,985 --> 00:01:26,380
+This is what's really happening.
+
+29
+00:01:26,380 --> 00:01:29,660
+A Python variable is a
+symbolic name that is
+
+30
+00:01:29,660 --> 00:01:33,665
+a pointer or reference
+to an object.
+
+31
+00:01:33,665 --> 00:01:35,510
+You can see why I didn't
+
+32
+00:01:35,510 --> 00:01:37,190
+explain this in the
+very beginning.
+
+33
+00:01:37,190 --> 00:01:40,030
+We actually can use the
+ID function to say,
+
+34
+00:01:40,030 --> 00:01:43,185
+where is this
+variable pointing to?
+
+35
+00:01:43,185 --> 00:01:46,150
+Now, not all Pythons,
+this is the C Python,
+
+36
+00:01:46,150 --> 00:01:50,330
+the Python that is written
+in C. The C Python,
+
+37
+00:01:50,330 --> 00:01:52,510
+we can ask it, where is it?
+
+38
+00:01:52,510 --> 00:01:55,545
+So if we say X equals
+42 and then y = x,
+
+39
+00:01:55,545 --> 00:01:57,710
+you'd think that'd
+be two locations
+
+40
+00:01:57,710 --> 00:01:59,370
+in memory, but it's not.
+
+41
+00:01:59,370 --> 00:02:02,190
+It's two pointers to
+one location in memory.
+
+42
+00:02:02,190 --> 00:02:04,490
+And we can figure
+this out by saying,
+
+43
+00:02:04,490 --> 00:02:06,510
+print(id(x)) which is like,
+
+44
+00:02:06,510 --> 00:02:08,950
+hey, where would we
+find X in memory?
+
+45
+00:02:08,950 --> 00:02:10,130
+And it's got a number.
+
+46
+00:02:10,130 --> 00:02:15,065
+And then we say print(id(y))
+and it's the same place.
+
+47
+00:02:15,065 --> 00:02:19,050
+So we only have one 42,
+
+48
+00:02:19,050 --> 00:02:20,635
+we don't have two 42s,
+
+49
+00:02:20,635 --> 00:02:22,110
+but we have an X pointer and
+
+50
+00:02:22,110 --> 00:02:23,650
+a Y pointer that points to it.
+
+51
+00:02:23,650 --> 00:02:26,370
+So for example, we can say,
+
+52
+00:02:26,370 --> 00:02:30,770
+take the object 300,
+it's an integer.
+
+53
+00:02:30,770 --> 00:02:32,970
+We say X equals 300,
+
+54
+00:02:32,970 --> 00:02:35,550
+the 300 exists somewhere,
+
+55
+00:02:35,550 --> 00:02:38,970
+and X, when we say X equals 300,
+
+56
+00:02:38,970 --> 00:02:40,770
+it points at that object
+
+57
+00:02:40,770 --> 00:02:43,570
+that exists somewhere
+and it has a location.
+
+58
+00:02:43,570 --> 00:02:47,310
+And then what happens if
+we say X equals 2,000,
+
+59
+00:02:47,310 --> 00:02:50,990
+the 2,000 is a different object
+in a different location,
+
+60
+00:02:50,990 --> 00:02:54,130
+and X then points to the 2,000.
+
+61
+00:02:54,130 --> 00:02:57,610
+The old object integer
+300 may still be there,
+
+62
+00:02:57,610 --> 00:02:59,870
+but it's on what we'd
+call a free list.
+
+63
+00:02:59,870 --> 00:03:01,330
+Some might be on a free list,
+
+64
+00:03:01,330 --> 00:03:03,470
+but the idea is that
+
+65
+00:03:03,470 --> 00:03:06,210
+you're changing the
+pointer X to point to
+
+66
+00:03:06,210 --> 00:03:08,970
+the integer 2,000
+rather than changing
+
+67
+00:03:08,970 --> 00:03:12,020
+the contents of a drawer
+labeled X to be 2,000.
+
+68
+00:03:12,020 --> 00:03:13,795
+Again, if we say y = x,
+
+69
+00:03:13,795 --> 00:03:17,025
+you'll see that Y does
+not make a copy of 2,000.
+
+70
+00:03:17,025 --> 00:03:19,370
+It simply points to where the
+
+71
+00:03:19,370 --> 00:03:22,415
+same 2,000 that X
+is pointing to.
+
+72
+00:03:22,415 --> 00:03:24,830
+So y = x says,
+
+73
+00:03:24,830 --> 00:03:26,710
+take the address that X
+
+74
+00:03:26,710 --> 00:03:29,935
+points to and put
+that address in Y.
+
+75
+00:03:29,935 --> 00:03:34,385
+Now, if we switch to more
+complex objects like a list,
+
+76
+00:03:34,385 --> 00:03:36,690
+it makes a little more sense.
+
+77
+00:03:36,690 --> 00:03:39,760
+x = list, says
+let's make a list.
+
+78
+00:03:39,760 --> 00:03:41,835
+And we can say, print(id(x)),
+
+79
+00:03:41,835 --> 00:03:44,420
+and that says, This
+is where it's at.
+
+80
+00:03:44,420 --> 00:03:46,880
+And we can append hello to it.
+
+81
+00:03:46,880 --> 00:03:50,520
+Now the thing is that
+didn't change where X was,
+
+82
+00:03:50,520 --> 00:03:53,165
+but it did change what was in X.
+
+83
+00:03:53,165 --> 00:03:55,760
+So x.append('Hello') adds
+hello to the end of my list,
+
+84
+00:03:55,760 --> 00:03:57,050
+and I can say, where's X?
+
+85
+00:03:57,050 --> 00:04:00,760
+print(id(x)), and it's
+in the same location.
+
+86
+00:04:00,760 --> 00:04:03,420
+Now, if I make a copy,
+
+87
+00:04:03,420 --> 00:04:04,950
+not exactly a copy,
+
+88
+00:04:04,950 --> 00:04:06,995
+when I say y = x,
+
+89
+00:04:06,995 --> 00:04:11,125
+that makes a new Y that
+points at the same place.
+
+90
+00:04:11,125 --> 00:04:12,980
+And that's why if we do
+
+91
+00:04:12,980 --> 00:04:16,420
+an x.append('world')
+and print(y),
+
+92
+00:04:16,420 --> 00:04:17,860
+we see ['Hello', 'world'],
+
+93
+00:04:17,860 --> 00:04:19,420
+even though we appended to X,
+
+94
+00:04:19,420 --> 00:04:21,500
+and that is because Y and
+
+95
+00:04:21,500 --> 00:04:25,040
+X are pointing to
+the same place.
+
+96
+00:04:25,040 --> 00:04:29,200
+So y = x is not copying,
+
+97
+00:04:29,200 --> 00:04:32,170
+as we might expect in
+the drawer analogy,
+
+98
+00:04:32,170 --> 00:04:33,300
+it's not copying it,
+
+99
+00:04:33,300 --> 00:04:35,320
+it's just adding a new pointer.
+
+100
+00:04:35,320 --> 00:04:38,900
+Now, sometimes you actually
+
+101
+00:04:38,900 --> 00:04:41,300
+want to make a full
+copy of something.
+
+102
+00:04:41,300 --> 00:04:43,160
+You got a list,
+
+103
+00:04:43,160 --> 00:04:45,000
+you want an independent list.
+
+104
+00:04:45,000 --> 00:04:46,660
+And so this is
+
+105
+00:04:46,660 --> 00:04:48,780
+a pattern that we would
+call copy constructor.
+
+106
+00:04:48,780 --> 00:04:50,720
+There's other ways
+to describe this.
+
+107
+00:04:50,720 --> 00:04:53,650
+We make a list x =
+list(), print(id(x)).
+
+108
+00:04:53,650 --> 00:04:54,920
+It's at a location.
+
+109
+00:04:54,920 --> 00:04:56,100
+We append hello to it.
+
+110
+00:04:56,100 --> 00:04:57,800
+X is in the same place.
+
+111
+00:04:57,800 --> 00:05:00,435
+Now, instead of saying y = x,
+
+112
+00:05:00,435 --> 00:05:02,905
+we say y = list(x).
+
+113
+00:05:02,905 --> 00:05:05,620
+List is the
+constructor for lists.
+
+114
+00:05:05,620 --> 00:05:09,260
+And that says, read through
+the list X and make
+
+115
+00:05:09,260 --> 00:05:12,100
+full and independent
+copies of everything in
+
+116
+00:05:12,100 --> 00:05:15,180
+that list and make a new list
+and have Y point to that.
+
+117
+00:05:15,180 --> 00:05:17,460
+That's what it
+says. So if we say,
+
+118
+00:05:17,460 --> 00:05:19,895
+where is Y, print(id(y)),
+
+119
+00:05:19,895 --> 00:05:21,820
+we see that the X is in
+
+120
+00:05:21,820 --> 00:05:23,380
+one location and the Y
+
+121
+00:05:23,380 --> 00:05:25,520
+is a list that's in
+another location.
+
+122
+00:05:25,520 --> 00:05:27,440
+And then if we add
+
+123
+00:05:27,440 --> 00:05:31,000
+world to X and we print it,
+we see ['Hello', 'world'].
+
+124
+00:05:31,000 --> 00:05:32,240
+But Y because it's
+
+125
+00:05:32,240 --> 00:05:35,055
+an independent copy stored
+at a different location,
+
+126
+00:05:35,055 --> 00:05:38,135
+print(y) just says hello.
+
+127
+00:05:38,135 --> 00:05:41,000
+So that is a copy constructor.
+
+128
+00:05:41,000 --> 00:05:43,305
+So if you ask ChatGPT,
+
+129
+00:05:43,305 --> 00:05:45,315
+what's a Python variable?
+
+130
+00:05:45,315 --> 00:05:47,500
+ChatGPT is wrong.
+
+131
+00:05:47,500 --> 00:05:49,380
+It has bought into
+the simplification.
+
+132
+00:05:49,380 --> 00:05:51,560
+Now, if you dig in a little
+deeper, you can say,
+
+133
+00:05:51,560 --> 00:05:53,640
+are you sure it's
+not a location,
+
+134
+00:05:53,640 --> 00:05:57,480
+but it really a pointer to
+a location, blah, blah.
+
+135
+00:05:57,480 --> 00:06:01,580
+But perhaps it's because so
+many textbooks like mine,
+
+136
+00:06:01,580 --> 00:06:03,240
+start in the beginning
+
+137
+00:06:03,240 --> 00:06:05,140
+with that grand
+oversimplification.
+
+138
+00:06:05,140 --> 00:06:08,540
+Now, I'm very sorry
+
+139
+00:06:08,540 --> 00:06:11,385
+to have misled you back
+in Python for Everybody.
+
+140
+00:06:11,385 --> 00:06:15,420
+But the notion of a variable
+being a drawer is not wrong.
+
+141
+00:06:15,420 --> 00:06:17,570
+It's just wrong in Python.
+
+142
+00:06:17,570 --> 00:06:19,780
+Things like languages like C,
+
+143
+00:06:19,780 --> 00:06:21,780
+or Fortran, or COBOL,
+
+144
+00:06:21,780 --> 00:06:24,440
+they tend to have this
+drawer model where
+
+145
+00:06:24,440 --> 00:06:26,240
+the variable X is one drawer
+
+146
+00:06:26,240 --> 00:06:27,840
+and the variable Y
+is another drawer,
+
+147
+00:06:27,840 --> 00:06:29,700
+and they have
+independent things.
+
+148
+00:06:29,700 --> 00:06:32,480
+When you get around to
+it, when you learn C,
+
+149
+00:06:32,480 --> 00:06:35,800
+and I recommend my C Programming
+for Everybody course,
+
+150
+00:06:35,800 --> 00:06:40,590
+www.ccfree.com, in
+Chapters 5 and 6 of that,
+
+151
+00:06:40,590 --> 00:06:43,290
+you learn about
+pointers and data.
+
+152
+00:06:43,290 --> 00:06:48,050
+And the key here is that
+Python was written in C,
+
+153
+00:06:48,050 --> 00:06:52,350
+in the internal implementation
+of Python, it's C code.
+
+154
+00:06:52,350 --> 00:06:53,690
+And so the notion of
+
+155
+00:06:53,690 --> 00:06:56,050
+a pointer and the data
+that the pointer points
+
+156
+00:06:56,050 --> 00:06:57,990
+to is completely natural in
+
+157
+00:06:57,990 --> 00:07:00,930
+C. It's just been hidden for us.
+
+158
+00:07:00,930 --> 00:07:04,350
+We can take a look at it
+using the ID function and get
+
+159
+00:07:04,350 --> 00:07:06,050
+a sense of how variables
+
+160
+00:07:06,050 --> 00:07:08,200
+and assignment
+statements really work.
+
+161
+00:07:08,200 --> 00:07:11,250
+So again, sorry to
+have misled you.
+
+162
+00:07:11,250 --> 00:07:12,690
+I guess it's better late than
+
+163
+00:07:12,690 --> 00:07:14,330
+never for me to
+talk to you about
+
+164
+00:07:14,330 --> 00:07:15,970
+the real way that
+
+165
+00:07:15,970 --> 00:07:19,670
+assignment statements
+work in Python. Cheers.

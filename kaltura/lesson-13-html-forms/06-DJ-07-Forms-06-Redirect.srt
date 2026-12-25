@@ -1,0 +1,918 @@
+1
+00:00:00,000 --> 00:00:01,980
+>> Now we're going to
+solve the problem of
+
+2
+00:00:01,980 --> 00:00:04,260
+a post followed by a refresh.
+
+3
+00:00:04,260 --> 00:00:05,280
+And we're going to use
+
+4
+00:00:05,280 --> 00:00:06,600
+something we've
+talked about before.
+
+5
+00:00:06,600 --> 00:00:08,600
+We're going to use a redirect.
+
+6
+00:00:08,600 --> 00:00:11,520
+The basic rule is never send
+
+7
+00:00:11,520 --> 00:00:14,340
+HTML as a result at the
+end of a post request.
+
+8
+00:00:14,340 --> 00:00:15,520
+In a sense, if you're
+
+9
+00:00:15,520 --> 00:00:16,940
+going to return
+something at the end of
+
+10
+00:00:16,940 --> 00:00:19,680
+the post method,
+return a redirect.
+
+11
+00:00:19,680 --> 00:00:21,120
+Don't return HTML.
+
+12
+00:00:21,120 --> 00:00:24,130
+Now, we've got to eventually
+get them some HTML.
+
+13
+00:00:24,130 --> 00:00:26,520
+We redirect to a page
+that we know and
+
+14
+00:00:26,520 --> 00:00:27,920
+then that will cause
+
+15
+00:00:27,920 --> 00:00:30,660
+a get request and then that
+page is what we will show.
+
+16
+00:00:30,660 --> 00:00:32,760
+The question is, handle post,
+
+17
+00:00:32,760 --> 00:00:36,250
+send a redirect, and
+then redirect to where?
+
+18
+00:00:36,250 --> 00:00:38,130
+Now this is controller.
+
+19
+00:00:38,130 --> 00:00:40,150
+We talked about model
+view controller.
+
+20
+00:00:40,150 --> 00:00:42,550
+Controller is,
+something happened and
+
+21
+00:00:42,550 --> 00:00:44,930
+I'm going to move the user's
+browser from here to here.
+
+22
+00:00:44,930 --> 00:00:46,990
+So redirecting when
+we're redirecting,
+
+23
+00:00:46,990 --> 00:00:49,010
+in a sense, that's a
+controller function.
+
+24
+00:00:49,010 --> 00:00:50,970
+So we often do our
+redirects from
+
+25
+00:00:50,970 --> 00:00:54,250
+the views or saying here,
+you're at the end of this view.
+
+26
+00:00:54,250 --> 00:00:55,570
+You know what? I don't actually
+
+27
+00:00:55,570 --> 00:00:56,910
+want to show you
+a page right now.
+
+28
+00:00:56,910 --> 00:00:58,530
+I'm going to send
+you to another page
+
+29
+00:00:58,530 --> 00:01:00,570
+so that page you see
+with a get request.
+
+30
+00:01:00,570 --> 00:01:03,510
+Now, we often send ourselves
+back to the exact same page.
+
+31
+00:01:03,510 --> 00:01:05,670
+We take a post on a page,
+
+32
+00:01:05,670 --> 00:01:08,970
+and then we redirect right
+back to the same page.
+
+33
+00:01:08,970 --> 00:01:13,440
+So to remember, we got 200
+OK, which is a nice page.
+
+34
+00:01:13,440 --> 00:01:15,540
+We got 404 Not Found.
+
+35
+00:01:15,540 --> 00:01:17,900
+We saw 403 Not
+Authorized before,
+
+36
+00:01:17,900 --> 00:01:19,620
+and 302 is found and moved,
+
+37
+00:01:19,620 --> 00:01:22,300
+and we're going to reuse
+this redirect capability,
+
+38
+00:01:22,300 --> 00:01:24,240
+but we're not going to do wild
+
+39
+00:01:24,240 --> 00:01:27,400
+redirect to a site completely
+outside of our site.
+
+40
+00:01:27,400 --> 00:01:31,200
+So this is a diagram
+from Wikipedia that's
+
+41
+00:01:31,200 --> 00:01:34,600
+talking about the post
+redirect, and on the left side,
+
+42
+00:01:34,600 --> 00:01:36,640
+we have the problem
+where the user
+
+43
+00:01:36,640 --> 00:01:38,960
+fills out some a
+form, does a post,
+
+44
+00:01:38,960 --> 00:01:40,820
+changes the data in the server,
+
+45
+00:01:40,820 --> 00:01:42,980
+we send back a 200 request,
+
+46
+00:01:42,980 --> 00:01:44,820
+says your order was successful,
+
+47
+00:01:44,820 --> 00:01:47,080
+and then the user hits
+the Refresh button.
+
+48
+00:01:47,080 --> 00:01:49,720
+Now, the key is this only
+happens if user hits refresh,
+
+49
+00:01:49,720 --> 00:01:51,520
+and then the browser asks,
+
+50
+00:01:51,520 --> 00:01:52,800
+Are you sure you
+want to do that?
+
+51
+00:01:52,800 --> 00:01:54,860
+And if you say yes, then
+it's going to order
+
+52
+00:01:54,860 --> 00:01:57,280
+twice or deduct the
+database twice.
+
+53
+00:01:57,280 --> 00:01:59,770
+So the solution is
+
+54
+00:01:59,770 --> 00:02:02,650
+for us to have the user
+fill out the form,
+
+55
+00:02:02,650 --> 00:02:04,910
+click a Submit, send
+a post request,
+
+56
+00:02:04,910 --> 00:02:06,910
+do the actual transaction,
+
+57
+00:02:06,910 --> 00:02:08,730
+insert in order or do whatever,
+
+58
+00:02:08,730 --> 00:02:11,170
+and then send a 302 redirect and
+
+59
+00:02:11,170 --> 00:02:13,630
+then the browser instantly
+goes blink blink blink.
+
+60
+00:02:13,630 --> 00:02:16,850
+There's the browser instantly
+turns this into a get
+
+61
+00:02:16,850 --> 00:02:19,390
+potentially right back to
+
+62
+00:02:19,390 --> 00:02:22,980
+our same page and then we
+send the page back that says,
+
+63
+00:02:22,980 --> 00:02:24,780
+Your order was
+successful or whatever.
+
+64
+00:02:24,780 --> 00:02:26,480
+And then if the user
+refreshes that,
+
+65
+00:02:26,480 --> 00:02:30,115
+it just says over and over
+your order was successful.
+
+66
+00:02:30,115 --> 00:02:32,280
+Now, one of the things
+we're going to also
+
+67
+00:02:32,280 --> 00:02:34,520
+show you when we do this is
+
+68
+00:02:34,520 --> 00:02:35,720
+that we might actually have
+
+69
+00:02:35,720 --> 00:02:37,460
+some a message in
+
+70
+00:02:37,460 --> 00:02:39,320
+that moment of post
+because that's where we
+
+71
+00:02:39,320 --> 00:02:41,300
+got the post data and
+then we've got to
+
+72
+00:02:41,300 --> 00:02:44,120
+pass that to the next request,
+
+73
+00:02:44,120 --> 00:02:45,720
+and we're going to use
+the session to do that,
+
+74
+00:02:45,720 --> 00:02:47,380
+and then the message
+can come out.
+
+75
+00:02:47,380 --> 00:02:49,520
+So this whole order
+was successful.
+
+76
+00:02:49,520 --> 00:02:52,800
+Often it knows the order was
+successful in the post code,
+
+77
+00:02:52,800 --> 00:02:56,500
+so we have to send this to
+the next request and we use
+
+78
+00:02:56,500 --> 00:02:58,590
+the session to get it
+
+79
+00:02:58,590 --> 00:03:01,430
+from the post request to
+the next get request,
+
+80
+00:03:01,430 --> 00:03:04,690
+and that's a technique
+called flash messages.
+
+81
+00:03:04,690 --> 00:03:07,230
+I'll show a simple
+way of doing that and
+
+82
+00:03:07,230 --> 00:03:09,430
+then later we'll show
+a more complex way
+
+83
+00:03:09,430 --> 00:03:14,990
+to do this jango
+style. So here we go.
+
+84
+00:03:14,990 --> 00:03:18,570
+This is actually the
+nice way to do this.
+
+85
+00:03:18,570 --> 00:03:22,220
+So when we first go to the page,
+
+86
+00:03:22,220 --> 00:03:24,680
+we're going to do a get request.
+
+87
+00:03:24,680 --> 00:03:27,500
+We're going to see if
+there's a message.
+
+88
+00:03:27,500 --> 00:03:29,020
+That's that incoming message,
+
+89
+00:03:29,020 --> 00:03:31,060
+but it's the first time,
+so there is no message.
+
+90
+00:03:31,060 --> 00:03:32,700
+We'll talk about
+that in a second.
+
+91
+00:03:32,700 --> 00:03:34,960
+If there is a message,
+once we've got it,
+
+92
+00:03:34,960 --> 00:03:36,340
+we're going to delete it from
+
+93
+00:03:36,340 --> 00:03:38,300
+the session and then we're just
+
+94
+00:03:38,300 --> 00:03:42,360
+going to send the guest
+at HTML with the message.
+
+95
+00:03:42,360 --> 00:03:44,740
+But the first time
+two message is false,
+
+96
+00:03:44,740 --> 00:03:46,770
+so you'll see no message.
+
+97
+00:03:46,770 --> 00:03:49,220
+So the first time through
+in a get request,
+
+98
+00:03:49,220 --> 00:03:50,960
+it runs this template.
+
+99
+00:03:50,960 --> 00:03:54,200
+There is no message and then
+the CSRF token is there,
+
+100
+00:03:54,200 --> 00:03:58,035
+and so we get to see
+that as our get request.
+
+101
+00:03:58,035 --> 00:04:00,680
+So that is the get request.
+
+102
+00:04:00,680 --> 00:04:02,720
+So we then put in
+
+103
+00:04:02,720 --> 00:04:05,160
+our guests and then we
+press the Submit button.
+
+104
+00:04:05,160 --> 00:04:07,440
+That gathers all
+that data up and
+
+105
+00:04:07,440 --> 00:04:10,780
+sends a post to the browser.
+
+106
+00:04:10,780 --> 00:04:14,220
+And so that post will end up
+
+107
+00:04:14,220 --> 00:04:18,620
+after CSRF checking will come
+here because it's a post.
+
+108
+00:04:19,310 --> 00:04:23,370
+What we're going to do is
+we're going to grab the guess,
+
+109
+00:04:23,370 --> 00:04:26,150
+which now is coming
+from the post data.
+
+110
+00:04:26,150 --> 00:04:28,350
+We're going to check
+it and message is
+
+111
+00:04:28,350 --> 00:04:30,815
+just a message of too
+high too low, etc.
+
+112
+00:04:30,815 --> 00:04:32,510
+Now instead of rendering,
+
+113
+00:04:32,510 --> 00:04:33,650
+which is what we did before,
+
+114
+00:04:33,650 --> 00:04:36,030
+we rendered right here,
+we're actually just going to
+
+115
+00:04:36,030 --> 00:04:38,970
+set that into the
+session under message.
+
+116
+00:04:38,970 --> 00:04:40,570
+We're going to store it and
+
+117
+00:04:40,570 --> 00:04:42,090
+then we're going to
+send a redirect.
+
+118
+00:04:42,090 --> 00:04:45,520
+We're going to send a
+redirect to request.path,
+
+119
+00:04:45,520 --> 00:04:47,330
+which means that we're
+actually telling
+
+120
+00:04:47,330 --> 00:04:49,930
+the browser to do a get
+request right back to us,
+
+121
+00:04:49,930 --> 00:04:51,510
+which means it's going
+to come in here.
+
+122
+00:04:51,510 --> 00:04:53,030
+Then it's going to
+read the message,
+
+123
+00:04:53,030 --> 00:04:55,750
+and then the message is
+going to come out here.
+
+124
+00:04:56,390 --> 00:05:00,380
+That's how the post happens.
+Let's go through that again.
+
+125
+00:05:00,380 --> 00:05:04,410
+We get the post, we grab the
+guess, we check the guess,
+
+126
+00:05:04,410 --> 00:05:08,050
+and we store our response to
+the guess in the session,
+
+127
+00:05:08,050 --> 00:05:10,330
+and then we redirect
+back to ourselves,
+
+128
+00:05:10,330 --> 00:05:11,690
+which comes into the get.
+
+129
+00:05:11,690 --> 00:05:13,910
+We pull the message
+out of the session,
+
+130
+00:05:13,910 --> 00:05:15,930
+we delete the message
+from the session,
+
+131
+00:05:15,930 --> 00:05:17,830
+and then we actually
+render the page.
+
+132
+00:05:17,830 --> 00:05:19,610
+You get the original
+get request,
+
+133
+00:05:19,610 --> 00:05:23,310
+you type in your guess,
+hit the Submit button,
+
+134
+00:05:23,310 --> 00:05:25,990
+went to the URL awesome,
+
+135
+00:05:25,990 --> 00:05:27,855
+but it came back with a
+
+136
+00:05:27,855 --> 00:05:31,810
+302 not with a 200 and
+with a location that says,
+
+137
+00:05:31,810 --> 00:05:33,615
+go back to /getpost/awesome.
+
+138
+00:05:33,615 --> 00:05:35,830
+That's the same URL
+that we posted to.
+
+139
+00:05:35,830 --> 00:05:37,395
+We posted to the URL.
+
+140
+00:05:37,395 --> 00:05:40,170
+If we look underneath
+the response,
+
+141
+00:05:40,170 --> 00:05:42,525
+we'll find that that's empty.
+
+142
+00:05:42,525 --> 00:05:45,090
+So on the post request,
+
+143
+00:05:45,090 --> 00:05:46,730
+there is nothing
+in the response.
+
+144
+00:05:46,730 --> 00:05:49,170
+There is no page because
+what we're seeing
+
+145
+00:05:49,170 --> 00:05:51,970
+here is the result
+of this get request.
+
+146
+00:05:51,970 --> 00:05:56,005
+So what happens is that
+the browser sees the 302,
+
+147
+00:05:56,005 --> 00:05:57,530
+sees the location, and
+
+148
+00:05:57,530 --> 00:05:59,710
+immediately turns around
+and does a get request.
+
+149
+00:05:59,710 --> 00:06:03,390
+And then that get request
+shows has this page,
+
+150
+00:06:03,390 --> 00:06:05,110
+and then it's going
+to get a favicon,
+
+151
+00:06:05,110 --> 00:06:06,985
+which is just
+another get request.
+
+152
+00:06:06,985 --> 00:06:09,240
+And so this is the get
+after the redirect and we
+
+153
+00:06:09,240 --> 00:06:11,300
+can see the data that's
+associated with it.
+
+154
+00:06:11,300 --> 00:06:14,440
+And this one actually
+has a real response.
+
+155
+00:06:14,440 --> 00:06:15,665
+It's a real 200.
+
+156
+00:06:15,665 --> 00:06:17,960
+And then we have the real
+page, and that renders it.
+
+157
+00:06:17,960 --> 00:06:20,040
+And then it grabs the
+favicon just so that it can
+
+158
+00:06:20,040 --> 00:06:22,760
+put a cute little
+favicon up there.
+
+159
+00:06:22,760 --> 00:06:25,760
+Now, if we hit Refresh,
+
+160
+00:06:25,760 --> 00:06:29,580
+so we sit on this page
+and we hit the Refresh,
+
+161
+00:06:29,580 --> 00:06:33,050
+then what'll happen
+is I'll rerun
+
+162
+00:06:33,050 --> 00:06:34,270
+the most recent thing and
+
+163
+00:06:34,270 --> 00:06:36,730
+the most recent thing that
+we got was this get request,
+
+164
+00:06:36,730 --> 00:06:38,730
+which means it does
+another get request.
+
+165
+00:06:38,730 --> 00:06:40,130
+Whereas before it was redoing
+
+166
+00:06:40,130 --> 00:06:42,190
+the post request and that's
+why it was complaining.
+
+167
+00:06:42,190 --> 00:06:44,570
+You get no message,
+you get no problem,
+
+168
+00:06:44,570 --> 00:06:46,210
+you get absolutely nothing.
+
+169
+00:06:46,210 --> 00:06:48,250
+It's actually really
+quite pretty.
+
+170
+00:06:48,250 --> 00:06:51,230
+Here is the pretty
+little way of doing it.
+
+171
+00:06:51,230 --> 00:06:53,415
+The simple rule is,
+
+172
+00:06:53,415 --> 00:06:55,290
+the first rule is,
+
+173
+00:06:55,290 --> 00:06:57,310
+at the bottom of a post method,
+
+174
+00:06:57,310 --> 00:06:58,830
+you should be redirecting.
+
+175
+00:06:58,830 --> 00:07:01,170
+If you're sending a screen
+
+176
+00:07:01,170 --> 00:07:02,370
+back at the bottom of
+
+177
+00:07:02,370 --> 00:07:04,670
+a post message after the
+data has been handled,
+
+178
+00:07:04,670 --> 00:07:06,360
+then it's a mistake.
+
+179
+00:07:06,360 --> 00:07:08,550
+So the steps are,
+we go to the page.
+
+180
+00:07:08,550 --> 00:07:10,300
+We do a get request.
+There is no message.
+
+181
+00:07:10,300 --> 00:07:12,480
+So we get the page
+with no message.
+
+182
+00:07:12,480 --> 00:07:13,870
+Then we do a post request.
+
+183
+00:07:13,870 --> 00:07:15,250
+The post request comes in.
+
+184
+00:07:15,250 --> 00:07:18,230
+We check the guess, we put
+the message in the session,
+
+185
+00:07:18,230 --> 00:07:19,370
+and then we redirect,
+
+186
+00:07:19,370 --> 00:07:21,230
+and then it comes
+back to a second get,
+
+187
+00:07:21,230 --> 00:07:23,490
+pulls the message
+out of the session,
+
+188
+00:07:23,490 --> 00:07:25,710
+deletes the message
+from the session,
+
+189
+00:07:25,710 --> 00:07:28,650
+and then renders it with
+the message and everything.
+
+190
+00:07:28,650 --> 00:07:32,950
+That's called flash
+message pattern,
+
+191
+00:07:32,950 --> 00:07:34,790
+in particular, because we're
+
+192
+00:07:34,790 --> 00:07:38,310
+deleting it after we've
+shown it to the user.
+
+193
+00:07:38,440 --> 00:07:42,400
+So next we're going to
+switch to how Jango actually
+
+194
+00:07:42,400 --> 00:07:46,280
+has forms.py and makes it
+easy to construct forms.
+
+195
+00:07:46,280 --> 00:07:47,680
+So we're not gonna be
+writing a bunch of
+
+196
+00:07:47,680 --> 00:07:51,375
+input tags or option
+tags or select tags.
+
+197
+00:07:51,375 --> 00:07:54,480
+Jango makes this a
+lot easier for us.

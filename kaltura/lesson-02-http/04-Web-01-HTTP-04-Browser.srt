@@ -1,0 +1,945 @@
+1
+00:00:00,000 --> 00:00:01,300
+>> So now we're going to build
+
+2
+00:00:01,300 --> 00:00:05,410
+a very simple browser
+and server in Python.
+
+3
+00:00:05,410 --> 00:00:08,775
+So we import a library,
+import socket.
+
+4
+00:00:08,775 --> 00:00:14,490
+And that just like import
+math or import whatever,
+
+5
+00:00:14,490 --> 00:00:16,310
+that pulls in a
+library into Python.
+
+6
+00:00:16,310 --> 00:00:17,810
+Sockets are built into Python.
+
+7
+00:00:17,810 --> 00:00:21,510
+It's very cool, and
+it's very, very simple.
+
+8
+00:00:21,510 --> 00:00:25,370
+So sockets function like files,
+
+9
+00:00:25,370 --> 00:00:26,670
+but they're files that we can
+
+10
+00:00:26,670 --> 00:00:28,710
+send data to and
+receive data to.
+
+11
+00:00:28,710 --> 00:00:30,510
+But when you're using
+a file in Python,
+
+12
+00:00:30,510 --> 00:00:32,090
+you've got to first open it.
+
+13
+00:00:32,090 --> 00:00:33,835
+And so the opening
+
+14
+00:00:33,835 --> 00:00:37,430
+of a socket is really
+a two step process.
+
+15
+00:00:37,430 --> 00:00:40,550
+First, you create the socket
+and that socket sort of
+
+16
+00:00:40,550 --> 00:00:42,470
+lives in your computer as
+
+17
+00:00:42,470 --> 00:00:44,450
+an endpoint that's
+not yet finished.
+
+18
+00:00:44,450 --> 00:00:46,350
+It's the endpoint that
+you're going to send and
+
+19
+00:00:46,350 --> 00:00:48,550
+receive data to
+inside your computer.
+
+20
+00:00:48,550 --> 00:00:51,050
+But then we have to actually
+make the phone call.
+
+21
+00:00:51,050 --> 00:00:55,350
+So socket.socket and don't
+worry too much about this.
+
+22
+00:00:55,350 --> 00:00:56,705
+Syntax, we don't change it.
+
+23
+00:00:56,705 --> 00:01:00,450
+Socket.socket basically
+says, "Make a phone.
+
+24
+00:01:00,450 --> 00:01:02,030
+That's what we're making."
+
+25
+00:01:02,030 --> 00:01:04,635
+And then is mysoc.connect,
+
+26
+00:01:04,635 --> 00:01:08,290
+that second line
+is dial the phone.
+
+27
+00:01:08,290 --> 00:01:11,780
+And we're dialing the
+phone to a domain name,
+
+28
+00:01:11,780 --> 00:01:16,200
+data.pr4e.org, and a port
+in that domain name.
+
+29
+00:01:16,200 --> 00:01:17,950
+So that is the call.
+
+30
+00:01:17,950 --> 00:01:20,470
+Now, if we made a mistake,
+
+31
+00:01:20,470 --> 00:01:23,370
+if we were dialing
+and not talking to
+
+32
+00:01:23,370 --> 00:01:26,430
+the right server or that
+server didn't exist,
+
+33
+00:01:26,430 --> 00:01:27,970
+this connect would blow up,
+
+34
+00:01:27,970 --> 00:01:30,670
+meaning we'd make
+a data phone call
+
+35
+00:01:30,670 --> 00:01:32,370
+to a server that doesn't exist.
+
+36
+00:01:32,370 --> 00:01:34,570
+That line is what's
+going to blow up.
+
+37
+00:01:34,570 --> 00:01:38,150
+But if you continue
+
+38
+00:01:38,150 --> 00:01:40,570
+down to the next line,
+if it gets that far.
+
+39
+00:01:40,570 --> 00:01:42,510
+Now, you put try and
+accepts around this,
+
+40
+00:01:42,510 --> 00:01:44,210
+but I want to keep
+this really short,
+
+41
+00:01:44,210 --> 00:01:46,550
+so I'm not putting
+in all that stuff.
+
+42
+00:01:46,550 --> 00:01:49,740
+All the error checking.
+So connect might blow up.
+
+43
+00:01:49,740 --> 00:01:52,530
+Socket.socket won't blow
+up because it's like,
+
+44
+00:01:52,530 --> 00:01:54,110
+unless you don't have
+
+45
+00:01:54,110 --> 00:01:55,490
+networking at hole
+in your computer,
+
+46
+00:01:55,490 --> 00:01:57,450
+but it's unlikely these days.
+
+47
+00:01:57,450 --> 00:01:59,345
+But mysocket.connect is like,
+
+48
+00:01:59,345 --> 00:02:02,130
+"Dial dial the data
+phone to this endpoint."
+
+49
+00:02:02,130 --> 00:02:05,725
+And it includes the port 80
+that we talked about before.
+
+50
+00:02:05,725 --> 00:02:08,500
+And now we need to
+send a command.
+
+51
+00:02:08,500 --> 00:02:09,860
+And in this command, it's
+
+52
+00:02:09,860 --> 00:02:11,300
+exactly what we
+talked about before.
+
+53
+00:02:11,300 --> 00:02:13,620
+It's exactly what
+we sent via Telnet.
+
+54
+00:02:13,620 --> 00:02:17,260
+It's a get followed by a
+space, followed by our URL,
+
+55
+00:02:17,260 --> 00:02:19,515
+followed by a space,
+followed by a protocol
+
+56
+00:02:19,515 --> 00:02:22,560
+HTTP/1.0 and then
+we hit the "Enter."
+
+57
+00:02:22,560 --> 00:02:24,640
+Now, it turns out
+in network world,
+
+58
+00:02:24,640 --> 00:02:26,760
+you actually hit two things.
+
+59
+00:02:26,760 --> 00:02:31,365
+It's \r\n is a return
+and a new line.
+
+60
+00:02:31,365 --> 00:02:33,410
+And you have to hit it twice
+
+61
+00:02:33,410 --> 00:02:34,950
+to enter at the beginning
+of the first line,
+
+62
+00:02:34,950 --> 00:02:36,750
+and then remember we had
+to put GET blank line
+
+63
+00:02:36,750 --> 00:02:38,510
+in because to say no headers.
+
+64
+00:02:38,510 --> 00:02:40,510
+Now, we would put
+in between here,
+
+65
+00:02:40,510 --> 00:02:41,610
+we put all our headers in
+
+66
+00:02:41,610 --> 00:02:42,950
+there if we were
+going to do that,
+
+67
+00:02:42,950 --> 00:02:44,510
+but we're not going to do that.
+
+68
+00:02:44,510 --> 00:02:46,330
+And then you have to use encode.
+
+69
+00:02:46,330 --> 00:02:48,450
+Encode means that
+the data sent across
+
+70
+00:02:48,450 --> 00:02:51,430
+the Internet is generally
+sent in what's called UTF-8.
+
+71
+00:02:51,430 --> 00:02:54,710
+Inside of Python, the
+data is in Unicode,
+
+72
+00:02:54,710 --> 00:02:56,390
+so that you can put literally
+
+73
+00:02:56,390 --> 00:02:58,570
+any character in
+a Python string,
+
+74
+00:02:58,570 --> 00:03:01,310
+and then preparing it to send
+it out across the Internet,
+
+75
+00:03:01,310 --> 00:03:02,690
+we encode it into
+
+76
+00:03:02,690 --> 00:03:07,630
+the more compressed UTF-8 format
+
+77
+00:03:07,630 --> 00:03:09,290
+rather than we don't
+send strings across
+
+78
+00:03:09,290 --> 00:03:11,920
+the Internet in
+Unicode in general.
+
+79
+00:03:11,920 --> 00:03:15,940
+It's very rare, but you'd
+have to control both ends.
+
+80
+00:03:15,940 --> 00:03:18,580
+We want to send them in UTF-8.
+
+81
+00:03:18,580 --> 00:03:20,480
+And so the string,
+
+82
+00:03:20,480 --> 00:03:21,620
+GET blah, blah, blah,
+
+83
+00:03:21,620 --> 00:03:22,760
+that's in the Unicode string in
+
+84
+00:03:22,760 --> 00:03:24,040
+Python, and dot and code says,
+
+85
+00:03:24,040 --> 00:03:26,620
+"Convert this into
+a UTF-8 string."
+
+86
+00:03:26,620 --> 00:03:29,720
+And so command, CMD is
+a variable that has
+
+87
+00:03:29,720 --> 00:03:33,720
+a UTF string in it.
+And then we say send.
+
+88
+00:03:33,720 --> 00:03:35,120
+Now, remember I
+said that you can
+
+89
+00:03:35,120 --> 00:03:37,780
+simultaneously send and
+receive on these sockets.
+
+90
+00:03:37,780 --> 00:03:39,640
+But the protocol
+tells us whether
+
+91
+00:03:39,640 --> 00:03:41,900
+the first thing we're supposed
+to do is listen or talk.
+
+92
+00:03:41,900 --> 00:03:43,980
+And we're the browser
+in this case,
+
+93
+00:03:43,980 --> 00:03:46,540
+and so we're supposed
+to talk first.
+
+94
+00:03:46,540 --> 00:03:49,000
+So we send the request out,
+
+95
+00:03:49,000 --> 00:03:51,720
+and that's just like
+you typed it in Telnet,
+
+96
+00:03:51,720 --> 00:03:54,020
+in effect, you're
+scripting Telnet.
+
+97
+00:03:54,020 --> 00:03:55,960
+Telnet we liked Telnet in
+
+98
+00:03:55,960 --> 00:03:58,440
+the old days because
+it was like a socket.
+
+99
+00:03:58,440 --> 00:04:00,460
+I could connect to
+any host, any port,
+
+100
+00:04:00,460 --> 00:04:04,480
+and type things and see
+if it's broken or not.
+
+101
+00:04:04,790 --> 00:04:07,640
+And then the protocol says,
+
+102
+00:04:07,640 --> 00:04:10,560
+once the server has
+received the first line,
+
+103
+00:04:10,560 --> 00:04:12,740
+any headers, and
+then the blank line,
+
+104
+00:04:12,740 --> 00:04:14,720
+then it's to return it.
+
+105
+00:04:14,720 --> 00:04:16,560
+So then the next part of
+
+106
+00:04:16,560 --> 00:04:18,620
+this is we're going to
+have a little loop.
+
+107
+00:04:18,620 --> 00:04:21,500
+So the protocol tells
+us we're supposed to
+
+108
+00:04:21,500 --> 00:04:24,480
+receive data until
+the sockets closed.
+
+109
+00:04:24,480 --> 00:04:26,020
+And at the bottom
+of that tell it,
+
+110
+00:04:26,020 --> 00:04:28,360
+you saw that it sent a
+bunch of lines like four,
+
+111
+00:04:28,360 --> 00:04:32,590
+I think, and then it closed.
+That's what's going on here.
+
+112
+00:04:32,590 --> 00:04:34,650
+We are retrieving data,
+
+113
+00:04:34,650 --> 00:04:37,850
+and then this receive,
+this actually waits.
+
+114
+00:04:37,850 --> 00:04:40,470
+If the servers coming slow
+or the network is slow,
+
+115
+00:04:40,470 --> 00:04:42,380
+this piece of Python I'll be.
+
+116
+00:04:42,380 --> 00:04:44,430
+Sit, oh,
+
+117
+00:04:44,430 --> 00:04:47,910
+got a little bit up
+to 512 characters.
+
+118
+00:04:47,910 --> 00:04:50,410
+It will wait until
+it's gotten 512,
+
+119
+00:04:50,410 --> 00:04:54,655
+or it's done, and
+it's got 100 or so.
+
+120
+00:04:54,655 --> 00:04:56,800
+But the receive is a blocking
+
+121
+00:04:56,800 --> 00:04:58,580
+waiting operation in Python,
+
+122
+00:04:58,580 --> 00:05:01,200
+says, "Give me up to the
+next 512 characters."
+
+123
+00:05:01,200 --> 00:05:03,640
+Now, usually the networks so
+fast that the Python doesn't
+
+124
+00:05:03,640 --> 00:05:06,360
+even wait because the operating
+system already has it.
+
+125
+00:05:06,360 --> 00:05:08,285
+But we get it.
+
+126
+00:05:08,285 --> 00:05:11,900
+And if we get no
+data whatsoever,
+
+127
+00:05:11,900 --> 00:05:13,940
+that is our indication that
+the network connection,
+
+128
+00:05:13,940 --> 00:05:15,980
+the socket has been hung up on,
+
+129
+00:05:15,980 --> 00:05:19,300
+closed by the remote
+server, and away you go.
+
+130
+00:05:19,300 --> 00:05:20,860
+So that's why we
+are going to break
+
+131
+00:05:20,860 --> 00:05:22,760
+if the length of the
+data is less than one.
+
+132
+00:05:22,760 --> 00:05:24,840
+And if not, we're going to
+
+133
+00:05:24,840 --> 00:05:28,300
+simply print out the data,
+but we're decoding it.
+
+134
+00:05:28,300 --> 00:05:32,135
+And that's because the data
+that comes in is in UTF-8,
+
+135
+00:05:32,135 --> 00:05:35,670
+but the print statement
+wants to print Unicode.
+
+136
+00:05:35,670 --> 00:05:39,170
+So decode says, "Here's a
+variable that has UTF-8 in it,
+
+137
+00:05:39,170 --> 00:05:42,960
+convert it to Unicode for
+printing inside of Python."
+
+138
+00:05:42,960 --> 00:05:46,510
+So because this data
+is externalized to us,
+
+139
+00:05:46,510 --> 00:05:48,750
+we encode it before we send
+
+140
+00:05:48,750 --> 00:05:50,950
+it and we decode
+it when we receive
+
+141
+00:05:50,950 --> 00:05:52,830
+it before we use
+it because Python
+
+142
+00:05:52,830 --> 00:05:55,450
+inside itself doesn't use UTF-8.
+
+143
+00:05:55,450 --> 00:05:57,915
+Python inside itself
+uses Unicode.
+
+144
+00:05:57,915 --> 00:06:01,210
+Which is awesome and a whole
+separate conversation.
+
+145
+00:06:01,210 --> 00:06:03,970
+I'm just kind of bringing
+that up to remind you
+
+146
+00:06:03,970 --> 00:06:05,750
+how important it is because
+
+147
+00:06:05,750 --> 00:06:07,530
+we're not going to write
+much of this in Python,
+
+148
+00:06:07,530 --> 00:06:09,830
+really, and all this
+stuff is taken care of
+
+149
+00:06:09,830 --> 00:06:12,570
+for us in web servers when
+we get to that point.
+
+150
+00:06:12,570 --> 00:06:16,390
+But it's just a good time
+to review Python's strings
+
+151
+00:06:16,390 --> 00:06:18,570
+and Unicode and encode
+
+152
+00:06:18,570 --> 00:06:21,380
+and decode because
+it's really important.
+
+153
+00:06:21,810 --> 00:06:26,470
+So if you run this and
+you've got it right,
+
+154
+00:06:26,470 --> 00:06:28,890
+it runs pretty simply.
+
+155
+00:06:28,890 --> 00:06:31,850
+Let's get the color back.
+
+156
+00:06:31,850 --> 00:06:34,990
+Get back to yellow here.
+
+157
+00:06:34,990 --> 00:06:38,110
+So if you run it in your system,
+
+158
+00:06:38,110 --> 00:06:40,870
+Python socket1.py,
+
+159
+00:06:42,170 --> 00:06:44,450
+all the work is done up here
+
+160
+00:06:44,450 --> 00:06:45,810
+before you see
+your first output,
+
+161
+00:06:45,810 --> 00:06:47,570
+and then all this output
+
+162
+00:06:47,570 --> 00:06:49,345
+that you see is just
+this loop running.
+
+163
+00:06:49,345 --> 00:06:51,820
+And what you see is
+really the exact headers
+
+164
+00:06:51,820 --> 00:06:53,380
+that are coming
+from this server,
+
+165
+00:06:53,380 --> 00:06:54,820
+and then you see a blank line,
+
+166
+00:06:54,820 --> 00:06:58,000
+and then you see the actual
+page that's coming out.
+
+167
+00:06:58,000 --> 00:07:00,360
+And you don't see it,
+but at the end here,
+
+168
+00:07:00,360 --> 00:07:02,180
+the connection gets closed
+
+169
+00:07:02,180 --> 00:07:03,920
+and you break out
+and you're done.
+
+170
+00:07:03,920 --> 00:07:07,580
+And then we close our
+end of the socket.
+
+171
+00:07:07,580 --> 00:07:10,220
+So far end was already closed.
+
+172
+00:07:10,220 --> 00:07:12,660
+That's how we know to
+stop reading data.
+
+173
+00:07:12,660 --> 00:07:16,880
+And then we hang ourself up
+so that our local system
+
+174
+00:07:16,880 --> 00:07:20,880
+does not end up with a bunch
+of half hung up phone calls.
+
+175
+00:07:20,880 --> 00:07:22,460
+And so that's basically how we
+
+176
+00:07:22,460 --> 00:07:25,885
+talk to a socket in Python.
+
+177
+00:07:25,885 --> 00:07:31,670
+Now, that was literally
+10 years ago,
+
+178
+00:07:31,670 --> 00:07:33,495
+how I would debug applications.
+
+179
+00:07:33,495 --> 00:07:34,890
+So I would Telnet or write
+
+180
+00:07:34,890 --> 00:07:37,210
+a little thing like that
+and dump all the headers.
+
+181
+00:07:37,210 --> 00:07:38,870
+And that got really tiring,
+
+182
+00:07:38,870 --> 00:07:40,290
+really boring, really tiring.
+
+183
+00:07:40,290 --> 00:07:43,890
+And so browser developer mode
+is going to be your friend.
+
+184
+00:07:43,890 --> 00:07:45,510
+In a way, browser
+developer mode,
+
+185
+00:07:45,510 --> 00:07:47,150
+and I'm going to have a
+separate video on this.
+
+186
+00:07:47,150 --> 00:07:50,450
+Browser developer mode lets
+you look at the sent headers,
+
+187
+00:07:50,450 --> 00:07:53,210
+the received headers, the
+received data, the sent data,
+
+188
+00:07:53,210 --> 00:07:55,710
+what URL it went to,
+and it's super awesome,
+
+189
+00:07:55,710 --> 00:07:57,940
+especially because a lot
+of web pages have like
+
+190
+00:07:57,940 --> 00:08:01,010
+40-150 request response cycles.
+
+191
+00:08:01,010 --> 00:08:03,550
+So you don't want to
+debug them all by hand.
+
+192
+00:08:03,550 --> 00:08:05,090
+You just let the browser
+do its thing and say,
+
+193
+00:08:05,090 --> 00:08:06,830
+"What was that second one?
+
+194
+00:08:06,830 --> 00:08:08,610
+And what went wrong
+in the second one?"
+
+195
+00:08:08,610 --> 00:08:10,750
+I spent a lot of time
+when I'm debugging
+
+196
+00:08:10,750 --> 00:08:13,770
+web applications using
+the developer mode,
+
+197
+00:08:13,770 --> 00:08:15,750
+and that's why I have
+a special little video
+
+198
+00:08:15,750 --> 00:08:17,210
+that gets you familiar with it.
+
+199
+00:08:17,210 --> 00:08:18,490
+I'll tell you, by
+the time you've
+
+200
+00:08:18,490 --> 00:08:20,210
+done web stuff for
+a little while,
+
+201
+00:08:20,210 --> 00:08:23,030
+you're going to know your
+browser developer mode.
+
+202
+00:08:23,030 --> 00:08:25,650
+So next we're going
+to talk about writing
+
+203
+00:08:25,650 --> 00:08:28,890
+code in the server to
+respond to these requests.

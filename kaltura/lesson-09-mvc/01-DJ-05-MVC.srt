@@ -1,0 +1,797 @@
+1
+00:00:00,000 --> 00:00:01,300
+>> I want to talk a little bit
+
+2
+00:00:01,300 --> 00:00:03,475
+about a concept
+model-view-controller.
+
+3
+00:00:03,475 --> 00:00:05,800
+It's not super essential to
+
+4
+00:00:05,800 --> 00:00:09,200
+understanding how everything
+works in web service,
+
+5
+00:00:09,200 --> 00:00:10,980
+but it's a great
+set of terminology
+
+6
+00:00:10,980 --> 00:00:13,520
+that we use among
+web developers.
+
+7
+00:00:13,520 --> 00:00:15,420
+And I think as you move
+
+8
+00:00:15,420 --> 00:00:16,620
+into your role as
+
+9
+00:00:16,620 --> 00:00:18,460
+a web developer, you
+ought to understand this.
+
+10
+00:00:18,460 --> 00:00:21,280
+So this is a picture of the
+request response cycle.
+
+11
+00:00:21,280 --> 00:00:22,860
+At the bottom, we
+have the browser,
+
+12
+00:00:22,860 --> 00:00:26,030
+and at the top, we have a web
+server talking on Port 80.
+
+13
+00:00:26,030 --> 00:00:28,610
+The user clicks on a page,
+
+14
+00:00:28,610 --> 00:00:31,350
+clicks on a link, the browser
+intercepts that link,
+
+15
+00:00:31,350 --> 00:00:32,810
+opens a connection up to
+
+16
+00:00:32,810 --> 00:00:34,670
+the web server,
+sends a GET request,
+
+17
+00:00:34,670 --> 00:00:35,930
+the web server does its,
+
+18
+00:00:35,930 --> 00:00:37,850
+work and returns a webpage.
+
+19
+00:00:37,850 --> 00:00:41,845
+And so that's the basic
+request response cycle.
+
+20
+00:00:41,845 --> 00:00:43,610
+And now we're going to,
+
+21
+00:00:43,610 --> 00:00:45,350
+as in much of this class,
+
+22
+00:00:45,350 --> 00:00:47,130
+really expand what
+we're going to
+
+23
+00:00:47,130 --> 00:00:49,050
+do when we're in
+that web server.
+
+24
+00:00:49,050 --> 00:00:51,885
+So that's where we're going
+to take a look at this.
+
+25
+00:00:51,885 --> 00:00:56,070
+So basically, model-view-controller
+is really a set of
+
+26
+00:00:56,070 --> 00:01:01,010
+terms that allow us
+to say this aspect,
+
+27
+00:01:01,010 --> 00:01:02,830
+this part of the work
+
+28
+00:01:02,830 --> 00:01:04,570
+that's going to be done
+in the web server,
+
+29
+00:01:04,570 --> 00:01:05,990
+it's either the model,
+
+30
+00:01:05,990 --> 00:01:07,510
+it's the view, or
+the controller.
+
+31
+00:01:07,510 --> 00:01:11,810
+And so the most value
+that it has to say,
+
+32
+00:01:11,810 --> 00:01:14,030
+that part right there,
+that's controller.
+
+33
+00:01:14,030 --> 00:01:16,870
+So model-view-controller
+is independent
+
+34
+00:01:16,870 --> 00:01:18,910
+of the programming
+language that you use,
+
+35
+00:01:18,910 --> 00:01:21,350
+independent of the operating
+system that you use.
+
+36
+00:01:21,350 --> 00:01:24,210
+It's pretty universal
+across as a concept,
+
+37
+00:01:24,210 --> 00:01:25,495
+as an architecture,
+
+38
+00:01:25,495 --> 00:01:29,195
+as a way of talking
+about web servers.
+
+39
+00:01:29,195 --> 00:01:31,240
+So there are three parts of it,
+
+40
+00:01:31,240 --> 00:01:33,020
+it'd be probably better to
+
+41
+00:01:33,020 --> 00:01:34,820
+call it controller view model,
+
+42
+00:01:34,820 --> 00:01:38,660
+or model controller view
+model, or something like that.
+
+43
+00:01:38,660 --> 00:01:41,300
+But model-view-controller
+rolls off our tongue better.
+
+44
+00:01:41,300 --> 00:01:44,180
+So the definition, in my mind,
+
+45
+00:01:44,180 --> 00:01:46,860
+of these terms is
+the controller is
+
+46
+00:01:46,860 --> 00:01:51,400
+this abstract idea of,
+what happens next?
+
+47
+00:01:51,400 --> 00:01:53,440
+What is the sequence
+of events that happen?
+
+48
+00:01:53,440 --> 00:01:54,920
+And then where do we start from?
+
+49
+00:01:54,920 --> 00:01:57,310
+What do we do when
+we get a request?
+
+50
+00:01:57,310 --> 00:02:00,105
+And then afterwards, where do
+we go with the end of that?
+
+51
+00:02:00,105 --> 00:02:02,430
+The view is all
+the stuff we see.
+
+52
+00:02:02,430 --> 00:02:05,310
+It usually is at the end of
+the request response cycle,
+
+53
+00:02:05,310 --> 00:02:08,270
+we produce a view, and
+we return the view back.
+
+54
+00:02:08,270 --> 00:02:10,110
+And one of the things
+that the request
+
+55
+00:02:10,110 --> 00:02:12,290
+response cycle often does
+
+56
+00:02:12,290 --> 00:02:14,130
+is either interacts by storing
+
+57
+00:02:14,130 --> 00:02:16,620
+data in a database
+like a insert,
+
+58
+00:02:16,620 --> 00:02:19,710
+or it edits something and
+puts it in a database,
+
+59
+00:02:19,710 --> 00:02:22,490
+or it just read stuff from
+the database and shows it
+
+60
+00:02:22,490 --> 00:02:25,310
+to us in the view.
+
+61
+00:02:25,310 --> 00:02:26,930
+And so that's called the model.
+
+62
+00:02:26,930 --> 00:02:29,100
+The database itself and
+
+63
+00:02:29,100 --> 00:02:30,580
+the notion that we have
+
+64
+00:02:30,580 --> 00:02:33,060
+persistent storage
+inside the application,
+
+65
+00:02:33,060 --> 00:02:34,580
+that's what we call the model.
+
+66
+00:02:34,580 --> 00:02:35,980
+The view's what we see, and
+
+67
+00:02:35,980 --> 00:02:38,620
+the controller's the glue
+that puts it all together.
+
+68
+00:02:38,620 --> 00:02:41,875
+So the controller
+orchestrates all this stuff.
+
+69
+00:02:41,875 --> 00:02:44,960
+And so sometimes you don't
+say, that's the controller,
+
+70
+00:02:44,960 --> 00:02:47,420
+but the controller is
+like several places and
+
+71
+00:02:47,420 --> 00:02:50,815
+the actual shape of
+your application.
+
+72
+00:02:50,815 --> 00:02:54,310
+So when we receive a request,
+
+73
+00:02:54,310 --> 00:02:56,230
+we have a number of
+tasks that we often
+
+74
+00:02:56,230 --> 00:02:58,440
+have to do for each request.
+
+75
+00:02:58,440 --> 00:03:01,550
+Sometimes, if it's a form
+that's been sent to us,
+
+76
+00:03:01,550 --> 00:03:04,320
+we have some data that we
+have to receive, validate,
+
+77
+00:03:04,320 --> 00:03:07,410
+and then process, and then
+stored in a database, maybe.
+
+78
+00:03:07,410 --> 00:03:10,190
+And so that's often thought
+of as the model work.
+
+79
+00:03:10,190 --> 00:03:12,090
+Then once we've done that,
+
+80
+00:03:12,090 --> 00:03:13,530
+we make a decision.
+
+81
+00:03:13,530 --> 00:03:16,430
+I stored this, where do
+we want to send the user?
+
+82
+00:03:16,430 --> 00:03:17,650
+What do we want to show next?
+
+83
+00:03:17,650 --> 00:03:19,530
+What page to show next?
+
+84
+00:03:19,530 --> 00:03:22,110
+Maybe we show them
+a thank you page
+
+85
+00:03:22,110 --> 00:03:23,590
+or maybe we send it back
+
+86
+00:03:23,590 --> 00:03:25,530
+to the top page of
+the application.
+
+87
+00:03:25,530 --> 00:03:27,450
+And so once we know what page
+
+88
+00:03:27,450 --> 00:03:28,870
+we're going to
+send back to them,
+
+89
+00:03:28,870 --> 00:03:30,830
+then that page has
+some data that
+
+90
+00:03:30,830 --> 00:03:32,730
+we might have to pull
+from the database,
+
+91
+00:03:32,730 --> 00:03:35,290
+and so we retrieve
+that using the model,
+
+92
+00:03:35,290 --> 00:03:37,850
+and then we produce
+perhaps using a template,
+
+93
+00:03:37,850 --> 00:03:41,265
+some HTML response,
+and then put it back.
+
+94
+00:03:41,265 --> 00:03:44,120
+So these are the
+four typical steps
+
+95
+00:03:44,120 --> 00:03:45,635
+that we break down to say,
+
+96
+00:03:45,635 --> 00:03:47,500
+in comes an HTTP request.
+
+97
+00:03:47,500 --> 00:03:49,060
+First thing we do is, if it has
+
+98
+00:03:49,060 --> 00:03:50,760
+data that we're supposed
+to do something with,
+
+99
+00:03:50,760 --> 00:03:54,855
+we handle it, maybe store
+that data in a database,
+
+100
+00:03:54,855 --> 00:03:56,820
+then we talk to the
+database and retrieve
+
+101
+00:03:56,820 --> 00:03:58,060
+more data to produce the
+
+102
+00:03:58,060 --> 00:03:59,580
+next output that
+we're going to make,
+
+103
+00:03:59,580 --> 00:04:01,780
+and then we produce the HTML
+
+104
+00:04:01,780 --> 00:04:03,600
+or the other form of output,
+
+105
+00:04:03,600 --> 00:04:05,950
+and we send it back
+to the browser.
+
+106
+00:04:05,950 --> 00:04:07,900
+And so if we take a look at this
+
+107
+00:04:07,900 --> 00:04:10,025
+in our Django application,
+
+108
+00:04:10,025 --> 00:04:13,520
+the Django application
+is pretty much
+
+109
+00:04:13,520 --> 00:04:16,470
+a model view controller
+application in
+
+110
+00:04:16,470 --> 00:04:21,000
+that the routing is very
+much the controller.
+
+111
+00:04:21,000 --> 00:04:25,520
+It's like, here comes the URL,
+
+112
+00:04:25,520 --> 00:04:28,520
+it's a request for
+something, where do we go?
+
+113
+00:04:28,520 --> 00:04:30,850
+And when you write urls.py,
+
+114
+00:04:30,850 --> 00:04:32,420
+you're informing the controller.
+
+115
+00:04:32,420 --> 00:04:34,060
+So the urls.py, I would say,
+
+116
+00:04:34,060 --> 00:04:36,040
+is part of the
+controller action,
+
+117
+00:04:36,040 --> 00:04:38,260
+the controller activity.
+
+118
+00:04:38,260 --> 00:04:41,760
+The views is named the view.
+
+119
+00:04:41,760 --> 00:04:45,020
+So the view is a little
+bit controller in
+
+120
+00:04:45,020 --> 00:04:46,520
+that sometimes the view is
+
+121
+00:04:46,520 --> 00:04:48,310
+storing some data
+in the database,
+
+122
+00:04:48,310 --> 00:04:50,620
+sometimes that's the
+job of the view.
+
+123
+00:04:50,620 --> 00:04:52,480
+Here comes some data
+before the view
+
+124
+00:04:52,480 --> 00:04:55,590
+produces the next output,
+
+125
+00:04:55,590 --> 00:04:58,910
+it actually has to store what
+came in on this request,
+
+126
+00:04:58,910 --> 00:05:02,155
+and then the view will do
+some controller activity.
+
+127
+00:05:02,155 --> 00:05:05,410
+It might decide, this
+is the wrong page,
+
+128
+00:05:05,410 --> 00:05:07,030
+now that we've
+processed your data,
+
+129
+00:05:07,030 --> 00:05:09,290
+I'm just going to send you
+over to some other page.
+
+130
+00:05:09,290 --> 00:05:11,090
+That's controller activity.
+
+131
+00:05:11,090 --> 00:05:12,835
+So it might say,
+I'll store the data.
+
+132
+00:05:12,835 --> 00:05:15,255
+Let's see here. Can it?
+
+133
+00:05:15,255 --> 00:05:18,030
+Yeah. So it might
+say, here I go,
+
+134
+00:05:18,030 --> 00:05:19,330
+I'm going to store some data,
+
+135
+00:05:19,330 --> 00:05:20,770
+and then I'm actually
+just going to
+
+136
+00:05:20,770 --> 00:05:21,970
+send you to a different place.
+
+137
+00:05:21,970 --> 00:05:23,800
+I'm not even going
+to give you an HTML,
+
+138
+00:05:23,800 --> 00:05:25,675
+and we'll talk about
+that redirect,
+
+139
+00:05:25,675 --> 00:05:27,625
+that's called a
+redirect, in a bit.
+
+140
+00:05:27,625 --> 00:05:30,255
+Sometimes there is no data,
+
+141
+00:05:30,255 --> 00:05:32,210
+and sometimes you get some data,
+
+142
+00:05:32,210 --> 00:05:33,710
+you route it to the right view,
+
+143
+00:05:33,710 --> 00:05:35,450
+and maybe some data
+
+144
+00:05:35,450 --> 00:05:37,210
+has to be retrieved
+from the database,
+
+145
+00:05:37,210 --> 00:05:40,370
+merged together, and
+result is processed.
+
+146
+00:05:40,370 --> 00:05:44,430
+So when we think of
+views.py, that is,
+
+147
+00:05:44,430 --> 00:05:48,930
+to me, both the controller
+and the view production.
+
+148
+00:05:48,930 --> 00:05:50,410
+So sometimes it's making
+
+149
+00:05:50,410 --> 00:05:52,540
+decisions about
+where to go next,
+
+150
+00:05:52,540 --> 00:05:54,110
+sometimes it's just handling
+
+151
+00:05:54,110 --> 00:05:56,990
+incoming data or
+sending data out.
+
+152
+00:05:56,990 --> 00:06:02,655
+And similarly, the
+models is taken from
+
+153
+00:06:02,655 --> 00:06:05,700
+model-view-controller
+because the models.py is
+
+154
+00:06:05,700 --> 00:06:07,500
+where we basically do
+
+155
+00:06:07,500 --> 00:06:09,190
+all the work to talk
+to the database.
+
+156
+00:06:09,190 --> 00:06:10,760
+Whether it is storing stuff in
+
+157
+00:06:10,760 --> 00:06:13,040
+the database or retrieving
+stuff from the database,
+
+158
+00:06:13,040 --> 00:06:15,960
+we use the Django
+model capability to
+
+159
+00:06:15,960 --> 00:06:20,120
+implement the concept in
+model-view-controller of models.
+
+160
+00:06:20,120 --> 00:06:22,345
+So just a quick summary.
+
+161
+00:06:22,345 --> 00:06:24,980
+I like to think of urls.py,
+
+162
+00:06:24,980 --> 00:06:27,695
+and some of the urls.py
+is the controller,
+
+163
+00:06:27,695 --> 00:06:28,950
+the models, of course,
+
+164
+00:06:28,950 --> 00:06:30,810
+is all the things that
+talk to the database,
+
+165
+00:06:30,810 --> 00:06:34,445
+and then the views are the
+second half of views.py.
+
+166
+00:06:34,445 --> 00:06:37,890
+So produced using
+templates and forms.py,
+
+167
+00:06:37,890 --> 00:06:40,990
+and etc, that produce the
+output and send it out.
+
+168
+00:06:40,990 --> 00:06:42,390
+And so that's how I map
+
+169
+00:06:42,390 --> 00:06:46,570
+the model view controller
+onto the Django architecture.
+
+170
+00:06:46,570 --> 00:06:48,430
+And again, Django architecture
+
+171
+00:06:48,430 --> 00:06:50,720
+was probably inspired by
+the model-view-controller,
+
+172
+00:06:50,720 --> 00:06:53,410
+and that's why it takes some
+of its names of some of
+
+173
+00:06:53,410 --> 00:06:57,210
+its capabilities from the
+model-view-controller concept.

@@ -1,0 +1,2113 @@
+1
+00:00:00,000 --> 00:00:02,680
+>> Hello, and welcome
+to our lecture on SQL.
+
+2
+00:00:02,680 --> 00:00:09,460
+So this is a very short
+introduction to SQL. I love SQL.
+
+3
+00:00:09,460 --> 00:00:11,260
+I was talking to a
+student the other day,
+
+4
+00:00:11,260 --> 00:00:12,860
+and they were like, SQL
+
+5
+00:00:12,860 --> 00:00:14,320
+is my favorite
+language, and I said,
+
+6
+00:00:14,320 --> 00:00:18,420
+I have to agree that SQL is
+my favorite language too,
+
+7
+00:00:18,650 --> 00:00:21,170
+because SQL is so beautiful,
+
+8
+00:00:21,170 --> 00:00:23,190
+you don't even need to
+write loops in SQL.
+
+9
+00:00:23,190 --> 00:00:24,470
+We write loops in languages
+
+10
+00:00:24,470 --> 00:00:26,590
+like Python just
+because we have to.
+
+11
+00:00:26,590 --> 00:00:30,850
+The problem is, is
+that SQL is perfect,
+
+12
+00:00:30,850 --> 00:00:32,890
+but it's not the
+way we could write
+
+13
+00:00:32,890 --> 00:00:35,710
+something as complex
+as Linux or Python.
+
+14
+00:00:35,710 --> 00:00:38,570
+And so SQL is not really
+the way computers think.
+
+15
+00:00:38,570 --> 00:00:41,570
+We have these things
+called database engines,
+
+16
+00:00:41,570 --> 00:00:45,955
+and these database engines
+make things work really well.
+
+17
+00:00:45,955 --> 00:00:49,510
+And so SQL is a great
+way to organize data,
+
+18
+00:00:49,510 --> 00:00:51,550
+but a lot of work has gone into
+
+19
+00:00:51,550 --> 00:00:54,970
+keeping that data organized
+and making it simple.
+
+20
+00:00:54,970 --> 00:00:56,850
+It's like there's
+this abstraction,
+
+21
+00:00:56,850 --> 00:00:59,710
+and it's a lot of work to
+make that abstraction work.
+
+22
+00:00:59,710 --> 00:01:01,710
+So I want to start
+out with a little bit
+
+23
+00:01:01,710 --> 00:01:04,650
+of history before databases,
+
+24
+00:01:04,650 --> 00:01:06,410
+and you might
+think, well, before
+
+25
+00:01:06,410 --> 00:01:09,790
+databases, how could that be?
+
+26
+00:01:09,790 --> 00:01:11,510
+Well, in the old days,
+
+27
+00:01:11,510 --> 00:01:13,650
+and if you watch old computer
+
+28
+00:01:13,650 --> 00:01:15,425
+movies featuring computers,
+
+29
+00:01:15,425 --> 00:01:19,670
+you see pictures that
+
+30
+00:01:19,670 --> 00:01:20,870
+have these tape machines
+
+31
+00:01:20,870 --> 00:01:22,130
+in the background and
+they're spinning,
+
+32
+00:01:22,130 --> 00:01:24,110
+and the spinning of
+the tape machine is
+
+33
+00:01:24,110 --> 00:01:28,090
+the physical manifestation
+of computation.
+
+34
+00:01:28,090 --> 00:01:31,210
+And it had to do with the
+fact that in the old days,
+
+35
+00:01:31,210 --> 00:01:33,630
+computers did not
+have enough data
+
+36
+00:01:33,630 --> 00:01:36,970
+to store all of their data
+in the memory or on a disk.
+
+37
+00:01:36,970 --> 00:01:39,310
+We didn't even have
+disks in the early days.
+
+38
+00:01:39,310 --> 00:01:41,570
+In the early days,
+tapes were what we had.
+
+39
+00:01:41,570 --> 00:01:44,540
+And we used variation
+of audio tapes,
+
+40
+00:01:44,540 --> 00:01:46,010
+and instead of on audio,
+
+41
+00:01:46,010 --> 00:01:48,350
+they contain data,
+zeros and ones.
+
+42
+00:01:48,350 --> 00:01:50,330
+And so the way
+things would work in
+
+43
+00:01:50,330 --> 00:01:52,910
+the old days so that you
+could have a database,
+
+44
+00:01:52,910 --> 00:01:54,910
+as it were, was the
+database was all of
+
+45
+00:01:54,910 --> 00:01:57,540
+your data recorded onto a tape.
+
+46
+00:01:57,540 --> 00:01:59,070
+And the key thing to a tape is
+
+47
+00:01:59,070 --> 00:02:01,630
+that it was a physical thing,
+
+48
+00:02:01,630 --> 00:02:03,250
+and so you had to rewind it,
+
+49
+00:02:03,250 --> 00:02:04,500
+go forwards and backwards,
+
+50
+00:02:04,500 --> 00:02:06,460
+and most of you probably
+
+51
+00:02:06,460 --> 00:02:08,620
+never even seen a cassette
+tape or an 8-track tape,
+
+52
+00:02:08,620 --> 00:02:09,860
+or a reel-to-reel tape,
+
+53
+00:02:09,860 --> 00:02:14,580
+but it's a physical long
+1,000 foot piece of plastic,
+
+54
+00:02:14,580 --> 00:02:16,300
+and to get the date at the end,
+
+55
+00:02:16,300 --> 00:02:18,840
+you had to spin it
+until you got there.
+
+56
+00:02:18,840 --> 00:02:21,300
+And so it wasn't what
+we call random access,
+
+57
+00:02:21,300 --> 00:02:23,120
+which means that in
+a random access,
+
+58
+00:02:23,120 --> 00:02:25,260
+whether it's memory
+or the disk drive,
+
+59
+00:02:25,260 --> 00:02:27,040
+random access allows you to get
+
+60
+00:02:27,040 --> 00:02:28,670
+to any place roughly a month,
+
+61
+00:02:28,670 --> 00:02:29,790
+a fixed amount of time,
+
+62
+00:02:29,790 --> 00:02:32,200
+whereas if you're close
+to something on a tape,
+
+63
+00:02:32,200 --> 00:02:33,440
+you can get to it very quickly.
+
+64
+00:02:33,440 --> 00:02:34,730
+If you're far away,
+you got to go
+
+65
+00:02:34,730 --> 00:02:37,600
+, and wait, and then come back.
+
+66
+00:02:37,600 --> 00:02:39,800
+So this led to a pattern
+
+67
+00:02:39,800 --> 00:02:43,860
+where every night we
+
+68
+00:02:43,860 --> 00:02:47,560
+would take the tape from
+yesterday's account balances.
+
+69
+00:02:47,560 --> 00:02:48,845
+Let's just say we're a bank,
+
+70
+00:02:48,845 --> 00:02:51,020
+and people coming up the window,
+
+71
+00:02:51,020 --> 00:02:52,780
+putting in money,
+taking out money.
+
+72
+00:02:52,780 --> 00:02:55,260
+And then what we would do
+is we would put all of
+
+73
+00:02:55,260 --> 00:02:58,680
+the transactions sometimes
+on physically punched cards,
+
+74
+00:02:58,680 --> 00:03:00,560
+and then we would sort them.
+
+75
+00:03:00,560 --> 00:03:03,715
+And let's just say
+we have 26 accounts,
+
+76
+00:03:03,715 --> 00:03:09,320
+and person C adds $10,
+
+77
+00:03:09,320 --> 00:03:15,005
+and person F shows up and
+subtracts $10, and etc.
+
+78
+00:03:15,005 --> 00:03:17,110
+And then what we
+would have at night,
+
+79
+00:03:17,110 --> 00:03:18,410
+we would get these all sorted,
+
+80
+00:03:18,410 --> 00:03:20,370
+and there were physical
+machines that would actually
+
+81
+00:03:20,370 --> 00:03:22,770
+sort these in the
+earliest of days.
+
+82
+00:03:22,770 --> 00:03:25,050
+And then we would
+have the old balance,
+
+83
+00:03:25,050 --> 00:03:27,540
+A, B, C, D,
+
+84
+00:03:27,540 --> 00:03:32,830
+E, F sitting on a
+tape, sorted in order.
+
+85
+00:03:32,830 --> 00:03:34,470
+And we would start
+
+86
+00:03:34,470 --> 00:03:36,950
+a process after the
+bank closed where we
+
+87
+00:03:36,950 --> 00:03:41,135
+would read the first record
+off the tape, like A.
+
+88
+00:03:41,135 --> 00:03:46,210
+We would read the first
+transaction off the cards,
+
+89
+00:03:46,210 --> 00:03:47,610
+and we would compare them.
+
+90
+00:03:47,610 --> 00:03:50,330
+And if the tape was
+
+91
+00:03:50,990 --> 00:03:53,870
+earlier than the
+transaction or lower,
+
+92
+00:03:53,870 --> 00:03:55,890
+we would just copy
+it. So we'd copy it.
+
+93
+00:03:55,890 --> 00:03:58,825
+And then so the B would
+compare to the C,
+
+94
+00:03:58,825 --> 00:04:00,050
+and B would get copied,
+
+95
+00:04:00,050 --> 00:04:01,510
+and then C would come across.
+
+96
+00:04:01,510 --> 00:04:05,070
+And then we realized that
+we would have to update
+
+97
+00:04:05,070 --> 00:04:06,850
+the C data and add
+
+98
+00:04:06,850 --> 00:04:09,070
+$10 to the balance, and
+then we'd write that.
+
+99
+00:04:09,070 --> 00:04:10,370
+And you'll notice, as we're
+
+100
+00:04:10,370 --> 00:04:11,660
+writing this, we are sorting.
+
+101
+00:04:11,660 --> 00:04:12,865
+It's in sorted order.
+
+102
+00:04:12,865 --> 00:04:15,210
+Then we would copy D.
+We have nothing for D,
+
+103
+00:04:15,210 --> 00:04:16,590
+and it would just get copied.
+
+104
+00:04:16,590 --> 00:04:19,010
+We would copy E. We'd
+have nothing for E,
+
+105
+00:04:19,010 --> 00:04:21,005
+and it would just get copied.
+
+106
+00:04:21,005 --> 00:04:23,350
+Forgot to put F on this picture.
+
+107
+00:04:23,350 --> 00:04:25,170
+We'd have F, and
+we'd subtract 10,
+
+108
+00:04:25,170 --> 00:04:27,350
+and we would copy it. And
+then we would be done.
+
+109
+00:04:27,350 --> 00:04:28,970
+We would be done with
+the kind of stuff that
+
+110
+00:04:28,970 --> 00:04:30,925
+we had to do that night,
+
+111
+00:04:30,925 --> 00:04:32,450
+and then what we
+would do is we'd have
+
+112
+00:04:32,450 --> 00:04:34,470
+this new updated data that was
+
+113
+00:04:34,470 --> 00:04:36,610
+all sorted in a count order,
+
+114
+00:04:36,610 --> 00:04:39,770
+and then the next night
+we would move the tape,
+
+115
+00:04:39,770 --> 00:04:41,450
+the new would be the old tape,
+
+116
+00:04:41,450 --> 00:04:43,630
+and we would do it
+over and over again.
+
+117
+00:04:43,630 --> 00:04:46,330
+And sometimes these
+processes would run for
+
+118
+00:04:46,330 --> 00:04:48,070
+four or five hours
+because the tapes
+
+119
+00:04:48,070 --> 00:04:50,450
+were long or it got
+to be multiple tapes,
+
+120
+00:04:50,450 --> 00:04:52,420
+and so a lot of computing was
+
+121
+00:04:52,420 --> 00:04:55,940
+done after the banks
+closed at five o'clock.
+
+122
+00:04:55,940 --> 00:04:57,480
+Then a group of
+people would come in,
+
+123
+00:04:57,480 --> 00:04:58,600
+we called them operators,
+
+124
+00:04:58,600 --> 00:05:01,060
+and they would mount these
+tapes and run these jobs,
+
+125
+00:05:01,060 --> 00:05:02,960
+and just sit there and
+watch these tapes spin as
+
+126
+00:05:02,960 --> 00:05:06,350
+the data was being copied
+from one to the other.
+
+127
+00:05:06,350 --> 00:05:09,540
+And so that's pretty cool.
+
+128
+00:05:09,540 --> 00:05:12,440
+Thankfully, that's not
+how we do it anymore.
+
+129
+00:05:12,440 --> 00:05:14,280
+The thing that made it
+so we don't have to
+
+130
+00:05:14,280 --> 00:05:17,015
+do this is the invention
+of disk drives.
+
+131
+00:05:17,015 --> 00:05:21,030
+And disk drives are
+a magnetic media,
+
+132
+00:05:21,030 --> 00:05:23,180
+just like tape drives,
+
+133
+00:05:23,180 --> 00:05:24,550
+but the difference was is they
+
+134
+00:05:24,550 --> 00:05:26,090
+were on these spinning platters.
+
+135
+00:05:26,090 --> 00:05:28,370
+And so what you could do is
+
+136
+00:05:28,370 --> 00:05:30,470
+the data was in series of
+
+137
+00:05:30,470 --> 00:05:32,510
+concentric circles
+on these platters,
+
+138
+00:05:32,510 --> 00:05:34,090
+and then you had a head that
+
+139
+00:05:34,090 --> 00:05:35,830
+could move in and out rapidly.
+
+140
+00:05:35,830 --> 00:05:38,530
+And so the speed at which
+you could access data was
+
+141
+00:05:38,530 --> 00:05:40,130
+a combination with
+the speed at which
+
+142
+00:05:40,130 --> 00:05:42,490
+the head could move to
+a certain cylinder,
+
+143
+00:05:42,490 --> 00:05:45,370
+and you had to wait until
+the data came around.
+
+144
+00:05:45,370 --> 00:05:46,855
+And so sometimes you would
+
+145
+00:05:46,855 --> 00:05:50,170
+have 5,400 revolution
+per minute.
+
+146
+00:05:50,170 --> 00:05:52,390
+So that means that 5,400,
+
+147
+00:05:52,390 --> 00:05:54,610
+5,000 times per minute,
+
+148
+00:05:54,610 --> 00:05:58,430
+which is 100 times a second.
+
+149
+00:05:58,430 --> 00:06:04,460
+A 100 times a second, you'd
+
+150
+00:06:04,460 --> 00:06:06,100
+wait 1/100 of a second for it.
+
+151
+00:06:06,100 --> 00:06:08,060
+And so this is way better than
+
+152
+00:06:08,060 --> 00:06:10,800
+waiting like a
+minute-and-a-half,
+
+153
+00:06:10,800 --> 00:06:13,180
+two minutes, even 10
+minutes to spin up a tape.
+
+154
+00:06:13,180 --> 00:06:15,980
+And so the problem was
+is then we're like,
+
+155
+00:06:15,980 --> 00:06:18,380
+now that we have this
+wonderful technology,
+
+156
+00:06:18,380 --> 00:06:20,950
+and we can store all of our
+nightly data on a disk,
+
+157
+00:06:20,950 --> 00:06:23,320
+because it's enough
+space, how do
+
+158
+00:06:23,320 --> 00:06:25,920
+we build technology to make
+really good use of this?
+
+159
+00:06:25,920 --> 00:06:28,940
+And a lot of computer science,
+
+160
+00:06:28,940 --> 00:06:31,700
+a lot of vendor
+research went into
+
+161
+00:06:31,700 --> 00:06:35,340
+understanding how to best
+use this new disk thing.
+
+162
+00:06:35,340 --> 00:06:37,155
+I remember talking to people,
+
+163
+00:06:37,155 --> 00:06:39,020
+because we used to
+use a floppy disk,
+
+164
+00:06:39,020 --> 00:06:41,400
+where they were much slower,
+
+165
+00:06:41,400 --> 00:06:42,990
+so they didn't go 5,400.
+
+166
+00:06:42,990 --> 00:06:46,520
+So it might take a quarter of
+a second to move the head,
+
+167
+00:06:46,520 --> 00:06:49,880
+and it might take almost a
+second to spin it around,
+
+168
+00:06:49,880 --> 00:06:52,300
+which was still way
+faster than 10 minutes.
+
+169
+00:06:52,300 --> 00:06:53,700
+So it's like about a second to
+
+170
+00:06:53,700 --> 00:06:55,840
+get to anywhere
+on a floppy disk.
+
+171
+00:06:55,840 --> 00:06:59,480
+And we would build
+approaches to storing data,
+
+172
+00:06:59,480 --> 00:07:01,860
+and we would start with
+this physical thing,
+
+173
+00:07:01,860 --> 00:07:03,525
+and you'd hear it
+grunting and moving,
+
+174
+00:07:03,525 --> 00:07:04,920
+and then you would
+
+175
+00:07:04,920 --> 00:07:06,740
+come up with a better
+way to store the data,
+
+176
+00:07:06,740 --> 00:07:08,300
+and then it'd grunt
+and moved less,
+
+177
+00:07:08,300 --> 00:07:09,820
+and your thing would go faster.
+
+178
+00:07:09,820 --> 00:07:11,380
+So this was like
+a research thing.
+
+179
+00:07:11,380 --> 00:07:13,480
+It was like those good old days
+
+180
+00:07:13,480 --> 00:07:15,430
+when computers
+actually made noises,
+
+181
+00:07:15,430 --> 00:07:19,100
+and you could change your
+code inside computers.
+
+182
+00:07:19,100 --> 00:07:21,780
+And the first thing, of
+course, we did was just
+
+183
+00:07:21,780 --> 00:07:24,300
+took those sequential master
+updates and put them on,
+
+184
+00:07:24,300 --> 00:07:26,160
+but that turned out
+to not be the best,
+
+185
+00:07:26,160 --> 00:07:27,920
+and that was the research is,
+
+186
+00:07:27,920 --> 00:07:29,980
+not just how can we
+do what we used to do
+
+187
+00:07:29,980 --> 00:07:32,795
+on data that couldn't
+be randomly accessed,
+
+188
+00:07:32,795 --> 00:07:36,320
+and instead say, let's
+take advantage of it.
+
+189
+00:07:36,320 --> 00:07:39,080
+And so a lot of research,
+a lot of vendors,
+
+190
+00:07:39,080 --> 00:07:41,720
+there was a lot of very
+expensive software
+
+191
+00:07:41,720 --> 00:07:43,645
+that people bought to say,
+
+192
+00:07:43,645 --> 00:07:45,040
+look, you're a bank,
+
+193
+00:07:45,040 --> 00:07:48,905
+and you really and truly
+want to know how this works.
+
+194
+00:07:48,905 --> 00:07:53,255
+And so what happened was
+is in the '60s and '70s,
+
+195
+00:07:53,255 --> 00:07:55,730
+the computer vendors
+were fighting,
+
+196
+00:07:55,730 --> 00:07:57,790
+and they would come
+up with a technique,
+
+197
+00:07:57,790 --> 00:08:01,090
+which compared to our
+current database technique,
+
+198
+00:08:01,090 --> 00:08:02,710
+was just trivially simple,
+
+199
+00:08:02,710 --> 00:08:05,075
+but it took a lot
+of work back then.
+
+200
+00:08:05,075 --> 00:08:07,400
+And they would fight
+
+201
+00:08:07,400 --> 00:08:09,160
+with all the other computer
+vendors, and they would say,
+
+202
+00:08:09,160 --> 00:08:12,080
+our index sequential
+mechanism is better,
+
+203
+00:08:12,080 --> 00:08:13,520
+and Vendor 2 would say,
+
+204
+00:08:13,520 --> 00:08:15,760
+our networked
+approach is better,
+
+205
+00:08:15,760 --> 00:08:17,160
+and then they would
+sit and they would
+
+206
+00:08:17,160 --> 00:08:18,340
+struggle with each other,
+
+207
+00:08:18,340 --> 00:08:20,240
+and then the poor
+customers would be like,
+
+208
+00:08:20,240 --> 00:08:22,060
+I don't even know what
+you're talking about.
+
+209
+00:08:22,060 --> 00:08:25,360
+And so then they would just
+buy the stuff from the vendor
+
+210
+00:08:25,360 --> 00:08:28,780
+who took them out to
+golf or the best lunch,
+
+211
+00:08:28,780 --> 00:08:30,520
+or took them out on
+a trip to Florida.
+
+212
+00:08:30,520 --> 00:08:31,665
+And then they would just
+
+213
+00:08:31,665 --> 00:08:34,200
+adapt to whatever
+that vendor did.
+
+214
+00:08:34,980 --> 00:08:39,080
+And so it was really
+scary because we
+
+215
+00:08:39,080 --> 00:08:40,340
+were moving into a place
+
+216
+00:08:40,340 --> 00:08:42,510
+where you were locked
+into a vendor,
+
+217
+00:08:42,510 --> 00:08:44,100
+and then once you're locked into
+
+218
+00:08:44,100 --> 00:08:45,780
+a vendor, you're in bad shape.
+
+219
+00:08:45,780 --> 00:08:47,300
+And so the US government,
+
+220
+00:08:47,300 --> 00:08:49,640
+in particular, had
+a ton of money,
+
+221
+00:08:49,640 --> 00:08:51,115
+and were buying
+tons of computers,
+
+222
+00:08:51,115 --> 00:08:54,680
+both for normal data
+processing and for
+
+223
+00:08:54,680 --> 00:09:00,510
+strategic things
+like military stuff.
+
+224
+00:09:00,510 --> 00:09:02,150
+And so they were buying
+tons of computers,
+
+225
+00:09:02,150 --> 00:09:04,090
+and they knew that
+these vendors,
+
+226
+00:09:04,090 --> 00:09:05,350
+if they got to the point where
+
+227
+00:09:05,350 --> 00:09:07,450
+they locked them into
+a single vendor,
+
+228
+00:09:07,450 --> 00:09:10,750
+that the vendor would just be
+able to dictate the price.
+
+229
+00:09:10,750 --> 00:09:14,430
+And so the federal
+government, through NIST,
+
+230
+00:09:14,430 --> 00:09:17,070
+the National Institute of
+Standards and Technology,
+
+231
+00:09:17,070 --> 00:09:20,210
+decided that databases
+needed a standard.
+
+232
+00:09:20,210 --> 00:09:21,955
+They needed a way,
+
+233
+00:09:21,955 --> 00:09:23,270
+so that we could talk to any
+
+234
+00:09:23,270 --> 00:09:24,990
+database from any vendor using
+
+235
+00:09:24,990 --> 00:09:31,580
+the same technique and not
+have to do one vendor,
+
+236
+00:09:31,580 --> 00:09:32,660
+and then if you
+switched vendors,
+
+237
+00:09:32,660 --> 00:09:34,380
+you had to completely
+rewrite your software.
+
+238
+00:09:34,380 --> 00:09:39,680
+And so NIST didn't specify
+how this abstraction,
+
+239
+00:09:39,680 --> 00:09:41,260
+this standard was going to work.
+
+240
+00:09:41,260 --> 00:09:43,040
+They just brought the
+vendors in and said,
+
+241
+00:09:43,040 --> 00:09:44,440
+we're going to stop using
+
+242
+00:09:44,440 --> 00:09:47,820
+your software if you don't
+come up with a standard.
+
+243
+00:09:47,820 --> 00:09:50,800
+And it was a perfect
+time because even though
+
+244
+00:09:50,800 --> 00:09:54,920
+the vendors thought everything
+was perfect and wonderful,
+
+245
+00:09:55,530 --> 00:09:57,800
+there was a lot of upside,
+
+246
+00:09:57,800 --> 00:09:58,970
+and in particular, there was
+
+247
+00:09:58,970 --> 00:10:01,330
+this concept of
+relational databases,
+
+248
+00:10:01,330 --> 00:10:02,470
+which back then was more of
+
+249
+00:10:02,470 --> 00:10:05,150
+a mathematical theory of
+a better way to store
+
+250
+00:10:05,150 --> 00:10:06,610
+and retrieve data than it was
+
+251
+00:10:06,610 --> 00:10:09,325
+practically implemented
+available technology.
+
+252
+00:10:09,325 --> 00:10:11,910
+And this is Liz Fong,
+
+253
+00:10:11,910 --> 00:10:14,330
+who I went and I did
+an interview at NIST.
+
+254
+00:10:14,330 --> 00:10:15,705
+She talks about the early days.
+
+255
+00:10:15,705 --> 00:10:17,090
+It's a great interview.
+
+256
+00:10:17,090 --> 00:10:20,990
+The early days of how this
+SQL standard really made
+
+257
+00:10:20,990 --> 00:10:22,870
+so much sense and really fixed
+
+258
+00:10:22,870 --> 00:10:25,130
+the industry and got the
+industry working really nicely,
+
+259
+00:10:25,130 --> 00:10:29,165
+and I recommend that you
+take a look at this video,
+
+260
+00:10:29,165 --> 00:10:30,880
+just so you can see.
+
+261
+00:10:30,880 --> 00:10:34,760
+Now, what SQL basically
+said was is that
+
+262
+00:10:34,760 --> 00:10:36,940
+let's not worry so much
+
+263
+00:10:36,940 --> 00:10:39,620
+about where that data
+is actually on disk,
+
+264
+00:10:39,620 --> 00:10:42,940
+because the earlier
+database approaches were we
+
+265
+00:10:42,940 --> 00:10:44,620
+programmers would
+know that there
+
+266
+00:10:44,620 --> 00:10:46,540
+was cylinders and positions,
+
+267
+00:10:46,540 --> 00:10:48,560
+and we would place
+things in certain ways,
+
+268
+00:10:48,560 --> 00:10:50,140
+and we would make indexes
+
+269
+00:10:50,140 --> 00:10:52,120
+and we would look at
+the indexes ourselves,
+
+270
+00:10:52,120 --> 00:10:53,740
+all kinds of different things,
+
+271
+00:10:53,740 --> 00:10:55,000
+that we would read
+
+272
+00:10:55,000 --> 00:10:56,680
+to one place on the disk
+and that would have
+
+273
+00:10:56,680 --> 00:10:58,100
+an address of the
+next place we're
+
+274
+00:10:58,100 --> 00:10:59,820
+supposed to read on the disk.
+
+275
+00:10:59,820 --> 00:11:02,320
+And they said, you know what?
+
+276
+00:11:02,320 --> 00:11:04,740
+Let's not worry so much about
+
+277
+00:11:04,740 --> 00:11:06,900
+the physical storage structure
+
+278
+00:11:06,900 --> 00:11:09,180
+on the disk, but instead,
+
+279
+00:11:09,180 --> 00:11:12,275
+let's come up with a
+language by which we can
+
+280
+00:11:12,275 --> 00:11:15,310
+express what we want to read,
+
+281
+00:11:15,310 --> 00:11:17,480
+write, update, and delete on
+
+282
+00:11:17,480 --> 00:11:19,615
+the disk and a really
+simple language.
+
+283
+00:11:19,615 --> 00:11:21,755
+And then we can build
+a piece of software
+
+284
+00:11:21,755 --> 00:11:25,010
+that there could be many disk
+formats underneath that,
+
+285
+00:11:25,010 --> 00:11:28,330
+and then we could all
+just use this language,
+
+286
+00:11:28,330 --> 00:11:30,980
+and you could buy vendor
+A and use this language,
+
+287
+00:11:30,980 --> 00:11:32,370
+and vendor B and
+use this language,
+
+288
+00:11:32,370 --> 00:11:34,090
+and then you could even
+benchmark it and say,
+
+289
+00:11:34,090 --> 00:11:36,435
+here's a bunch of stuff
+in this language,
+
+290
+00:11:36,435 --> 00:11:38,380
+which vendor can
+run this faster?
+
+291
+00:11:38,380 --> 00:11:42,190
+And so the NIST also had
+a series of benchmarks,
+
+292
+00:11:42,190 --> 00:11:45,525
+TPC, or some of the benchmarks.
+
+293
+00:11:45,525 --> 00:11:49,280
+And so what they did
+is they basically made
+
+294
+00:11:49,280 --> 00:11:52,610
+it so that this was a
+beautiful and simple language,
+
+295
+00:11:52,610 --> 00:11:54,900
+and it's what we call SQL.
+
+296
+00:11:54,900 --> 00:11:56,240
+I think, at some
+point, it was called
+
+297
+00:11:56,240 --> 00:11:58,505
+the Simple Query Language,
+
+298
+00:11:58,505 --> 00:12:01,600
+and it is the language that
+we use to talk to databases.
+
+299
+00:12:01,600 --> 00:12:04,900
+And the interesting thing
+is what SQL allowed us to
+
+300
+00:12:04,900 --> 00:12:08,580
+do really in the '60s and
+'70s when it first came out,
+
+301
+00:12:08,580 --> 00:12:11,860
+was to talk to the
+old-style databases,
+
+302
+00:12:11,860 --> 00:12:14,930
+like index sequential and
+network-style databases,
+
+303
+00:12:14,930 --> 00:12:18,280
+and as this new form called
+relational databases,
+
+304
+00:12:18,280 --> 00:12:20,840
+which had this awesome
+mathematical underpinning,
+
+305
+00:12:20,840 --> 00:12:23,970
+but was implemented
+badly in the first time,
+
+306
+00:12:25,240 --> 00:12:29,040
+when the performance of
+relational databases got to
+
+307
+00:12:29,040 --> 00:12:33,180
+the point where it was as
+good as the other databases,
+
+308
+00:12:33,180 --> 00:12:36,620
+then we could just switch and
+we could talk the same SQL.
+
+309
+00:12:36,620 --> 00:12:39,760
+So it allowed an
+amazing innovation
+
+310
+00:12:39,760 --> 00:12:42,720
+over a 10 or even
+15-year period where
+
+311
+00:12:42,720 --> 00:12:46,500
+the abstraction allowed
+us to improve databases
+
+312
+00:12:46,500 --> 00:12:49,020
+in a wonderful way
+without really
+
+313
+00:12:49,020 --> 00:12:51,600
+having to change how we
+as programmers use them.
+
+314
+00:12:51,600 --> 00:12:54,930
+Pretty dang awesome,
+I'll be honest.
+
+315
+00:12:54,930 --> 00:12:57,360
+And so I've been
+talking about this idea
+
+316
+00:12:57,360 --> 00:12:58,580
+of relational databases,
+
+317
+00:12:58,580 --> 00:13:00,940
+and I'll admit that when I first
+
+318
+00:13:00,940 --> 00:13:03,700
+saw relational databases
+in the early 1980s,
+
+319
+00:13:03,700 --> 00:13:05,660
+I'm like, this is crap, because,
+
+320
+00:13:05,660 --> 00:13:08,040
+again, I could
+hear floppy disks,
+
+321
+00:13:08,040 --> 00:13:09,480
+and I knew that we
+were moving a thing,
+
+322
+00:13:09,480 --> 00:13:11,560
+and I had so much awareness
+of what was going on,
+
+323
+00:13:11,560 --> 00:13:13,510
+and I love that awareness,
+
+324
+00:13:13,510 --> 00:13:15,475
+and the relational databases
+
+325
+00:13:15,475 --> 00:13:19,790
+hid what was going on
+behind this layer,
+
+326
+00:13:19,790 --> 00:13:22,240
+and it turned out that
+whenever I used it,
+
+327
+00:13:22,240 --> 00:13:25,000
+it was slower, because
+it wasn't yet clever.
+
+328
+00:13:25,000 --> 00:13:26,820
+And so relational databases
+
+329
+00:13:26,820 --> 00:13:28,520
+started out as a
+mathematical idea as
+
+330
+00:13:28,520 --> 00:13:30,840
+the theoretical best way
+to represent networks of
+
+331
+00:13:30,840 --> 00:13:33,310
+data with columns and rows,
+
+332
+00:13:33,310 --> 00:13:34,540
+and connections, and joins,
+
+333
+00:13:34,540 --> 00:13:37,430
+and we'll talk about
+all that eventually.
+
+334
+00:13:38,060 --> 00:13:40,680
+And it was a beautiful idea,
+
+335
+00:13:40,680 --> 00:13:41,960
+and the mathematics was right.
+
+336
+00:13:41,960 --> 00:13:45,040
+It just took a long
+time to get to
+
+337
+00:13:45,040 --> 00:13:48,800
+the point where the
+superior mathematics of
+
+338
+00:13:48,800 --> 00:13:53,340
+relational databases worked out
+
+339
+00:13:53,340 --> 00:13:55,280
+better than the highly cleverly
+
+340
+00:13:55,280 --> 00:13:58,775
+optimized previous
+generation database systems.
+
+341
+00:13:58,775 --> 00:14:01,090
+So there's a lot
+of common database
+
+342
+00:14:01,090 --> 00:14:02,950
+systems that you'll run across.
+
+343
+00:14:02,950 --> 00:14:04,570
+Some of them are open source,
+
+344
+00:14:04,570 --> 00:14:06,160
+some of them are commercial.
+
+345
+00:14:06,160 --> 00:14:09,705
+Postgres and MySql
+are open source.
+
+346
+00:14:09,705 --> 00:14:11,510
+Postgres is probably the
+
+347
+00:14:11,510 --> 00:14:13,310
+more intricate and
+complex and rich.
+
+348
+00:14:13,310 --> 00:14:15,630
+Oracle is intricate, complex,
+
+349
+00:14:15,630 --> 00:14:16,890
+and rich database that's
+
+350
+00:14:16,890 --> 00:14:18,610
+available for lots
+and lots of money.
+
+351
+00:14:18,610 --> 00:14:22,215
+And Microsoft has a
+database called SqlServer.
+
+352
+00:14:22,215 --> 00:14:25,620
+And all these databases
+that we're seeing evolved,
+
+353
+00:14:25,620 --> 00:14:29,150
+in a sense, after the
+SQL spec existed.
+
+354
+00:14:29,150 --> 00:14:30,860
+So they just built SQL.
+
+355
+00:14:30,860 --> 00:14:34,010
+There was legacy databases
+that learned SQL.
+
+356
+00:14:34,010 --> 00:14:36,340
+And there's lots of
+other databases.
+
+357
+00:14:36,340 --> 00:14:37,900
+SQLite is what we're actually
+
+358
+00:14:37,900 --> 00:14:39,920
+going to use with this course,
+
+359
+00:14:39,920 --> 00:14:43,065
+and it's super cool, super fast,
+
+360
+00:14:43,065 --> 00:14:45,020
+and on your cell phone,
+
+361
+00:14:45,020 --> 00:14:48,560
+you probably have 40 copies
+of SQLite, and in your car,
+
+362
+00:14:48,560 --> 00:14:50,600
+you probably have 40
+copies of SQLite,
+
+363
+00:14:50,600 --> 00:14:52,680
+because it's a real
+tiny embedded database.
+
+364
+00:14:52,680 --> 00:14:54,650
+It's not really good for
+
+365
+00:14:54,650 --> 00:14:56,390
+production scale when you've got
+
+366
+00:14:56,390 --> 00:14:59,005
+100 users simultaneously
+hitting the website.
+
+367
+00:14:59,005 --> 00:15:01,200
+Postgres, MySql, or Oracle,
+
+368
+00:15:01,200 --> 00:15:02,690
+or SqlServer are really
+
+369
+00:15:02,690 --> 00:15:06,900
+online real
+multiprocessing databases,
+
+370
+00:15:06,900 --> 00:15:09,470
+but SQLite is great because
+it's really simple,
+
+371
+00:15:09,470 --> 00:15:10,790
+it stores everything
+in one file,
+
+372
+00:15:10,790 --> 00:15:13,345
+we can move the
+file around, etc.
+
+373
+00:15:13,345 --> 00:15:14,915
+So I love SQLite,
+
+374
+00:15:14,915 --> 00:15:17,430
+and in this class,
+and in this thing,
+
+375
+00:15:17,430 --> 00:15:19,030
+we're going to
+talk about SQLite,
+
+376
+00:15:19,030 --> 00:15:21,130
+but everything we talk about
+
+377
+00:15:21,130 --> 00:15:25,030
+applies to all of these
+different database systems.
+
+378
+00:15:25,030 --> 00:15:27,190
+So the first thing that
+you've got to do when
+
+379
+00:15:27,190 --> 00:15:29,110
+you are going to work
+with a database is
+
+380
+00:15:29,110 --> 00:15:31,450
+you've got to come up with
+a contract between you and
+
+381
+00:15:31,450 --> 00:15:34,210
+the database as to what the
+shape of the columns are,
+
+382
+00:15:34,210 --> 00:15:35,570
+how wide the columns
+are, what kind
+
+383
+00:15:35,570 --> 00:15:37,035
+of data you're going
+to store in this,
+
+384
+00:15:37,035 --> 00:15:39,630
+and it then informs how
+
+385
+00:15:39,630 --> 00:15:41,230
+the database software is going
+
+386
+00:15:41,230 --> 00:15:43,650
+to structure that
+database on the disk.
+
+387
+00:15:43,650 --> 00:15:45,570
+And part of what
+you're doing is you're
+
+388
+00:15:45,570 --> 00:15:47,620
+allowing the database
+software, MySql,
+
+389
+00:15:47,620 --> 00:15:49,330
+Postgres, or SQLite,
+
+390
+00:15:49,330 --> 00:15:51,535
+to super optimize its storage.
+
+391
+00:15:51,535 --> 00:15:53,370
+It's so much smarter than you.
+
+392
+00:15:53,370 --> 00:15:55,430
+Something like Oracle or MySql,
+
+393
+00:15:55,430 --> 00:15:59,500
+or Postgres probably represents
+$1 billion, if not more,
+
+394
+00:15:59,500 --> 00:16:00,810
+of research and development
+
+395
+00:16:00,810 --> 00:16:02,995
+about the best way to
+store and retrieve data,
+
+396
+00:16:02,995 --> 00:16:06,600
+and you just don't even
+need to know any of that.
+
+397
+00:16:06,600 --> 00:16:09,440
+You just say, look, I'm
+going to have these columns,
+
+398
+00:16:09,440 --> 00:16:11,040
+it's going to have 100
+characters of texts.
+
+399
+00:16:11,040 --> 00:16:12,120
+Then I'm going to
+have an integer,
+
+400
+00:16:12,120 --> 00:16:13,320
+and then a
+floating-point number,
+
+401
+00:16:13,320 --> 00:16:15,060
+then 3,000 characters of text,
+
+402
+00:16:15,060 --> 00:16:17,540
+and you worry about
+all that detail.
+
+403
+00:16:17,540 --> 00:16:20,280
+But the key is, is
+if you just say,
+
+404
+00:16:20,280 --> 00:16:23,580
+I'll start anything I want,
+then it can't optimize.
+
+405
+00:16:23,580 --> 00:16:25,150
+And so there's this
+thing where you
+
+406
+00:16:25,150 --> 00:16:27,280
+make a contract at the
+beginning and say,
+
+407
+00:16:27,280 --> 00:16:29,480
+this is exactly how
+I'm going to lay
+
+408
+00:16:29,480 --> 00:16:32,080
+out the data as I talk
+to the database system,
+
+409
+00:16:32,080 --> 00:16:34,630
+and then you can
+figure out how to lay
+
+410
+00:16:34,630 --> 00:16:37,470
+out the data in the actual disk.
+
+411
+00:16:37,470 --> 00:16:40,770
+And so that's called the
+schema or the database model.
+
+412
+00:16:40,770 --> 00:16:44,370
+And building a database model
+is itself a cool thing.
+
+413
+00:16:44,370 --> 00:16:47,930
+So if you're building
+a complex application,
+
+414
+00:16:47,930 --> 00:16:49,930
+you have these models and
+they have connections,
+
+415
+00:16:49,930 --> 00:16:52,490
+and we'll eventually talk
+about all that stuff.
+
+416
+00:16:52,490 --> 00:16:54,350
+But it's a critical
+thing to say that that's
+
+417
+00:16:54,350 --> 00:16:56,610
+a contract between you and
+the database software,
+
+418
+00:16:56,610 --> 00:16:58,030
+so the database software
+
+419
+00:16:58,030 --> 00:17:00,530
+can optimize the storage
+of the database.
+
+420
+00:17:00,530 --> 00:17:03,870
+Now, once you have
+given the schema,
+
+421
+00:17:03,870 --> 00:17:07,750
+then you can write queries
+that depend on that schema.
+
+422
+00:17:07,750 --> 00:17:09,150
+So you might have a
+column called email
+
+423
+00:17:09,150 --> 00:17:10,310
+and a column called name,
+
+424
+00:17:10,310 --> 00:17:12,010
+and then you can insert data
+
+425
+00:17:12,010 --> 00:17:13,900
+into the database
+using that schema,
+
+426
+00:17:13,900 --> 00:17:15,930
+you can retrieve data
+using the schema,
+
+427
+00:17:15,930 --> 00:17:19,290
+you can change data somewhere
+deep inside the database,
+
+428
+00:17:19,290 --> 00:17:21,090
+and then you can delete data.
+
+429
+00:17:21,090 --> 00:17:23,930
+Hang on a sec. Hi there.
+
+430
+00:17:23,930 --> 00:17:25,555
+What are you doing down there?
+
+431
+00:17:25,555 --> 00:17:32,235
+Oh, dang it. Sorry. You
+are a bad creature.
+
+432
+00:17:32,235 --> 00:17:37,735
+Look at that. I was wondering
+what that noise was.
+
+433
+00:17:37,735 --> 00:17:41,155
+Come here. I got to introduce
+you to all these folks.
+
+434
+00:17:41,155 --> 00:17:43,180
+Come here.
+
+435
+00:17:43,180 --> 00:17:46,785
+You are not behaving.
+
+436
+00:17:46,785 --> 00:17:49,500
+This is Shelby.
+
+437
+00:17:49,500 --> 00:17:51,040
+Hi, Shelby.
+
+438
+00:17:51,040 --> 00:17:53,580
+This is Shelby.
+This is my puppy.
+
+439
+00:17:53,580 --> 00:17:56,940
+I'm trying to keep
+her out of the cage,
+
+440
+00:17:56,940 --> 00:17:59,060
+and let her sit and
+get by my feet,
+
+441
+00:17:59,060 --> 00:18:02,275
+and she's got some
+chew toys. Hi, Shelby.
+
+442
+00:18:02,275 --> 00:18:06,110
+This is Shelby, and
+she is interrupting.
+
+443
+00:18:06,110 --> 00:18:08,910
+You're interrupting my
+lecture, but you're cute.
+
+444
+00:18:08,910 --> 00:18:10,390
+So quit chewing on a pen,
+
+445
+00:18:10,390 --> 00:18:12,875
+chew on your two toys
+that I gave you.
+
+446
+00:18:12,875 --> 00:18:14,695
+Let me get through this lecture.
+
+447
+00:18:14,695 --> 00:18:17,290
+[MUSIC] You can get down.
+
+448
+00:18:18,380 --> 00:18:23,010
+Sorry about that.
+Dog interruption.
+
+449
+00:18:23,010 --> 00:18:24,800
+I was just hearing
+chewing noises,
+
+450
+00:18:24,800 --> 00:18:26,510
+and I thought I took everything,
+
+451
+00:18:26,510 --> 00:18:28,650
+but then there was
+one pen on the floor,
+
+452
+00:18:28,650 --> 00:18:33,950
+and so the poor pen meets
+Mr. Puppy. Oh, well.
+
+453
+00:18:33,950 --> 00:18:37,580
+Where was I? SQL, CRUD,
+
+454
+00:18:37,580 --> 00:18:40,460
+create, read, update,
+and delete data.
+
+455
+00:18:40,460 --> 00:18:43,540
+And so our next step is to
+
+456
+00:18:43,540 --> 00:18:46,500
+actually do some SQL
+and create a database.
+
+457
+00:18:46,500 --> 00:18:58,221
+[MUSIC]

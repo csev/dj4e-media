@@ -1,0 +1,1962 @@
+1
+00:00:09,110 --> 00:00:12,435
+>> [MUSIC] Hello, and welcome
+to Django for Everybody.
+
+2
+00:00:12,435 --> 00:00:14,740
+Today we're going to talk
+about using the shell.
+
+3
+00:00:14,740 --> 00:00:16,640
+It's one of the early
+assignments in the class,
+
+4
+00:00:16,640 --> 00:00:19,010
+and I just want to walk
+you through things.
+
+5
+00:00:19,010 --> 00:00:20,680
+Now you might ask yourself,
+
+6
+00:00:20,680 --> 00:00:21,540
+why are we using
+
+7
+00:00:21,540 --> 00:00:23,860
+this old-fashioned
+command line interface?
+
+8
+00:00:23,860 --> 00:00:25,720
+Everything I do is
+pointing, quick,
+
+9
+00:00:25,720 --> 00:00:28,200
+clicky, or I just move my
+finger and things work.
+
+10
+00:00:28,200 --> 00:00:29,740
+And the answer is yes,
+
+11
+00:00:29,740 --> 00:00:32,560
+for end users, we try to make
+things as easy as possible,
+
+12
+00:00:32,560 --> 00:00:34,960
+but there's always
+a server behind
+
+13
+00:00:34,960 --> 00:00:37,760
+that cluel stuff that
+you're building.
+
+14
+00:00:37,760 --> 00:00:40,280
+And that server 99% of
+
+15
+00:00:40,280 --> 00:00:43,140
+the time doesn't have a clicky
+graphical user interface.
+
+16
+00:00:43,140 --> 00:00:44,700
+It has a command line interface,
+
+17
+00:00:44,700 --> 00:00:47,120
+a textual interface where
+it gives you a prompt,
+
+18
+00:00:47,120 --> 00:00:48,420
+you type some stuff
+and you hit "Enter",
+
+19
+00:00:48,420 --> 00:00:50,540
+you type some more stuff
+and you hit "Enter".
+
+20
+00:00:50,540 --> 00:00:52,780
+And Linux is by far
+
+21
+00:00:52,780 --> 00:00:56,520
+the most popular server
+system on the planet.
+
+22
+00:00:56,520 --> 00:00:59,420
+And so if you're anywhere
+near the server,
+
+23
+00:00:59,420 --> 00:01:01,060
+it doesn't hurt to
+
+24
+00:01:01,060 --> 00:01:02,780
+understand a little
+bit how this works.
+
+25
+00:01:02,780 --> 00:01:04,340
+You don't have to be a wizard,
+
+26
+00:01:04,340 --> 00:01:06,440
+but the whole idea of
+this assignment is
+
+27
+00:01:06,440 --> 00:01:08,620
+to give you some sense
+of what you're dealing
+
+28
+00:01:08,620 --> 00:01:11,020
+with and weird things that
+
+29
+00:01:11,020 --> 00:01:14,600
+might happen while you're
+using this command line.
+
+30
+00:01:14,600 --> 00:01:15,500
+So we're going to use
+
+31
+00:01:15,500 --> 00:01:17,400
+PythonAnywhere as
+we do in the class.
+
+32
+00:01:17,400 --> 00:01:19,280
+But the concept of the shell
+
+33
+00:01:19,280 --> 00:01:21,260
+and the Linux user interface,
+
+34
+00:01:21,260 --> 00:01:23,320
+that's universal across servers.
+
+35
+00:01:23,320 --> 00:01:25,320
+PythonAnywhere just
+gives you a free one.
+
+36
+00:01:25,320 --> 00:01:27,140
+Otherwise you'd get
+one from Amazon or
+
+37
+00:01:27,140 --> 00:01:29,700
+Google or Windows Azure.
+
+38
+00:01:29,700 --> 00:01:32,420
+So here you are, you're
+logged into PythonAnywhere.
+
+39
+00:01:32,420 --> 00:01:33,720
+You go into the Consoles tab
+
+40
+00:01:33,720 --> 00:01:35,260
+and you can start a new console.
+
+41
+00:01:35,260 --> 00:01:36,420
+In the console,
+
+42
+00:01:36,420 --> 00:01:39,000
+you can just run Python
+interactively if you want.
+
+43
+00:01:39,000 --> 00:01:41,260
+You can run a MySQL
+shell that connects to
+
+44
+00:01:41,260 --> 00:01:43,520
+your MySQL database,
+which we'll have later.
+
+45
+00:01:43,520 --> 00:01:46,000
+I prefer to not use any of
+
+46
+00:01:46,000 --> 00:01:49,670
+these things except
+the Bash shell.
+
+47
+00:01:50,570 --> 00:01:54,280
+There's variations in the
+Linux user interface,
+
+48
+00:01:54,280 --> 00:01:56,160
+and Bash is just one of them.
+
+49
+00:01:56,160 --> 00:01:57,960
+And so you may not use Bash.
+
+50
+00:01:57,960 --> 00:02:01,450
+You may use the sh
+or something else,
+
+51
+00:02:01,450 --> 00:02:02,830
+but they all have
+
+52
+00:02:02,830 --> 00:02:06,260
+common things with little
+tiny subtle differences.
+
+53
+00:02:06,260 --> 00:02:07,850
+So I'm going to
+start a Bash shell,
+
+54
+00:02:07,850 --> 00:02:10,995
+and it's going to take a
+little bit here to go,
+
+55
+00:02:10,995 --> 00:02:14,650
+do its little thing here,
+and it's setting things up.
+
+56
+00:02:14,650 --> 00:02:16,150
+Part of this is that there are
+
+57
+00:02:16,150 --> 00:02:17,810
+hundreds of thousands
+of people using
+
+58
+00:02:17,810 --> 00:02:19,410
+PythonAnywhere and
+it has to build
+
+59
+00:02:19,410 --> 00:02:21,410
+you your own interface.
+
+60
+00:02:21,410 --> 00:02:23,830
+Now, the dollar sign prompt is
+
+61
+00:02:23,830 --> 00:02:25,110
+traditionally the prompt that
+
+62
+00:02:25,110 --> 00:02:27,450
+says it's waiting for input.
+
+63
+00:02:27,450 --> 00:02:30,970
+So I can type a command and
+then I can hit "Enter".
+
+64
+00:02:30,970 --> 00:02:35,330
+And it says that is not a good
+command. There is a help.
+
+65
+00:02:35,330 --> 00:02:39,900
+It's called "man"
+ls that tells you,
+
+66
+00:02:39,900 --> 00:02:41,190
+so that's the ls command,
+
+67
+00:02:41,190 --> 00:02:43,080
+what is in the ls command?
+
+68
+00:02:43,080 --> 00:02:44,860
+And then it goes into a page.
+
+69
+00:02:44,860 --> 00:02:46,940
+Now, you'll notice that
+we're not scrolling here.
+
+70
+00:02:46,940 --> 00:02:48,760
+It pauses at the bottom,
+
+71
+00:02:48,760 --> 00:02:51,540
+and I'm going to hit the
+Q key to get out of that.
+
+72
+00:02:51,540 --> 00:02:53,720
+So man is your help.
+
+73
+00:02:53,720 --> 00:02:55,520
+And man stands for manual.
+
+74
+00:02:55,520 --> 00:02:57,740
+Back in the days when
+you had big books,
+
+75
+00:02:57,740 --> 00:02:59,720
+you had these big
+books that were
+
+76
+00:02:59,720 --> 00:03:00,800
+the manuals that you would reach
+
+77
+00:03:00,800 --> 00:03:02,400
+up on your shelf and open it up.
+
+78
+00:03:02,400 --> 00:03:05,580
+This is an online version
+of a great big book.
+
+79
+00:03:05,580 --> 00:03:07,280
+So the first thing in
+
+80
+00:03:07,280 --> 00:03:08,600
+this class in particular
+
+81
+00:03:08,600 --> 00:03:10,240
+that you have to
+learn how to do,
+
+82
+00:03:10,240 --> 00:03:12,520
+and there's a whole
+assignment to set up
+
+83
+00:03:12,520 --> 00:03:17,340
+your Django environment with
+the right version of Python.
+
+84
+00:03:17,340 --> 00:03:20,160
+Many of these commands
+would work without that.
+
+85
+00:03:20,160 --> 00:03:21,800
+But here on PythonAnywhere,
+
+86
+00:03:21,800 --> 00:03:22,980
+we tend to build
+that, and that's
+
+87
+00:03:22,980 --> 00:03:24,640
+a separate assignment
+where you set that up.
+
+88
+00:03:24,640 --> 00:03:26,460
+And the prompt you
+see changes to say,
+
+89
+00:03:26,460 --> 00:03:28,675
+you're working in a Python
+virtual environment.
+
+90
+00:03:28,675 --> 00:03:30,070
+The first thing you want to do
+
+91
+00:03:30,070 --> 00:03:32,250
+to verify that things
+are working well is
+
+92
+00:03:32,250 --> 00:03:36,590
+check the version by typing
+python dash dash version,
+
+93
+00:03:36,590 --> 00:03:38,750
+and that tells you what
+version of Python.
+
+94
+00:03:38,750 --> 00:03:40,490
+At this point, you
+should be using
+
+95
+00:03:40,490 --> 00:03:43,490
+a relatively high
+version of Python,
+
+96
+00:03:43,490 --> 00:03:46,490
+Python 3.8 or later,
+
+97
+00:03:46,490 --> 00:03:50,655
+and then a relatively
+recent Django version.
+
+98
+00:03:50,655 --> 00:03:53,395
+So let's talk about
+some shell commands.
+
+99
+00:03:53,395 --> 00:03:56,050
+So the first shell
+command is ls,
+
+100
+00:03:56,050 --> 00:03:57,670
+I showed you the
+man page for that.
+
+101
+00:03:57,670 --> 00:03:59,730
+And that lists the current files
+
+102
+00:03:59,730 --> 00:04:02,640
+in the current
+working directory,
+
+103
+00:04:02,640 --> 00:04:05,110
+ls-l lists them
+with some detail,
+
+104
+00:04:05,110 --> 00:04:06,350
+including the size and
+
+105
+00:04:06,350 --> 00:04:09,580
+last modification date and
+the owner of the file.
+
+106
+00:04:09,580 --> 00:04:12,430
+And that little drwx
+stuff on the left,
+
+107
+00:04:12,430 --> 00:04:14,190
+well, that's the permissions.
+
+108
+00:04:14,190 --> 00:04:17,850
+And there is rwxrwxrwx,
+
+109
+00:04:17,850 --> 00:04:21,410
+and one is the permission
+that the owner would have,
+
+110
+00:04:21,410 --> 00:04:23,130
+fellow members of their group,
+
+111
+00:04:23,130 --> 00:04:25,175
+and then anyone, including
+anonymous users.
+
+112
+00:04:25,175 --> 00:04:28,030
+So you notice that we have
+
+113
+00:04:28,030 --> 00:04:32,090
+lots more permissions
+than others.
+
+114
+00:04:32,090 --> 00:04:38,215
+So the next top command is
+pwd, print working directory.
+
+115
+00:04:38,215 --> 00:04:41,670
+And so what happens
+is Unix/Linux is
+
+116
+00:04:41,670 --> 00:04:45,240
+a multiuser system and
+our account name is DJ4E,
+
+117
+00:04:45,240 --> 00:04:48,190
+and so /home is where all
+the home directories are,
+
+118
+00:04:48,190 --> 00:04:50,950
+and /home/dj4e is
+the home directory
+
+119
+00:04:50,950 --> 00:04:53,485
+for their user named DJ4E.
+
+120
+00:04:53,485 --> 00:04:56,110
+So cd is change directory.
+
+121
+00:04:56,110 --> 00:04:58,590
+Now, if you type cd by itself,
+
+122
+00:04:58,590 --> 00:05:01,300
+you go back to your
+home directory.
+
+123
+00:05:01,300 --> 00:05:04,280
+So if I go cd space
+django_project.
+
+124
+00:05:04,280 --> 00:05:05,530
+This is another thing.
+
+125
+00:05:05,530 --> 00:05:07,710
+There is what's called
+command line completion.
+
+126
+00:05:07,710 --> 00:05:09,270
+So I know that I'm
+typing a directory
+
+127
+00:05:09,270 --> 00:05:10,900
+here that exists, djan,
+
+128
+00:05:10,900 --> 00:05:13,300
+Tab, Underscore,
+
+129
+00:05:13,300 --> 00:05:15,790
+Tab, then I don't have
+to know all the names.
+
+130
+00:05:15,790 --> 00:05:18,390
+You see that Django Projects
+is one of my folders.
+
+131
+00:05:18,390 --> 00:05:22,450
+And if it's unique, it
+completes it for it.
+
+132
+00:05:22,450 --> 00:05:23,620
+So I'm hyping,
+
+133
+00:05:23,620 --> 00:05:26,090
+if I need to complete a
+file name or a folder name,
+
+134
+00:05:26,090 --> 00:05:27,930
+I can use the Tab key.
+
+135
+00:05:27,930 --> 00:05:30,015
+The other thing about this,
+
+136
+00:05:30,015 --> 00:05:31,450
+if I do a pwd,
+
+137
+00:05:31,450 --> 00:05:34,600
+you can see now I'm in
+/home/dj4e/django_projects,
+
+138
+00:05:34,600 --> 00:05:36,170
+and it's giving me a context.
+
+139
+00:05:36,170 --> 00:05:37,310
+I'm still in my home directory,
+
+140
+00:05:37,310 --> 00:05:38,790
+but now I'm going down into
+
+141
+00:05:38,790 --> 00:05:41,710
+folders and
+directories and files.
+
+142
+00:05:41,710 --> 00:05:44,590
+Now, if I type the command CD,
+
+143
+00:05:44,590 --> 00:05:47,690
+it will go back to my home
+directory because now I'm
+
+144
+00:05:47,690 --> 00:05:50,590
+down in a subdirectory
+and I do a PW,
+
+145
+00:05:50,590 --> 00:05:52,710
+and you see I'm back
+in my home directory.
+
+146
+00:05:52,710 --> 00:05:55,630
+Here's another trick that I
+really want you to learn.
+
+147
+00:05:55,630 --> 00:05:58,430
+Up arrow. I'm up arrow,
+
+148
+00:05:58,430 --> 00:06:00,770
+down arrow, up arrow,
+up arrow, up arrow.
+
+149
+00:06:00,770 --> 00:06:03,090
+I can scroll up to a
+previous command and
+
+150
+00:06:03,090 --> 00:06:05,730
+then hit Enter and
+then run it again.
+
+151
+00:06:05,730 --> 00:06:08,225
+This will save you
+a bunch of time.
+
+152
+00:06:08,225 --> 00:06:10,730
+So I'm sitting in this folder.
+
+153
+00:06:10,730 --> 00:06:11,650
+So let's go back and take
+
+154
+00:06:11,650 --> 00:06:14,050
+a look at the other
+things I want to cover.
+
+155
+00:06:14,660 --> 00:06:18,995
+You can use the tiled
+on a CD command.
+
+156
+00:06:18,995 --> 00:06:21,100
+You'll see that it's
+showing this tiled
+
+157
+00:06:21,100 --> 00:06:22,420
+in the current prompt,
+
+158
+00:06:22,420 --> 00:06:26,615
+cd tiled /jango_projects,
+
+159
+00:06:26,615 --> 00:06:27,940
+and that will go
+all the way up to
+
+160
+00:06:27,940 --> 00:06:29,580
+the home directory and
+then work its way down.
+
+161
+00:06:29,580 --> 00:06:31,060
+If you're like, Where am I,
+
+162
+00:06:31,060 --> 00:06:33,440
+you can say go to tiled slash,
+
+163
+00:06:33,440 --> 00:06:39,500
+and then you know what that
+folder name is. Let's see.
+
+164
+00:06:39,500 --> 00:06:41,280
+Do I have any files
+here I can remove?
+
+165
+00:06:41,280 --> 00:06:43,080
+Let's go back into
+my home directory,
+
+166
+00:06:43,080 --> 00:06:45,400
+do an ls and see some files.
+
+167
+00:06:45,400 --> 00:06:47,935
+Db.zap. Let's just
+get rid of it,
+
+168
+00:06:47,935 --> 00:06:54,020
+rm db.zap. Boop, it's gone.
+
+169
+00:06:54,020 --> 00:06:56,280
+Now we didn't put it
+in the trash can,
+
+170
+00:06:56,280 --> 00:06:57,780
+we removed it. It does it.
+
+171
+00:06:57,780 --> 00:06:59,600
+So you'll notice that db.zap is
+
+172
+00:06:59,600 --> 00:07:02,640
+no longer in my list of files.
+
+173
+00:07:03,360 --> 00:07:06,220
+So be careful with
+the rm command,
+
+174
+00:07:06,220 --> 00:07:09,610
+but it's quite
+powerful and useful.
+
+175
+00:07:11,660 --> 00:07:17,990
+This grep command, grep
+searches all the files.
+
+176
+00:07:17,990 --> 00:07:21,410
+If you look, I've got lots
+and lots and lots of files.
+
+177
+00:07:21,410 --> 00:07:25,910
+I'm going to say, grep minus r,
+
+178
+00:07:25,910 --> 00:07:27,730
+that means recursive
+for a string,
+
+179
+00:07:27,730 --> 00:07:31,410
+I always create star
+in all my files.
+
+180
+00:07:31,410 --> 00:07:32,950
+Now, I got a lot of files here,
+
+181
+00:07:32,950 --> 00:07:34,810
+so this is going
+to be a long grep.
+
+182
+00:07:34,810 --> 00:07:36,550
+But sometimes it works
+
+183
+00:07:36,550 --> 00:07:37,790
+from the current
+working directory.
+
+184
+00:07:37,790 --> 00:07:41,050
+Let me go into cd
+django projects.
+
+185
+00:07:41,440 --> 00:07:45,110
+And then let's go into,
+
+186
+00:07:47,990 --> 00:07:52,310
+I think it might be
+called Checklist.
+
+187
+00:07:53,010 --> 00:07:55,140
+Later, we'll get this. But I'm
+
+188
+00:07:55,140 --> 00:07:56,480
+going to run this grep command,
+
+189
+00:07:56,480 --> 00:07:59,540
+and it's going to
+find every example
+
+190
+00:07:59,540 --> 00:08:03,545
+in every file in this
+folder and below.
+
+191
+00:08:03,545 --> 00:08:07,390
+Where the string
+autos_create exists.
+
+192
+00:08:07,390 --> 00:08:10,230
+So that means grep minus r means
+
+193
+00:08:10,230 --> 00:08:12,645
+recursively go in down the tree.
+
+194
+00:08:12,645 --> 00:08:15,650
+Autos_create is whatever
+string you want to put in.
+
+195
+00:08:15,650 --> 00:08:17,790
+And then star means
+all the files,
+
+196
+00:08:17,790 --> 00:08:20,210
+but then it recursively
+goes through all the files.
+
+197
+00:08:20,210 --> 00:08:22,990
+And so you will see,
+Oh, I didn't have that.
+
+198
+00:08:22,990 --> 00:08:26,830
+Let's see. Autos create.
+
+199
+00:08:26,830 --> 00:08:31,280
+Let's look for the word model
+
+200
+00:08:31,660 --> 00:08:35,860
+in all of these files and
+below. Oh, so there you go.
+
+201
+00:08:35,860 --> 00:08:40,420
+So now I can see that
+this is the files.
+
+202
+00:08:40,420 --> 00:08:45,100
+Some of these files like
+pycache or junk, but let's see.
+
+203
+00:08:45,100 --> 00:08:47,590
+Wherever got a model in
+my file right there.
+
+204
+00:08:47,590 --> 00:08:52,980
+Adds four. It shows me the
+file name and the string.
+
+205
+00:08:52,980 --> 00:08:55,100
+Usually what you're
+looking for is maybe
+
+206
+00:08:55,100 --> 00:08:56,280
+a typographical error that
+
+207
+00:08:56,280 --> 00:08:57,960
+you've seen in an error message.
+
+208
+00:08:57,960 --> 00:08:59,820
+So that's the shell interface.
+
+209
+00:08:59,820 --> 00:09:01,060
+Again, part of what
+I'm going to want to
+
+210
+00:09:01,060 --> 00:09:02,400
+show you is for you to
+
+211
+00:09:02,400 --> 00:09:03,680
+know when you're talking to
+
+212
+00:09:03,680 --> 00:09:05,880
+the shell because you're not
+always talking to the shell.
+
+213
+00:09:05,880 --> 00:09:07,640
+If it ends in
+dollar sign prompt,
+
+214
+00:09:07,640 --> 00:09:09,100
+usually you're
+talking to the shell.
+
+215
+00:09:09,100 --> 00:09:10,520
+Let's take a look
+at what it might
+
+216
+00:09:10,520 --> 00:09:12,780
+look like in
+different situations.
+
+217
+00:09:12,780 --> 00:09:16,000
+Sometimes you just run
+Python interactively.
+
+218
+00:09:16,000 --> 00:09:17,420
+And if you've taken
+a Python course,
+
+219
+00:09:17,420 --> 00:09:19,300
+this is the repel,
+
+220
+00:09:19,300 --> 00:09:22,150
+the read evaluate
+something loop.
+
+221
+00:09:22,150 --> 00:09:24,340
+So you just type Python
+
+222
+00:09:24,340 --> 00:09:26,180
+and it's running
+Python interactively.
+
+223
+00:09:26,180 --> 00:09:28,710
+Now, you're still
+sitting at a prompt.
+
+224
+00:09:29,240 --> 00:09:32,260
+And so now that's
+not the same thing.
+
+225
+00:09:32,260 --> 00:09:33,780
+That's not Linux talking to you.
+
+226
+00:09:33,780 --> 00:09:35,260
+That's Python talking to you.
+
+227
+00:09:35,260 --> 00:09:37,200
+You're running the
+command Python on Linux,
+
+228
+00:09:37,200 --> 00:09:39,500
+and that Python command
+is asking for input.
+
+229
+00:09:39,500 --> 00:09:42,725
+So it expects you
+to type Python.
+
+230
+00:09:42,725 --> 00:09:45,280
+Of course we're going
+to type Hello World.
+
+231
+00:09:45,280 --> 00:09:47,100
+And that reads the Python,
+
+232
+00:09:47,100 --> 00:09:49,440
+parses it, and then executes it.
+
+233
+00:09:49,440 --> 00:09:52,140
+Now, if you're in
+this and you type ls,
+
+234
+00:09:52,140 --> 00:09:53,500
+it's like, I don't
+know what to do,
+
+235
+00:09:53,500 --> 00:09:54,565
+I have no idea.
+
+236
+00:09:54,565 --> 00:09:56,240
+pwd, I have no idea
+
+237
+00:09:56,240 --> 00:09:58,200
+what you're doing because
+you're not in the shelf.
+
+238
+00:09:58,200 --> 00:09:59,720
+So students come
+to me and go like,
+
+239
+00:09:59,720 --> 00:10:01,240
+I keep typing PWD,
+
+240
+00:10:01,240 --> 00:10:03,170
+and it's giving me name errors.
+
+241
+00:10:03,170 --> 00:10:05,820
+Well, that's because you're
+in Python, not in the shell.
+
+242
+00:10:05,820 --> 00:10:08,030
+So you have to know how to exit.
+
+243
+00:10:08,030 --> 00:10:10,115
+You do that with
+quit open parenth,
+
+244
+00:10:10,115 --> 00:10:11,800
+close parenth, Enter.
+
+245
+00:10:11,800 --> 00:10:15,160
+Now you're back to the happy
+little dollar sign prompt.
+
+246
+00:10:15,160 --> 00:10:17,760
+Now you can say pwd,
+and it will work.
+
+247
+00:10:17,760 --> 00:10:20,480
+Part of it is
+recognizing what you're
+
+248
+00:10:20,480 --> 00:10:24,220
+interacting with based on
+what the prompt looks like.
+
+249
+00:10:24,220 --> 00:10:26,440
+That's the Python interface.
+
+250
+00:10:26,440 --> 00:10:28,780
+Now, if you end up with
+
+251
+00:10:28,780 --> 00:10:33,160
+a more than one line
+Python statement,
+
+252
+00:10:33,160 --> 00:10:36,200
+three Chevron's prompts
+turns into a dot dot dot.
+
+253
+00:10:36,200 --> 00:10:37,760
+Let me show you
+that works. So I'm
+
+254
+00:10:37,760 --> 00:10:38,920
+going to run Python again.
+
+255
+00:10:38,920 --> 00:10:41,280
+I'm just cursoring up Python,
+
+256
+00:10:41,280 --> 00:10:47,460
+and I can say for i
+in range(5), colon.
+
+257
+00:10:47,460 --> 00:10:48,980
+Now, you'll see
+that the prompt has
+
+258
+00:10:48,980 --> 00:10:50,540
+turned into a dot dot dot.
+
+259
+00:10:50,540 --> 00:10:52,660
+I have to do it in dent
+of course, one, two,
+
+260
+00:10:52,660 --> 00:10:55,700
+three, four, five, print I.
+
+261
+00:10:55,700 --> 00:10:59,240
+And it's still thinking
+that I'm in this four loop.
+
+262
+00:10:59,240 --> 00:11:00,420
+And so it's saying,
+Are you still
+
+263
+00:11:00,420 --> 00:11:01,680
+doing more stuff
+in the four loop?
+
+264
+00:11:01,680 --> 00:11:03,320
+I could put another
+line in this four loop.
+
+265
+00:11:03,320 --> 00:11:08,010
+I could say print second line.
+
+266
+00:11:08,010 --> 00:11:11,430
+And then I can hit
+the enter and say,
+
+267
+00:11:11,430 --> 00:11:12,830
+I'm done with the four loop.
+
+268
+00:11:12,830 --> 00:11:14,130
+Then we'll actually read
+
+269
+00:11:14,130 --> 00:11:16,070
+the four loop, run
+the four loop,
+
+270
+00:11:16,070 --> 00:11:18,570
+execute it five times with
+I being zero, one, two,
+
+271
+00:11:18,570 --> 00:11:21,310
+three, four, but the body
+loop has two things.
+
+272
+00:11:21,310 --> 00:11:23,950
+And then when it's done
+with this continuation,
+
+273
+00:11:23,950 --> 00:11:26,290
+dot dot dot is
+like, I need more.
+
+274
+00:11:26,290 --> 00:11:29,070
+I'm not done yet. Whatever
+you typed, it's not finished.
+
+275
+00:11:29,070 --> 00:11:31,890
+Now I'm back to the
+standard shell prompt
+
+276
+00:11:31,890 --> 00:11:34,235
+at which case, I
+would type Quit.
+
+277
+00:11:34,235 --> 00:11:36,750
+And now I'm back to
+the shell prompt.
+
+278
+00:11:36,750 --> 00:11:39,230
+See? The whole idea is
+to be able to recognize,
+
+279
+00:11:39,230 --> 00:11:43,850
+don't get lost because you're
+talking to the wrong thing.
+
+280
+00:11:43,850 --> 00:11:46,410
+So that's one thing.
+
+281
+00:11:46,410 --> 00:11:50,510
+Now, later we'll have you
+talking to your database.
+
+282
+00:11:50,510 --> 00:11:53,030
+And SQLite is one of the
+databases that we use.
+
+283
+00:11:53,030 --> 00:11:57,485
+And so I'm going to go back
+into my home directory,
+
+284
+00:11:57,485 --> 00:12:00,950
+cd, pwd, ls.
+
+285
+00:12:00,950 --> 00:12:04,090
+And so we see this
+file db.sqlite3.
+
+286
+00:12:04,090 --> 00:12:06,670
+That is where SQLite
+stores its data.
+
+287
+00:12:06,670 --> 00:12:07,935
+So the command is
+
+288
+00:12:07,935 --> 00:12:12,470
+sqlite3 and then you
+give it as a parameter,
+
+289
+00:12:12,470 --> 00:12:15,910
+the name of the
+file, db.sqlite3.
+
+290
+00:12:15,910 --> 00:12:19,310
+That's going to read
+that and now you see
+
+291
+00:12:19,310 --> 00:12:23,010
+the prompt is changed
+to SQLite greater than.
+
+292
+00:12:23,010 --> 00:12:25,955
+That's because I
+can't say ls here.
+
+293
+00:12:25,955 --> 00:12:27,480
+It's like, What do you mean?
+
+294
+00:12:27,480 --> 00:12:29,600
+This also shows the
+continuation prompt,
+
+295
+00:12:29,600 --> 00:12:31,980
+because it expects
+commands to stop
+
+296
+00:12:31,980 --> 00:12:36,915
+what is happening to me.
+
+297
+00:12:36,915 --> 00:12:39,660
+It just stays in this
+dot, dot, dot, arrow,
+
+298
+00:12:39,660 --> 00:12:45,200
+and that's because all SQL
+commands and semicolon.
+
+299
+00:12:45,200 --> 00:12:47,640
+And so it's just like, I
+haven't seen a semicolon yet,
+
+300
+00:12:47,640 --> 00:12:49,000
+so you must still be typing.
+
+301
+00:12:49,000 --> 00:12:52,640
+Now, it's like, Oh, you
+just not only did you do.
+
+302
+00:12:52,640 --> 00:12:54,500
+I finally got a semicolon,
+
+303
+00:12:54,500 --> 00:12:58,340
+but it's still terrible SQL,
+structure query language.
+
+304
+00:12:58,580 --> 00:13:01,610
+So this SQL or the dot,
+
+305
+00:13:01,610 --> 00:13:03,450
+dot, dot, arrow,
+
+306
+00:13:03,450 --> 00:13:05,370
+that is sqlite or
+
+307
+00:13:05,370 --> 00:13:07,050
+the sqlite continuation because
+
+308
+00:13:07,050 --> 00:13:09,510
+that's what we're dealing
+with dot, dot, dot.
+
+309
+00:13:09,510 --> 00:13:10,870
+A lot of students get
+
+310
+00:13:10,870 --> 00:13:12,210
+confused when they
+see that dot, dot,
+
+311
+00:13:12,210 --> 00:13:14,370
+dot arrow, and I'm like,
+
+312
+00:13:14,370 --> 00:13:16,150
+just type a semi colon,
+and they're like, Yeah,
+
+313
+00:13:16,150 --> 00:13:19,930
+I was just trying to get it
+to stop asking me stuff.
+
+314
+00:13:20,090 --> 00:13:22,990
+But that's not what you type.
+
+315
+00:13:22,990 --> 00:13:25,530
+What we are going to
+type is a command.
+
+316
+00:13:25,530 --> 00:13:27,410
+There's two kinds of commands.
+
+317
+00:13:27,410 --> 00:13:30,570
+Dot tables is one
+kind of command.
+
+318
+00:13:30,570 --> 00:13:33,410
+The commands that start with
+dot are actually commands
+
+319
+00:13:33,410 --> 00:13:37,140
+to SQLite to itself.
+
+320
+00:13:37,140 --> 00:13:38,560
+And that dot table says,
+
+321
+00:13:38,560 --> 00:13:41,240
+What tables are
+in this database?
+
+322
+00:13:41,240 --> 00:13:44,620
+Oh, and this one doesn't
+have any tables.
+
+323
+00:13:44,620 --> 00:13:46,160
+So I'm going to get out of
+
+324
+00:13:46,160 --> 00:13:47,360
+this one and go into a database
+
+325
+00:13:47,360 --> 00:13:48,600
+that has tables because this
+
+326
+00:13:48,600 --> 00:13:50,280
+is the one in my home directory.
+
+327
+00:13:50,280 --> 00:13:53,400
+And so I'm going to say,
+dot quit, get out of this.
+
+328
+00:13:53,400 --> 00:13:54,980
+Ah, how do I get out, right?
+
+329
+00:13:54,980 --> 00:13:56,180
+You'll notice I even had I
+
+330
+00:13:56,180 --> 00:13:57,680
+don't even remember
+what this is.
+
+331
+00:13:57,680 --> 00:14:00,760
+So I'm going to go
+into django_projects.
+
+332
+00:14:00,760 --> 00:14:02,835
+I'm going to go into mysite,
+
+333
+00:14:02,835 --> 00:14:04,620
+which is the place you're
+going to be working.
+
+334
+00:14:04,620 --> 00:14:06,120
+I do an ls, and
+you'll see that I
+
+335
+00:14:06,120 --> 00:14:08,000
+got a dsqlite here as well.
+
+336
+00:14:08,000 --> 00:14:11,660
+It's a different one because
+it is just a different one.
+
+337
+00:14:11,660 --> 00:14:13,500
+I had one in my home
+directory, now I got one,
+
+338
+00:14:13,500 --> 00:14:16,980
+two folders down in
+django_projects, mysite.
+
+339
+00:14:18,190 --> 00:14:22,055
+Keeping tab and the db.sqlite.
+
+340
+00:14:22,055 --> 00:14:24,145
+Now I'm going to say.tables,
+
+341
+00:14:24,145 --> 00:14:25,800
+and I'm going to have
+a bunch of tables.
+
+342
+00:14:25,800 --> 00:14:28,420
+Look at that. I got a
+whole bunch of tables.
+
+343
+00:14:28,420 --> 00:14:30,180
+And this is not
+exactly your code.
+
+344
+00:14:30,180 --> 00:14:32,675
+This is my code. This is
+later in this semester.
+
+345
+00:14:32,675 --> 00:14:41,210
+But I can say, select
+star from plls2_choice.
+
+346
+00:14:41,210 --> 00:14:43,300
+Now, that is an SQL command,
+
+347
+00:14:43,300 --> 00:14:44,540
+and you'll learn
+about that later.
+
+348
+00:14:44,540 --> 00:14:46,680
+It does end in a semicolon and
+
+349
+00:14:46,680 --> 00:14:50,420
+select is one of the things
+I could type update, delete.
+
+350
+00:14:50,420 --> 00:14:54,005
+We'll learn a bit of SQL
+as the course progresses.
+
+351
+00:14:54,005 --> 00:14:56,750
+Oh, I didn't type it right.
+
+352
+00:14:56,750 --> 00:14:58,390
+But watch. I'm going to
+use the up arrow key.
+
+353
+00:14:58,390 --> 00:14:59,790
+Up arrow, back,
+
+354
+00:14:59,790 --> 00:15:01,910
+back, back, back, back,
+back, back, back, back.
+
+355
+00:15:01,910 --> 00:15:05,270
+Oh, for plls2 choice, boom.
+
+356
+00:15:05,270 --> 00:15:07,270
+So that's the two lines
+that are in there.
+
+357
+00:15:07,270 --> 00:15:11,070
+And again, later, you will
+understand what that is.
+
+358
+00:15:11,070 --> 00:15:12,910
+And then to get out
+of this, I type.quit,
+
+359
+00:15:12,910 --> 00:15:16,385
+which is different than the
+Python, which is (quit).
+
+360
+00:15:16,385 --> 00:15:17,870
+So you got to remember that if
+
+361
+00:15:17,870 --> 00:15:19,670
+you're in one of these things,
+
+362
+00:15:19,670 --> 00:15:23,150
+you got to get out of that.
+
+363
+00:15:23,690 --> 00:15:26,850
+So that's another thing.
+
+364
+00:15:26,850 --> 00:15:30,730
+And there is the Django shell.
+And we'll use that later.
+
+365
+00:15:30,730 --> 00:15:33,450
+And you can say, and
+so this has to work in
+
+366
+00:15:33,450 --> 00:15:39,650
+a folder that has the
+file manage.py in it,
+
+367
+00:15:39,650 --> 00:15:41,850
+and that's basically
+a Python project.
+
+368
+00:15:41,850 --> 00:15:47,970
+And you have to run the Python
+
+369
+00:15:47,970 --> 00:15:50,830
+manage.py that says Run
+the manage.py file,
+
+370
+00:15:50,830 --> 00:15:52,030
+and then I'm going to give it
+
+371
+00:15:52,030 --> 00:15:53,510
+another command called Shell.
+
+372
+00:15:53,510 --> 00:15:55,850
+So that says load
+up manage.py and
+
+373
+00:15:55,850 --> 00:15:58,370
+then drop me into
+a Django shell.
+
+374
+00:15:58,370 --> 00:16:01,715
+So you'll do a lot of things
+to say Python manage.py,
+
+375
+00:16:01,715 --> 00:16:04,245
+and Python manage.py check,
+
+376
+00:16:04,245 --> 00:16:06,710
+which we check to see if
+there's something broken in
+
+377
+00:16:06,710 --> 00:16:10,070
+configuration for this
+application for this project.
+
+378
+00:16:10,070 --> 00:16:12,410
+And the answer is, Oh, you're
+not broken, so that's good.
+
+379
+00:16:12,410 --> 00:16:13,290
+But I want to show you
+
+380
+00:16:13,290 --> 00:16:14,690
+the shell because I'm
+trying to show you
+
+381
+00:16:14,690 --> 00:16:16,190
+user interfaces
+that you might get
+
+382
+00:16:16,190 --> 00:16:18,770
+stuck into and how
+to get out of those.
+
+383
+00:16:18,770 --> 00:16:21,130
+So now you notice that it
+
+384
+00:16:21,130 --> 00:16:23,230
+looks exactly like
+the Python shell,
+
+385
+00:16:23,230 --> 00:16:25,170
+and I can type Python commands.
+
+386
+00:16:25,170 --> 00:16:27,350
+And you might say, Okay,
+what's the difference?
+
+387
+00:16:27,350 --> 00:16:29,630
+I can type Print Hello
+World, and it says,
+
+388
+00:16:29,630 --> 00:16:32,695
+Hello World, I can say (quit).
+
+389
+00:16:32,695 --> 00:16:36,370
+But what's happened is
+Python has run manage.py and
+
+390
+00:16:36,370 --> 00:16:38,490
+loaded your entire
+jango application
+
+391
+00:16:38,490 --> 00:16:40,770
+into this Python instance.
+
+392
+00:16:40,770 --> 00:16:42,910
+And so there are commands like,
+
+393
+00:16:42,910 --> 00:16:45,550
+let me find a command here.
+
+394
+00:16:50,430 --> 00:16:53,950
+Now, this is a Python statement.
+
+395
+00:16:55,230 --> 00:16:57,570
+Now, I think I got
+to change this
+
+396
+00:16:57,570 --> 00:16:59,310
+in this particular
+thing to be polls too.
+
+397
+00:16:59,310 --> 00:17:01,535
+For yours, it'll be polls.
+
+398
+00:17:01,535 --> 00:17:04,330
+That ran a Python,
+but it imported
+
+399
+00:17:04,330 --> 00:17:06,650
+a bunch of code from
+my models.py file,
+
+400
+00:17:06,650 --> 00:17:08,850
+again, later in the course.
+
+401
+00:17:08,850 --> 00:17:12,310
+Then I can run a
+command to create
+
+402
+00:17:12,310 --> 00:17:14,530
+an in memory model to
+
+403
+00:17:14,530 --> 00:17:17,510
+create a brand new
+question in this model.
+
+404
+00:17:17,510 --> 00:17:20,650
+Oops, I didn't mean
+to do the quit.
+
+405
+00:17:20,650 --> 00:17:26,435
+Actually, we can print
+Q to see what's in Q.
+
+406
+00:17:26,435 --> 00:17:28,670
+It's a question, and it's got
+
+407
+00:17:28,670 --> 00:17:30,790
+the text of Hello World
+in. We could save it.
+
+408
+00:17:30,790 --> 00:17:32,690
+And so there are
+things you can do in
+
+409
+00:17:32,690 --> 00:17:35,790
+the Django Shell that you
+can't do in the Python Shell,
+
+410
+00:17:35,790 --> 00:17:37,210
+but it's a Python Shell plus
+
+411
+00:17:37,210 --> 00:17:39,410
+a bunch of pre
+loaded Django stuff.
+
+412
+00:17:39,410 --> 00:17:42,130
+So you might have a
+continuation line,
+
+413
+00:17:42,130 --> 00:17:45,685
+but then you leave by (quit).
+
+414
+00:17:45,685 --> 00:17:47,950
+And now we're back to
+
+415
+00:17:47,950 --> 00:17:49,250
+the Linux command prompt
+
+416
+00:17:49,250 --> 00:17:51,155
+because there's the
+dollar sign sign there.
+
+417
+00:17:51,155 --> 00:17:53,705
+Ls-l, pwd,
+
+418
+00:17:53,705 --> 00:17:55,990
+all that Linux stuff is working.
+
+419
+00:17:55,990 --> 00:17:58,490
+And so that's basically
+my quick introduction.
+
+420
+00:17:58,490 --> 00:18:01,190
+Again, you'll learn
+all this as we go.
+
+421
+00:18:01,190 --> 00:18:03,795
+There's a lot more to it.
+
+422
+00:18:03,795 --> 00:18:06,400
+And we'll give you each
+of these commands.
+
+423
+00:18:06,400 --> 00:18:08,580
+You'll have whole sets
+of commands to do.
+
+424
+00:18:08,580 --> 00:18:10,840
+And I just wanted you
+at this beginning
+
+425
+00:18:10,840 --> 00:18:12,900
+to get a picture of
+
+426
+00:18:12,900 --> 00:18:18,180
+what's going on in the command
+line interface. Cheers.

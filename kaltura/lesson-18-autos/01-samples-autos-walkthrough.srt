@@ -1,0 +1,3470 @@
+1
+00:00:00,000 --> 00:00:01,580
+>> Hello, and welcome to
+
+2
+00:00:01,580 --> 00:00:04,485
+another Django for
+Everybody walk through.
+
+3
+00:00:04,485 --> 00:00:06,940
+So you are probably
+at this point,
+
+4
+00:00:06,940 --> 00:00:09,700
+working on your
+autos assignment.
+
+5
+00:00:09,700 --> 00:00:12,020
+This is our first real create,
+
+6
+00:00:12,020 --> 00:00:14,160
+read, update, and
+delete assignment.
+
+7
+00:00:14,160 --> 00:00:18,360
+And a lot of what
+this assignment is,
+
+8
+00:00:18,360 --> 00:00:20,540
+is to look at the code
+
+9
+00:00:20,540 --> 00:00:23,495
+I've given you in DJ4E
+samples and pull it in.
+
+10
+00:00:23,495 --> 00:00:26,640
+Do not clone the repository
+for this assignment.
+
+11
+00:00:26,640 --> 00:00:28,460
+The DJ4E samples is a monster.
+
+12
+00:00:28,460 --> 00:00:30,420
+It's got all stuff in it.
+
+13
+00:00:30,420 --> 00:00:31,980
+That's way too complex,
+
+14
+00:00:31,980 --> 00:00:35,340
+and you want to start with
+a nice clean application.
+
+15
+00:00:35,340 --> 00:00:36,660
+Your previous assignment was to
+
+16
+00:00:36,660 --> 00:00:38,040
+make a really tiny application.
+
+17
+00:00:38,040 --> 00:00:39,900
+Now we're going to
+extend that application.
+
+18
+00:00:39,900 --> 00:00:42,320
+And that's why
+you've already have
+
+19
+00:00:42,320 --> 00:00:47,325
+this DJ4E projects
+in wherever it is.
+
+20
+00:00:47,325 --> 00:00:49,240
+And so what this is,
+
+21
+00:00:49,240 --> 00:00:50,920
+is this assignment is to evolve
+
+22
+00:00:50,920 --> 00:00:53,380
+that using the sample code.
+
+23
+00:00:53,380 --> 00:00:54,530
+But what I'm really going to
+
+24
+00:00:54,530 --> 00:00:55,610
+do is I'm going to walk through
+
+25
+00:00:55,610 --> 00:00:56,730
+the sample code because there's
+
+26
+00:00:56,730 --> 00:00:58,270
+new concepts in
+this sample code.
+
+27
+00:00:58,270 --> 00:00:59,850
+So this is more of
+a lecture about
+
+28
+00:00:59,850 --> 00:01:02,890
+the sample code than exactly
+how to do the assignment.
+
+29
+00:01:02,890 --> 00:01:04,910
+But importantly, you need to
+
+30
+00:01:04,910 --> 00:01:07,870
+understand every
+single line because
+
+31
+00:01:07,870 --> 00:01:11,910
+literally every program that
+we're going to write for
+
+32
+00:01:11,910 --> 00:01:16,325
+the next n weeks is a
+variation on this CRUD,
+
+33
+00:01:16,325 --> 00:01:19,530
+and so these views,
+these default views,
+
+34
+00:01:19,530 --> 00:01:21,480
+the GET or 404,
+
+35
+00:01:21,480 --> 00:01:24,850
+all that stuff are really
+foundational things.
+
+36
+00:01:24,850 --> 00:01:26,170
+And what we're going to find
+
+37
+00:01:26,170 --> 00:01:27,810
+is the right way to
+write this code,
+
+38
+00:01:27,810 --> 00:01:32,010
+like everything in Django is
+really small and succinct.
+
+39
+00:01:32,010 --> 00:01:35,820
+So let's take a
+look at the code.
+
+40
+00:01:35,820 --> 00:01:38,040
+Well, let's go ahead
+and run the code.
+
+41
+00:01:38,040 --> 00:01:41,180
+Go to Autos,
+
+42
+00:01:41,180 --> 00:01:42,550
+and you got to login.
+
+43
+00:01:42,550 --> 00:01:45,080
+And so the idea of this
+is there are two tables.
+
+44
+00:01:45,080 --> 00:01:46,660
+There is a table of makes,
+
+45
+00:01:46,660 --> 00:01:52,320
+so I'm going to add a make.
+
+46
+00:01:52,320 --> 00:01:54,000
+And then I'm going
+to add an auto.
+
+47
+00:01:54,000 --> 00:01:58,895
+And the cool thing about
+this is this is Neon 1,
+
+48
+00:01:58,895 --> 00:02:03,150
+mileage 1, 2, 3, 4, SakaiCard.
+
+49
+00:02:03,150 --> 00:02:04,940
+And then I have
+this cool dropdown.
+
+50
+00:02:04,940 --> 00:02:09,500
+And so there's a whole bunch
+
+51
+00:02:09,500 --> 00:02:12,060
+of forms going on here.
+There's dropdowns.
+
+52
+00:02:12,060 --> 00:02:14,375
+There's a many to one
+relationship going on.
+
+53
+00:02:14,375 --> 00:02:18,085
+Then I have this list, and I
+can update it and delete it.
+
+54
+00:02:18,085 --> 00:02:20,330
+So that's where
+our full CRUD is.
+
+55
+00:02:20,330 --> 00:02:21,650
+And so we can add makes,
+
+56
+00:02:21,650 --> 00:02:24,320
+view makes, add autos, etc.
+
+57
+00:02:24,320 --> 00:02:25,730
+And so that's all the samples.
+
+58
+00:02:25,730 --> 00:02:28,230
+So it's very close to what it
+is that you have to write.
+
+59
+00:02:28,230 --> 00:02:31,615
+It's just don't go grab
+and all that stuff.
+
+60
+00:02:31,615 --> 00:02:33,750
+So let's start by taking a look.
+
+61
+00:02:33,750 --> 00:02:38,080
+So I'm here sitting
+in my dj4e-samples.
+
+62
+00:02:38,300 --> 00:02:41,530
+And if you look, you see all of
+
+63
+00:02:41,530 --> 00:02:44,440
+my various applications
+under a project.
+
+64
+00:02:44,440 --> 00:02:45,970
+And so we've got the autos.
+
+65
+00:02:45,970 --> 00:02:50,040
+But I really want to start
+with the authentication code.
+
+66
+00:02:50,040 --> 00:02:54,930
+The code that, if I go
+here back to samples,
+
+67
+00:02:54,930 --> 00:02:58,910
+let me log out, the code
+that allows me to log in.
+
+68
+00:02:58,910 --> 00:03:02,690
+So if I go straight to autos,
+see if I've logged out.
+
+69
+00:03:02,690 --> 00:03:04,430
+So you'll notice that what it
+
+70
+00:03:04,430 --> 00:03:06,720
+does when I go
+straight to autos,
+
+71
+00:03:06,720 --> 00:03:09,230
+it routes me to login
+
+72
+00:03:09,230 --> 00:03:12,030
+and then with the next
+to go back to autos.
+
+73
+00:03:12,030 --> 00:03:14,170
+So this view in autos
+
+74
+00:03:14,170 --> 00:03:19,435
+the slash Autos has protected
+itself with login mixing.
+
+75
+00:03:19,435 --> 00:03:21,830
+And so and later
+we'll do logging.
+
+76
+00:03:21,830 --> 00:03:23,670
+Your login won't
+quite look like this,
+
+77
+00:03:23,670 --> 00:03:25,570
+but this is the one
+that I have on samples,
+
+78
+00:03:25,570 --> 00:03:27,170
+you don't have to
+make it pretty yet.
+
+79
+00:03:27,170 --> 00:03:29,550
+An upcoming assignments going
+to make everything pretty.
+
+80
+00:03:29,550 --> 00:03:32,340
+So now we're at Autos
+and we're logged in.
+
+81
+00:03:32,340 --> 00:03:34,750
+And your application has to
+have some more things here,
+
+82
+00:03:34,750 --> 00:03:36,290
+but I'm more
+interested in showing
+
+83
+00:03:36,290 --> 00:03:37,770
+you really the essence of
+
+84
+00:03:37,770 --> 00:03:41,240
+the views in this Autos.
+
+85
+00:03:41,240 --> 00:03:45,610
+So let's just review
+just briefly,
+
+86
+00:03:45,610 --> 00:03:51,325
+let's just review briefly about
+how the auto login works.
+
+87
+00:03:51,325 --> 00:03:56,660
+So if I look at
+dj4e-samples/settings.py,
+
+88
+00:03:59,540 --> 00:04:02,890
+you need to have this
+auth plugged in.
+
+89
+00:04:02,890 --> 00:04:06,300
+So that basically is that's
+a bunch of code, some views,
+
+90
+00:04:06,300 --> 00:04:08,660
+et cetera, that comes
+from Django and
+
+91
+00:04:08,660 --> 00:04:10,000
+that's been there all along
+
+92
+00:04:10,000 --> 00:04:11,800
+when you did your Start project.
+
+93
+00:04:11,800 --> 00:04:13,860
+Of course, then
+somewhere in here,
+
+94
+00:04:13,860 --> 00:04:18,415
+we've got to have the
+Autos, wherever Autos is.
+
+95
+00:04:18,415 --> 00:04:20,140
+Autos app config.
+
+96
+00:04:20,140 --> 00:04:21,560
+You get to pull
+the Autos app in.
+
+97
+00:04:21,560 --> 00:04:26,840
+And if I take a look at
+dj4e-samples/url.py,
+
+98
+00:04:26,840 --> 00:04:29,815
+then I can find Autos here.
+
+99
+00:04:29,815 --> 00:04:32,250
+And there needs to be
+some kind of a link that
+
+100
+00:04:32,250 --> 00:04:35,570
+basically says at the top level,
+
+101
+00:04:35,570 --> 00:04:37,950
+everything below
+Autos is delegated to
+
+102
+00:04:37,950 --> 00:04:41,210
+the URLs file in autos.py.
+
+103
+00:04:41,210 --> 00:04:44,355
+But also, then there
+is the accounts.
+
+104
+00:04:44,355 --> 00:04:46,310
+And so if you recall,
+
+105
+00:04:46,310 --> 00:04:49,430
+this is a bunch of views that
+comes from Django for us.
+
+106
+00:04:49,430 --> 00:04:50,970
+It's pre-installed for us.
+
+107
+00:04:50,970 --> 00:04:52,650
+And the thing that
+we've got to do
+
+108
+00:04:52,650 --> 00:04:55,210
+is we've got to build,
+
+109
+00:04:55,520 --> 00:04:58,750
+we've got to provide this
+
+110
+00:04:58,750 --> 00:05:03,980
+a template with the
+name registration.html.
+
+111
+00:05:03,980 --> 00:05:10,045
+So I think I've got this in
+home/templates/rgistration.
+
+112
+00:05:10,045 --> 00:05:13,290
+Yes, I do. So I've got
+actually two logins.
+
+113
+00:05:13,290 --> 00:05:15,770
+I've got a really simple
+one is login.html,
+
+114
+00:05:15,770 --> 00:05:17,670
+and this is the one I
+recommend that you start with.
+
+115
+00:05:17,670 --> 00:05:19,690
+Later we'll use
+the social login.
+
+116
+00:05:19,690 --> 00:05:21,450
+And this is very simple.
+
+117
+00:05:21,450 --> 00:05:22,770
+It's a login page.
+
+118
+00:05:22,770 --> 00:05:25,350
+It uses the Django
+forms capability.
+
+119
+00:05:25,350 --> 00:05:26,910
+If form.errors, that
+
+120
+00:05:26,910 --> 00:05:28,530
+means that there was
+a validation error,
+
+121
+00:05:28,530 --> 00:05:29,870
+and it came back and redisplayed
+
+122
+00:05:29,870 --> 00:05:31,450
+this page and showed
+you an error.
+
+123
+00:05:31,450 --> 00:05:34,830
+And then we make a simple
+post form with a URL
+
+124
+00:05:34,830 --> 00:05:36,650
+that is a reverse look
+
+125
+00:05:36,650 --> 00:05:39,190
+up to a view with
+the name of login.
+
+126
+00:05:39,190 --> 00:05:41,850
+Then we put the csrf_ token in,
+
+127
+00:05:41,850 --> 00:05:43,530
+and then we take the form,
+
+128
+00:05:43,530 --> 00:05:46,350
+and I'm just making this
+with paragraph tags.
+
+129
+00:05:46,350 --> 00:05:48,230
+And so that's a simple login.
+
+130
+00:05:48,230 --> 00:05:50,110
+That's not the actual
+one we're showing.
+
+131
+00:05:50,110 --> 00:05:52,830
+And then the next is a hidden
+value that you've got to
+
+132
+00:05:52,830 --> 00:05:55,990
+pass in so that when you
+actually successfully log in,
+
+133
+00:05:55,990 --> 00:06:00,910
+it knows to come back to
+autos when it's all done.
+
+134
+00:06:00,910 --> 00:06:03,675
+It come back here after
+the login has been done.
+
+135
+00:06:03,675 --> 00:06:06,145
+So that registration/login.
+
+136
+00:06:06,145 --> 00:06:09,400
+You can put this in any
+of your applications,
+
+137
+00:06:09,400 --> 00:06:12,680
+but you want to name it
+registration/login.html.
+
+138
+00:06:12,680 --> 00:06:15,500
+So if I take a look
+real quick and I
+
+139
+00:06:15,500 --> 00:06:18,160
+go into home templates,
+
+140
+00:06:18,160 --> 00:06:19,980
+these are all the templates.
+
+141
+00:06:19,980 --> 00:06:22,880
+When they do an LS,
+you'll see that I have
+
+142
+00:06:22,880 --> 00:06:27,120
+a home templates home and a
+home templates registration.
+
+143
+00:06:27,120 --> 00:06:29,520
+You can have more
+than one folder here.
+
+144
+00:06:29,520 --> 00:06:32,480
+And if I look at what's
+in registration,
+
+145
+00:06:32,480 --> 00:06:35,240
+you see that I've got
+this simple login,
+
+146
+00:06:35,240 --> 00:06:37,360
+and then later the more
+complex login that
+
+147
+00:06:37,360 --> 00:06:39,780
+will give us the Github
+log in capabilities.
+
+148
+00:06:39,780 --> 00:06:41,320
+So we can log in using what that
+
+149
+00:06:41,320 --> 00:06:42,930
+means is login and use social.
+
+150
+00:06:42,930 --> 00:06:45,300
+The point is underneath
+this templates,
+
+151
+00:06:45,300 --> 00:06:47,400
+you don't have to just
+have one subfolder.
+
+152
+00:06:47,400 --> 00:06:50,400
+You can have more
+than one subfolders.
+
+153
+00:06:50,400 --> 00:06:54,660
+And so that is the necessary
+configuration to make it
+
+154
+00:06:54,660 --> 00:06:58,920
+so that when we tell our
+views to add the login mixin,
+
+155
+00:06:58,920 --> 00:07:01,055
+which we'll see
+in just a second.
+
+156
+00:07:01,055 --> 00:07:03,430
+When we tell our views
+in the login to use
+
+157
+00:07:03,430 --> 00:07:04,650
+the Log and Mixin then it
+
+158
+00:07:04,650 --> 00:07:06,550
+knows where to get
+the template from.
+
+159
+00:07:06,550 --> 00:07:09,170
+So that's just part of
+it. And your instructions
+
+160
+00:07:09,170 --> 00:07:10,930
+tell you how to do that.
+
+161
+00:07:10,930 --> 00:07:12,970
+So any application
+that you're going to
+
+162
+00:07:12,970 --> 00:07:14,990
+build or any project
+you're going to build,
+
+163
+00:07:14,990 --> 00:07:17,775
+you have to put those
+in settings.py,
+
+164
+00:07:17,775 --> 00:07:20,410
+urls.py, and then
+make the template,
+
+165
+00:07:20,410 --> 00:07:22,110
+and then you have to start using
+
+166
+00:07:22,110 --> 00:07:23,430
+Log and Mixin and
+then everything
+
+167
+00:07:23,430 --> 00:07:25,270
+just magically starts
+coming together.
+
+168
+00:07:25,270 --> 00:07:29,680
+So let's take a look at the
+actual Autos application.
+
+169
+00:07:29,680 --> 00:07:31,010
+We'll look at a couple
+of different things
+
+170
+00:07:31,010 --> 00:07:39,500
+here, autos/urls. And I'm
+going to do a multic,
+
+171
+00:07:39,500 --> 00:07:41,350
+I'm going to tab so I
+
+172
+00:07:41,350 --> 00:07:43,310
+can switch back between
+files really fast.
+
+173
+00:07:43,310 --> 00:07:45,555
+You probably have a better
+text editor than me.
+
+174
+00:07:45,555 --> 00:07:46,850
+So I've got URLs.
+
+175
+00:07:46,850 --> 00:07:48,775
+I'm going to take a
+look at the views.
+
+176
+00:07:48,775 --> 00:07:52,040
+No, autos/views.py.
+
+177
+00:07:55,130 --> 00:08:03,290
+Then I'm going to look
+at autos/model.py,
+
+178
+00:08:03,290 --> 00:08:07,810
+and then I'm going to
+look at autos/forms.py.
+
+179
+00:08:09,620 --> 00:08:14,720
+And so let's sort of work
+through these four files,
+
+180
+00:08:14,720 --> 00:08:18,945
+URLs, views, models, forms.
+
+181
+00:08:18,945 --> 00:08:22,560
+Probably let's do models first.
+
+182
+00:08:22,560 --> 00:08:26,990
+So this is pretty
+straightforward.
+
+183
+00:08:26,990 --> 00:08:30,890
+We're going to make a
+make object, class.
+
+184
+00:08:30,890 --> 00:08:32,540
+It's going to have
+one character field
+
+185
+00:08:32,540 --> 00:08:34,260
+with some validators in it.
+
+186
+00:08:34,260 --> 00:08:36,180
+We played with that with forms.
+
+187
+00:08:36,180 --> 00:08:39,320
+You can put
+validators in models.
+
+188
+00:08:39,320 --> 00:08:41,620
+We've previously seen
+validators in form,
+
+189
+00:08:41,620 --> 00:08:43,895
+but there's a validator
+that basically says,
+
+190
+00:08:43,895 --> 00:08:46,050
+we're not going to
+accept data coming into
+
+191
+00:08:46,050 --> 00:08:48,410
+this database table unless
+
+192
+00:08:48,410 --> 00:08:50,050
+there's at least two characters.
+
+193
+00:08:50,050 --> 00:08:52,350
+These underscore str,
+
+194
+00:08:52,350 --> 00:08:53,820
+you've been doing
+this for a while.
+
+195
+00:08:53,820 --> 00:08:55,430
+That basically is if you take
+
+196
+00:08:55,430 --> 00:08:58,790
+a model object on actual
+make and you print it,
+
+197
+00:08:58,790 --> 00:09:00,870
+it says, which of the fields.
+
+198
+00:09:00,870 --> 00:09:02,490
+In this case, there's
+only one field.
+
+199
+00:09:02,490 --> 00:09:04,515
+And so that just says,
+when we're converting
+
+200
+00:09:04,515 --> 00:09:07,990
+a model object to a string,
+
+201
+00:09:07,990 --> 00:09:11,230
+we get to decide how that looks.
+
+202
+00:09:12,520 --> 00:09:16,440
+And then we have an automobile,
+
+203
+00:09:16,440 --> 00:09:19,580
+and it's got a nickname with
+a min length validator,
+
+204
+00:09:19,580 --> 00:09:21,220
+max length of 200, a mileage,
+
+205
+00:09:21,220 --> 00:09:23,280
+which is an integer
+field, commons,
+
+206
+00:09:23,280 --> 00:09:24,840
+which is a 300 character field,
+
+207
+00:09:24,840 --> 00:09:27,555
+and then a foreign key into,
+
+208
+00:09:27,555 --> 00:09:29,920
+this is a one to many or
+many to one relationship,
+
+209
+00:09:29,920 --> 00:09:32,680
+not a many to many, just
+a foreign key into make,
+
+210
+00:09:32,680 --> 00:09:34,875
+and then we're going
+to do delete cascade.
+
+211
+00:09:34,875 --> 00:09:36,810
+Which really means if
+you delete a make,
+
+212
+00:09:36,810 --> 00:09:38,970
+then the corresponding
+auto entries
+
+213
+00:09:38,970 --> 00:09:40,810
+will automatically be deleted.
+
+214
+00:09:40,810 --> 00:09:42,490
+And so this is a pretty
+straightforward model,
+
+215
+00:09:42,490 --> 00:09:43,870
+actually, very simple.
+
+216
+00:09:43,870 --> 00:09:45,710
+And once again, we're
+always defining
+
+217
+00:09:45,710 --> 00:09:48,530
+this str underscore
+underscore itself so that we
+
+218
+00:09:48,530 --> 00:09:50,090
+know that if you're just
+
+219
+00:09:50,090 --> 00:09:51,950
+showing it like in
+the admin interface
+
+220
+00:09:51,950 --> 00:09:53,450
+or if you're just printing it
+
+221
+00:09:53,450 --> 00:09:55,790
+or just converting the
+model itself to a string,
+
+222
+00:09:55,790 --> 00:09:57,650
+the field among
+these fields that
+
+223
+00:09:57,650 --> 00:09:59,970
+is supposed to be used
+is the nickname field,
+
+224
+00:09:59,970 --> 00:10:01,860
+just to show to end users.
+
+225
+00:10:01,860 --> 00:10:04,270
+So that's the models file.
+
+226
+00:10:04,550 --> 00:10:07,980
+Let's look at the
+Forms file next.
+
+227
+00:10:07,980 --> 00:10:10,730
+So the Forms file is
+interesting because
+
+228
+00:10:10,730 --> 00:10:13,910
+we've seen forms that are
+just forms by themselves,
+
+229
+00:10:13,910 --> 00:10:15,825
+but this is a special
+kind of form,
+
+230
+00:10:15,825 --> 00:10:17,670
+and then it's a model form,
+
+231
+00:10:17,670 --> 00:10:20,590
+in that we normally
+in the other models,
+
+232
+00:10:20,590 --> 00:10:22,750
+we had all these fields,
+and we put them in,
+
+233
+00:10:22,750 --> 00:10:23,930
+and it looked a lot like
+
+234
+00:10:23,930 --> 00:10:26,390
+a model file where we'd
+have a character field,
+
+235
+00:10:26,390 --> 00:10:28,290
+a positive integer field.
+
+236
+00:10:28,290 --> 00:10:31,680
+But what we're basically
+saying is, you know what?
+
+237
+00:10:31,680 --> 00:10:33,470
+We're going to make a form here.
+
+238
+00:10:33,470 --> 00:10:37,130
+And really, all we
+want to do is take
+
+239
+00:10:37,130 --> 00:10:38,850
+all the fields from
+
+240
+00:10:38,850 --> 00:10:42,350
+the make model and
+make them form fields.
+
+241
+00:10:42,350 --> 00:10:44,550
+So a form and a model are
+two different things.
+
+242
+00:10:44,550 --> 00:10:46,810
+A form is something
+that goes between
+
+243
+00:10:46,810 --> 00:10:49,680
+the view and the template.
+
+244
+00:10:49,680 --> 00:10:51,710
+And as you'll see, it also
+
+245
+00:10:51,710 --> 00:10:54,030
+goes down into the
+models automatically,
+
+246
+00:10:54,030 --> 00:10:55,230
+but you got to,
+
+247
+00:10:55,230 --> 00:10:57,375
+so this is just like
+make all the fields.
+
+248
+00:10:57,375 --> 00:10:59,070
+Let's make a form, because
+
+249
+00:10:59,070 --> 00:11:02,410
+form objects don't have to
+be associated with models,
+
+250
+00:11:02,410 --> 00:11:03,990
+but in this case, we're going to
+
+251
+00:11:03,990 --> 00:11:07,010
+derive a form object
+from a model.
+
+252
+00:11:07,010 --> 00:11:09,130
+And so instead of
+extending form,
+
+253
+00:11:09,130 --> 00:11:10,850
+we're extending model form.
+
+254
+00:11:10,850 --> 00:11:14,550
+So that's a model
+form must have,
+
+255
+00:11:14,550 --> 00:11:17,950
+and this is just some data
+that says the model that we're
+
+256
+00:11:17,950 --> 00:11:21,450
+going to pull all our fields
+from is the make model.
+
+257
+00:11:21,450 --> 00:11:24,230
+And it only has one thing,
+
+258
+00:11:24,230 --> 00:11:26,165
+which is a name. That's it.
+
+259
+00:11:26,165 --> 00:11:27,990
+So this is auto generating
+
+260
+00:11:27,990 --> 00:11:29,790
+a form that if
+
+261
+00:11:29,790 --> 00:11:31,930
+we changed it and added
+another field here,
+
+262
+00:11:31,930 --> 00:11:34,710
+then this make form would
+automatically have a field.
+
+263
+00:11:34,710 --> 00:11:35,810
+You can give it a list of
+
+264
+00:11:35,810 --> 00:11:37,190
+fields, underscore,
+underscore, all,
+
+265
+00:11:37,190 --> 00:11:39,310
+underscore, underscore
+is like a signal to say,
+
+266
+00:11:39,310 --> 00:11:40,470
+just give me all of them.
+
+267
+00:11:40,470 --> 00:11:41,610
+Now, there might
+be some internal
+
+268
+00:11:41,610 --> 00:11:42,710
+things like created AD or
+
+269
+00:11:42,710 --> 00:11:46,150
+updated AD or something
+that you don't want to use.
+
+270
+00:11:46,190 --> 00:11:50,660
+So that's a form.
+Remember how forms work?
+
+271
+00:11:50,660 --> 00:11:53,930
+Cover that before. Let's
+take a look at our URLs.
+
+272
+00:11:53,930 --> 00:11:55,330
+Now, a lot of this looks
+
+273
+00:11:55,330 --> 00:11:57,780
+pretty similar to
+things that we've done.
+
+274
+00:11:57,780 --> 00:12:03,350
+We basically have a main table,
+
+275
+00:12:03,350 --> 00:12:05,310
+which is our autos table
+and our lookup table,
+
+276
+00:12:05,310 --> 00:12:07,230
+which is our makes table.
+
+277
+00:12:07,230 --> 00:12:11,110
+And we have three things.
+
+278
+00:12:11,110 --> 00:12:13,530
+There is the main list view,
+
+279
+00:12:13,530 --> 00:12:15,170
+which is List all the autos.
+
+280
+00:12:15,170 --> 00:12:18,590
+There is the main
+the make list view,
+
+281
+00:12:18,590 --> 00:12:20,320
+which is list all the makes.
+
+282
+00:12:20,320 --> 00:12:21,930
+And then we can make a new one,
+
+283
+00:12:21,930 --> 00:12:23,670
+which doesn't have a
+primary key because
+
+284
+00:12:23,670 --> 00:12:25,790
+part of the idea is the
+create is making a new thing,
+
+285
+00:12:25,790 --> 00:12:27,720
+which is going to
+generate a primary key.
+
+286
+00:12:27,720 --> 00:12:30,130
+Then we're going to have
+update and a delete.
+
+287
+00:12:30,130 --> 00:12:32,410
+And so we have a read,
+
+288
+00:12:32,410 --> 00:12:34,650
+create, update, delete.
+
+289
+00:12:34,650 --> 00:12:36,490
+So it's not exactly CRUD,
+
+290
+00:12:36,490 --> 00:12:37,930
+but you see all four
+of these things.
+
+291
+00:12:37,930 --> 00:12:39,710
+And so we've got views,
+
+292
+00:12:39,710 --> 00:12:42,530
+and we name these views so
+that we can reference them in
+
+293
+00:12:42,530 --> 00:12:45,490
+our views themselves
+and in our templates,
+
+294
+00:12:45,490 --> 00:12:47,685
+so we can make links
+in between them.
+
+295
+00:12:47,685 --> 00:12:51,210
+So these are pretty
+
+296
+00:12:51,210 --> 00:12:53,720
+straightforward and not
+all that different.
+
+297
+00:12:53,720 --> 00:12:58,405
+So the fun starts to happen
+when we're in the views.py.
+
+298
+00:12:58,405 --> 00:13:03,520
+So, log and mixin,
+
+299
+00:13:03,520 --> 00:13:08,220
+if you remember from the
+Auth Z walk through,
+
+300
+00:13:08,220 --> 00:13:10,480
+you just add this to a view,
+
+301
+00:13:10,480 --> 00:13:12,420
+and it just basically says,
+
+302
+00:13:12,420 --> 00:13:16,930
+you cannot get to this view
+unless you're logged in.
+
+303
+00:13:16,930 --> 00:13:19,280
+And if you aren't logged in,
+
+304
+00:13:19,280 --> 00:13:20,830
+it will bounce to the
+
+305
+00:13:20,830 --> 00:13:23,700
+login.html file and then
+bounce back after you're done.
+
+306
+00:13:23,700 --> 00:13:26,400
+And so LoginRequiredMixin
+is all we need to do.
+
+307
+00:13:26,400 --> 00:13:29,540
+If you go with the
+Auth Z sample,
+
+308
+00:13:29,540 --> 00:13:31,200
+you'll see I did that by hand,
+
+309
+00:13:31,200 --> 00:13:32,560
+but you don't want
+to do it by hand.
+
+310
+00:13:32,560 --> 00:13:35,315
+You just call Login Mixin.
+
+311
+00:13:35,315 --> 00:13:40,100
+Now, so this main
+view is a list view,
+
+312
+00:13:40,100 --> 00:13:42,040
+and so let's go
+take a look at what
+
+313
+00:13:42,040 --> 00:13:44,380
+this is going to look like.
+This is the list view.
+
+314
+00:13:44,380 --> 00:13:49,000
+So we're going to take
+however many autos we have.
+
+315
+00:13:49,000 --> 00:13:50,420
+We're going to loop
+through that list.
+
+316
+00:13:50,420 --> 00:13:52,490
+We're going to retrieve all
+the autos from the database.
+
+317
+00:13:52,490 --> 00:13:54,380
+Then we're going to have
+an add the auto link,
+
+318
+00:13:54,380 --> 00:13:56,520
+then view the makes link with
+
+319
+00:13:56,520 --> 00:13:59,160
+a count of how many makes
+there are and add a make.
+
+320
+00:13:59,160 --> 00:14:04,600
+So let me also then go
+into Autos templates.
+
+321
+00:14:04,600 --> 00:14:08,060
+Templates, Autos again.
+
+322
+00:14:08,060 --> 00:14:11,820
+Yeah, I'm sorry about
+that, and auto list.
+
+323
+00:14:12,650 --> 00:14:16,410
+So this is the template
+that makes that.
+
+324
+00:14:16,410 --> 00:14:18,550
+And so there's a few
+things that we get.
+
+325
+00:14:18,550 --> 00:14:19,830
+We get an auto list.
+
+326
+00:14:19,830 --> 00:14:24,490
+Now, the names of these
+are not forced upon you,
+
+327
+00:14:24,490 --> 00:14:26,310
+but there's conventions
+that turn out in
+
+328
+00:14:26,310 --> 00:14:29,155
+a moment are going to
+look really useful.
+
+329
+00:14:29,155 --> 00:14:31,610
+So we're going to
+get an auto list.
+
+330
+00:14:31,610 --> 00:14:34,930
+And if we go back into our
+views, we see that we say,
+
+331
+00:14:35,010 --> 00:14:40,750
+get all of the objects
+from the auto table,
+
+332
+00:14:40,750 --> 00:14:44,010
+all the auto class objects,
+retrieve them all,
+
+333
+00:14:44,010 --> 00:14:48,545
+pass them in to the
+context as auto_list.
+
+334
+00:14:48,545 --> 00:14:50,850
+We also want to be able to show
+
+335
+00:14:50,850 --> 00:14:53,370
+that little count,
+this number 2.
+
+336
+00:14:53,370 --> 00:14:57,390
+So we're going to ask go ahead
+to the make objects all,
+
+337
+00:14:57,390 --> 00:14:58,650
+but don't give me
+a list of them.
+
+338
+00:14:58,650 --> 00:15:00,990
+Count them and give me a number.
+
+339
+00:15:00,990 --> 00:15:03,710
+So make count is stuck in there.
+
+340
+00:15:03,710 --> 00:15:08,490
+And you'll see if make
+count is greater than zero,
+
+341
+00:15:08,860 --> 00:15:12,725
+we can show add an Auto button.
+
+342
+00:15:12,725 --> 00:15:16,720
+And it also somewhere,
+shows the make count,
+
+343
+00:15:16,720 --> 00:15:18,600
+view all the makes, add a make,
+
+344
+00:15:18,600 --> 00:15:20,320
+and the make count
+comes out here.
+
+345
+00:15:20,320 --> 00:15:21,620
+So that's another thing we put
+
+346
+00:15:21,620 --> 00:15:24,100
+in the auto list we're
+going to go through,
+
+347
+00:15:24,100 --> 00:15:27,360
+and that iteration variable
+of auto is going to
+
+348
+00:15:27,360 --> 00:15:30,840
+go through each of the separate
+things and nickname make,
+
+349
+00:15:30,840 --> 00:15:33,820
+et cetera, that's
+right straight out of.
+
+350
+00:15:33,820 --> 00:15:35,875
+The models.py file.
+
+351
+00:15:35,875 --> 00:15:37,980
+There's the four things
+that every auto has,
+
+352
+00:15:37,980 --> 00:15:40,400
+and we're just printing
+all this stuff out.
+
+353
+00:15:40,400 --> 00:15:43,640
+You also get the primary key,
+
+354
+00:15:43,640 --> 00:15:46,880
+and so we're going to
+make a update URL,
+
+355
+00:15:46,880 --> 00:15:49,760
+and that URL is to
+Autos auto update.
+
+356
+00:15:49,760 --> 00:15:51,895
+So if we look at urls.py,
+
+357
+00:15:51,895 --> 00:15:54,640
+we see this auto
+update looks up.
+
+358
+00:15:54,640 --> 00:15:57,020
+This gives us a
+path to the view,
+
+359
+00:15:57,020 --> 00:16:00,480
+but that particular path
+needs one parameter,
+
+360
+00:16:00,480 --> 00:16:02,240
+which is a primary key,
+
+361
+00:16:02,240 --> 00:16:06,140
+and so that means that
+this URL template tag
+
+362
+00:16:06,140 --> 00:16:08,760
+Autos has to have the auto ID.
+
+363
+00:16:08,760 --> 00:16:10,300
+But because we're looping
+
+364
+00:16:10,300 --> 00:16:13,910
+through the models, you got one.
+
+365
+00:16:13,940 --> 00:16:16,070
+So, and you do
+
+366
+00:16:16,070 --> 00:16:18,530
+an auto create, that's
+pretty straightforward.
+
+367
+00:16:18,530 --> 00:16:20,250
+But one of the rules
+is you have to have
+
+368
+00:16:20,250 --> 00:16:22,790
+at least one make before
+you can do an auto,
+
+369
+00:16:22,790 --> 00:16:26,430
+because if you recall,
+add an auto has to have
+
+370
+00:16:26,430 --> 00:16:28,190
+this drop down
+list populable and
+
+371
+00:16:28,190 --> 00:16:30,920
+that's being pulled
+from the make table.
+
+372
+00:16:30,920 --> 00:16:35,030
+And so that's basically
+the way around this.
+
+373
+00:16:35,030 --> 00:16:37,245
+That's the main view.
+
+374
+00:16:37,245 --> 00:16:40,850
+Now, just like I
+showed you before,
+
+375
+00:16:40,850 --> 00:16:43,930
+it turns out that there are.
+
+376
+00:16:49,130 --> 00:16:54,620
+Here we go. I'll create update.
+
+377
+00:16:56,040 --> 00:16:59,385
+Yeah, that's the Auto's view.
+
+378
+00:16:59,385 --> 00:17:03,140
+And then if we do the make view,
+
+379
+00:17:03,300 --> 00:17:05,500
+we're doing the
+same kind of thing.
+
+380
+00:17:05,500 --> 00:17:07,360
+If we go and look
+at the make list,
+
+381
+00:17:07,360 --> 00:17:09,660
+we're doing the
+same basic thing.
+
+382
+00:17:09,660 --> 00:17:14,510
+View all the makes. Now
+we got Update and Delete.
+
+383
+00:17:14,510 --> 00:17:16,600
+We are this way, you
+don't need to count.
+
+384
+00:17:16,600 --> 00:17:18,990
+We just want to grab
+all of the objects.
+
+385
+00:17:18,990 --> 00:17:21,610
+We want to put it in a
+context under make list.
+
+386
+00:17:21,610 --> 00:17:26,340
+And then we do make
+list under HTML.
+
+387
+00:17:26,340 --> 00:17:29,280
+And this is even simpler.
+
+388
+00:17:29,280 --> 00:17:31,840
+It's just going
+through the make list.
+
+389
+00:17:31,840 --> 00:17:33,260
+It comes in through the context.
+
+390
+00:17:33,260 --> 00:17:35,620
+If there's none, we
+don't print this out.
+
+391
+00:17:35,620 --> 00:17:38,400
+And then we put out
+the name of it,
+
+392
+00:17:38,400 --> 00:17:40,680
+and then we have an update
+and a Delete button
+
+393
+00:17:40,680 --> 00:17:43,160
+that goes to the
+update and delete.
+
+394
+00:17:43,160 --> 00:17:46,595
+And, of course, those,
+if you look at urls.py,
+
+395
+00:17:46,595 --> 00:17:48,480
+those also the update and delete
+
+396
+00:17:48,480 --> 00:17:53,005
+have primary key requirements.
+
+397
+00:17:53,005 --> 00:17:56,070
+And so you have a primary
+key that you got to pass in
+
+398
+00:17:56,070 --> 00:17:59,475
+here to make that
+URL the proper URL.
+
+399
+00:17:59,475 --> 00:18:01,910
+And then just some
+links to go back to
+
+400
+00:18:01,910 --> 00:18:04,565
+the various things
+so that we can,
+
+401
+00:18:04,565 --> 00:18:08,350
+get back to autos, view makes,
+
+402
+00:18:08,350 --> 00:18:12,900
+add a new make, cancel,
+all that stuff.
+
+403
+00:18:12,900 --> 00:18:16,985
+>> So that is the views.py
+
+404
+00:18:16,985 --> 00:18:22,200
+for listing the
+autos and the makes.
+
+405
+00:18:22,530 --> 00:18:28,580
+Now, we want to make
+the MakeCreate view.
+
+406
+00:18:28,580 --> 00:18:31,790
+So if we take a look at
+the MakeCreate view,
+
+407
+00:18:31,790 --> 00:18:34,370
+that is add a make.
+
+408
+00:18:34,370 --> 00:18:37,865
+That's going to
+create this form.
+
+409
+00:18:37,865 --> 00:18:40,340
+Let me make this bigger here.
+
+410
+00:18:40,340 --> 00:18:42,230
+Create this form where
+we're going to put in
+
+411
+00:18:42,230 --> 00:18:44,850
+a thing called Checvy.
+
+412
+00:18:47,500 --> 00:18:51,215
+So we need to wait
+to make this form.
+
+413
+00:18:51,215 --> 00:18:54,890
+And so we're going to make it.
+
+414
+00:18:54,890 --> 00:18:57,290
+A login required. We're not
+going to let folks do this.
+
+415
+00:18:57,290 --> 00:19:00,650
+We're going to have some
+variables that are class-wide,
+
+416
+00:19:00,650 --> 00:19:02,660
+like what template
+we want to use.
+
+417
+00:19:02,660 --> 00:19:07,940
+And success URL is after
+we have done this right.
+
+418
+00:19:07,940 --> 00:19:09,320
+Now, if you just submit
+
+419
+00:19:09,320 --> 00:19:10,970
+it and it complains,
+it doesn't do it.
+
+420
+00:19:10,970 --> 00:19:12,380
+But once you've done it right,
+
+421
+00:19:12,380 --> 00:19:14,420
+where do you want
+to go afterwards?
+
+422
+00:19:14,420 --> 00:19:18,200
+So Checvy. Where do you
+want to go afterwards?
+
+423
+00:19:18,200 --> 00:19:19,595
+This is a controller function.
+
+424
+00:19:19,595 --> 00:19:22,280
+Boom, I want to go
+back to the auto list.
+
+425
+00:19:22,280 --> 00:19:27,500
+And so the success URL is
+go to autos called all,
+
+426
+00:19:27,500 --> 00:19:30,635
+which in url.py is
+this main view.
+
+427
+00:19:30,635 --> 00:19:33,660
+That's the name
+of the main view.
+
+428
+00:19:34,060 --> 00:19:36,470
+And so if we go here,
+
+429
+00:19:36,470 --> 00:19:41,150
+which template to use
+and which success URL?
+
+430
+00:19:41,150 --> 00:19:43,400
+If we do a get request,
+
+431
+00:19:43,400 --> 00:19:45,950
+we're going to build a form for
+
+432
+00:19:45,950 --> 00:19:48,575
+the make that comes
+from make form,
+
+433
+00:19:48,575 --> 00:19:52,550
+but really it comes
+from the make model,
+
+434
+00:19:52,550 --> 00:19:54,155
+which is just one string field.
+
+435
+00:19:54,155 --> 00:19:56,885
+As simple as that.
+We're using this.
+
+436
+00:19:56,885 --> 00:19:58,550
+We're just saying,
+let's make a form
+
+437
+00:19:58,550 --> 00:20:00,215
+that pulls from here.
+
+438
+00:20:00,215 --> 00:20:02,810
+We have to pass a
+form in because
+
+439
+00:20:02,810 --> 00:20:07,370
+models can't be used to
+create this kind of a screen.
+
+440
+00:20:07,370 --> 00:20:10,610
+That screen comes from a form.
+
+441
+00:20:10,610 --> 00:20:12,530
+And so if we take a look at
+
+442
+00:20:12,530 --> 00:20:27,980
+the MakeCreate template make
+
+443
+00:20:27,980 --> 00:20:34,280
+form so that's the template
+we're going to use,
+
+444
+00:20:34,280 --> 00:20:38,210
+to make form, we're going
+to need form as table.
+
+445
+00:20:38,210 --> 00:20:40,920
+So that's from how we did forms.
+
+446
+00:20:40,920 --> 00:20:42,475
+Put the CSRF token,
+
+447
+00:20:42,475 --> 00:20:43,525
+you make a table.
+
+448
+00:20:43,525 --> 00:20:45,160
+That could be as
+paragraphs or as tables,
+
+449
+00:20:45,160 --> 00:20:47,815
+but whatever you need
+this form object.
+
+450
+00:20:47,815 --> 00:20:49,120
+So you need to pass the form
+
+451
+00:20:49,120 --> 00:20:51,025
+object in. And so here we are.
+
+452
+00:20:51,025 --> 00:20:52,060
+We're going to make a form,
+
+453
+00:20:52,060 --> 00:20:54,220
+and then we're going to
+pass the form object in,
+
+454
+00:20:54,220 --> 00:20:55,735
+and then we're going
+to render it to self.
+
+455
+00:20:55,735 --> 00:20:58,840
+template, auto.make form HTML.
+
+456
+00:20:58,840 --> 00:21:02,005
+And then we're going to
+return that for the get.
+
+457
+00:21:02,005 --> 00:21:07,430
+And then when we hit the
+submit button at a make,
+
+458
+00:21:07,430 --> 00:21:09,560
+when we hit the submit button,
+
+459
+00:21:09,560 --> 00:21:13,220
+it's coming into the post
+
+460
+00:21:13,220 --> 00:21:17,100
+because we made a
+form post comes in.
+
+461
+00:21:17,140 --> 00:21:19,880
+Don't do that. Oh,
+that's terrible.
+
+462
+00:21:19,880 --> 00:21:21,260
+I hate it when VI does that.
+
+463
+00:21:21,260 --> 00:21:23,400
+But here we go. We're back.
+
+464
+00:21:31,420 --> 00:21:34,280
+So post comes in,
+
+465
+00:21:34,280 --> 00:21:37,265
+request.post has all
+the key value pairs,
+
+466
+00:21:37,265 --> 00:21:40,850
+which are these key value
+pairs as defined by the form.
+
+467
+00:21:40,850 --> 00:21:42,920
+So we say, let's make
+a make form with
+
+468
+00:21:42,920 --> 00:21:45,170
+the initial data coming
+in from request to post.
+
+469
+00:21:45,170 --> 00:21:46,970
+And given that the
+form generated it,
+
+470
+00:21:46,970 --> 00:21:48,920
+it knows what the names
+of these fields are,
+
+471
+00:21:48,920 --> 00:21:51,770
+and this is something that
+hides behind how forms
+
+472
+00:21:51,770 --> 00:21:55,610
+work but it also checks to see
+if the form data is valid.
+
+473
+00:21:55,610 --> 00:21:59,465
+And that means were all these
+validator rules followed?
+
+474
+00:21:59,465 --> 00:22:02,610
+If the validator rules
+are not followed,
+
+475
+00:22:02,650 --> 00:22:05,300
+if not form is valid,
+
+476
+00:22:05,300 --> 00:22:07,055
+we're just going
+to send it back.
+
+477
+00:22:07,055 --> 00:22:09,560
+So this code here,
+
+478
+00:22:09,560 --> 00:22:11,630
+if this form is not valid code,
+
+479
+00:22:11,630 --> 00:22:17,165
+if I put in a single letter
+at A and hit submit,
+
+480
+00:22:17,165 --> 00:22:20,150
+it's going to come back
+and re-render the form,
+
+481
+00:22:20,150 --> 00:22:21,860
+and all that error stuff,
+
+482
+00:22:21,860 --> 00:22:25,310
+all that stuff is all
+handled by this form code.
+
+483
+00:22:25,310 --> 00:22:29,825
+This Django form code
+figures out what is wrong.
+
+484
+00:22:29,825 --> 00:22:32,300
+Let me move this over just
+a little bit so I can get
+
+485
+00:22:32,300 --> 00:22:34,895
+back to it faster. There we go.
+
+486
+00:22:34,895 --> 00:22:36,395
+It figures out what's
+wrong with it,
+
+487
+00:22:36,395 --> 00:22:37,745
+makes an error message.
+
+488
+00:22:37,745 --> 00:22:43,700
+The error message came
+from models.py right
+
+489
+00:22:43,700 --> 00:22:46,445
+here and then went through
+
+490
+00:22:46,445 --> 00:22:48,740
+forms.py because it is
+
+491
+00:22:48,740 --> 00:22:52,500
+a form ultimately that we
+inherited from model form.
+
+492
+00:22:53,230 --> 00:22:57,290
+And so that's cool. So
+that's the error condition.
+
+493
+00:22:57,290 --> 00:23:00,035
+And otherwise, we do form.save.
+
+494
+00:23:00,035 --> 00:23:03,005
+Now the thing here
+that's really super cool
+
+495
+00:23:03,005 --> 00:23:06,780
+is because this form
+is a model form,
+
+496
+00:23:06,780 --> 00:23:09,550
+it knows and the field names
+
+497
+00:23:09,550 --> 00:23:11,770
+are the same as the field
+names in the model.
+
+498
+00:23:11,770 --> 00:23:14,710
+And so it actually does a
+save on the model itself.
+
+499
+00:23:14,710 --> 00:23:18,325
+So, in a way, the form
+contains the model data
+
+500
+00:23:18,325 --> 00:23:23,310
+that came from the post
+request and then it saves it.
+
+501
+00:23:25,480 --> 00:23:27,605
+That saves the form.
+
+502
+00:23:27,605 --> 00:23:29,330
+It puts it in, and then we just
+
+503
+00:23:29,330 --> 00:23:31,745
+redirect back to
+the request URL.
+
+504
+00:23:31,745 --> 00:23:34,860
+So this is pretty succinct.
+
+505
+00:23:34,870 --> 00:23:38,135
+We pull in the post data.
+
+506
+00:23:38,135 --> 00:23:39,560
+We check to see if it's bad,
+
+507
+00:23:39,560 --> 00:23:41,975
+if it's bad, we send it back,
+
+508
+00:23:41,975 --> 00:23:44,630
+send the form back to the
+exact same template we did,
+
+509
+00:23:44,630 --> 00:23:46,505
+and then we save
+it if it's good,
+
+510
+00:23:46,505 --> 00:23:48,935
+and then we pop to
+the success URL.
+
+511
+00:23:48,935 --> 00:23:52,440
+That is a beautiful thing.
+
+512
+00:23:52,570 --> 00:23:55,730
+But just like in Django,
+
+513
+00:23:55,730 --> 00:23:58,835
+all the time, this is a
+far worthier thing to do.
+
+514
+00:23:58,835 --> 00:24:00,455
+Even though this
+is super succinct,
+
+515
+00:24:00,455 --> 00:24:02,870
+if you did this in almost
+any other language,
+
+516
+00:24:02,870 --> 00:24:06,380
+you'd be like 75 lines of code.
+
+517
+00:24:06,380 --> 00:24:08,630
+And here we have like
+15 lines of code.
+
+518
+00:24:08,630 --> 00:24:10,910
+But it turns out in Django,
+
+519
+00:24:10,910 --> 00:24:14,940
+there's almost always a
+more succinct way to do it.
+
+520
+00:24:15,130 --> 00:24:18,980
+We have a generic CreateView.
+
+521
+00:24:18,980 --> 00:24:20,930
+You can take a look
+at the documentation
+
+522
+00:24:20,930 --> 00:24:23,150
+for this generic CreateView.
+
+523
+00:24:23,150 --> 00:24:25,475
+Django views generic edit.
+
+524
+00:24:25,475 --> 00:24:29,300
+Let's just go and
+Google this stuff.
+
+525
+00:24:29,300 --> 00:24:31,370
+I always just put a dot here,
+
+526
+00:24:31,370 --> 00:24:33,545
+and this usually
+gets me right too,
+
+527
+00:24:33,545 --> 00:24:35,240
+because that's the
+actual package in
+
+528
+00:24:35,240 --> 00:24:37,830
+the class inside the package.
+
+529
+00:24:39,370 --> 00:24:47,135
+I thought that that
+was a domain name.
+
+530
+00:24:47,135 --> 00:24:50,240
+So this search didn't
+work but now I'll
+
+531
+00:24:50,240 --> 00:24:53,420
+just say Django something.
+
+532
+00:24:53,420 --> 00:24:57,110
+So at least it's going
+to do a search for me.
+
+533
+00:24:57,110 --> 00:24:59,945
+Generic editing views
+jump to the CreateView.
+
+534
+00:24:59,945 --> 00:25:02,510
+So you can read through
+all this stuff,
+
+535
+00:25:02,510 --> 00:25:10,800
+generic CreateView. Do I
+have a reference to this?
+
+536
+00:25:19,090 --> 00:25:21,845
+So there you go.
+Take a look at that.
+
+537
+00:25:21,845 --> 00:25:25,760
+Now, this, just like some of
+
+538
+00:25:25,760 --> 00:25:27,680
+the other views that
+we've inherited,
+
+539
+00:25:27,680 --> 00:25:30,200
+have a ton of
+functionality in them.
+
+540
+00:25:30,200 --> 00:25:35,370
+So if I want to
+do an autocreate,
+
+541
+00:25:35,830 --> 00:25:38,180
+this is all it takes.
+
+542
+00:25:38,180 --> 00:25:40,280
+Now, autocreate and MakeCreate,
+
+543
+00:25:40,280 --> 00:25:41,945
+for all intents and purposes,
+
+544
+00:25:41,945 --> 00:25:45,170
+do the exact same thing.
+
+545
+00:25:45,170 --> 00:25:47,480
+So what happens in AutoCreate,
+
+546
+00:25:47,480 --> 00:25:49,595
+because we're
+extending CreateView,
+
+547
+00:25:49,595 --> 00:25:51,995
+we have three bits of metadata.
+
+548
+00:25:51,995 --> 00:25:54,500
+We tell it which
+model we want to use,
+
+549
+00:25:54,500 --> 00:25:56,690
+which fields from
+that model we want,
+
+550
+00:25:56,690 --> 00:26:00,410
+and where the success URL
+to go is and then this
+
+551
+00:26:00,410 --> 00:26:04,535
+generates all this code.
+
+552
+00:26:04,535 --> 00:26:06,395
+We inherited all that code.
+
+553
+00:26:06,395 --> 00:26:08,240
+You'll notice that there's
+nothing hard coded
+
+554
+00:26:08,240 --> 00:26:10,220
+in here except to make form.
+
+555
+00:26:10,220 --> 00:26:14,495
+Now, we don't even have to
+make a form for the auto
+
+556
+00:26:14,495 --> 00:26:21,110
+because this code right
+here builds the form.
+
+557
+00:26:21,110 --> 00:26:23,705
+And not only that,
+
+558
+00:26:23,705 --> 00:26:30,260
+but it uses this name model
+auto to pick the template.
+
+559
+00:26:30,260 --> 00:26:32,550
+So if I do auto_form,
+
+560
+00:26:37,000 --> 00:26:40,220
+I have to use this.
+
+561
+00:26:40,220 --> 00:26:42,260
+This is my base bootstrap.
+
+562
+00:26:42,260 --> 00:26:44,345
+Don't worry too much about that.
+
+563
+00:26:44,345 --> 00:26:46,760
+And so it knows
+
+564
+00:26:46,760 --> 00:26:49,400
+the name of the template
+that it's going to use.
+
+565
+00:26:49,400 --> 00:26:51,170
+I don't even have to tell
+it which template to use in
+
+566
+00:26:51,170 --> 00:26:54,690
+here because it
+derives the template.
+
+567
+00:26:55,300 --> 00:26:59,105
+Auto_form.html is the template.
+
+568
+00:26:59,105 --> 00:27:02,595
+Pretty cool, huh? Pretty
+awesome and cool.
+
+569
+00:27:02,595 --> 00:27:07,105
+So it automatically finds
+that and the success of URL.
+
+570
+00:27:07,105 --> 00:27:08,980
+And so this is all
+that's needed.
+
+571
+00:27:08,980 --> 00:27:11,780
+As a matter of fact, I could,
+
+572
+00:27:11,780 --> 00:27:13,880
+in this MakeCreate,
+
+573
+00:27:13,880 --> 00:27:16,955
+I could have deleted all
+this code from here to here,
+
+574
+00:27:16,955 --> 00:27:22,175
+but instead just do CreateView
+by extending CreateView.
+
+575
+00:27:22,175 --> 00:27:24,590
+So I'm just showing you
+this because I want you to
+
+576
+00:27:24,590 --> 00:27:27,125
+see what's really going on.
+
+577
+00:27:27,125 --> 00:27:29,850
+But this is not how
+you write your code;
+
+578
+00:27:30,640 --> 00:27:33,780
+this is how you write your code.
+
+579
+00:27:33,820 --> 00:27:36,860
+So now I want to show you
+
+580
+00:27:36,860 --> 00:27:42,245
+the hard way of doing an update.
+
+581
+00:27:42,245 --> 00:27:44,765
+So what's an update? Let's
+take a look at the code.
+
+582
+00:27:44,765 --> 00:27:49,575
+So let's take a
+look at View Makes.
+
+583
+00:27:49,575 --> 00:27:54,280
+Update is the thing that
+happens when we go here,
+
+584
+00:27:54,280 --> 00:27:57,110
+and that's going to
+go to make update.
+
+585
+00:27:58,300 --> 00:28:00,590
+So here's make update.
+
+586
+00:28:00,590 --> 00:28:02,285
+Here's urls.py.
+
+587
+00:28:02,285 --> 00:28:04,655
+It's this one main.
+
+588
+00:28:04,655 --> 00:28:08,315
+Look up primary key update,
+
+589
+00:28:08,315 --> 00:28:09,770
+which then if you
+look under here,
+
+590
+00:28:09,770 --> 00:28:14,195
+it's going to be auto's
+lookup 1 update.
+
+591
+00:28:14,195 --> 00:28:17,345
+So I'm going to update
+the Checvy one.
+
+592
+00:28:17,345 --> 00:28:19,700
+It has to read the old data,
+
+593
+00:28:19,700 --> 00:28:21,680
+it has to show it to you,
+
+594
+00:28:21,680 --> 00:28:25,535
+and then let us update
+it and then submit it,
+
+595
+00:28:25,535 --> 00:28:28,295
+checking for any
+validation errors,
+
+596
+00:28:28,295 --> 00:28:32,540
+and then redirecting us
+back to a success URL.
+
+597
+00:28:32,540 --> 00:28:35,550
+So if we look at the views,
+
+598
+00:28:35,590 --> 00:28:38,285
+we're going to, again,
+
+599
+00:28:38,285 --> 00:28:40,475
+foreshadowing, there's a
+much easier way to do this.
+
+600
+00:28:40,475 --> 00:28:44,300
+So we set these variables
+which the success URL,
+
+601
+00:28:44,300 --> 00:28:45,785
+which template we want,
+
+602
+00:28:45,785 --> 00:28:50,525
+and the model and then
+we have a get request.
+
+603
+00:28:50,525 --> 00:28:53,270
+And because in the urls.py,
+
+604
+00:28:53,270 --> 00:28:55,505
+there's this int pk,
+
+605
+00:28:55,505 --> 00:28:58,145
+we're passed in this pk value.
+
+606
+00:28:58,145 --> 00:29:03,980
+Now, this get object
+or 404 is really cool.
+
+607
+00:29:03,980 --> 00:29:06,530
+So self.model.
+
+608
+00:29:06,530 --> 00:29:08,510
+Oh, wait, sorry, this get object
+
+609
+00:29:08,510 --> 00:29:11,435
+404 self.model pk equals pk.
+
+610
+00:29:11,435 --> 00:29:15,800
+That's this parameter, but
+we're passing pk equals,
+
+611
+00:29:15,800 --> 00:29:17,690
+and it's common that
+they are the same name,
+
+612
+00:29:17,690 --> 00:29:20,705
+but this is a parameter
+to get object or 404.
+
+613
+00:29:20,705 --> 00:29:22,280
+The second one is the parameter
+
+614
+00:29:22,280 --> 00:29:23,885
+that was called to our get.
+
+615
+00:29:23,885 --> 00:29:27,180
+Self.model is make.
+
+616
+00:29:27,550 --> 00:29:33,200
+And get object or 404
+basically checks to
+
+617
+00:29:33,200 --> 00:29:38,675
+see if so I'll do this
+update. Let's go to makes.
+
+618
+00:29:38,675 --> 00:29:40,775
+Let's do an update.
+
+619
+00:29:40,775 --> 00:29:42,500
+And what it's doing
+is it's taking
+
+620
+00:29:42,500 --> 00:29:44,360
+this number, this three here,
+
+621
+00:29:44,360 --> 00:29:46,715
+auto's lookup 3 update,
+
+622
+00:29:46,715 --> 00:29:50,000
+and it's retrieving
+the old data.
+
+623
+00:29:50,000 --> 00:29:54,260
+Now, what happens if
+I inadvertently have
+
+624
+00:29:54,260 --> 00:29:58,190
+a number that doesn't exist
+in the database, like 9,999?
+
+625
+00:29:58,190 --> 00:30:00,740
+When I do a get
+request to that one.
+
+626
+00:30:00,740 --> 00:30:04,505
+I get page not found 404.
+
+627
+00:30:04,505 --> 00:30:11,015
+And so what's happening here
+is somehow, you say, hey,
+
+628
+00:30:11,015 --> 00:30:12,815
+load this object and
+give it to me in
+
+629
+00:30:12,815 --> 00:30:14,855
+the variable make or just
+
+630
+00:30:14,855 --> 00:30:17,825
+blow up and send
+out a 404 error.
+
+631
+00:30:17,825 --> 00:30:20,660
+And so this is telling
+you what's going on,
+
+632
+00:30:20,660 --> 00:30:23,660
+which view you just know make
+matches the given query.
+
+633
+00:30:23,660 --> 00:30:26,840
+Now, generally, you're not
+supposed to hand type these.
+
+634
+00:30:26,840 --> 00:30:29,405
+Three works, and so
+it doesn't blow up.
+
+635
+00:30:29,405 --> 00:30:32,960
+So get object.404
+is a way of loading
+
+636
+00:30:32,960 --> 00:30:35,135
+the old data and then
+
+637
+00:30:35,135 --> 00:30:38,645
+protecting using that
+data or just blowing up.
+
+638
+00:30:38,645 --> 00:30:40,820
+So don't go any
+farther at that point.
+
+639
+00:30:40,820 --> 00:30:43,430
+Now, then we're going
+to make a form,
+
+640
+00:30:43,430 --> 00:30:45,080
+and we're going to fill
+it with the old data.
+
+641
+00:30:45,080 --> 00:30:47,765
+So instance, what the
+instance is make.
+
+642
+00:30:47,765 --> 00:30:49,205
+So that's the object.
+
+643
+00:30:49,205 --> 00:30:52,055
+Make a make form.
+Here's a make form.
+
+644
+00:30:52,055 --> 00:30:53,450
+All the fields from the model
+
+645
+00:30:53,450 --> 00:30:54,980
+inherit from the model make,
+
+646
+00:30:54,980 --> 00:30:59,930
+and then pass it into the
+template makeform.html,
+
+647
+00:30:59,930 --> 00:31:02,460
+which we just looked at.
+
+648
+00:31:02,830 --> 00:31:05,990
+This form comes in.
+That's all we need.
+
+649
+00:31:05,990 --> 00:31:07,625
+This is very generic-looking.
+
+650
+00:31:07,625 --> 00:31:10,475
+It really doesn't care too much.
+
+651
+00:31:10,475 --> 00:31:13,580
+It's all pretty much
+encoded in this form,
+
+652
+00:31:13,580 --> 00:31:16,700
+which is derived from the model.
+
+653
+00:31:16,700 --> 00:31:19,100
+Then, of course, we
+type a bunch of stuff
+
+654
+00:31:19,100 --> 00:31:22,715
+in and we hit Submit.
+
+655
+00:31:22,715 --> 00:31:26,390
+And it does exactly the
+same thing as the create.
+
+656
+00:31:26,390 --> 00:31:29,150
+And then it does well, first,
+
+657
+00:31:29,150 --> 00:31:31,370
+it has to do a get
+or 404 because we
+
+658
+00:31:31,370 --> 00:31:33,860
+post to the thing
+with the primary key.
+
+659
+00:31:33,860 --> 00:31:37,865
+We load it up to make sure
+we have an object to update,
+
+660
+00:31:37,865 --> 00:31:41,585
+then we create a new make form
+
+661
+00:31:41,585 --> 00:31:45,110
+from that database
+and then change it.
+
+662
+00:31:45,110 --> 00:31:47,555
+So this is like this
+is the starting data,
+
+663
+00:31:47,555 --> 00:31:49,610
+but then it alters
+it to the data.
+
+664
+00:31:49,610 --> 00:31:51,995
+So in this particular case,
+
+665
+00:31:51,995 --> 00:31:55,265
+Chevrolet is the old
+value in the database.
+
+666
+00:31:55,265 --> 00:31:58,440
+And if I say,
+
+667
+00:31:58,660 --> 00:32:04,205
+Bowtie request post
+will have Bowtie.
+
+668
+00:32:04,205 --> 00:32:05,300
+This will start at Chevrolet,
+
+669
+00:32:05,300 --> 00:32:06,770
+but in this form object,
+
+670
+00:32:06,770 --> 00:32:09,330
+then it will be Bowtie.
+
+671
+00:32:10,690 --> 00:32:13,535
+If it's not valid,
+we're going to return
+
+672
+00:32:13,535 --> 00:32:16,445
+an error message
+right back here.
+
+673
+00:32:16,445 --> 00:32:18,815
+And if it is valid,
+we're going to save it,
+
+674
+00:32:18,815 --> 00:32:24,530
+and so this new Bowtie is
+going to be saved in there.
+
+675
+00:32:24,530 --> 00:32:25,670
+And so if we view our makes,
+
+676
+00:32:25,670 --> 00:32:27,920
+we see that it's now Bowtie.
+
+677
+00:32:27,920 --> 00:32:31,910
+And we're going to
+redirect to success URL.
+
+678
+00:32:31,910 --> 00:32:33,545
+Now, at this point,
+
+679
+00:32:33,545 --> 00:32:34,640
+I would hope you could predict
+
+680
+00:32:34,640 --> 00:32:37,110
+about what's going
+to happen next.
+
+681
+00:32:38,260 --> 00:32:42,230
+Auto update extends.
+
+682
+00:32:42,230 --> 00:32:44,675
+Update view, the
+generic editing view,
+
+683
+00:32:44,675 --> 00:32:46,235
+it says which model it is,
+
+684
+00:32:46,235 --> 00:32:47,390
+which fields you want, and
+
+685
+00:32:47,390 --> 00:32:49,620
+where to go when
+it's successful.
+
+686
+00:32:51,220 --> 00:32:57,000
+And then it does
+everything that's in here.
+
+687
+00:32:58,720 --> 00:33:02,420
+And literally I could go and say
+
+688
+00:33:02,420 --> 00:33:05,855
+the exact same words
+for make delete,
+
+689
+00:33:05,855 --> 00:33:10,490
+which is what happens when you
+go in here and you delete,
+
+690
+00:33:10,490 --> 00:33:13,290
+and then you have a cancel.
+
+691
+00:33:19,480 --> 00:33:21,845
+There is a confirmed delete.
+
+692
+00:33:21,845 --> 00:33:25,835
+And the name of this template
+is not randomly chosen.
+
+693
+00:33:25,835 --> 00:33:29,340
+It's got to be called
+the confirm delete.
+
+694
+00:33:30,700 --> 00:33:33,020
+And there you go.
+
+695
+00:33:33,020 --> 00:33:34,535
+You got to see a Surf token.
+
+696
+00:33:34,535 --> 00:33:37,355
+You're handed the make
+as an object in this
+
+697
+00:33:37,355 --> 00:33:40,700
+so that produces this output.
+
+698
+00:33:40,700 --> 00:33:42,305
+There is no form in this one;
+
+699
+00:33:42,305 --> 00:33:48,140
+there's just the make that
+gets loaded by object or 404,
+
+700
+00:33:48,140 --> 00:33:50,675
+and then it passes make
+in and renders it.
+
+701
+00:33:50,675 --> 00:33:52,235
+And then when the post happens,
+
+702
+00:33:52,235 --> 00:33:55,880
+it retrieves it if it's there
+with a 404 again checking
+
+703
+00:33:55,880 --> 00:33:57,620
+for bad data and deleting
+
+704
+00:33:57,620 --> 00:33:59,885
+it and then hopping off
+to the success URL,
+
+705
+00:33:59,885 --> 00:34:01,730
+and it doesn't take much to
+
+706
+00:34:01,730 --> 00:34:03,515
+guess what I'm going to do next.
+
+707
+00:34:03,515 --> 00:34:05,945
+And that is, if you
+extend delete view,
+
+708
+00:34:05,945 --> 00:34:07,295
+you get all that code for free.
+
+709
+00:34:07,295 --> 00:34:08,825
+You just tell which model fields
+
+710
+00:34:08,825 --> 00:34:10,460
+and where to go for success.
+
+711
+00:34:10,460 --> 00:34:12,245
+And so the key thing,
+
+712
+00:34:12,245 --> 00:34:14,795
+as you're doing your homework,
+
+713
+00:34:14,795 --> 00:34:17,900
+I'm sure some of you are
+just going to copy and
+
+714
+00:34:17,900 --> 00:34:21,020
+paste all this
+stuff. That's wrong.
+
+715
+00:34:21,020 --> 00:34:25,160
+This MakeCreate,
+the make update,
+
+716
+00:34:25,160 --> 00:34:28,895
+and the make delete should
+be as short as auto create,
+
+717
+00:34:28,895 --> 00:34:30,770
+auto update, and auto delete.
+
+718
+00:34:30,770 --> 00:34:33,050
+Because you're going
+to do this a lot.
+
+719
+00:34:33,050 --> 00:34:35,855
+You're going to do these
+generic editing views
+
+720
+00:34:35,855 --> 00:34:38,810
+a lot and we're
+
+721
+00:34:38,810 --> 00:34:40,370
+going to do crud over
+and over and over again,
+
+722
+00:34:40,370 --> 00:34:43,625
+and you really do not want
+to write 15 lines of code.
+
+723
+00:34:43,625 --> 00:34:47,120
+That's unnecessary repetition,
+unnecessary cutting and
+
+724
+00:34:47,120 --> 00:34:49,040
+pasting and changing code if
+
+725
+00:34:49,040 --> 00:34:51,140
+you can keep it really simple.
+
+726
+00:34:51,140 --> 00:34:55,745
+So I can basically build a
+full set of crud forms and
+
+727
+00:34:55,745 --> 00:34:58,655
+crud functionality
+with validation
+
+728
+00:34:58,655 --> 00:35:01,295
+for a model with
+this kind of code.
+
+729
+00:35:01,295 --> 00:35:04,265
+And then I don't even
+have to have a forms.py,
+
+730
+00:35:04,265 --> 00:35:06,125
+I just have a models.py.
+
+731
+00:35:06,125 --> 00:35:07,940
+So if you're doing your autos,
+
+732
+00:35:07,940 --> 00:35:09,710
+you would think I made
+
+733
+00:35:09,710 --> 00:35:12,320
+a mistake if I'm
+making a forms.py.
+
+734
+00:35:12,320 --> 00:35:16,175
+Because if I just use
+this views.py, this way,
+
+735
+00:35:16,175 --> 00:35:20,915
+instead of making all of
+them look like make update,
+
+736
+00:35:20,915 --> 00:35:22,280
+then you're going to
+
+737
+00:35:22,280 --> 00:35:23,750
+save yourself a lot
+of time and energy.
+
+738
+00:35:23,750 --> 00:35:25,130
+And we have to
+modify these things.
+
+739
+00:35:25,130 --> 00:35:26,360
+It's a lot easier to find
+
+740
+00:35:26,360 --> 00:35:28,955
+all the changes and
+then modify them.
+
+741
+00:35:28,955 --> 00:35:37,685
+So that is a walk through of
+the sample code for autos.
+
+742
+00:35:37,685 --> 00:35:39,935
+And you're going to do
+an assignment on this
+
+743
+00:35:39,935 --> 00:35:44,090
+but don't just copy everything.
+
+744
+00:35:44,090 --> 00:35:46,250
+I set this up so that the time
+
+745
+00:35:46,250 --> 00:35:48,470
+you spend understanding
+what's going on,
+
+746
+00:35:48,470 --> 00:35:50,345
+particularly in the views.
+
+747
+00:35:50,345 --> 00:35:52,190
+URLs, you probably just copy.
+
+748
+00:35:52,190 --> 00:35:54,185
+Models, you just copy.
+
+749
+00:35:54,185 --> 00:35:56,030
+The URLs, you'll just copy.
+
+750
+00:35:56,030 --> 00:35:58,325
+But the views,
+don't just copy it.
+
+751
+00:35:58,325 --> 00:36:00,650
+Figure out what's really
+going on and come up with
+
+752
+00:36:00,650 --> 00:36:04,910
+the easier and more succinct
+way to do all this stuff.
+
+753
+00:36:04,910 --> 00:36:07,250
+Because this Django is starting
+
+754
+00:36:07,250 --> 00:36:09,260
+to look really beautiful
+at this point.
+
+755
+00:36:09,260 --> 00:36:12,840
+So I hope you found
+this helpful. Cheers.

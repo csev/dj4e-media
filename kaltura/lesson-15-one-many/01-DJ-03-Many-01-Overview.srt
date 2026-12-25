@@ -1,0 +1,668 @@
+1
+00:00:00,000 --> 00:00:02,700
+>> Hello and welcome to our
+lecture on data modeling.
+
+2
+00:00:02,700 --> 00:00:03,660
+We're going to have a couple of
+
+3
+00:00:03,660 --> 00:00:04,740
+lectures on data modeling.
+
+4
+00:00:04,740 --> 00:00:07,560
+This first one is the one to
+many which is the easiest to
+
+5
+00:00:07,560 --> 00:00:08,920
+understand and then
+we'll have another
+
+6
+00:00:08,920 --> 00:00:11,160
+lecture on many to many.
+
+7
+00:00:11,160 --> 00:00:15,620
+We're still building
+a Django application
+
+8
+00:00:15,620 --> 00:00:17,340
+one piece at a time
+and we haven't
+
+9
+00:00:17,340 --> 00:00:20,220
+built a whole
+Django application.
+
+10
+00:00:20,220 --> 00:00:23,200
+But basically, we're
+really focused on
+
+11
+00:00:23,200 --> 00:00:29,540
+model.py and a little bit
+more on admin to inform.
+
+12
+00:00:29,540 --> 00:00:31,300
+So model.py is where we
+
+13
+00:00:31,300 --> 00:00:34,035
+define the structure
+of our database
+
+14
+00:00:34,035 --> 00:00:39,855
+and we see this database
+through data model objects.
+
+15
+00:00:39,855 --> 00:00:43,175
+And we can register our
+data models in admin.py.
+
+16
+00:00:43,175 --> 00:00:44,790
+There's not too
+much in this admin.
+
+17
+00:00:44,790 --> 00:00:47,280
+Py. So we're going to be
+
+18
+00:00:47,280 --> 00:00:48,620
+talking to things
+like the shell where
+
+19
+00:00:48,620 --> 00:00:50,340
+we can even run scripts in here.
+
+20
+00:00:50,340 --> 00:00:53,400
+So the whole thing
+in this lecture,
+
+21
+00:00:53,400 --> 00:00:55,240
+we're not talking much
+about the routing
+
+22
+00:00:55,240 --> 00:00:57,360
+or the views or
+forms or templates.
+
+23
+00:00:57,360 --> 00:00:59,080
+So we're really focused down
+
+24
+00:00:59,080 --> 00:01:01,810
+in this area of our
+Django application.
+
+25
+00:01:01,810 --> 00:01:03,900
+And it's okay. We'll get
+to the rest of them.
+
+26
+00:01:03,900 --> 00:01:07,380
+We're just talking about
+the data modeling now.
+
+27
+00:01:07,380 --> 00:01:12,405
+So I came to databases
+late in life.
+
+28
+00:01:12,405 --> 00:01:14,320
+I saw them a little
+bit in grad school
+
+29
+00:01:14,320 --> 00:01:15,440
+which is a very long time ago.
+
+30
+00:01:15,440 --> 00:01:19,180
+I didn't like relational
+databases much and I went
+
+31
+00:01:19,180 --> 00:01:21,040
+to a job and I
+
+32
+00:01:21,040 --> 00:01:23,740
+had to learn relational
+databases for the job.
+
+33
+00:01:23,740 --> 00:01:25,560
+I actually was a
+
+34
+00:01:25,560 --> 00:01:28,525
+pretty advanced programmer
+at that point in time.
+
+35
+00:01:28,525 --> 00:01:32,480
+So they taught me how to
+do data model design and I
+
+36
+00:01:32,480 --> 00:01:33,920
+picked it up really fast and I
+
+37
+00:01:33,920 --> 00:01:36,120
+totally fell in love
+with databases.
+
+38
+00:01:36,120 --> 00:01:40,900
+So model design is an
+interesting problem to solve.
+
+39
+00:01:40,900 --> 00:01:43,540
+The basic idea really comes down
+
+40
+00:01:43,540 --> 00:01:47,160
+to efficiency of storing
+and retrieving data.
+
+41
+00:01:47,320 --> 00:01:50,180
+If you build an
+online application
+
+42
+00:01:50,180 --> 00:01:53,140
+like Facebook and if
+you're not clever about
+
+43
+00:01:53,140 --> 00:01:54,260
+how to store your data and
+
+44
+00:01:54,260 --> 00:01:55,580
+somehow every time
+you logged into
+
+45
+00:01:55,580 --> 00:01:57,000
+Facebook you had to read all the
+
+46
+00:01:57,000 --> 00:01:59,045
+Facebook's data to
+find you log in,
+
+47
+00:01:59,045 --> 00:02:01,320
+it would really
+literally take you
+
+48
+00:02:01,320 --> 00:02:04,630
+2,000-3,000 hours to log
+
+49
+00:02:04,630 --> 00:02:06,585
+into Facebook if it had
+to read all of its data.
+
+50
+00:02:06,585 --> 00:02:09,210
+Now obviously millions
+of people log in per
+
+51
+00:02:09,210 --> 00:02:10,980
+second in Facebook and
+
+52
+00:02:10,980 --> 00:02:12,630
+so obviously they're a
+little faster than that.
+
+53
+00:02:12,630 --> 00:02:15,390
+So somewhere between days
+and days and days to read
+
+54
+00:02:15,390 --> 00:02:18,850
+the data and can read the data
+a million times a second,
+
+55
+00:02:18,850 --> 00:02:20,730
+in there is where databases win.
+
+56
+00:02:20,730 --> 00:02:24,550
+At times, it seems like when
+we're reading data model,
+
+57
+00:02:24,550 --> 00:02:26,150
+you're like, "Oh,
+this is so difficult.
+
+58
+00:02:26,150 --> 00:02:27,850
+Why are we working so hard?"
+
+59
+00:02:27,850 --> 00:02:30,530
+And the answer is,
+you just can't scale.
+
+60
+00:02:30,530 --> 00:02:32,130
+You can read through
+
+61
+00:02:32,130 --> 00:02:33,930
+your data for simple
+data mining things,
+
+62
+00:02:33,930 --> 00:02:35,330
+but databases are
+really important.
+
+63
+00:02:35,330 --> 00:02:36,710
+Especially when you're building
+
+64
+00:02:36,710 --> 00:02:39,745
+interactive online applications,
+speed's important.
+
+65
+00:02:39,745 --> 00:02:43,540
+So it turns out that like
+most things in database,
+
+66
+00:02:43,540 --> 00:02:45,900
+you can learn the basics pretty
+quick and the rest of it
+
+67
+00:02:45,900 --> 00:02:48,985
+is an art form that
+you learn as you go.
+
+68
+00:02:48,985 --> 00:02:51,560
+So the goal is to
+
+69
+00:02:51,560 --> 00:02:53,720
+figure out the data that
+you want to store in
+
+70
+00:02:53,720 --> 00:02:57,210
+your application and then
+draw a picture spreading
+
+71
+00:02:57,210 --> 00:02:59,010
+that data across
+multiple tables and
+
+72
+00:02:59,010 --> 00:03:01,290
+then creating links
+between those tables.
+
+73
+00:03:01,290 --> 00:03:03,770
+So you start with
+a sample data set.
+
+74
+00:03:03,770 --> 00:03:05,210
+Now this is where
+we're going to end up.
+
+75
+00:03:05,210 --> 00:03:07,070
+And this is the model for
+
+76
+00:03:07,070 --> 00:03:08,630
+the data for this local library
+
+77
+00:03:08,630 --> 00:03:10,110
+application that we're building.
+
+78
+00:03:10,110 --> 00:03:11,290
+This is the thing
+we're going to keep
+
+79
+00:03:11,290 --> 00:03:13,090
+coming back to over and over.
+
+80
+00:03:13,090 --> 00:03:15,110
+So this is the destination.
+
+81
+00:03:15,110 --> 00:03:17,090
+But we're not going to
+hit this destination.
+
+82
+00:03:17,090 --> 00:03:19,450
+We're going to start
+more with the data.
+
+83
+00:03:19,450 --> 00:03:20,890
+Now, different applications.
+
+84
+00:03:20,890 --> 00:03:22,590
+When you work at
+different organizations,
+
+85
+00:03:22,590 --> 00:03:24,170
+you're going to find that
+
+86
+00:03:24,170 --> 00:03:26,030
+the data model is
+very important.
+
+87
+00:03:26,030 --> 00:03:28,070
+So this is the data
+model of my autograder
+
+88
+00:03:28,070 --> 00:03:30,755
+which is based on a framework
+I built called Tsugi.
+
+89
+00:03:30,755 --> 00:03:34,910
+So if you were to learn this
+thing early on I'd say,
+
+90
+00:03:34,910 --> 00:03:37,120
+"And here's our data model and
+here's how we store stuff.
+
+91
+00:03:37,120 --> 00:03:38,660
+And here's this, that,
+and the other thing.
+
+92
+00:03:38,660 --> 00:03:41,880
+And this data model took a
+lot of time to get right."
+
+93
+00:03:41,880 --> 00:03:45,320
+And it's a real important
+part of the application.
+
+94
+00:03:45,320 --> 00:03:47,680
+Another project I work
+on it's called Sakai.
+
+95
+00:03:47,680 --> 00:03:50,390
+It's a learning management
+system that's open source.
+
+96
+00:03:50,390 --> 00:03:53,120
+This is a tiny fraction
+of the data model.
+
+97
+00:03:53,120 --> 00:03:54,920
+But if you want to work in
+this application and you
+
+98
+00:03:54,920 --> 00:03:57,000
+want to improve something
+or add a feature,
+
+99
+00:03:57,000 --> 00:03:58,740
+you got to figure
+out this data model
+
+100
+00:03:58,740 --> 00:04:00,840
+because where the data goes;
+
+101
+00:04:00,840 --> 00:04:03,340
+it shows up flat in
+the user interface,
+
+102
+00:04:03,340 --> 00:04:04,860
+but eventually it's stored in
+
+103
+00:04:04,860 --> 00:04:07,300
+very specific
+locations and linked.
+
+104
+00:04:07,300 --> 00:04:07,860
+And that's why you see
+
+105
+00:04:07,860 --> 00:04:09,540
+all these little
+boxes, but then lines.
+
+106
+00:04:09,540 --> 00:04:13,270
+The lines are also the links
+between the various tables.
+
+107
+00:04:13,270 --> 00:04:15,360
+So there's a whole
+bunch of theory
+
+108
+00:04:15,360 --> 00:04:17,110
+about database normalization.
+
+109
+00:04:17,110 --> 00:04:18,800
+It's important. It really is.
+
+110
+00:04:18,800 --> 00:04:21,520
+And if you take some time,
+go ahead and read about it.
+
+111
+00:04:21,520 --> 00:04:23,840
+First normal form,
+second normal four,
+
+112
+00:04:23,840 --> 00:04:25,540
+third normal form,
+third normal form,
+
+113
+00:04:25,540 --> 00:04:27,060
+Version A and stuff.
+
+114
+00:04:27,060 --> 00:04:28,760
+I'm not really into the math.
+
+115
+00:04:28,760 --> 00:04:31,520
+I don't really want to
+explain the math to you.
+
+116
+00:04:31,520 --> 00:04:36,020
+The key thing about database
+normalization, ultimately,
+
+117
+00:04:36,020 --> 00:04:40,360
+that it can be
+distilled down to,
+
+118
+00:04:40,360 --> 00:04:42,880
+don't replicate string data.
+
+119
+00:04:42,880 --> 00:04:44,760
+And what I mean by
+string data is like
+
+120
+00:04:44,760 --> 00:04:48,600
+names and URLs and
+things like that.
+
+121
+00:04:48,600 --> 00:04:52,060
+So in a system, ultimately,
+
+122
+00:04:52,130 --> 00:04:56,190
+if my email address is stored
+in text in that system,
+
+123
+00:04:56,190 --> 00:04:58,010
+it literally should
+be stored once.
+
+124
+00:04:58,010 --> 00:05:00,110
+There should be
+no email address,
+
+125
+00:05:00,110 --> 00:05:01,450
+email address email address.
+
+126
+00:05:01,450 --> 00:05:03,030
+What you need is to
+have the email address
+
+127
+00:05:03,030 --> 00:05:05,590
+one place and then give
+that email address
+
+128
+00:05:05,590 --> 00:05:07,190
+a number and all the
+places you want to
+
+129
+00:05:07,190 --> 00:05:10,150
+indicate about that email
+address you use the number.
+
+130
+00:05:10,150 --> 00:05:12,750
+And so these integer
+numbers are the key.
+
+131
+00:05:12,750 --> 00:05:14,850
+So we create keys which are
+
+132
+00:05:14,850 --> 00:05:17,870
+the lookup handles and then
+we point to those keys.
+
+133
+00:05:17,870 --> 00:05:19,870
+And we use integers
+to make links between
+
+134
+00:05:19,870 --> 00:05:22,590
+the tables because
+integers are fast.
+
+135
+00:05:22,590 --> 00:05:25,145
+They're the thing that
+computers understand better.
+
+136
+00:05:25,145 --> 00:05:28,110
+Computers understand and
+move integers around.
+
+137
+00:05:28,110 --> 00:05:30,370
+They use less data,
+they calculate,
+
+138
+00:05:30,370 --> 00:05:31,835
+they compare really fast,
+
+139
+00:05:31,835 --> 00:05:35,190
+and so integers are
+very important.
+
+140
+00:05:35,210 --> 00:05:38,030
+So up next we're going
+to take a look at
+
+141
+00:05:38,030 --> 00:05:39,710
+some example data and then
+
+142
+00:05:39,710 --> 00:05:42,730
+we're going to design a
+data model for that data.
