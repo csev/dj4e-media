@@ -1,470 +1,436 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.420
+00:00:00.000 --> 00:00:02.480
  Now I want to talk a little bit about a concept,
 
-00:00:02.420 --> 00:00:03.440
- ModelViewController.
+00:00:02.480 --> 00:00:05.740
+ model view controller, it's not super essential
 
-00:00:03.440 --> 00:00:06.360
- It's not super essential to understanding
+00:00:05.740 --> 00:00:09.260
+ to understanding how everything works in web servers,
 
-00:00:06.360 --> 00:00:09.120
- how everything works in web servers,
+00:00:09.260 --> 00:00:12.200
+ but it's a great set of terminology that we use
 
-00:00:09.120 --> 00:00:10.960
- but it's a great set of terminology
+00:00:12.200 --> 00:00:16.340
+ among web developers, and I think as you move into
 
-00:00:10.960 --> 00:00:13.720
- that we use among web developers.
+00:00:16.340 --> 00:00:18.820
+ your role as a web developer, you ought to understand this.
 
-00:00:13.720 --> 00:00:17.200
- And I think as you move into your role as a web developer,
+00:00:18.820 --> 00:00:21.520
+ So this is a picture of the request response cycle.
 
-00:00:17.200 --> 00:00:18.680
- you ought to understand this.
-
-00:00:18.680 --> 00:00:21.280
- So this is a picture of the request-response cycle.
-
-00:00:21.280 --> 00:00:23.200
+00:00:21.520 --> 00:00:23.340
  At the bottom we have the browser,
 
-00:00:23.200 --> 00:00:26.200
- and at the top we have a web server talking on port 80.
+00:00:23.340 --> 00:00:26.320
+ and at the top we have a web server talking on port 80,
 
-00:00:26.200 --> 00:00:29.520
- The user clicks on a page, clicks on a link,
+00:00:26.320 --> 00:00:29.640
+ the user clicks on a page, clicks on a link,
 
-00:00:29.520 --> 00:00:31.600
- the browser intercepts that link,
+00:00:29.640 --> 00:00:32.620
+ the browser intercepts that link, opens a connection
 
-00:00:31.600 --> 00:00:33.560
- opens a connection up to the web server,
+00:00:32.620 --> 00:00:34.900
+ up to the web server, sends a get request,
 
-00:00:33.560 --> 00:00:36.560
- sends a get request, the web server does its work,
+00:00:34.900 --> 00:00:38.160
+ the web server does its work, and returns a web page.
 
-00:00:36.560 --> 00:00:37.960
- and returns a web page.
+00:00:38.160 --> 00:00:42.340
+ And so that's sort of the basic request response cycle.
 
-00:00:37.960 --> 00:00:42.200
- And so that's sort of the basic request-response cycle.
-
-00:00:42.200 --> 00:00:45.400
+00:00:42.340 --> 00:00:45.580
  And now we're going to, as in much of this class,
 
-00:00:45.400 --> 00:00:47.440
+00:00:45.580 --> 00:00:47.580
  really expand what we're going to do
 
-00:00:47.440 --> 00:00:49.120
+00:00:47.580 --> 00:00:49.300
  when we're in that web server.
 
-00:00:49.120 --> 00:00:52.160
+00:00:49.300 --> 00:00:52.300
  So that's where we're going to take a look at this.
 
-00:00:52.160 --> 00:00:56.600
- So basically ModelViewController is really a set of terms
+00:00:52.300 --> 00:00:56.720
+ So basically model view controller is really a set of terms
 
-00:00:56.600 --> 00:01:01.000
- that allow us to say this aspect,
+00:00:56.720 --> 00:01:00.880
+ that allow us to say this aspect, this part of the work
 
-00:01:01.000 --> 00:01:03.480
- this part of the work that's going to be done
+00:01:00.880 --> 00:01:04.860
+ that's going to be done in the web server,
 
-00:01:03.480 --> 00:01:06.000
- in the web server, it's either the model,
+00:01:04.860 --> 00:01:07.660
+ it's either the model, it's the view, or the controller.
 
-00:01:06.000 --> 00:01:07.480
- it's the view or the controller.
+00:01:07.660 --> 00:01:11.560
+ And so it's, the most value that it has is to say,
 
-00:01:07.480 --> 00:01:11.480
- And so the most value that it has is to say,
+00:01:11.560 --> 00:01:14.300
+ oh that part right there, that's controller.
 
-00:01:11.480 --> 00:01:14.160
- oh, that part right there, that's controller.
+00:01:14.300 --> 00:01:16.880
+ So model view controller is independent
 
-00:01:14.160 --> 00:01:16.800
- So ModelViewController is independent
-
-00:01:16.800 --> 00:01:19.160
+00:01:16.880 --> 00:01:19.280
  of the programming language that you use,
 
-00:01:19.160 --> 00:01:21.520
+00:01:19.280 --> 00:01:21.640
  independent of the operating system that you use.
 
-00:01:21.520 --> 00:01:24.240
- It's pretty universal across the concept,
+00:01:21.640 --> 00:01:24.340
+ It's pretty universal across, as a concept,
 
-00:01:24.240 --> 00:01:28.880
+00:01:24.340 --> 00:01:28.500
  as an architecture, as a way of talking about web servers.
 
-00:01:28.880 --> 00:01:32.880
+00:01:28.500 --> 00:01:32.920
  So the three parts of it, it'd be probably better
 
-00:01:32.880 --> 00:01:34.800
- to call it ControllerViewModel,
+00:01:32.920 --> 00:01:34.940
+ to call it controller view model,
 
-00:01:34.800 --> 00:01:38.800
- or ModelControllerViewModel, or something like that.
+00:01:34.940 --> 00:01:38.940
+ or model controller view model, or something like that.
 
-00:01:38.800 --> 00:01:41.520
- But ModelViewController rolls off our tongue better.
+00:01:38.940 --> 00:01:41.660
+ But model view controller rolls off our tongue better.
 
-00:01:41.520 --> 00:01:44.920
- So the definition, in my mind, of these terms
+00:01:41.660 --> 00:01:45.020
+ So the definition in my mind of these terms
 
-00:01:44.920 --> 00:01:49.000
+00:01:45.020 --> 00:01:49.080
  is the controller is this sort of abstract idea
 
-00:01:49.000 --> 00:01:52.960
+00:01:49.080 --> 00:01:53.040
  of what happens next, what is the sequence of events
 
-00:01:52.960 --> 00:01:55.240
+00:01:53.040 --> 00:01:55.380
  that happen, and then where do we start from,
 
-00:01:55.240 --> 00:01:57.320
+00:01:55.380 --> 00:01:57.500
  what do we do when we get a request,
 
-00:01:57.320 --> 00:02:00.520
+00:01:57.500 --> 00:02:00.700
  and then afterwards, where do we go at the end of that.
 
-00:02:00.520 --> 00:02:02.600
+00:02:00.700 --> 00:02:02.820
  The view is all the stuff we see.
 
-00:02:02.600 --> 00:02:05.280
+00:02:02.820 --> 00:02:05.460
  It usually is at the end of the request response cycle,
 
-00:02:05.280 --> 00:02:08.360
+00:02:05.460 --> 00:02:08.740
  we produce a view and we return the view back.
 
-00:02:08.360 --> 00:02:11.520
+00:02:08.740 --> 00:02:11.720
  And one of the things that the request response cycle
 
-00:02:11.520 --> 00:02:14.440
+00:02:11.720 --> 00:02:14.580
  often does is either interacts by storing data
 
-00:02:14.440 --> 00:02:16.800
- in a database, like an insert,
+00:02:14.580 --> 00:02:18.640
+ in a database, like an insert, or it edits something
 
-00:02:16.800 --> 00:02:19.760
- or it edits something and puts it in a database,
+00:02:18.640 --> 00:02:21.160
+ and puts it in a database, or it just reads stuff
 
-00:02:19.760 --> 00:02:21.880
- or it just reads stuff from the database
+00:02:21.160 --> 00:02:25.720
+ down the database and shows it to us in the view.
 
-00:02:21.880 --> 00:02:25.480
- and shows it to us in the view.
-
-00:02:25.480 --> 00:02:26.880
+00:02:25.720 --> 00:02:27.140
  And so that's called the model.
 
-00:02:26.880 --> 00:02:30.000
+00:02:27.140 --> 00:02:30.080
  The database itself, and sort of the notion
 
-00:02:30.000 --> 00:02:33.280
+00:02:30.080 --> 00:02:33.380
  that we have persistent storage inside the application,
 
-00:02:33.280 --> 00:02:34.680
+00:02:33.380 --> 00:02:34.900
  that's what we call the model.
 
-00:02:34.680 --> 00:02:36.600
- The view is what we see, and the controller
+00:02:34.900 --> 00:02:36.820
+ The view is what we see, and the controller's
 
-00:02:36.600 --> 00:02:38.840
- is kind of the glue that puts it all together.
+00:02:36.820 --> 00:02:39.040
+ kind of the glue that puts it all together.
 
-00:02:38.840 --> 00:02:41.960
+00:02:39.040 --> 00:02:42.260
  So the controller orchestrates all this stuff.
 
-00:02:41.960 --> 00:02:45.120
+00:02:42.260 --> 00:02:45.300
  And so sometimes you don't say that's the controller,
 
-00:02:45.120 --> 00:02:47.240
+00:02:45.300 --> 00:02:47.420
  but the controller is like several places
 
-00:02:47.240 --> 00:02:50.240
+00:02:47.420 --> 00:02:50.920
  and the actual shape of your application.
 
-00:02:51.680 --> 00:02:55.600
+00:02:51.860 --> 00:02:55.660
  So when we receive a request, we have a number of tasks
 
-00:02:55.600 --> 00:02:58.600
+00:02:55.660 --> 00:02:58.760
  that we often have to do for each request.
 
-00:02:58.600 --> 00:03:01.560
+00:02:58.760 --> 00:03:01.700
  Sometimes if it's like a form that's been sent to us,
 
-00:03:01.560 --> 00:03:03.800
+00:03:01.700 --> 00:03:03.940
  we have some data that we have to receive,
 
-00:03:03.800 --> 00:03:05.640
- validate and then process,
+00:03:03.940 --> 00:03:06.440
+ validate, and then process, and then store it
 
-00:03:05.640 --> 00:03:07.480
- and then store it in a database maybe.
+00:03:06.440 --> 00:03:09.060
+ in a database maybe, and so that's often thought of
 
-00:03:07.480 --> 00:03:10.600
- And so that's often thought of as the model work.
+00:03:09.060 --> 00:03:10.740
+ as the model work.
 
-00:03:10.600 --> 00:03:13.240
+00:03:10.740 --> 00:03:13.400
  Then once we've done that, we make a decision,
 
-00:03:13.240 --> 00:03:16.440
+00:03:13.400 --> 00:03:16.580
  like I've stored this, where do we want to send the user?
 
-00:03:16.440 --> 00:03:17.680
+00:03:16.580 --> 00:03:17.800
  What do we want to show next?
 
-00:03:17.680 --> 00:03:19.720
+00:03:17.800 --> 00:03:19.860
  What page to show next?
 
-00:03:19.720 --> 00:03:22.160
+00:03:19.860 --> 00:03:22.140
  Maybe we show them a thank you page,
 
-00:03:22.160 --> 00:03:24.360
+00:03:22.140 --> 00:03:24.380
  or maybe we send them back to the top page
 
-00:03:24.360 --> 00:03:25.800
+00:03:24.380 --> 00:03:25.860
  of the application.
 
-00:03:25.800 --> 00:03:29.120
+00:03:25.860 --> 00:03:29.140
  And so once we know what page we're gonna send back to them,
 
-00:03:29.120 --> 00:03:30.680
- then that page has some data
+00:03:29.140 --> 00:03:31.740
+ then that page has some data that we might have to pull
 
-00:03:30.680 --> 00:03:33.200
- that we might have to pull from the database.
+00:03:31.740 --> 00:03:35.300
+ from the database, and so we retrieve that using the model,
 
-00:03:33.200 --> 00:03:35.280
- And so we retrieve that using the model,
-
-00:03:35.280 --> 00:03:37.960
+00:03:35.300 --> 00:03:37.980
  and then we produce, perhaps using a template,
 
-00:03:37.960 --> 00:03:41.560
+00:03:37.980 --> 00:03:41.620
  some HTML response, and then put it back.
 
-00:03:41.560 --> 00:03:45.160
+00:03:41.620 --> 00:03:45.180
  So these are the four typical steps that we break down.
 
-00:03:45.160 --> 00:03:47.720
- Say, in comes an HTTP request.
+00:03:45.180 --> 00:03:48.660
+ Say, in comes an HTTP request, first thing we do is,
 
-00:03:47.720 --> 00:03:49.920
- First thing we do is if it has data that we're supposed
+00:03:48.660 --> 00:03:50.860
+ if it has data that we're supposed to do something with,
 
-00:03:49.920 --> 00:03:52.000
- to do something with, we handle it,
+00:03:50.860 --> 00:03:54.880
+ we handle it, maybe store that data in a database,
 
-00:03:52.000 --> 00:03:54.840
- maybe store that data in a database.
+00:03:54.880 --> 00:03:57.380
+ then we talk to the database and retrieve more data
 
-00:03:54.840 --> 00:03:57.360
- Then we talk to the database and retrieve more data
+00:03:57.380 --> 00:03:59.900
+ to produce the next output that we're gonna make,
 
-00:03:57.360 --> 00:03:59.840
- to produce the next output that we're gonna make.
+00:03:59.900 --> 00:04:03.620
+ and then we produce the HTML or the other form of output,
 
-00:03:59.840 --> 00:04:03.560
- And then we produce the HTML or the other form of output,
-
-00:04:03.560 --> 00:04:06.440
+00:04:03.620 --> 00:04:06.480
  and we send it back to the browser.
 
-00:04:06.440 --> 00:04:10.120
+00:04:06.480 --> 00:04:10.160
  And so if we take a look at this in our Django application,
 
-00:04:10.120 --> 00:04:13.520
+00:04:10.160 --> 00:04:13.580
  the Django application is pretty much
 
-00:04:13.520 --> 00:04:16.320
- a model view controller application
+00:04:13.580 --> 00:04:16.340
+ a model view controller application,
 
-00:04:16.320 --> 00:04:21.240
+00:04:16.340 --> 00:04:21.220
  in that the routing is very much the controller.
 
-00:04:21.240 --> 00:04:25.960
+00:04:21.220 --> 00:04:25.940
  It is that which we, it's like, here comes a URL,
 
-00:04:25.960 --> 00:04:28.720
+00:04:25.940 --> 00:04:28.700
  it's a request for something, where do we go?
 
-00:04:28.720 --> 00:04:30.840
+00:04:28.700 --> 00:04:30.820
  And so when you write urls.py,
 
-00:04:30.840 --> 00:04:32.480
+00:04:30.820 --> 00:04:32.460
  you're informing the controller.
 
-00:04:32.480 --> 00:04:36.600
+00:04:32.460 --> 00:04:36.560
  So the urls.py I would say is part of the controller action,
 
-00:04:36.600 --> 00:04:38.000
+00:04:36.560 --> 00:04:37.960
  the controller activity.
 
-00:04:38.000 --> 00:04:42.040
+00:04:37.960 --> 00:04:42.020
  The views is named the view.
 
-00:04:42.040 --> 00:04:44.880
+00:04:42.020 --> 00:04:44.860
  So the view is a little bit controller
 
-00:04:44.880 --> 00:04:47.600
+00:04:44.860 --> 00:04:47.580
  in that sometimes the view is storing some data
 
-00:04:47.600 --> 00:04:50.720
+00:04:47.580 --> 00:04:50.760
  in the database, sometimes that's the job of the view.
 
-00:04:50.720 --> 00:04:53.560
+00:04:50.760 --> 00:04:53.560
  Here comes some data before the view produces
 
-00:04:53.560 --> 00:04:55.640
+00:04:53.560 --> 00:04:55.660
  the next output.
 
-00:04:55.640 --> 00:04:59.200
+00:04:55.660 --> 00:04:59.180
  It actually has to store what came in on this request.
 
-00:04:59.200 --> 00:05:02.000
+00:04:59.180 --> 00:05:02.020
  And then the view will do some controller activity,
 
-00:05:02.000 --> 00:05:04.520
+00:05:02.020 --> 00:05:04.520
  like it might decide, you know, I don't want you,
 
-00:05:04.520 --> 00:05:07.120
- this is the wrong page now that we've processed your data.
+00:05:04.520 --> 00:05:07.140
+ this is the wrong page now that we've processed your data,
 
-00:05:07.120 --> 00:05:09.320
+00:05:07.140 --> 00:05:09.300
  I'm just gonna send you over to some other page.
 
-00:05:09.320 --> 00:05:11.200
+00:05:09.300 --> 00:05:11.220
  That's kind of controller activity.
 
-00:05:11.200 --> 00:05:13.400
+00:05:11.220 --> 00:05:13.380
  So it might say, I'll store the data.
 
-00:05:13.400 --> 00:05:15.880
+00:05:13.380 --> 00:05:15.860
  It might, let's see here, can I, yeah.
 
-00:05:15.880 --> 00:05:18.080
+00:05:15.860 --> 00:05:18.100
  So it might say, you know, here I go,
 
-00:05:18.080 --> 00:05:19.560
- I'm gonna store some data,
+00:05:18.100 --> 00:05:20.220
+ I'm gonna store some data, and then I'm actually
 
-00:05:19.560 --> 00:05:21.160
- and then I'm actually just gonna send you
+00:05:20.220 --> 00:05:21.980
+ just gonna send you to a different place.
 
-00:05:21.160 --> 00:05:22.000
- to a different place.
-
-00:05:22.000 --> 00:05:24.120
+00:05:21.980 --> 00:05:24.100
  So I'm not even gonna give you an HTML.
 
-00:05:24.120 --> 00:05:25.680
+00:05:24.100 --> 00:05:25.680
  And we'll talk about that redirect,
 
-00:05:25.680 --> 00:05:28.040
+00:05:25.680 --> 00:05:28.060
  that's called a redirect in a bit.
 
-00:05:28.040 --> 00:05:30.400
- Sometimes there is no data,
+00:05:28.060 --> 00:05:31.340
+ Sometimes there is no data, and so sometimes
 
-00:05:30.400 --> 00:05:32.240
- and so sometimes you get some data,
+00:05:31.340 --> 00:05:33.880
+ you get some data, you route it to the right view,
 
-00:05:32.240 --> 00:05:33.880
- you route it to the right view,
-
-00:05:33.880 --> 00:05:37.280
+00:05:33.880 --> 00:05:37.260
  and maybe some data has to be retrieved from the database,
 
-00:05:37.280 --> 00:05:40.840
+00:05:37.260 --> 00:05:40.840
  merged together, and result is processed.
 
-00:05:40.840 --> 00:05:43.840
- So when we think of views.py,
+00:05:40.840 --> 00:05:45.840
+ So when we think of views.py, that is, to me,
 
-00:05:43.840 --> 00:05:48.840
- that is to me, both the controller and the view production.
+00:05:45.840 --> 00:05:49.020
+ both the controller and the view production.
 
-00:05:48.840 --> 00:05:52.720
+00:05:49.020 --> 00:05:52.700
  So sometimes it's making decisions about where to go next.
 
-00:05:52.720 --> 00:05:55.000
+00:05:52.700 --> 00:05:54.980
  Sometimes it's just handling incoming data
 
-00:05:55.000 --> 00:05:57.160
+00:05:54.980 --> 00:05:57.180
  or sending data out.
 
-00:05:57.160 --> 00:06:02.160
+00:05:57.180 --> 00:06:02.180
  And similarly, the models is taken from model view controller
 
-00:06:02.160 --> 00:06:07.320
+00:06:02.180 --> 00:06:07.320
  because the models.py is where we basically
 
-00:06:07.320 --> 00:06:09.200
+00:06:07.320 --> 00:06:09.220
  do all the work to talk to the database,
 
-00:06:09.200 --> 00:06:11.360
+00:06:09.220 --> 00:06:11.380
  whether it is storing stuff in the database
 
-00:06:11.360 --> 00:06:12.840
+00:06:11.380 --> 00:06:12.860
  or retrieving stuff in the database.
 
-00:06:12.840 --> 00:06:15.800
- We use the Django model capability
+00:06:12.860 --> 00:06:16.620
+ We use the Django model capability to implement
 
-00:06:15.800 --> 00:06:20.200
- to implement the concept in model view controller of models.
+00:06:16.620 --> 00:06:20.220
+ the concept in model view controller of models.
 
-00:06:20.200 --> 00:06:22.480
+00:06:20.220 --> 00:06:22.540
  So just a quick summary.
 
-00:06:22.480 --> 00:06:25.040
- I like to think of urls.py,
+00:06:22.540 --> 00:06:26.580
+ I like to think of urls.py, and some of the views.py
 
-00:06:25.040 --> 00:06:27.960
- and some of the views.py is the controller.
+00:06:26.580 --> 00:06:27.980
+ is the controller.
 
-00:06:27.960 --> 00:06:29.600
+00:06:27.980 --> 00:06:29.620
  The models, of course, is all the things
 
-00:06:29.600 --> 00:06:30.920
+00:06:29.620 --> 00:06:30.980
  that talk to the database.
 
-00:06:30.920 --> 00:06:34.640
+00:06:30.980 --> 00:06:34.660
  And then the views are like the second half of views.py.
 
-00:06:34.640 --> 00:06:37.800
- So produce using templates and forms.py,
+00:06:34.660 --> 00:06:38.820
+ So produce using templates and forms.py and et cetera,
 
-00:06:37.800 --> 00:06:40.080
- and et cetera, et cetera, to produce the output
+00:06:38.820 --> 00:06:41.260
+ et cetera, that produce the output and send it out.
 
-00:06:40.080 --> 00:06:41.080
- and send it out.
-
-00:06:41.080 --> 00:06:44.560
+00:06:41.260 --> 00:06:44.580
  And so that's how I map the model view controller
 
-00:06:44.560 --> 00:06:46.600
+00:06:44.580 --> 00:06:46.620
  onto the Django architecture.
 
-00:06:46.600 --> 00:06:49.560
+00:06:46.620 --> 00:06:49.580
  And again, Django architecture was probably inspired
 
-00:06:49.560 --> 00:06:50.680
- by the model view controller,
+00:06:49.580 --> 00:06:51.540
+ by the model view controller, and that's why it takes
 
-00:06:50.680 --> 00:06:52.920
- and that's why it takes some of its names
+00:06:51.540 --> 00:06:54.640
+ some of its names of some of its capabilities
 
-00:06:52.920 --> 00:06:54.640
- of some of its capabilities
-
-00:06:54.640 --> 00:06:56.600
+00:06:54.640 --> 00:06:56.500
  from the model view controller concept.
 
-00:06:56.600 --> 00:06:59.180
+00:06:56.500 --> 00:06:59.080
  (upbeat music)
-
