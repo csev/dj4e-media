@@ -44,8 +44,8 @@ So it sends it both a post and the data,
 but it also sends the session ID cookie.
 And then what happens is that the Django gets its hands on it,
 it looks up the session ID, pulls it in,
-and notices that it's CSEV and I've been logged
-as an instructor, and then I can actually change this grade
+and notices that it's C7 and been logged as an instructor,
+and then I can actually change this grade
 and set the grade, and it works.
 Okay, now here is what happens when you get to a CSRF attack.
 So somehow a page gets sent to the server, right?
@@ -64,13 +64,13 @@ and we can check in the session
 that the user is indeed logged in,
 and we'll let the thing set the grade to 1.0.
 So this would be a way if you could convince
-a logged-in instructor to run a post form that you created,
+a logged in instructor to run a post form that you created,
 you could basically change your grades.
 So that's how it works, that's how a CSRF attack.
 You have to be tricked twice first,
 but there's ways in JavaScript to make it
 so it's hardly noticeable that you get tricked.
-So if you do this with CSRF, the legit server
+So, if you do this with CSRF, the legit server
 basically adds another value, not the session ID,
 but another value in the session,
 which is a large randomly chosen number,
@@ -82,16 +82,16 @@ and the CSRF is coming in as post data,
 the regular data, the grade data is coming in,
 and the browser dutifully appends the session.
 And so then using the session cookie,
-it reassociates the session, says yep,
-you're C7, you're the instructor,
-and the CSRF works, CSRF matches,
-so let's go ahead and let you set the grade.
+it reassociates the session, says,
+"Yep, you're C7, you're the instructor,
+"and the CSRF works, CSRF matches,
+"so let's go ahead and let you set the grade."
 So we let them in.
 With the attack blocked, because the rogue server
 can generate a page, but it doesn't know what the CSRF is,
-so who knows what the CSRF is, so it generates it.
-Maybe it can put a CSRF, but it doesn't know it.
-So then the post happens and all the data gets gathered up
+so who knows what the CSRF is, so it generates it,
+maybe it can put a CSRF, but it doesn't know it.
+So then the post happens, and all the data gets gathered up,
 and so it sends the CSRF, but it's not the right CSRF.
 The session ID is sent in, and so the session is pulled in.
 We know it's user C7, we know it's instructor,
@@ -100,16 +100,16 @@ and then it blows up.
 And so then you just refuse the post,
 probably log the user out,
 and then log some kind of a security error.
-So the idea is by having this little CSRF number
+So the idea is, is by having this little CSRF number
 in the session, we can then take care of that.
-So like most things, Django comes out of the box
-with CSRF protection built in.
-Just like the session, we've got CSRF middleware
-just dropped in, and actually it works automatically.
-You don't even have to ask for it to work.
+So, like most things, Django comes out of the box
+with CSRF protection built in, just like the session,
+we've got CSRF middleware just dropped in,
+and actually it works automatically,
+you don't even have to ask for it to work.
 Once you have a session, it starts putting out CSRF things.
-So next we'll talk about, now that we know
-the concept of CSRF, we'll talk about how we're going
-to use CSRF inside of forms to implement
-sort of CSRF protection.
-(jazz piano music)
+So up next, we'll talk about,
+now that we know the concept of CSRF,
+we'll talk about how we're going to use CSRF
+inside of forms to implement sort of CSRF protection.
+(upbeat music)

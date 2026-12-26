@@ -1,163 +1,454 @@
 1
-00:00:00,000 --> 00:00:07,960
- So now we're going to take a look at the code that actually writes the views, the code effectively in views.py.
+00:00:00,000 --> 00:00:03,950
+So now we're going to take a look
+at the code that actually writes the
 
 2
-00:00:07,960 --> 00:00:13,320
- Now the first view that we're going to take a look at is one where we're not even writing any code at all,
+00:00:03,950 --> 00:00:07,960
+views, the code
+effectively in views.py.
 
 3
-00:00:13,320 --> 00:00:25,640
-and this is that predefined view, that template view, and again template view is a class that's given to us from Django, TemplateView,
+00:00:07,960 --> 00:00:11,530
+Now the first view that we're going
+to take a look at is one where we're
 
 4
-00:00:25,640 --> 00:00:32,600
- and you pass it a parameter, so we're actually kind of calling a function here, and passing a template name to it,
+00:00:11,530 --> 00:00:13,320
+not even writing any code at all,
 
 5
-00:00:32,600 --> 00:00:41,560
-and that is a file, views/main.html. So this is the application views, there's a subfolder called templates,
+00:00:13,320 --> 00:00:17,950
+and this is that predefined view,
+that template view, and again
 
 6
-00:00:41,560 --> 00:00:47,320
- and then I'll talk about this in a bit, we repeat the application name twice, so that's a little bit weird,
+00:00:17,950 --> 00:00:25,640
+template view is a class that's given
+to us from Django, TemplateView,
 
 7
-00:00:47,320 --> 00:00:53,640
- but it has to do with the fact that these names are global across all of the applications,
+00:00:25,640 --> 00:00:28,820
+and you pass it a parameter,
+so we're actually kind of calling a
 
 8
-00:00:53,640 --> 00:01:01,400
- and so you want there to be possibly more than one main.html, and so that's why you have this extra folder name,
+00:00:28,820 --> 00:00:29,720
+function here,
 
 9
-00:01:01,400 --> 00:01:07,160
- and you put this there even though that feels a little bit redundant, but it's okay.
+00:00:29,720 --> 00:00:36,920
+and passing a template name to it,
+and that is a file, views_main.html.
 
 10
-00:01:07,160 --> 00:01:15,800
- And so this is just a static HTML file, I'm not going to read any data from a database, I'm not going to write any data to the database,
+00:00:36,920 --> 00:00:41,680
+So this is the application views,
+there's a subfolder called templates,
 
 11
-00:01:15,800 --> 00:01:23,560
- I'm just going to read this file and send it back to the browser, and that's a common thing where we just have a file that we want to send back to the browser,
+00:00:41,680 --> 00:00:43,560
+and then I'll talk
+about this in a bit,
 
 12
-00:01:23,560 --> 00:01:32,360
- and so we just don't even have to write any Python code other than add this entry into the URL patterns in urls.py.
+00:00:43,560 --> 00:00:47,400
+we repeat the application name
+twice, so that's a little bit weird,
 
 13
-00:01:32,360 --> 00:01:38,840
- So that's a view where you wrote no Python code. Now, for the parts where you're going to write Python code for a view,
+00:00:47,400 --> 00:00:52,150
+but it has to do with the fact that
+these names are global across all
 
 14
-00:01:38,840 --> 00:01:44,520
- you're going to be passed in variables, the variables are all about the request object,
+00:00:52,150 --> 00:00:53,680
+of the applications,
 
 15
-00:01:44,520 --> 00:01:52,600
- the request object is all the data coming in, and the response object is something you produce in the view, and you send it all back.
+00:00:53,680 --> 00:00:58,640
+and so you want there to be
+possibly more than one main.html,
 
 16
-00:01:52,600 --> 00:02:02,920
-So the request object is an object instance of class HttpRequest, this is a predefined Django, and there's just a whole bunch of things.
+00:00:58,640 --> 00:01:02,870
+and so that's why you have this
+extra folder name, and you put this
 
 17
-00:02:02,920 --> 00:02:10,040
- The scheme, now what is the scheme, whether or not it's secure or insecure HTTPS, the body, it's the string.
+00:01:02,870 --> 00:01:07,320
+there even though that feels a
+little bit redundant, but it's okay.
 
 18
-00:02:10,040 --> 00:02:16,520
- So there's like about 20 or 30 attributes, we're going to use some of them, but you don't have to use all of them,
+00:01:07,320 --> 00:01:12,760
+And so this is just a static HTML
+file, I'm not going to read any data
 
 19
-00:02:16,520 --> 00:02:26,120
- but you can go look up the documentation, and the more sophisticated your application becomes, the more likely you're going to have to go digging in to find some little bit of the incoming request.
+00:01:12,760 --> 00:01:16,040
+from a database, I'm not going to
+write any data to the database,
 
 20
-00:02:26,120 --> 00:02:37,400
- You could think of this request data as all that data you see in your browser debugger about what data was sent to the server, that all ends up somewhere in this object.
+00:01:16,040 --> 00:01:19,640
+I'm just going to read this file
+and send it back to the browser, and
 
 21
-00:02:37,400 --> 00:02:46,760
- Now, when we return from a view, we have to send a response back, and so the response is something that we create inside of our view,
+00:01:19,640 --> 00:01:22,760
+that's a common thing, where we just
+have a file that we want to send
 
 22
-00:02:46,760 --> 00:02:55,320
- it might be simply text that's HTML, or it might be a redirect object, a redirect response that says, "Hey, go to a different page."
+00:01:22,760 --> 00:01:23,760
+back to the browser,
 
 23
-00:02:55,320 --> 00:03:03,320
- And so we make that, the main job at the end of the view is to produce a response and then return it back to Django.
+00:01:23,760 --> 00:01:28,390
+and so we just don't even have to
+write any Python code, other than add
 
 24
-00:03:03,320 --> 00:03:16,440
- And so here is a very simple view. So here we're saying, you know, we're in the views application, we're going to go to the view funky, right?
+00:01:28,390 --> 00:01:32,480
+this entry into the URL
+patterns in urls.py.
 
 25
-00:03:16,440 --> 00:03:30,680
- And so in the urls.py, we say map/funky to this function named funky, it's a funky function, that's why I call it funky.
+00:01:32,480 --> 00:01:35,880
+So that's a view where
+you wrote no Python code.
 
 26
-00:03:30,680 --> 00:03:41,640
- And so when it sees this, all the data coming into the request shows up in this variable that is the first parameter sent to that function.
+00:01:35,880 --> 00:01:39,040
+Now, for the parts where you're going
+to write Python code for a view,
 
 27
-00:03:41,640 --> 00:03:52,040
- So that's what this is saying in urls.py. Take everything that goes to view/funky, gather up all the request data from the browser,
+00:01:39,040 --> 00:01:41,920
+you're going to be
+passed in variables.
 
 28
-00:03:52,040 --> 00:04:01,880
- put it in an object, and then pass that request object in. Now in this, I'm not really going to do anything with that request object,
+00:01:41,920 --> 00:01:46,000
+The variables are all about the
+request object, the request object is
 
 29
-00:04:01,880 --> 00:04:10,440
- because I'm always returning the exact same thing. And so I just have a nice triple quoted string and some HTML with less than's and greater than's,
+00:01:46,000 --> 00:01:47,400
+all the data coming in,
 
 30
-00:04:10,440 --> 00:04:16,760
- and I'm going to basically return, it is my job in the view to give back a response.
+00:01:47,400 --> 00:01:51,400
+and the response object is something
+you produce in the view, and you
 
 31
-00:04:16,760 --> 00:04:24,520
- There's a couple, two main types of them, one is an HTTP response, which is just like a body of text, and that's what I'm sending here,
+00:01:51,400 --> 00:01:52,720
+send it all back.
 
 32
-00:04:24,520 --> 00:04:34,760
-I'm sending an HttpResponse, that's a constructor, we're constructing an HTTP response object, and taking that string that I put in there, and away we go.
+00:01:52,720 --> 00:01:59,250
+So the request object is an object
+instance of class HttpRequest, this
 
 33
-00:04:34,760 --> 00:04:45,800
- Okay? And so that basically, if you hit this path, you're going to get this page back, and it sort of looks like that when it's all said and done.
+00:01:59,250 --> 00:02:02,960
+is a predefined Django, and there's
+just a whole bunch of things.
 
 34
-00:04:45,800 --> 00:04:57,000
- Okay, so now we want to talk about how we can get at parameters. So I mentioned that this request object that comes in to your view function has all the data from the request.
+00:02:02,960 --> 00:02:06,870
+The scheme, now what is the scheme,
+whether or not it's secure or
 
 35
-00:04:57,000 --> 00:05:11,000
- Well, if we send to a view with this question mark, key value pairs, that's guess equals 42 on there, and we're going to route danger to views.danger and urls.py,
+00:02:06,870 --> 00:02:10,120
+insecure HTTPS,
+the body, it's a string.
 
 36
-00:05:11,000 --> 00:05:18,920
- and so all this data is wrapped up in this variable called request, passed into the function named danger.
+00:02:10,120 --> 00:02:14,810
+So there's like about 20 or 30
+attributes, we're going to use some of
 
 37
-00:05:18,920 --> 00:05:32,280
-And so inside of request is some data, request.GET is a dictionary of the key value pairs that are on that url.
+00:02:14,810 --> 00:02:16,600
+them, but you don't
+have to use all of them,
 
 38
-00:05:32,280 --> 00:05:41,240
-So to pull the 42 out, we can say request.GET, bracket, quote, guess, quote, and that pulls that out.
+00:02:16,600 --> 00:02:19,550
+but you can go look up the documentation,
+and the more sophisticated
 
 39
-00:05:41,240 --> 00:05:48,520
- And so that's all we've got here is a really simple HTML page, and we are replacing that little chunk with 42.
+00:02:19,550 --> 00:02:22,680
+your application becomes, the more
+likely you're going to have to go
 
 40
-00:05:48,520 --> 00:06:01,480
- And so whatever this number is comes back out in the output. So your guess was 42. So that's how we pass get data into a view.
+00:02:22,680 --> 00:02:26,000
+digging in to find some little
+bit of the incoming request.
 
 41
-00:06:01,480 --> 00:06:19,320
- Now, up next, I'm going to explain to you exactly why it is I called that function danger.
+00:02:26,000 --> 00:02:31,210
+You could think of this request data
+as all that data you see in your
+
+42
+00:02:31,210 --> 00:02:35,640
+browser debugger, about what data
+was sent to the server, that all ends
+
+43
+00:02:35,640 --> 00:02:38,440
+up somewhere in this object.
+
+44
+00:02:38,440 --> 00:02:42,880
+Now, when we return from a view,
+we have to send a response back, and
+
+45
+00:02:42,880 --> 00:02:47,240
+so the response is something that
+we create inside of our view.
+
+46
+00:02:47,240 --> 00:02:52,460
+It might be simply text that's HTML,
+or it might be a redirect object,
+
+47
+00:02:52,460 --> 00:02:55,640
+redirect response that says,
+hey, go to a different page.
+
+48
+00:02:55,640 --> 00:03:00,720
+And so we make that, the main job
+at the end of the view is to produce
+
+49
+00:03:00,720 --> 00:03:04,520
+a response and then
+return it back to Django.
+
+50
+00:03:04,520 --> 00:03:10,360
+And so here is a very simple view.
+
+51
+00:03:10,360 --> 00:03:14,970
+So here we're saying, we're in the
+views application, we're going to go
+
+52
+00:03:14,970 --> 00:03:16,280
+to the view funky.
+
+53
+00:03:16,280 --> 00:03:27,660
+And so in the urls.py,
+we say map/funky to this function
+named funky, it's
+
+54
+00:03:27,660 --> 00:03:30,920
+a funky function,
+that's why I call it funky.
+
+55
+00:03:30,920 --> 00:03:37,040
+And so when it sees this, all the
+data coming into the request shows up
+
+56
+00:03:37,040 --> 00:03:41,760
+in this variable that is the first
+parameter sent to that function.
+
+57
+00:03:41,760 --> 00:03:45,560
+So that's what that's what
+this is saying in urls.py.
+
+58
+00:03:45,560 --> 00:03:50,780
+Take everything that goes to view/funky,
+gather up all the request data
+
+59
+00:03:50,780 --> 00:03:55,670
+from the browser, put it in an object
+and then pass that request object
+
+60
+00:03:55,670 --> 00:03:55,880
+in.
+
+61
+00:03:55,880 --> 00:04:00,910
+Now in this, I'm not really going
+to do anything with that request
+
+62
+00:04:00,910 --> 00:04:05,720
+object because I'm always
+returning the exact same thing.
+
+63
+00:04:05,720 --> 00:04:09,170
+And so I just have a nice triple
+quoted string and some HTML with less
+
+64
+00:04:09,170 --> 00:04:10,440
+than's and greater than's.
+
+65
+00:04:10,440 --> 00:04:15,310
+And I'm going to basically return,
+it is my job in the view to give
+
+66
+00:04:15,310 --> 00:04:16,840
+back a response.
+
+67
+00:04:16,840 --> 00:04:21,090
+There's a couple to two main types
+of them, one is an HTTP response,
+
+68
+00:04:21,090 --> 00:04:23,320
+which is just like a body of text.
+
+69
+00:04:23,320 --> 00:04:26,890
+And that's what I'm sending here,
+I'm sending an HttpResponse, that's
+
+70
+00:04:26,890 --> 00:04:27,880
+a constructor.
+
+71
+00:04:27,880 --> 00:04:32,740
+We're constructing an HttpResponse
+object and taking that string that
+
+72
+00:04:32,740 --> 00:04:34,840
+I put in there and away we go.
+
+73
+00:04:34,840 --> 00:04:40,600
+OK, and so that basically, if you
+hit this path, you're going to get
+
+74
+00:04:40,600 --> 00:04:45,200
+this page back and it sort of looks
+like that when it's all said and
+
+75
+00:04:45,200 --> 00:04:45,880
+done.
+
+76
+00:04:45,880 --> 00:04:49,880
+OK, so now we want to talk about
+how we can get at parameters.
+
+77
+00:04:49,880 --> 00:04:53,970
+So I mentioned that this request
+object that comes in to your view
+
+78
+00:04:53,970 --> 00:04:57,000
+function has all the
+data from the request.
+
+79
+00:04:57,000 --> 00:05:04,130
+Well, if we send to a view with
+this question mark key value pairs,
+
+80
+00:05:04,130 --> 00:05:06,680
+that's guess equals 42 on there.
+
+81
+00:05:06,680 --> 00:05:11,000
+And we're going to route danger
+to views.danger and urls.py.
+
+82
+00:05:11,000 --> 00:05:15,830
+And so all this data is wrapped
+up in this variable called request
+
+83
+00:05:15,830 --> 00:05:18,920
+passed into the
+function name danger.
+
+84
+00:05:18,920 --> 00:05:23,320
+And so inside of
+request is some data.
+
+85
+00:05:23,320 --> 00:05:30,910
+Request.GET is a dictionary of
+the key value pairs that are on
+
+86
+00:05:30,910 --> 00:05:32,280
+that URL.
+
+87
+00:05:32,280 --> 00:05:38,780
+So to pull the 42 out, we can say
+request.GET bracket quote guess quote
+
+88
+00:05:38,780 --> 00:05:41,080
+and that pulls that out.
+
+89
+00:05:41,080 --> 00:05:45,210
+And so that's all we've got here
+is a really simple HTML page and we
+
+90
+00:05:45,210 --> 00:05:48,440
+are replacing that
+little chunk with 42.
+
+91
+00:05:48,440 --> 00:05:52,360
+And so whatever this number is
+comes back out in the output.
+
+92
+00:05:52,360 --> 00:05:55,320
+So your guess was 42.
+
+93
+00:05:55,320 --> 00:06:01,400
+So that's how we pass
+get data into a view.
+
+94
+00:06:01,400 --> 00:06:14,920
+Now, up next, I'm going to explain
+to you exactly why it is I called
+
+95
+00:06:14,920 --> 00:06:19,160
+that function danger.

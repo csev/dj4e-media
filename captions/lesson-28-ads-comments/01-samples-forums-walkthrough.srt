@@ -1,1256 +1,1957 @@
 1
 00:00:00,000 --> 00:00:05,000
- Hello and welcome to another code walkthrough on Django for Everybody.
+Hello and welcome to another code
+walkthrough on Django for Everybody.
 
 2
 00:00:05,000 --> 00:00:07,000
- We're going to walk through some sample code today.
+We're going to walk through
+some sample code today.
 
 3
 00:00:07,000 --> 00:00:13,000
- It's the SIF code that really starts using the many-to-many work a bit.
+It's the SIF code that really starts
+using the many-to-many work a bit.
 
 4
 00:00:13,000 --> 00:00:16,000
- And it's our forums code.
+And it's our forums code.
 
 5
 00:00:16,000 --> 00:00:19,000
- So let's just walk through how it works.
+So let's just walk
+through how it works.
 
 6
 00:00:19,000 --> 00:00:26,000
- The idea, I've got two users logged in here, just two different users.
+The idea, I've got two users logged
+in here, just two different users.
 
 7
 00:00:26,000 --> 00:00:29,000
- This is also going to demonstrate the owner pattern again.
+This is also going to demonstrate
+the owner pattern again.
 
 8
 00:00:29,000 --> 00:00:39,000
- So let's add a forum, forum, forum1, hello.
+So let's add a forum, forum1, hello.
 
 9
 00:00:39,000 --> 00:00:44,000
- So this is just CRUD at this point.
+So this is just crud at this point.
 
 10
 00:00:44,000 --> 00:00:50,000
- And so this looks like most of the CRUD things that we've built.
+And so this looks like most of
+the crud things that we've built.
 
 11
-00:00:50,000 --> 00:00:58,000
- I won't go through and delete because the interesting part is here in the detail page.
+00:00:50,000 --> 00:00:56,000
+I won't go through and delete because
+the interesting part is here in
 
 12
-00:00:58,000 --> 00:01:00,000
- So I can put a comment in.
+00:00:56,000 --> 00:00:58,000
+the detail page.
 
 13
-00:01:00,000 --> 00:01:07,000
- This is person-- this is Firefox comment.
+00:00:58,000 --> 00:01:07,000
+So I can put a comment in, this is
+person, this is Firefox comment.
 
 14
 00:01:07,000 --> 00:01:11,000
- So I've got one user logged in on Firefox, submit.
+So I've got one user logged
+in on Firefox, submit.
 
 15
 00:01:11,000 --> 00:01:17,000
- And then I will refresh here in the other one, and I see forum1.
+And then I will refresh here in
+the other one, and I see forum1.
 
 16
-00:01:17,000 --> 00:01:21,000
- So well, let me just make a comment.
+00:01:17,000 --> 00:01:32,000
+So well, let me just make a comment,
+and this is Safari.
 
 17
-00:01:21,000 --> 00:01:32,000
- And this is Safari.
+00:01:32,000 --> 00:01:36,000
+So you can see that this is the
+Firefox comment and the Safari comment.
 
 18
-00:01:32,000 --> 00:01:36,000
- So you can see that this is the Firefox comment and the Safari comment.
+00:01:36,000 --> 00:01:41,000
+And now if I hit refresh here in
+forum3, you can see the Safari comment.
 
 19
-00:01:36,000 --> 00:01:41,000
- And now if I hit refresh here in forum3, you can see the Safari comment.
+00:01:41,000 --> 00:01:44,220
+And the Firefox comment, which I
+didn't even get my typographical error
 
 20
-00:01:41,000 --> 00:01:45,000
- And the Firefox comment, which I didn't even get my typographical error done right.
+00:01:44,220 --> 00:01:45,000
+done right.
 
 21
-00:01:45,000 --> 00:01:50,000
- Well, the key is now you see the delete button is appropriate.
+00:01:45,000 --> 00:01:49,000
+Well, the key is now you see the
+delete button is appropriate.
 
 22
-00:01:50,000 --> 00:01:52,000
- The comments are owned.
+00:01:49,000 --> 00:01:52,000
+So the comments are owned.
 
 23
-00:01:52,000 --> 00:02:01,000
- And what's even more important is sorry about that typo is there's multiple of them.
+00:01:52,000 --> 00:01:59,220
+And what's even more important is,
+sorry about that typo, is there's
 
 24
-00:02:01,000 --> 00:02:07,000
- So now if I just hit refresh here, you can see that and see these things happening.
+00:01:59,220 --> 00:02:01,000
+multiple of them.
 
 25
-00:02:07,000 --> 00:02:16,000
- And so for one forum, each user can have many comments.
+00:02:01,000 --> 00:02:05,740
+So now if I just hit refresh here,
+you can see that and see these
 
 26
-00:02:16,000 --> 00:02:21,000
- And so this has to be a many to many relationship.
+00:02:05,740 --> 00:02:07,000
+things happening.
 
 27
-00:02:21,000 --> 00:02:28,000
- So and then if I go back to all forums, this guy sees the edit and the delete.
+00:02:07,000 --> 00:02:16,000
+And so for one forum,
+each user can have many comments.
 
 28
-00:02:28,000 --> 00:02:31,000
- And then this one does not see the edit and the delete.
+00:02:16,000 --> 00:02:22,000
+And so this has to be a
+many to many relationship.
 
 29
-00:02:31,000 --> 00:02:35,000
- So you get the idea that that's pretty much what it does.
+00:02:22,000 --> 00:02:27,580
+And then if I go back to all forums,
+this guy sees the edit and the
 
 30
-00:02:35,000 --> 00:02:38,000
- So let's take a look at the code here.
+00:02:27,580 --> 00:02:28,000
+delete.
 
 31
-00:02:38,000 --> 00:02:43,000
- There is not too much tricky in the urls.py.
+00:02:28,000 --> 00:02:31,000
+And then this one does not
+see the edit and the delete.
 
 32
-00:02:43,000 --> 00:02:49,000
- Most of the urls.py is like all CRUD things we've built.
+00:02:31,000 --> 00:02:35,000
+So you get the idea that that's
+pretty much what it does.
 
 33
-00:02:49,000 --> 00:02:52,000
- But the comment is yet another table because there's really two tables here.
+00:02:35,000 --> 00:02:38,000
+So let's take a look
+at the code here.
 
 34
-00:02:52,000 --> 00:02:54,000
- There's the forum table and the comment table.
+00:02:38,000 --> 00:02:43,000
+There is not too much
+tricky in the urls.py.
 
 35
-00:02:54,000 --> 00:02:58,000
- And so we've done stuff like this where we've got two tables involved.
+00:02:43,000 --> 00:02:49,000
+Most of the urls.py is like
+all crud things we've built.
 
 36
-00:02:58,000 --> 00:03:02,000
- There's actually three tables involved, but one of them is the user.
+00:02:49,000 --> 00:02:51,820
+But the comment is yet another table,
+because there's really two tables
 
 37
-00:03:02,000 --> 00:03:04,000
- So we'll come back to this a little bit.
+00:02:51,820 --> 00:02:52,000
+here.
 
 38
-00:03:04,000 --> 00:03:09,000
- There's not too much outrageous or new in that.
+00:02:52,000 --> 00:02:54,000
+There's the forum table
+and the comment table.
 
 39
-00:03:09,000 --> 00:03:13,000
- But we do have two models.
+00:02:54,000 --> 00:02:58,000
+And so we've done stuff like this
+where we've got two tables involved.
 
 40
-00:03:13,000 --> 00:03:15,000
- So let's get that back on.
+00:02:58,000 --> 00:03:02,000
+There's actually three tables
+involved, but one of them is the user.
 
 41
-00:03:15,000 --> 00:03:18,000
- The first model is the forum model.
+00:03:02,000 --> 00:03:04,000
+So we'll come back
+to this a little bit.
 
 42
-00:03:18,000 --> 00:03:25,000
- And this is other than this new many to many field, this is really very straightforward.
+00:03:04,000 --> 00:03:09,000
+There's not too much
+outrageous or new in that.
 
 43
-00:03:25,000 --> 00:03:29,000
- It looks like almost everything we've been doing that's CRUD.
+00:03:09,000 --> 00:03:13,000
+But we do have two models.
 
 44
-00:03:29,000 --> 00:03:31,000
- It's got some fields and it's got an owner key.
+00:03:13,000 --> 00:03:14,000
+So let's get that back on.
 
 45
-00:03:31,000 --> 00:03:34,000
- And so again, there is a table out there.
+00:03:14,000 --> 00:03:17,000
+The first model is the forum model.
 
 46
-00:03:34,000 --> 00:03:38,000
- There is a model out there, the user model that's out there.
+00:03:17,000 --> 00:03:22,920
+And this is other than this new many
+to many field, this is really very
 
 47
-00:03:38,000 --> 00:03:43,000
- And we're in effect drawing a picture.
+00:03:22,920 --> 00:03:24,000
+straightforward.
 
 48
-00:03:43,000 --> 00:03:45,000
- This is a one to many.
+00:03:24,000 --> 00:03:28,000
+It looks like almost everything
+we've been doing that's crud.
 
 49
-00:03:45,000 --> 00:03:49,000
- Oops, let's draw this.
+00:03:28,000 --> 00:03:30,000
+It's got some fields and
+it's got an owner key.
 
 50
-00:03:49,000 --> 00:04:11,000
- It's working.
+00:03:30,000 --> 00:03:34,000
+And so again,
+there is a table out there.
 
 51
-00:04:11,000 --> 00:04:32,000
- There we go.
+00:03:34,000 --> 00:03:38,000
+There is a model out there,
+the user model that's out there.
 
 52
-00:04:32,000 --> 00:04:36,000
- So owner is a one to many relationship.
+00:03:38,000 --> 00:03:42,000
+And we're, in effect,
+drawing a picture.
 
 53
-00:04:36,000 --> 00:04:44,000
- That is that there is a user table and then there is a forum table.
+00:03:42,000 --> 00:03:45,000
+This is a one to many.
 
 54
-00:04:44,000 --> 00:04:49,000
- And each user can have many forums.
+00:03:45,000 --> 00:03:48,000
+Oops, let's draw this.
 
 55
-00:04:49,000 --> 00:04:51,000
- So each user can have many forums.
+00:03:48,000 --> 00:04:11,000
+And working.
 
 56
-00:04:51,000 --> 00:04:55,000
- So that is our table.
+00:04:11,000 --> 00:04:32,000
+There we go.
 
 57
-00:04:55,000 --> 00:04:59,000
- Now what's going to happen is the interesting part is here.
+00:04:32,000 --> 00:04:36,000
+So owner is a one to
+many relationship.
 
 58
-00:04:59,000 --> 00:05:01,000
- But let's first talk about the comment table.
+00:04:36,000 --> 00:04:44,000
+That is that there is a user table
+and then there is a forum table.
 
 59
-00:05:01,000 --> 00:05:09,000
- So the comment table is down here and the comment table has one user can have many comments
+00:04:44,000 --> 00:04:49,000
+And each user can have many forums.
 
 60
-00:05:09,000 --> 00:05:14,000
- and one forum can have many comments as well.
+00:04:49,000 --> 00:04:51,000
+So each user can have many forums.
 
 61
-00:05:14,000 --> 00:05:19,000
- And so because in a sense there is a -- let me change color here.
+00:04:51,000 --> 00:04:55,000
+So that is our table.
 
 62
-00:05:19,000 --> 00:05:21,000
- Come on, change color.
+00:04:55,000 --> 00:04:59,000
+Now what's going to happen is
+the interesting part is here.
 
 63
-00:05:21,000 --> 00:05:22,000
- Let's go violet.
+00:04:59,000 --> 00:05:01,000
+But let's first talk
+about the comment table.
 
 64
-00:05:22,000 --> 00:05:27,000
- Because there is a many to many relationship between users and forums
+00:05:01,000 --> 00:05:07,000
+So the comment table is down here
+and the comment table has one user
 
 65
-00:05:27,000 --> 00:05:30,000
- with a little bit of comment data sitting right there in the middle.
+00:05:07,000 --> 00:05:09,000
+can have many comments
 
 66
-00:05:30,000 --> 00:05:36,000
- We have to model it as -- that has to be modeled as a completely separate table.
+00:05:09,000 --> 00:05:14,000
+and one forum can have
+many comments as well.
 
 67
-00:05:36,000 --> 00:05:39,000
- So there's only two tables here, but really there's three tables here
+00:05:14,000 --> 00:05:19,000
+And so because, in a sense, there
+is a -- let me change color here.
 
 68
-00:05:39,000 --> 00:05:46,000
- because the user table is participating in both of these models.
+00:05:19,000 --> 00:05:21,000
+Come on, change color.
 
 69
-00:05:46,000 --> 00:05:50,000
- And so we'll come back to the many to many field.
+00:05:21,000 --> 00:05:22,000
+Let's go violet.
 
 70
-00:05:50,000 --> 00:05:52,000
- So this is the comment.
+00:05:22,000 --> 00:05:27,000
+Because there is a many to many
+relationship between users and forums
 
 71
-00:05:52,000 --> 00:05:58,000
- And like connection tables or junction tables or join tables, it has two foreign keys.
+00:05:27,000 --> 00:05:30,000
+with a little bit of comment data
+sitting right there in the middle.
 
 72
-00:05:58,000 --> 00:06:00,000
- It's the most important thing.
+00:05:30,000 --> 00:05:34,500
+We have to model it as -- that
+has to be modeled as a completely
 
 73
-00:06:00,000 --> 00:06:02,000
- It's the keys in each direction.
+00:05:34,500 --> 00:05:36,000
+separate table.
 
 74
-00:06:02,000 --> 00:06:06,000
- I guess I should change that, right?
+00:05:36,000 --> 00:05:39,000
+So there's only two tables here,
+but really there's three tables here
 
 75
-00:06:06,000 --> 00:06:14,000
- So come on.
+00:05:39,000 --> 00:05:46,000
+because the user table is
+participating in both of these models.
 
 76
-00:06:14,000 --> 00:06:16,000
- So we got the user table.
+00:05:46,000 --> 00:05:50,000
+And so we'll come back to
+the many to many field.
 
 77
-00:06:16,000 --> 00:06:18,000
- We got the comment table.
+00:05:50,000 --> 00:05:52,000
+So this is the comment.
 
 78
-00:06:18,000 --> 00:06:23,000
- And we got the forum table.
+00:05:52,000 --> 00:05:56,520
+And like connection tables or
+junction tables or join tables, it has
 
 79
-00:06:23,000 --> 00:06:26,000
- So forums can have many comments.
+00:05:56,520 --> 00:05:58,000
+two foreign keys.
 
 80
-00:06:26,000 --> 00:06:28,000
- Users can have many comments.
+00:05:58,000 --> 00:06:00,000
+It's the most important thing.
 
 81
-00:06:28,000 --> 00:06:30,000
- These are forum.
+00:06:00,000 --> 00:06:02,000
+It's the keys in each direction.
 
 82
-00:06:30,000 --> 00:06:34,000
- And so a user can have many forums.
+00:06:02,000 --> 00:06:06,000
+I guess I should change that, right?
 
 83
-00:06:34,000 --> 00:06:38,000
- So this side of it is a forum key.
+00:06:06,000 --> 00:06:10,000
+So come on, give me -- can I draw?
 
 84
-00:06:38,000 --> 00:06:40,000
- And this is a forum key as well, right?
+00:06:10,000 --> 00:06:14,000
+Yeah.
 
 85
-00:06:40,000 --> 00:06:43,000
- Coming out of the comment table, there are two forum keys.
+00:06:14,000 --> 00:06:16,000
+So we got the user table.
 
 86
-00:06:43,000 --> 00:06:44,000
- And look at that.
+00:06:16,000 --> 00:06:18,000
+We got the comment table.
 
 87
-00:06:44,000 --> 00:06:48,000
- There's a forum key aimed at the forum model.
+00:06:18,000 --> 00:06:23,000
+And we got the forum table.
 
 88
-00:06:48,000 --> 00:06:53,000
- And then a forum key coming out of the comment to the user model.
+00:06:23,000 --> 00:06:26,000
+So forums can have many comments.
 
 89
-00:06:53,000 --> 00:06:59,000
- Now, again, we've talked about in the lectures, we've talked about modeling data at the connection.
+00:06:26,000 --> 00:06:28,000
+Users can have many comments.
 
 90
-00:06:59,000 --> 00:07:05,000
- So the text that we're getting is the text.
+00:06:28,000 --> 00:06:30,000
+These are forum.
 
 91
-00:07:05,000 --> 00:07:10,000
- The text that we're getting at the modeling point is this text right here.
+00:06:30,000 --> 00:06:34,000
+And so a user can have many forums.
 
 92
-00:07:10,000 --> 00:07:12,000
- It is the actual comment itself.
+00:06:34,000 --> 00:06:38,000
+So this side of it is a forum key.
 
 93
-00:07:12,000 --> 00:07:19,000
- And you could make a different table for it, but it's just as easy to model it right in the middle of the junction field.
+00:06:38,000 --> 00:06:40,000
+And this is a forum
+key as well, right?
 
 94
-00:07:19,000 --> 00:07:23,000
- OK, and so that's pretty much it.
+00:06:40,000 --> 00:06:43,000
+Coming out of the comment table,
+there are two forum keys.
 
 95
-00:07:23,000 --> 00:07:36,000
- And in the forums field, we are basically saying, look, we're going all the way through the comment model.
+00:06:43,000 --> 00:06:44,000
+And look at that.
 
 96
-00:07:36,000 --> 00:07:39,000
- And we're coming out the other end in the user model.
+00:06:44,000 --> 00:06:48,000
+There's a forum key
+aimed at the forum model.
 
 97
-00:07:39,000 --> 00:07:42,000
- This related name is really, really important.
+00:06:48,000 --> 00:06:53,000
+And then a forum key coming out
+of the comment to the user model.
 
 98
-00:07:42,000 --> 00:07:46,000
- And that's basically a name.
+00:06:53,000 --> 00:06:56,650
+Now, again, we've talked about in
+the lectures, we've talked about
 
 99
-00:07:46,000 --> 00:07:47,000
- Let me draw my picture again.
+00:06:56,650 --> 00:06:59,000
+modeling data at the connection.
 
 100
-00:07:47,000 --> 00:07:52,000
- I should have probably just drawn this picture and kept it.
+00:06:59,000 --> 00:07:05,710
+So the text that we're getting is
+the text -- the text that we're
 
 101
-00:07:52,000 --> 00:08:02,000
- The user table, the forum table, and the comment table.
+00:07:05,710 --> 00:07:10,000
+getting at the modeling point
+is this text right here.
 
 102
-00:08:02,000 --> 00:08:05,000
- The forum has many comments.
+00:07:10,000 --> 00:07:12,000
+It is the actual comment itself.
 
 103
-00:08:05,000 --> 00:08:12,000
- The user has many comments.
+00:07:12,000 --> 00:07:15,630
+And you could make a different table
+for it, but it's just as easy to
 
 104
-00:08:12,000 --> 00:08:31,000
- And so, in a sense, what we're seeing here is this basically says that there is a relationship dot, dot, dot, dot, dot, dot, dot, dot between forums and users.
+00:07:15,630 --> 00:07:19,000
+model it right in the middle
+of the junction field.
 
 105
-00:08:31,000 --> 00:08:33,000
- And it is in the comments table.
+00:07:19,000 --> 00:07:23,000
+Okay? And so that's pretty much it.
 
 106
-00:08:33,000 --> 00:08:36,000
- The table that it goes through is the comments table.
+00:07:23,000 --> 00:07:31,070
+And we have to -- in the forums
+field, we are basically saying, look,
 
 107
-00:08:36,000 --> 00:08:38,000
- That's what the through means.
+00:07:31,070 --> 00:07:36,000
+we're going all the way
+through the comment model.
 
 108
-00:08:38,000 --> 00:08:52,000
- And then the related name equals forum comments is actually you're installing in the user object a method, an attribute, something in this user model that says forum comments.
+00:07:36,000 --> 00:07:39,000
+And we're coming out the
+other end in the user model.
 
 109
-00:08:52,000 --> 00:08:54,000
- So we're actually extending the user model.
+00:07:39,000 --> 00:07:42,000
+This related name is really,
+really important.
 
 110
-00:08:54,000 --> 00:08:59,000
- If we were looking at the user, we could say, hey, what are the forum comments for this user?
+00:07:42,000 --> 00:07:46,000
+And that's basically a name.
 
 111
-00:08:59,000 --> 00:09:09,000
- And that would give us a-- it would come over here and it would give us a list of all the forums-- actually, no, no, sorry, it would come over here and give us a list of all the comments.
+00:07:46,000 --> 00:07:50,850
+Let me draw my picture again. I
+should have probably just drawn this
 
 112
-00:09:09,000 --> 00:09:12,000
- But this related name is the name of this attribute.
+00:07:50,850 --> 00:07:52,000
+picture and kept it.
 
 113
-00:09:12,000 --> 00:09:18,000
- And you don't necessarily need all the time to be able to do this.
+00:07:52,000 --> 00:08:02,000
+The user table, the forum table,
+and the comment table.
 
 114
-00:09:18,000 --> 00:09:28,000
- But the problem is after a while when you're plugging so many things into the user model, you can end up with name conflicts.
+00:08:02,000 --> 00:08:05,000
+The forum has many comments.
 
 115
-00:09:28,000 --> 00:09:32,000
- And so it's good to name this thing even though we might not use it.
+00:08:05,000 --> 00:08:12,000
+The user has many comments.
 
 116
-00:09:32,000 --> 00:09:35,000
- So I hope that-- hope that helps.
+00:08:12,000 --> 00:08:18,580
+And so in a sense, what we're seeing
+here is this basically says that
 
 117
-00:09:35,000 --> 00:09:44,000
- So this is a pretty straightforward thing other than the fact that the user model is our third table and we're using it in both places.
+00:08:18,580 --> 00:08:27,530
+there is a relationship dot dot dot
+dot dot dot dot dot between forums
 
 118
-00:09:44,000 --> 00:09:52,000
- So there is that.
+00:08:27,530 --> 00:08:31,000
+and users.
 
 119
-00:09:52,000 --> 00:09:58,000
- So the forms-- so the only place I'm using a form in here is this comment form.
+00:08:31,000 --> 00:08:33,000
+And it is in the comments table.
 
 120
-00:09:58,000 --> 00:10:00,000
- So I just made it.
+00:08:33,000 --> 00:08:36,000
+The table that it goes
+through is the comments table.
 
 121
-00:10:00,000 --> 00:10:07,000
- And the reason that I made a comment form is that I wanted to be able to make it look pretty.
+00:08:36,000 --> 00:08:38,000
+That's what the through means.
 
 122
-00:10:07,000 --> 00:10:08,000
- I wanted to be able to use crispy.
+00:08:38,000 --> 00:08:44,050
+And then the related name equals
+forum comments is actually you're
 
 123
-00:10:08,000 --> 00:10:18,000
- And so instead of just making this comment form on the detail page out of HTML, I just made a form so I could use crispy in the detail page.
+00:08:44,050 --> 00:08:49,100
+installing in the user object a method,
+an attribute, something in this
 
 124
-00:10:18,000 --> 00:10:20,000
- So that's the forms.
+00:08:49,100 --> 00:08:52,000
+user model that says forum comments.
 
 125
-00:10:20,000 --> 00:10:27,000
- The views-- the views are pretty straightforward.
+00:08:52,000 --> 00:08:54,000
+So we're actually
+extending the user model.
 
 126
-00:10:27,000 --> 00:10:29,000
- The create, the delete.
+00:08:54,000 --> 00:08:57,630
+If we were looking at the user, we
+could say, hey, what are the forum
 
 127
-00:10:29,000 --> 00:10:32,000
- We'll come back to comment, create, and comment, delete.
+00:08:57,630 --> 00:08:59,000
+comments for this user?
 
 128
-00:10:32,000 --> 00:10:33,000
- They're not all that tricky either.
+00:08:59,000 --> 00:09:03,780
+And that would give us a-- it would
+come over here and it would give us
 
 129
-00:10:33,000 --> 00:10:38,000
- Probably the trickiest thing going on in here is the forum detail view.
+00:09:03,780 --> 00:09:08,250
+a list of all the forums-- actually,
+no, no, sorry. It would come over
 
 130
-00:10:38,000 --> 00:10:46,000
- And we're extending owner detail view and the template name and the model and all that stuff.
+00:09:08,250 --> 00:09:09,000
+here and give us a list
+of all the comments.
 
 131
-00:10:46,000 --> 00:10:50,000
- And we're not-- we're not over-- there's no-- we're not going to post, actually.
+00:09:09,000 --> 00:09:13,000
+But this related name is
+the name of this attribute.
 
 132
-00:10:50,000 --> 00:10:51,000
- You'll see in a second.
+00:09:13,000 --> 00:09:18,000
+And you don't necessarily need all
+the time to be able to do this.
 
 133
-00:10:51,000 --> 00:10:53,000
- We're not going to post back to this.
+00:09:18,000 --> 00:09:21,720
+But the problem is after a while
+when you're plugging so many things
 
 134
-00:10:53,000 --> 00:10:55,000
- So we only need to get.
+00:09:21,720 --> 00:09:28,000
+into the user model,
+you can end up with name conflicts.
 
 135
-00:10:55,000 --> 00:11:02,000
- And so if you look at owner detail view-- I guess I should open up another tab.
+00:09:28,000 --> 00:09:32,000
+And so it's good to name this thing
+even though we might not use it.
 
 136
-00:11:02,000 --> 00:11:07,000
- This is dot dot my heart's owner.
+00:09:32,000 --> 00:09:35,000
+So I hope that-- hope that helps.
 
 137
-00:11:07,000 --> 00:11:13,000
- Owner detail view extends detail view, which basically demands a primary key.
+00:09:35,000 --> 00:09:39,640
+So this is a pretty straightforward
+thing other than the fact that the
 
 138
-00:11:13,000 --> 00:11:17,000
- And so there is this primary key value.
+00:09:39,640 --> 00:09:44,000
+user model is our third table and
+we're using it in both places.
 
 139
-00:11:17,000 --> 00:11:18,000
- Don't do that.
+00:09:44,000 --> 00:09:52,000
+So there is that.
 
 140
-00:11:18,000 --> 00:11:19,000
- Don't do that.
+00:09:52,000 --> 00:09:56,620
+So the forms-- so the only place
+I'm using a form in here is this
 
 141
-00:11:19,000 --> 00:11:21,000
- Undo.
+00:09:56,620 --> 00:09:58,000
+comment form.
 
 142
-00:11:21,000 --> 00:11:23,000
- There is this primary key value that's going to come in.
+00:09:58,000 --> 00:10:00,000
+So I just made it.
 
 143
-00:11:23,000 --> 00:11:33,000
- And that's going to come in from the detail view, which is the second parameter, which is forums, forum three.
+00:10:00,000 --> 00:10:04,990
+And the reason that I made a comment
+form is that I wanted to be able
 
 144
-00:11:33,000 --> 00:11:37,000
- So we're going to go grab and load that object.
+00:10:04,990 --> 00:10:07,000
+to make it look pretty.
 
 145
-00:11:37,000 --> 00:11:39,000
- I could have made that a getter 404.
+00:10:07,000 --> 00:10:08,000
+I wanted to be able to use crispy.
 
 146
-00:11:39,000 --> 00:11:42,000
- I probably actually should have made that a getter 404.
+00:10:08,000 --> 00:10:13,170
+And so instead of just making this
+comment form on the detail page out
 
 147
-00:11:42,000 --> 00:11:44,000
- So that's going to load the forum object.
+00:10:13,170 --> 00:10:18,000
+of HTML, I just made a form so I
+could use crispy in the detail page.
 
 148
-00:11:44,000 --> 00:11:50,000
- And the forum object is the title and the text and the owner of the forum itself.
+00:10:18,000 --> 00:10:20,000
+OK, so that's the forms.
 
 149
-00:11:50,000 --> 00:12:03,000
- But then what I'm going to do is I'm going to say, go get me all of the comment objects filtered so that the forum value in the model equals the current forum.
+00:10:20,000 --> 00:10:27,000
+The views-- the views are
+pretty straightforward.
 
 150
-00:12:03,000 --> 00:12:07,000
- This forum-- that is the forum we just loaded.
+00:10:27,000 --> 00:10:29,000
+The create, the delete.
 
 151
-00:12:07,000 --> 00:12:09,000
- That's the forum key in the model.
+00:10:29,000 --> 00:10:32,000
+We'll come back to comment,
+create, and comment, delete.
 
 152
-00:12:09,000 --> 00:12:14,000
- The first one is this forum in models.
+00:10:32,000 --> 00:10:33,000
+They're not all that tricky either.
 
 153
-00:12:14,000 --> 00:12:17,000
- And the second one is this variable.
+00:10:33,000 --> 00:10:38,000
+Probably the trickiest thing going
+on in here is the forum detail view.
 
 154
-00:12:17,000 --> 00:12:21,000
- I could have changed this to be-- I'm not going to change it.
+00:10:38,000 --> 00:10:43,610
+And we're extending owner detail
+view and the template name and the
 
 155
-00:12:21,000 --> 00:12:25,000
- But I could have changed this to be x.
+00:10:43,610 --> 00:10:46,000
+model and all that stuff.
 
 156
-00:12:25,000 --> 00:12:28,000
- I could change this to be x.
+00:10:46,000 --> 00:10:49,630
+And we're not-- we're not over--
+there's no-- we're not going to post,
 
 157
-00:12:28,000 --> 00:12:30,000
- I'm not going to save it, although it might be.
+00:10:49,630 --> 00:10:50,000
+actually.
 
 158
-00:12:30,000 --> 00:12:33,000
- Maybe I'll just save it.
+00:10:50,000 --> 00:10:51,000
+You'll see in a second.
 
 159
-00:12:33,000 --> 00:12:38,000
- Make sure I've got all of comment forum, forum, forum.
+00:10:51,000 --> 00:10:53,000
+We're not going to
+post back to this.
 
 160
-00:12:38,000 --> 00:12:43,000
- Let's just make this be x, too, because that's the variable.
+00:10:53,000 --> 00:10:55,000
+So we only need to get.
 
 161
-00:12:43,000 --> 00:12:45,000
- I hope I don't break the code by doing this.
+00:10:55,000 --> 00:11:00,750
+And so if you look at owner detail
+view-- I guess I should open up
 
 162
-00:12:45,000 --> 00:12:55,000
- I'm trying to show you that this is a field in the model, and this is just a variable in this view.
+00:11:00,750 --> 00:11:02,000
+another tab.
 
 163
-00:12:55,000 --> 00:12:58,000
- OK, so this is going to give us a list of comments.
+00:11:02,000 --> 00:11:07,000
+This is dot dot my hearts owner.
 
 164
-00:12:58,000 --> 00:13:00,000
- In a sense, this is kind of like a list view.
+00:11:07,000 --> 00:11:11,810
+Owner detail view extends detail
+view, which basically demands a
 
 165
-00:13:00,000 --> 00:13:04,000
- If you're dealing with a list view, you've got to write a for loop to go through it in the thing.
+00:11:11,810 --> 00:11:13,000
+primary key.
 
 166
-00:13:04,000 --> 00:13:10,000
- So we've got all the comments for this thing, and we're passing in the comment forum.
+00:11:13,000 --> 00:11:17,000
+And so there is this
+primary key value.
 
 167
-00:13:10,000 --> 00:13:12,000
- That's simply constructing it.
+00:11:17,000 --> 00:11:18,000
+Don't do that.
 
 168
-00:13:12,000 --> 00:13:14,000
- It's constructing this comment forum.
+00:11:18,000 --> 00:11:19,000
+Don't do that.
 
 169
-00:13:14,000 --> 00:13:20,000
- And then we're going to basically render the request.
+00:11:19,000 --> 00:11:21,000
+Undo.
 
 170
-00:13:20,000 --> 00:13:24,000
- So we'll close that one.
+00:11:21,000 --> 00:11:23,000
+There is this primary key
+value that's going to come in.
 
 171
-00:13:24,000 --> 00:13:26,000
- And so let's take a look at this detail page.
+00:11:23,000 --> 00:11:28,580
+And that's going to come in from
+the detail view, which is the second
 
 172
-00:13:26,000 --> 00:13:29,000
- This detail page is what generates this forum.
+00:11:28,580 --> 00:11:30,000
+parameter, which
 
 173
-00:13:29,000 --> 00:13:32,000
- A lot of it's pretty much the same.
+00:11:30,000 --> 00:11:33,000
+is forums, forum three.
 
 174
-00:13:32,000 --> 00:13:36,000
- Check to see if you're the owner before you put up the little button, little pencils.
+00:11:33,000 --> 00:11:37,000
+So we're going to go grab
+and load that object.
 
 175
-00:13:36,000 --> 00:13:38,000
- That's quite nice.
+00:11:37,000 --> 00:11:39,000
+I could have made that a getter 404.
 
 176
-00:13:38,000 --> 00:13:48,000
- Print out the forum title, print out the forum text, print out all the forum title, text, and how long go with the natural time.
+00:11:39,000 --> 00:11:42,000
+I probably actually should
+have made that a getter 404.
 
 177
-00:13:48,000 --> 00:13:50,000
- So that's pretty straightforward.
+00:11:42,000 --> 00:11:44,000
+So that's going to
+load the forum object.
 
 178
-00:13:50,000 --> 00:13:53,000
- So that's really not all that tricky.
+00:11:44,000 --> 00:11:48,620
+And the forum object is the title
+and the text and the owner of the
 
 179
-00:13:53,000 --> 00:13:58,000
- So then what we're going to do here is if the user is logged in.
+00:11:48,620 --> 00:11:50,000
+forum itself.
 
 180
-00:13:58,000 --> 00:14:01,000
- And so it turns out that this does not require login.
+00:11:50,000 --> 00:11:54,400
+But then what I'm going to do is I'm
+going to say, go get me all of the
 
 181
-00:14:01,000 --> 00:14:07,000
- And so the only time we're going to show this comments, this comment forum, is if the user is logged in.
+00:11:54,400 --> 00:11:55,000
+comment
 
 182
-00:14:07,000 --> 00:14:11,000
- So this part right here is if the user is logged in.
+00:11:55,000 --> 00:12:00,750
+objects filtered so that the forum
+value in the model equals the
 
 183
-00:14:11,000 --> 00:14:19,000
- BrClearEqualsAll is what stops, brings this stuff back to the left margin even though I floated these things over using CSS.
+00:12:00,750 --> 00:12:02,000
+current forum.
 
 184
-00:14:19,000 --> 00:14:21,000
- Load the Crispy form tags.
+00:12:02,000 --> 00:12:07,000
+This forum-- that is the
+forum we just loaded.
 
 185
-00:14:21,000 --> 00:14:23,000
- And then I'm going to build the forum.
+00:12:07,000 --> 00:12:09,000
+That's the forum key in the model.
 
 186
-00:14:23,000 --> 00:14:37,000
- That's this comment form that goes from the word comment, the word text, the submit button, and the all forms, which is just an on-click JavaScript that sends us back to the all forms page.
+00:12:09,000 --> 00:12:14,000
+The first one is
+this forum in models.
 
 187
-00:14:37,000 --> 00:14:47,000
- And that is the end of the user authenticated because it turns out that seeing all this stuff, seeing the actual comments, that's OK.
+00:12:14,000 --> 00:12:17,000
+And the second one is this variable.
 
 188
-00:14:47,000 --> 00:14:49,000
- Non-login users can see it.
+00:12:17,000 --> 00:12:21,000
+I could have changed this to
+be-- I'm not going to change it.
 
 189
-00:14:49,000 --> 00:14:54,000
- And then if you recall, going back to the views, we sent in the comments.
+00:12:21,000 --> 00:12:25,000
+But I could have
+changed this to be x.
 
 190
-00:14:54,000 --> 00:15:01,000
- And the comments is a list of comments ordered by, in descending order, most recent first.
+00:12:25,000 --> 00:12:28,000
+I could change this to be x.
 
 191
-00:15:01,000 --> 00:15:05,000
- And I guess you don't see it there, but they are most recent first.
+00:12:28,000 --> 00:12:30,000
+I'm not going to save it,
+although it might be.
 
 192
-00:15:05,000 --> 00:15:15,000
- But at that point, we are just going to write a for loop to loop through all the comments, print out the comment text, print out the comment updated at.
+00:12:30,000 --> 00:12:33,000
+Maybe I'll just save it.
 
 193
-00:15:15,000 --> 00:15:23,000
- And if the owner of the comment is the current logged in user, put out a little trash icon.
+00:12:33,000 --> 00:12:38,000
+Make sure I've got all of
+comment forum, forum, forum.
 
 194
-00:15:23,000 --> 00:15:28,000
- OK, put out a little trash icon.
+00:12:38,000 --> 00:12:43,000
+Let's just make this be x, too,
+because that's the variable.
 
 195
-00:15:28,000 --> 00:15:35,000
- So that generates the output that generates this page.
+00:12:43,000 --> 00:12:45,000
+I hope I don't break
+the code by doing this.
 
 196
-00:15:35,000 --> 00:15:39,000
- But let's take a look at a couple of things that we're going to do.
+00:12:45,000 --> 00:12:51,000
+I'm trying to show you that
+this is a field in the model.
 
 197
-00:15:39,000 --> 00:15:45,000
- So you see this this to first two things, right?
+00:12:51,000 --> 00:12:55,000
+And this is just a
+variable in this view.
 
 198
-00:15:45,000 --> 00:15:56,000
- We are actually going to post with action equals this form right here, the comment form, blah, does not post back to forums detail page.
+00:12:55,000 --> 00:12:58,000
+OK, so this is going to
+give us a list of comments.
 
 199
-00:15:56,000 --> 00:15:58,000
- This is the forums detail page.
+00:12:58,000 --> 00:13:01,000
+In a sense, this is kind
+of like a list view.
 
 200
-00:15:58,000 --> 00:16:02,000
- If you look at it, it points us posts to forum comment create.
+00:13:01,000 --> 00:13:03,000
+If you're dealing with a list view,
+you've got to write a for loop
 
 201
-00:16:02,000 --> 00:16:07,000
- So let's go back to that forum comment create is right here.
+00:13:03,000 --> 00:13:04,000
+to go through it in the thing.
 
 202
-00:16:07,000 --> 00:16:15,000
- And and so it's just going to run this comment create view, passing in the primary key of the forum.
+00:13:04,000 --> 00:13:08,000
+So we've got all the comments for
+this thing, and we're passing in
 
 203
-00:16:15,000 --> 00:16:21,000
- OK, so then if I go into my views forum create.
+00:13:08,000 --> 00:13:10,000
+the comment forum.
 
 204
-00:16:21,000 --> 00:16:24,000
- No comment create view.
+00:13:10,000 --> 00:13:12,000
+That's simply constructing it.
 
 205
-00:16:24,000 --> 00:16:29,000
- So comment create view is what's going to happen when I get this post, right?
+00:13:12,000 --> 00:13:14,000
+It's constructing
+this comment forum.
 
 206
-00:16:29,000 --> 00:16:40,000
- So there the post is going to come in, there's going to be some comment field, which is this text field, and there is the primary key of the forum, not the comments.
+00:13:14,000 --> 00:13:20,000
+And then we're going to
+basically render the request.
 
 207
-00:16:40,000 --> 00:16:42,000
- So now we are going to make the connection.
+00:13:20,000 --> 00:13:24,000
+So we'll close that one.
 
 208
-00:16:42,000 --> 00:16:44,000
- This is where we're actually making the connection.
+00:13:24,000 --> 00:13:26,000
+And so let's take a look
+at this detail page.
 
 209
-00:16:44,000 --> 00:16:50,000
- And you'll notice that I'm just saying login required view in view because I don't have an automated way to do this.
+00:13:26,000 --> 00:13:29,000
+This detail page is what
+generates this forum.
 
 210
-00:16:50,000 --> 00:16:54,000
- And so I'm going to do it by hand.
+00:13:29,000 --> 00:13:32,000
+A lot of it's pretty much the same.
 
 211
-00:16:54,000 --> 00:16:57,000
- So we're in the post.
+00:13:32,000 --> 00:13:35,000
+Check to see if you're the owner
+before you put up the little button,
 
 212
-00:16:57,000 --> 00:17:01,000
- We're going to go grab the forum object by applying primary key.
+00:13:35,000 --> 00:13:36,000
+little pencils.
 
 213
-00:17:01,000 --> 00:17:03,000
- There I am using a getter 404.
+00:13:36,000 --> 00:13:37,000
+That's quite nice.
 
 214
-00:17:03,000 --> 00:17:06,000
- So at least I blow up in the right way.
+00:13:37,000 --> 00:13:39,000
+Print out the forum title.
 
 215
-00:17:06,000 --> 00:17:10,000
- Then what I'm going to do is I am going to let's go back to models.
+00:13:39,000 --> 00:13:40,000
+Print out the forum text.
 
 216
-00:17:10,000 --> 00:17:16,000
- I've got to fill out the text field, the forum field, and the owner field.
+00:13:40,000 --> 00:13:47,000
+Print out this stuff is all the
+forum title, text, and how long go it
 
 217
-00:17:16,000 --> 00:17:18,000
- And the owner field are the two foreign keys.
+00:13:47,000 --> 00:13:48,000
+with the natural time.
 
 218
-00:17:18,000 --> 00:17:26,000
- And in the many to many, we have to have those objects available to us.
+00:13:48,000 --> 00:13:50,000
+So that's pretty straightforward.
 
 219
-00:17:26,000 --> 00:17:28,000
- So we are going to build a new comment.
+00:13:50,000 --> 00:13:53,000
+So that's really
+not all that tricky.
 
 220
-00:17:28,000 --> 00:17:31,000
- This doesn't store it in the database.
+00:13:53,000 --> 00:13:58,000
+So then what we're going to do
+here is if the user is logged in.
 
 221
-00:17:31,000 --> 00:17:34,000
- The text field comes from the request post.
+00:13:58,000 --> 00:14:01,000
+And so it turns out that
+this does not require login.
 
 222
-00:17:34,000 --> 00:17:37,000
- The owner field is current request user.
+00:14:01,000 --> 00:14:05,730
+And so the only time we're going
+to show this comment, this comment
 
 223
-00:17:37,000 --> 00:17:45,000
- And the forum field, the foreign key in this middle connector table, is this forum object that we just loaded.
+00:14:05,730 --> 00:14:06,000
+forum,
 
 224
-00:17:45,000 --> 00:17:49,000
- And so that fully populates a comment object.
+00:14:06,000 --> 00:14:07,000
+is if the user is logged in.
 
 225
-00:17:49,000 --> 00:17:54,000
- It fully populates a comment object in that post method.
+00:14:07,000 --> 00:14:11,000
+So this part right here is
+if the user is logged in.
 
 226
-00:17:54,000 --> 00:17:59,000
- And then all we have to do is we have to say save it.
+00:14:11,000 --> 00:14:15,990
+BrClearEqualsAll is what stops,
+brings this stuff back to the left
 
 227
-00:17:59,000 --> 00:18:08,000
- So the comment.save takes that in memory comment that we created with the two foreign keys in the comment and sticks it in the database.
+00:14:15,990 --> 00:14:16,000
+margin
 
 228
-00:18:08,000 --> 00:18:10,000
- And then all we have to do is redirect.
+00:14:16,000 --> 00:14:19,000
+even though I floated these
+things over using CSS.
 
 229
-00:18:10,000 --> 00:18:16,000
- Now what we want to redirect back to is we want to redirect back to this detail page because we don't want to redirect back to ourselves.
+00:14:19,000 --> 00:14:21,000
+Load the Crispy form tags.
 
 230
-00:18:16,000 --> 00:18:19,000
- And we don't want to redirect back to all forums.
+00:14:21,000 --> 00:14:23,000
+And then I'm going
+to build the forum.
 
 231
-00:18:19,000 --> 00:18:22,000
- And so when we hit submit, we want to come back here.
+00:14:23,000 --> 00:14:28,000
+That's this comment forum that goes
+from the word comment, the word
 
 232
-00:18:22,000 --> 00:18:25,000
- So it just looks like that thing showed up.
+00:14:28,000 --> 00:14:29,000
+text,
 
 233
-00:18:25,000 --> 00:18:30,000
- But really it was a full request response cycle where it posted to comment create view.
+00:14:29,000 --> 00:14:32,630
+the submit button, and the all
+forms, which is just an on-click
 
 234
-00:18:30,000 --> 00:18:32,000
- But after the post was done, it did a redirect.
+00:14:32,630 --> 00:14:33,000
+JavaScript
 
 235
-00:18:32,000 --> 00:18:35,000
- And we're doing post redirect, so it's cool anyways.
+00:14:33,000 --> 00:14:37,000
+that sends us back to
+the all forms page.
 
 236
-00:18:35,000 --> 00:18:40,000
- And so this is a slightly different version of the reverse.
+00:14:37,000 --> 00:14:41,000
+And that is the end of the user
+authenticated because it turns out that
 
 237
-00:18:40,000 --> 00:18:54,000
- It is the same concept as what we've seen all along where we have like a forum ID inside a second parameter to the URL because the reverse in this URL thing.
+00:14:41,000 --> 00:14:47,000
+seeing all this stuff, seeing
+the actual comments, that's OK.
 
 238
-00:18:54,000 --> 00:18:57,000
- I wish they'd call this reverse because that's what it's doing.
+00:14:47,000 --> 00:14:49,000
+Non-login users can see it.
 
 239
-00:18:57,000 --> 00:19:01,000
- The URL is just kind of a wrapper for reverse.
+00:14:49,000 --> 00:14:53,140
+And then if you recall, going
+back to the views, we sent in the
 
 240
-00:19:01,000 --> 00:19:03,000
- Well, this is the two parameter form.
+00:14:53,140 --> 00:14:55,000
+comments.
 
 241
-00:19:03,000 --> 00:19:14,000
- So we have a one parameter form of URL, which is this one which says go URL forums colon all says give me the URL to the to the view that is named all within forums.
+00:14:55,000 --> 00:15:00,000
+The comments is a list of comments
+ordered by, in descending order,
 
 242
-00:19:14,000 --> 00:19:19,000
- Here I'm saying URL forums forum create form ID.
+00:15:00,000 --> 00:15:02,000
+most recent first.
 
 243
-00:19:19,000 --> 00:19:28,000
- This is saying this one needs a primary key because if you go into URLs dot p y.
+00:15:02,000 --> 00:15:06,000
+And I guess you don't see it there,
+but they are most recent first.
 
 244
-00:19:28,000 --> 00:19:36,000
- The forum create demands a parameter, and so we're feeding it, but you can also feed that in in a reverse.
+00:15:06,000 --> 00:15:09,000
+But at that point, we are
+just going to write a for loop
 
 245
-00:19:36,000 --> 00:19:38,000
- You do it with this funky format.
+00:15:09,000 --> 00:15:13,000
+to loop through all the comments,
+print out the comment text,
 
 246
-00:19:38,000 --> 00:19:41,000
- I wish that was by position, but no, it's not.
+00:15:13,000 --> 00:15:16,000
+print out the comment updated data.
 
 247
-00:19:41,000 --> 00:19:52,000
- You have this args keyword and it's sending in a list of variables and the variable is the primary key, which is the number, which is this three.
+00:15:16,000 --> 00:15:21,000
+And if the owner of the comment
+is the current logged in user,
 
 248
-00:19:52,000 --> 00:20:00,000
- So redirecting to forums forum slash three, and that's where the three comes from.
+00:15:21,000 --> 00:15:25,000
+put up a little trash icon, OK?
 
 249
-00:20:00,000 --> 00:20:02,000
- OK.
+00:15:25,000 --> 00:15:27,000
+Put up a little trash icon.
 
 250
-00:20:02,000 --> 00:20:11,000
- OK, so the only thing to look at next is what happens when I hit the delete button.
+00:15:27,000 --> 00:15:29,000
+Got it?
 
 251
-00:20:11,000 --> 00:20:13,000
- So let's take a look at the detail page.
+00:15:29,000 --> 00:15:33,000
+So that generates the output.
 
 252
-00:20:13,000 --> 00:20:22,000
- So remember that we cannot delete in a get, but we have to delete in a post.
+00:15:33,000 --> 00:15:35,000
+That generates this page.
 
 253
-00:20:22,000 --> 00:20:25,000
- So in here I am not.
+00:15:35,000 --> 00:15:39,000
+But let's take a look at a couple
+of things that we're going to do.
 
 254
-00:20:25,000 --> 00:20:26,000
- I am.
+00:15:39,000 --> 00:15:45,000
+So you see this first
+two things, right?
 
 255
-00:20:26,000 --> 00:20:27,000
- This is the trash can.
+00:15:45,000 --> 00:15:49,000
+We are actually going to
+post with action equals
 
 256
-00:20:27,000 --> 00:20:29,000
- The trash cans not going to do the deleting.
+00:15:49,000 --> 00:15:53,000
+this form right here,
+the comment form, blah,
 
 257
-00:20:29,000 --> 00:20:35,000
- The trash can is going to link to forums comment delete with comment ID.
+00:15:53,000 --> 00:15:56,000
+does not post back to
+forum's detail page.
 
 258
-00:20:35,000 --> 00:20:36,000
- And so these are.
+00:15:56,000 --> 00:15:58,000
+This is the forum's detail page.
 
 259
-00:20:36,000 --> 00:20:41,000
- So there's this number three, but each of these comments has a comment ID.
+00:15:58,000 --> 00:16:02,000
+If you look at it, it says
+post to forum comment create.
 
 260
-00:20:41,000 --> 00:20:44,000
- So let's just inspect this is you can see the bottom.
+00:16:02,000 --> 00:16:04,000
+So let's go back to that.
 
 261
-00:20:44,000 --> 00:20:46,000
- It's comment seven.
+00:16:04,000 --> 00:16:07,000
+Forum comment create is right here.
 
 262
-00:20:46,000 --> 00:20:48,000
- This one is comment four.
+00:16:07,000 --> 00:16:11,000
+And so it's just going to
+run this comment create view,
 
 263
-00:20:48,000 --> 00:20:52,000
- And so that is the comment ID because we're looping in this code.
+00:16:11,000 --> 00:16:16,000
+passing in the primary
+key of the forum, OK?
 
 264
-00:20:52,000 --> 00:20:55,000
- We are looping through for comment and comments.
+00:16:16,000 --> 00:16:21,000
+So then if I go into my views,
+forum create--
 
 265
-00:20:55,000 --> 00:20:59,000
- So each comment has the primary key.
+00:16:21,000 --> 00:16:24,000
+no, comment create view.
 
 266
-00:20:59,000 --> 00:21:13,000
- So with all that, I am just going to click on it and of course, we're going to have a verification page that turns the get into a post in a sense.
+00:16:24,000 --> 00:16:27,000
+So comment create view
+is what's going to happen
 
 267
-00:21:13,000 --> 00:21:15,000
- I mean, it's just a page.
+00:16:27,000 --> 00:16:29,000
+when I get this post, right?
 
 268
-00:21:15,000 --> 00:21:17,000
- And so we've gone to comment delete view.
+00:16:29,000 --> 00:16:32,000
+So the post is going to come in.
 
 269
-00:21:17,000 --> 00:21:20,000
- So forums comment seven delete.
+00:16:32,000 --> 00:16:36,000
+There's going to be a comment field,
+which is this text field.
 
 270
-00:21:20,000 --> 00:21:27,000
- And if you look at the URLs dot p y forums comment seven delete.
+00:16:36,000 --> 00:16:40,000
+And there is the primary key
+of the forum, not the comment.
 
 271
-00:21:27,000 --> 00:21:29,000
- Right.
+00:16:40,000 --> 00:16:42,000
+So now we are going to
+make the connection.
 
 272
-00:21:29,000 --> 00:21:32,000
- And we give it a name and we're going to rope.
+00:16:42,000 --> 00:16:44,000
+This is where we're actually
+making the connection.
 
 273
-00:21:32,000 --> 00:21:35,000
- We're going to rope through to comment delete view.
+00:16:44,000 --> 00:16:47,000
+And you'll notice that I'm
+just saying login required view
 
 274
-00:21:35,000 --> 00:21:37,000
- So if we take a look at our comment delete view.
+00:16:47,000 --> 00:16:50,000
+in view because I don't have
+an automated way to do this.
 
 275
-00:21:37,000 --> 00:21:47,000
- Well, what's pretty cool is that we can mostly use owner delete view because by now we know what the object we know that we're in the comment model.
+00:16:50,000 --> 00:16:54,000
+And so I'm going to do it by hand.
 
 276
-00:21:47,000 --> 00:22:08,000
- The template we're going to work with is comment delete, which is pretty straightforward.
+00:16:54,000 --> 00:16:57,000
+So we're in the post.
 
 277
-00:22:08,000 --> 00:22:12,000
- So it's going to go find and so you'll notice we don't have a get in here.
+00:16:57,000 --> 00:17:01,000
+We're going to go grab the forum
+object by applying primary key.
 
 278
-00:22:12,000 --> 00:22:13,000
- We don't have a post in here.
+00:17:01,000 --> 00:17:03,000
+There I am using a getter 404.
 
 279
-00:22:13,000 --> 00:22:17,000
- And that's because we're inheriting all that from own owner delete view.
+00:17:03,000 --> 00:17:06,000
+So at least I blow
+up in the right way.
 
 280
-00:22:17,000 --> 00:22:19,000
- The owner delete view.
+00:17:06,000 --> 00:17:09,000
+Then what I'm going to
+do is I am going to--
 
 281
-00:22:19,000 --> 00:22:35,000
- Now, the only thing we're overriding is the get of the success URL because the success URL when we're all done, we want to go back to the forum, not seven, but three.
+00:17:09,000 --> 00:17:10,000
+let's go back to models.
 
 282
-00:22:35,000 --> 00:22:40,000
- See how we're going to go back to form three and it looks like that just went away.
+00:17:10,000 --> 00:17:14,000
+I've got to fill out the text field,
+the forum field,
 
 283
-00:22:40,000 --> 00:22:47,000
- And so the success URL is actually needs to be computed based on the current forum.
+00:17:14,000 --> 00:17:16,000
+and the owner field.
 
 284
-00:22:47,000 --> 00:23:10,000
- And so we are overriding the get success URL, which is part, not exactly of owner delete view, but the models, the generic delete view.
+00:17:16,000 --> 00:17:18,000
+And the owner field are
+the two foreign keys.
 
 285
-00:23:10,000 --> 00:23:12,000
- We are returning a string.
+00:17:18,000 --> 00:17:21,000
+And-- come back,
+come back, come back.
 
 286
-00:23:12,000 --> 00:23:21,000
- So if this is, we're in the middle of comment for delete while we're running in this view, self dot object is the comment, right?
+00:17:21,000 --> 00:17:26,000
+In the many-to-many, we have to
+have those objects available to us.
 
 287
-00:23:21,000 --> 00:23:33,000
- That's number four, comment number four, but comment number four dot forum is the primary key of the forum that this object belonged to.
+00:17:26,000 --> 00:17:28,000
+So we are going to
+build a new comment.
 
 288
-00:23:33,000 --> 00:23:41,000
- By the time, oops, by the time we're here getting the success URL, it's actually been deleted, but we still have an in memory copy of it.
+00:17:28,000 --> 00:17:31,000
+This doesn't store
+it in the database.
 
 289
-00:23:41,000 --> 00:23:45,000
- So we're going to go to the forums, no, no, no.
+00:17:31,000 --> 00:17:34,000
+The text field comes
+from the request post.
 
 290
-00:23:45,000 --> 00:23:51,000
- I do not intend.
+00:17:34,000 --> 00:17:37,000
+The owner field is
+current request user.
 
 291
-00:23:51,000 --> 00:23:56,000
- I was dragging it by mistake, trying to highlight it, right?
+00:17:37,000 --> 00:17:41,000
+And the forum field, the foreign
+key in this middle connector
 
 292
-00:23:56,000 --> 00:23:59,000
- So it's been deleted, but we have it sitting here in the memory.
+00:17:41,000 --> 00:17:45,000
+table, is this forum
+object that we just loaded.
 
 293
-00:23:59,000 --> 00:24:03,000
- And so we can get its former primary key.
+00:17:45,000 --> 00:17:49,000
+And so that fully
+populates a comment object.
 
 294
-00:24:03,000 --> 00:24:09,000
- We can get the forums primary key object doesn't exist in the database anymore, but the memory copy does.
+00:17:49,000 --> 00:17:54,000
+It fully populates a comment
+object in that post method.
 
 295
-00:24:09,000 --> 00:24:11,000
- And so we know what that number is.
+00:17:54,000 --> 00:17:59,000
+And then all we have to do
+is we have to say save it.
 
 296
-00:24:11,000 --> 00:24:15,000
- So then we go to this fancy reverse again with a parameter.
+00:17:59,000 --> 00:18:02,000
+So the comment.save takes
+that in-memory comment
 
 297
-00:24:15,000 --> 00:24:18,000
- And so that's how we get back.
+00:18:02,000 --> 00:18:05,000
+that we created with the two
+foreign keys in the comment
 
 298
-00:24:18,000 --> 00:24:22,000
- Let's see what happens in the cancel, cancel, cancel.
+00:18:05,000 --> 00:18:08,000
+and sticks it in the database.
 
 299
-00:24:22,000 --> 00:24:24,000
- Oh, so it's the cancel, right?
+00:18:08,000 --> 00:18:10,000
+And then all we have
+to do is redirect.
 
 300
-00:24:24,000 --> 00:24:26,000
- So the cancel does this.
+00:18:10,000 --> 00:18:12,000
+Now, what we want to
+redirect back to is
 
 301
-00:24:26,000 --> 00:24:36,000
- The cancel generates the URL forum detail with a comment, which is the current object and then a foreign key into forum and the primary key of the forum.
+00:18:12,000 --> 00:18:14,000
+we want to redirect
+back to this detail page
 
 302
-00:24:36,000 --> 00:24:42,000
- So comment forum ID is what generates this URL.
+00:18:14,000 --> 00:18:16,000
+because we don't want to
+redirect back to ourselves.
 
 303
-00:24:42,000 --> 00:24:44,000
- And there is that URL.
+00:18:16,000 --> 00:18:19,000
+And we don't want to
+redirect back to all forums.
 
 304
-00:24:44,000 --> 00:24:46,000
- It goes back to the forum detail page.
+00:18:19,000 --> 00:18:22,000
+And so when we hit submit,
+we want to come back here.
 
 305
-00:24:46,000 --> 00:24:49,000
- So if I go cancel, it goes back to the right page.
+00:18:22,000 --> 00:18:25,000
+So it just looks like
+that thing showed up.
 
 306
-00:24:49,000 --> 00:24:55,000
- And that's because comment, you can walk, you're walking the foreign key in this particular situation.
+00:18:25,000 --> 00:18:27,000
+But really, it was a full
+request response cycle
 
 307
-00:24:55,000 --> 00:25:01,000
- So I think that we pretty much have covered everything.
+00:18:27,000 --> 00:18:30,000
+where it posted to
+comment create view.
 
 308
-00:25:01,000 --> 00:25:02,000
- Just check the views.
+00:18:30,000 --> 00:18:32,000
+But after the post was done,
+it did a redirect.
 
 309
-00:25:02,000 --> 00:25:07,000
- Yeah, we covered pretty much everything that's unique in this particular bit of code.
+00:18:32,000 --> 00:18:35,000
+And we're doing a post redirect,
+so it's cool anyways.
 
 310
-00:25:07,000 --> 00:25:14,000
- And again, the new part here is to have a connector model and then have a many to many field.
+00:18:35,000 --> 00:18:38,000
+And so this is a slightly
+different version of the reverse.
 
 311
-00:25:14,000 --> 00:25:20,000
- The rest of this is very much similar to many of the other things that we have talked about.
+00:18:38,000 --> 00:18:46,000
+It is the same concept as
+what we've seen all along,
 
 312
-00:25:20,000 --> 00:25:22,000
- So I hope this has been helpful to you.
+00:18:46,000 --> 00:18:52,000
+where we have a forum ID inside
+a second parameter to the URL.
 
 313
-00:25:22,000 --> 00:25:26,000
- And now you can start playing with many to many kinds of connections.
+00:18:52,000 --> 00:18:54,000
+Because the reverse
+in this URL thing--
 
 314
-00:25:26,000 --> 00:25:27,000
- Cheers.
+00:18:54,000 --> 00:18:57,000
+I wish they'd call this reverse
+because that's what it's doing.
 
+315
+00:18:57,000 --> 00:19:01,000
+The URL is just kind of
+a wrapper for reverse.
+
+316
+00:19:01,000 --> 00:19:03,000
+Well, this is the
+two parameter form.
+
+317
+00:19:03,000 --> 00:19:06,000
+So we have a one parameter
+form of URL, which is this one,
+
+318
+00:19:06,000 --> 00:19:09,000
+which says go url forums colon all.
+
+319
+00:19:09,000 --> 00:19:14,000
+It says give me the URL to the view
+that is named all within forums.
+
+320
+00:19:14,000 --> 00:19:19,000
+Here, I'm saying url forums
+forum create forum ID.
+
+321
+00:19:19,000 --> 00:19:23,000
+This is saying this
+one needs a primary key
+
+322
+00:19:23,000 --> 00:19:28,000
+because if you go into urls.py,
+
+323
+00:19:28,000 --> 00:19:31,000
+the forum create
+demands a parameter.
+
+324
+00:19:31,000 --> 00:19:32,000
+And so we're feeding it.
+
+325
+00:19:32,000 --> 00:19:36,000
+But you can also feed
+that in in a reverse.
+
+326
+00:19:36,000 --> 00:19:38,000
+And you do it with
+this funky format.
+
+327
+00:19:38,000 --> 00:19:41,000
+I wish that was by position,
+but no, it's not.
+
+328
+00:19:41,000 --> 00:19:46,000
+You have this args keyword, and
+it's sending in a list of variables.
+
+329
+00:19:46,000 --> 00:19:51,150
+And the variable is the primary key,
+which is the number, which is this
+
+330
+00:19:51,150 --> 00:19:52,000
+three.
+
+331
+00:19:52,000 --> 00:19:58,000
+So redirecting to forum
+slash forum slash three.
+
+332
+00:19:58,000 --> 00:20:00,000
+And that's where the
+three comes from.
+
+333
+00:20:00,000 --> 00:20:03,000
+OK.
+
+334
+00:20:03,000 --> 00:20:09,730
+OK, so the only thing to look at
+next is what happens when I hit the
+
+335
+00:20:09,730 --> 00:20:11,000
+delete button.
+
+336
+00:20:11,000 --> 00:20:14,000
+So let's take a look
+at the detail page.
+
+337
+00:20:14,000 --> 00:20:20,200
+So remember that we cannot delete
+in a get, but we have to delete in a
+
+338
+00:20:20,200 --> 00:20:21,000
+post.
+
+339
+00:20:21,000 --> 00:20:22,000
+OK.
+
+340
+00:20:22,000 --> 00:20:27,000
+So in here, I am not--
+this is the trash can.
+
+341
+00:20:27,000 --> 00:20:29,000
+The trash can's not
+going to do the deleting.
+
+342
+00:20:29,000 --> 00:20:36,000
+The trash can is going to link to
+forums comment delete with comment ID.
+
+343
+00:20:36,000 --> 00:20:40,560
+So there's this number three, but
+each of these comments has a comment
+
+344
+00:20:40,560 --> 00:20:41,000
+ID.
+
+345
+00:20:41,000 --> 00:20:42,000
+So let's just inspect.
+
+346
+00:20:42,000 --> 00:20:46,000
+You can see in the bottom,
+it's comment seven.
+
+347
+00:20:46,000 --> 00:20:48,000
+This one is comment four.
+
+348
+00:20:48,000 --> 00:20:52,000
+And so that is the comment ID,
+because we're looping in this code.
+
+349
+00:20:52,000 --> 00:20:55,000
+We are looping through
+for comment and comments.
+
+350
+00:20:55,000 --> 00:20:59,000
+So each comment has the primary key.
+
+351
+00:20:59,000 --> 00:21:04,000
+So with all that,
+I am just going to click on it.
+
+352
+00:21:04,000 --> 00:21:12,070
+And of course, we're going to have
+a verification page that turns the
+
+353
+00:21:12,070 --> 00:21:13,000
+get into a post, in a sense.
+
+354
+00:21:13,000 --> 00:21:15,000
+I mean, it's just a page.
+
+355
+00:21:15,000 --> 00:21:17,000
+And so we've gone to
+comment delete view.
+
+356
+00:21:17,000 --> 00:21:20,000
+So forums comment seven delete.
+
+357
+00:21:20,000 --> 00:21:27,000
+And if you look at the urls.py,
+forums comment seven delete.
+
+358
+00:21:27,000 --> 00:21:33,190
+And we give it a name, and we're
+going to rope through to comment
+
+359
+00:21:33,190 --> 00:21:34,000
+delete view.
+
+360
+00:21:34,000 --> 00:21:37,810
+So if we take a look at our comment
+delete view, well, what's pretty
+
+361
+00:21:37,810 --> 00:21:41,000
+cool is that we can mostly
+use owner delete view,
+
+362
+00:21:41,000 --> 00:21:47,000
+because by now we know that
+we're in the comment model.
+
+363
+00:21:47,000 --> 00:21:57,150
+The template we're going to work
+with is comment delete, which is
+
+364
+00:21:57,150 --> 00:22:08,000
+pretty straightforward.
+
+365
+00:22:08,000 --> 00:22:11,630
+So it's going to go find, and so
+you'll notice we don't have a get in
+
+366
+00:22:11,630 --> 00:22:12,000
+here.
+
+367
+00:22:12,000 --> 00:22:13,000
+We don't have a post in here.
+
+368
+00:22:13,000 --> 00:22:17,000
+And that's because we're inheriting
+all that from owner delete view.
+
+369
+00:22:17,000 --> 00:22:19,000
+The owner delete view.
+
+370
+00:22:19,000 --> 00:22:25,000
+Now, the only thing we're overriding
+is the get of the success URL.
+
+371
+00:22:25,000 --> 00:22:30,880
+Because the success URL, when we're
+all done, we want to go back to the
+
+372
+00:22:30,880 --> 00:22:35,000
+forum, not seven, but three.
+
+373
+00:22:35,000 --> 00:22:37,000
+See how we're going to
+go back to forum three?
+
+374
+00:22:37,000 --> 00:22:40,000
+And it looks like
+that just went away.
+
+375
+00:22:40,000 --> 00:22:45,380
+And so the success URL actually
+needs to be computed based on the
+
+376
+00:22:45,380 --> 00:22:47,000
+current forum.
+
+377
+00:22:47,000 --> 00:22:50,630
+And so we are overriding the get
+success URL, which is part not exactly
+
+378
+00:22:50,630 --> 00:22:59,000
+of owner delete view, but the
+models, the generic delete view.
+
+379
+00:22:59,000 --> 00:23:08,020
+We are returning a string, and if you
+go and you read self.object.forum,
+
+380
+00:23:08,020 --> 00:23:12,000
+self.object points to
+the current comment.
+
+381
+00:23:12,000 --> 00:23:16,280
+So if we're in the middle of comment
+for delete, while we're running in
+
+382
+00:23:16,280 --> 00:23:21,000
+this view, self.object
+is the comment, right?
+
+383
+00:23:21,000 --> 00:23:24,000
+That's number four,
+comment number four.
+
+384
+00:23:24,000 --> 00:23:31,220
+But comment number four.forum is the
+primary key of the forum that this
+
+385
+00:23:31,220 --> 00:23:33,000
+object belonged to.
+
+386
+00:23:33,000 --> 00:23:37,190
+By the time we're here getting the
+success URL, it's actually been
+
+387
+00:23:37,190 --> 00:23:38,000
+deleted.
+
+388
+00:23:38,000 --> 00:23:41,940
+But we still have an in-memory copy
+of it, so we're going to go to the
+
+389
+00:23:41,940 --> 00:23:43,000
+forums deep.
+
+390
+00:23:43,000 --> 00:23:45,000
+Oh, no, no, no.
+
+391
+00:23:45,000 --> 00:23:48,000
+I do not intend.
+
+392
+00:23:48,000 --> 00:23:50,000
+Where was I?
+
+393
+00:23:50,000 --> 00:23:56,000
+I was dragging it by mistake,
+trying to highlight it, right?
+
+394
+00:23:56,000 --> 00:23:59,000
+So it's been deleted, but we have
+it sitting here in the memory.
+
+395
+00:23:59,000 --> 00:24:03,000
+And so we can get its
+former primary key.
+
+396
+00:24:03,000 --> 00:24:05,000
+We can get the forums primary key.
+
+397
+00:24:05,000 --> 00:24:09,000
+Object doesn't exist in the database
+anymore, but the memory copy does.
+
+398
+00:24:09,000 --> 00:24:11,000
+And so we know what that number is.
+
+399
+00:24:11,000 --> 00:24:15,000
+So then we go to this fancy
+reverse again with a parameter.
+
+400
+00:24:15,000 --> 00:24:18,000
+And so that's how we get back.
+
+401
+00:24:18,000 --> 00:24:21,000
+Let's see what
+happens in the cancel.
+
+402
+00:24:21,000 --> 00:24:22,000
+Cancel, cancel.
+
+403
+00:24:22,000 --> 00:24:24,000
+Oh, so it's the cancel, right.
+
+404
+00:24:24,000 --> 00:24:26,000
+So the cancel does this.
+
+405
+00:24:26,000 --> 00:24:30,990
+The cancel generates the URL forum
+detail with a comment, which is the
+
+406
+00:24:30,990 --> 00:24:32,000
+current object,
+
+407
+00:24:32,000 --> 00:24:36,000
+and then a foreign key into forum
+and the primary key of the forum.
+
+408
+00:24:36,000 --> 00:24:42,000
+So comment forum ID is
+what generates this URL.
+
+409
+00:24:42,000 --> 00:24:44,000
+And there is that URL.
+
+410
+00:24:44,000 --> 00:24:46,000
+It goes back to the
+forum detail page.
+
+411
+00:24:46,000 --> 00:24:49,000
+So if I go cancel,
+it goes back to the right page.
+
+412
+00:24:49,000 --> 00:24:54,000
+And that's because comment, you're
+walking the foreign key in this
+
+413
+00:24:54,000 --> 00:24:56,000
+particular situation.
+
+414
+00:24:56,000 --> 00:25:01,000
+I think that we pretty much
+have covered everything.
+
+415
+00:25:01,000 --> 00:25:02,000
+Just check the views.
+
+416
+00:25:02,000 --> 00:25:05,630
+Yeah, we've covered pretty much
+everything that's unique in this
+
+417
+00:25:05,630 --> 00:25:07,000
+particular bit of code.
+
+418
+00:25:07,000 --> 00:25:12,680
+And again, the new part here is to
+have a connector model and then have
+
+419
+00:25:12,680 --> 00:25:14,000
+a many-to-many field.
+
+420
+00:25:14,000 --> 00:25:18,380
+The rest of this is very much similar
+to many of the other things that
+
+421
+00:25:18,380 --> 00:25:20,000
+we have talked about.
+
+422
+00:25:20,000 --> 00:25:22,000
+So I hope this has
+been helpful to you.
+
+423
+00:25:22,000 --> 00:25:26,000
+And now you can start playing with
+many-to-many kinds of connections.
+
+424
+00:25:26,000 --> 00:25:27,000
+Cheers.

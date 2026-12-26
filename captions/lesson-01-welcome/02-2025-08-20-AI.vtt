@@ -1,520 +1,1221 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.680
- Hello and welcome to my lecture where I share my thoughts on the use of artificial intelligence
+00:00:00.000 --> 00:00:04.640
+Hello and welcome to my lecture where
+I share my thoughts on the use of
 
-00:00:05.680 --> 00:00:10.400
- in programming classes. My name is Charles Severance and I'm a professor at the University
+00:00:04.640 --> 00:00:05.680
+artificial intelligence
 
-00:00:10.400 --> 00:00:15.840
- of Michigan School of Information in Ann Arbor, Michigan. So you may know me from some of
+00:00:05.680 --> 00:00:09.310
+in programming classes. My name
+is Charles Severance and I'm a
 
-00:00:15.840 --> 00:00:19.320
- my online classes, Python for Everybody, 3 Million Students, the largest programming
+00:00:09.310 --> 00:00:10.400
+professor at the University
 
-00:00:19.320 --> 00:00:24.560
- class in the world, Django for Everybody, C Programming for Everybody. I'm building
+00:00:10.400 --> 00:00:14.760
+of Michigan School of Information
+in Ann Arbor, Michigan. So you may
 
-00:00:24.560 --> 00:00:32.080
- a series of curriculums, a series of courses that lead towards what I call a master programmer,
+00:00:14.760 --> 00:00:15.840
+know me from some of
 
-00:00:32.080 --> 00:00:37.840
- which is a way to get people to become very skilled programmers in shorter time by giving
+00:00:15.840 --> 00:00:18.440
+my online classes, Python for
+Everybody, 3 Million Students, the
 
-00:00:37.840 --> 00:00:43.160
- the essential foundations of programming rather than a four-year degree. So it's much less
+00:00:18.440 --> 00:00:19.320
+largest programming
 
-00:00:43.160 --> 00:00:48.480
- than a four-year degree. And that's my goal right now is to make programmers faster and
+00:00:19.320 --> 00:00:22.960
+class in the world, Django for
+Everybody, C Programming for Everybody.
 
-00:00:48.480 --> 00:00:53.040
- better. So the goals of this presentation are not to make policy for my course or any
+00:00:22.960 --> 00:00:24.560
+I'm building
 
-00:00:53.040 --> 00:00:57.920
- other course. Policies really depend on the course and the goals of the course and the
+00:00:24.560 --> 00:00:29.870
+a series of curriculums, a series
+of courses that lead towards what I
 
-00:00:57.920 --> 00:01:03.000
- course material and the instructor. So don't use this as like telling your teacher that
+00:00:29.870 --> 00:00:32.040
+call a master programmer,
 
-00:01:03.000 --> 00:01:08.320
- somehow they should change their policies because of Dr. Chuck's talk. These are just
+00:00:32.040 --> 00:00:36.260
+which is a way to get people to
+become very skilled programmers in
 
-00:01:08.320 --> 00:01:12.440
- my experiences and opinions and ways I've learned things over time and my theories and
+00:00:36.260 --> 00:00:37.840
+shorter time by giving
 
-00:01:12.440 --> 00:01:19.520
- how I try to explain to my students about the good and the bad about using AI when working
+00:00:37.840 --> 00:00:42.640
+the essential foundations of programming
+rather than a four-year degree.
 
-00:01:19.520 --> 00:01:28.440
- in a programming class. So to AI or not to AI, that is the question. Well, I think the
+00:00:42.640 --> 00:00:43.160
+So it's much less
 
-00:01:28.440 --> 00:01:35.000
- answer is you have to use it. From now on, AI is part of software development. You can't
+00:00:43.160 --> 00:00:46.950
+than a four-year degree. And
+that's my goal right now is to make
 
-00:01:35.000 --> 00:01:39.500
- deny that. You're not going to get a job if you say, "Well, I don't use AI." Well, you
+00:00:46.950 --> 00:00:48.480
+programmers faster and
 
-00:01:39.500 --> 00:01:43.720
- better use it. I want you to learn how to use it to make you a better programmer, not
+00:00:48.480 --> 00:00:52.410
+better. So the goals of this presentation
+are not to make policy for my
 
-00:01:43.720 --> 00:01:48.680
- how to not make you a better programmer. They're like, "Ooh, AI is good enough." And any AI
+00:00:52.410 --> 00:00:53.040
+course or any
 
-00:01:48.680 --> 00:01:53.820
- technique that I teach or anyone else teaches is going to be out of date so quickly. Everything
+00:00:53.040 --> 00:00:57.080
+other course. Policies really depend
+on the course and the goals of the
 
-00:01:53.820 --> 00:01:57.960
- is changing. Every couple months, things get better. Sometimes I'm using a piece of AI
+00:00:57.080 --> 00:00:57.920
+course and the
 
-00:01:57.960 --> 00:02:03.400
- and it's stuck on something and I'll set it aside and come back in another month and the
+00:00:57.920 --> 00:01:01.930
+course material and the instructor.
+So don't use this as like telling
 
-00:02:03.400 --> 00:02:06.800
- models will change and I'll like, "What about that?" And it's like, "Oh yeah, I'll fix
+00:01:01.930 --> 00:01:03.000
+your teacher that
 
-00:02:06.800 --> 00:02:12.040
- that for you." Like, "Oh, great." But one thing I think is permanent forever, the better
+00:01:03.000 --> 00:01:07.080
+somehow they should change their
+policies because of Dr. Chuck's talk.
 
-00:02:12.040 --> 00:02:15.600
- you understand programming and the foundations of programming, the better you're going to
+00:01:07.080 --> 00:01:08.320
+These are just
 
-00:02:15.600 --> 00:02:23.200
- be at using AI to help you develop software. The dangers of AI is that using AI does not
+00:01:08.320 --> 00:01:11.630
+my experiences and opinions and ways
+I've learned things over time and
 
-00:02:23.200 --> 00:02:28.000
- mean that you don't need to learn anything in a programming class or in a job. Believe
+00:01:11.630 --> 00:01:12.440
+my theories and
 
-00:02:28.000 --> 00:02:32.800
- me, if the only thing you can do is do what AI does for you, then you're probably not
+00:01:12.440 --> 00:01:17.660
+how I try to explain to my students
+about the good and the bad about
 
-00:02:32.800 --> 00:02:38.520
- going to get a very good job. And if you're taking a class, you become a better programmer,
+00:01:17.660 --> 00:01:19.520
+using AI when working
 
-00:02:38.520 --> 00:02:43.040
- but then you rely on AI to actually not study the class material and not learn the class
+00:01:19.520 --> 00:01:26.920
+in a programming class. So to AI
+or not to AI, that is the question.
 
-00:02:43.040 --> 00:02:48.520
- material. And then the first part of the course, it's particularly perilous because then you
+00:01:26.920 --> 00:01:28.440
+Well, I think the
 
-00:02:48.520 --> 00:02:52.760
- just wasted all your time and money, took a course and now you didn't learn anything
+00:01:28.440 --> 00:01:33.260
+answer is you have to use it.
+From now on, AI is part of software
 
-00:02:52.760 --> 00:02:59.240
- and AI caused you to not learn anything. My thinking on this has evolved over time. So
+00:01:33.260 --> 00:01:35.000
+development. You can't
 
-00:02:59.240 --> 00:03:05.640
- we first heard about AI, like I was in the middle of teaching winter semester 2023. We
+00:01:35.000 --> 00:01:38.630
+deny that. You're not going to get
+a job if you say, "Well, I don't use
 
-00:03:05.640 --> 00:03:12.120
- had a quick faculty meeting. We pretty much all without you coordinating, we just knew
+00:01:38.630 --> 00:01:39.500
+AI." Well, you
 
-00:03:12.120 --> 00:03:16.580
- that we weren't going to prohibit AI in programming classes. We wanted to find a way to teach
+00:01:39.500 --> 00:01:42.800
+better use it. I want you to learn
+how to use it to make you a better
 
-00:03:16.580 --> 00:03:22.680
- with AI and we wanted to find a way to use AI wisely. So for about a year, a year and
+00:01:42.800 --> 00:01:43.720
+programmer, not
 
-00:03:22.680 --> 00:03:30.960
- a half, I kind of adjusted my class, more paper stuff, et cetera, et cetera. And it
+00:01:43.720 --> 00:01:47.450
+how to not make you a better programmer.
+They're like, "Ooh, AI is good
 
-00:03:30.960 --> 00:03:36.640
- had mixed results. The thing I didn't like about it was, and this is true going back
+00:01:47.450 --> 00:01:48.680
+enough." And any AI
 
-00:03:36.640 --> 00:03:42.400
- over a decade, every time I build something that tries to force students to do something
+00:01:48.680 --> 00:01:52.600
+technique that I teach or anyone
+else teaches is going to be out of
 
-00:03:42.400 --> 00:03:48.880
- my way rather than the easiest way for them, I harm the students who want to learn and
+00:01:52.600 --> 00:01:53.820
+date so quickly. Everything
 
-00:03:48.880 --> 00:03:53.840
- I don't really stop the students who don't want to learn from taking the easy way out.
+00:01:53.820 --> 00:01:56.900
+is changing. Every couple of months,
+things get better. Sometimes I'm
 
-00:03:53.840 --> 00:04:01.920
- So really from last semester onward, I'm just treating AI like stack overflow. I'm not uniquely
+00:01:56.900 --> 00:01:57.600
+using a piece of
 
-00:04:01.920 --> 00:04:08.240
- thinking about it, not doing anything to help it, not do anything to stop it. As a teacher,
+00:01:57.600 --> 00:02:02.040
+AI and it's stuck on something and
+I'll set it aside and come back in
 
-00:04:08.240 --> 00:04:13.860
- you might think it's great to go to college and snap your fingers and get A's in all
+00:02:02.040 --> 00:02:03.280
+another month and
 
-00:04:13.860 --> 00:04:20.920
- your classes. And in one day, you get a degree and you graduate and you want to get a great
+00:02:03.280 --> 00:02:05.890
+the models will change and I'll like,
+"What about that?" And it's like,
 
-00:04:20.920 --> 00:04:27.280
- job. Unfortunately, when you go to school, you're supposed to learn something. So I'm
+00:02:05.890 --> 00:02:06.640
+"Oh, yeah, I'll
 
-00:04:27.280 --> 00:04:33.500
- a teacher and I'm part of your schooling. So I feel that my job is to take some set
+00:02:06.640 --> 00:02:10.820
+fix that for you." Like, "Oh,
+great." But one thing I think is
 
-00:04:33.500 --> 00:04:41.040
- of materials, maybe a programming language, and change how you know about it. You don't
+00:02:10.820 --> 00:02:12.040
+permanent forever, the better
 
-00:04:41.040 --> 00:04:46.520
- know something before and you do know something after. And I got 15 weeks to do that. And
+00:02:12.040 --> 00:02:14.690
+you understand programming and the
+foundations of programming, the
 
-00:04:46.520 --> 00:04:53.120
- believe me, I don't want to waste your time. I really don't. If I could grab a little USB
+00:02:14.690 --> 00:02:15.600
+better you're going to
 
-00:04:53.120 --> 00:04:58.360
- thing and plug it into the back of your neck like they did in The Matrix and teach you
+00:02:15.600 --> 00:02:19.640
+be at using AI to help
+you develop software.
 
-00:04:58.360 --> 00:05:04.120
- something, I would invent that and I would do that. The human mind just does not accept
+00:02:19.640 --> 00:02:24.040
+The dangers of AI is that using AI
+does not mean that you don't need to
 
-00:05:04.120 --> 00:05:11.480
- new knowledge that fast. And so we have to come up with a way and we only have 15 weeks
+00:02:24.040 --> 00:02:25.160
+learn anything
 
-00:05:11.480 --> 00:05:17.520
- or 10 weeks or whatever. So we have a short period of time and a lot of material to cover.
+00:02:25.160 --> 00:02:29.580
+in a programming class or in a job.
+Believe me, if the only thing you
 
-00:05:17.520 --> 00:05:23.560
- So how do we take a lot of material and cover it in a short period of time? And the answer
+00:02:29.580 --> 00:02:30.680
+can do is do what
 
-00:05:23.560 --> 00:05:32.880
- is you break it into small doable chunks. The education nerd word for this is the zone
+00:02:30.680 --> 00:02:35.240
+AI does for you, then you're probably
+not going to get a very good job.
 
-00:05:32.880 --> 00:05:40.200
- of proximal development. And that is the way you learn is someone like me with an assignment
+00:02:35.240 --> 00:02:35.960
+And if you're
 
-00:05:40.200 --> 00:05:44.960
- or whatever pushes you outside your comfort zone just a little bit. And then we hang out
+00:02:35.960 --> 00:02:39.730
+taking a class, you become a better
+programmer, but then you rely on AI
 
-00:05:44.960 --> 00:05:49.840
- with you and help you through that. And then you learn something. And then a week later,
+00:02:39.730 --> 00:02:40.960
+to actually not study
 
-00:05:49.840 --> 00:05:53.320
- you've got a new comfort zone. We push you just a little bit out of that comfort zone.
+00:02:40.960 --> 00:02:44.650
+the class material and not learn the
+class material and then the first
 
-00:05:53.320 --> 00:05:58.620
- So we're keeping you under a little bit of stress each week that hopefully you're adding
+00:02:44.650 --> 00:02:45.640
+part of the course,
 
-00:05:58.620 --> 00:06:02.820
- some stuff up and you're retaining it. So some teachers teach too much in a week and
+00:02:45.640 --> 00:02:49.370
+it's particularly perilous because
+then you just wasted all your time
 
-00:06:02.820 --> 00:06:07.760
- then you don't retain it. I try to figure out how much I can teach you in one week that
+00:02:49.370 --> 00:02:50.360
+and money, took
 
-00:06:07.760 --> 00:06:13.900
- you will retain so your knowledge builds. Naturally, what you find is in the beginning
+00:02:50.360 --> 00:02:55.080
+a course and now you didn't learn
+anything and AI caused you to not
 
-00:06:13.900 --> 00:06:18.920
- of classes, the amount that I can teach you in a week is smaller than what I can in it
+00:02:55.080 --> 00:02:56.620
+learn anything.
 
-00:06:18.920 --> 00:06:23.880
- and later, right? Because in the later classes, I can assume that all you'd remember most
+00:02:56.620 --> 00:03:00.910
+My thinking on this has evolved over
+time. So we first heard about AI,
 
-00:06:23.880 --> 00:06:28.840
- of the stuff that I've already taught you in earlier classes. And this is just natural.
+00:03:00.910 --> 00:03:01.720
+like I was in
 
-00:06:28.840 --> 00:06:36.520
- It's how you build classes. The problem is, is these simple early assignments are much
+00:03:01.720 --> 00:03:07.130
+the middle of teaching winter
+semester 2023. We had a quick faculty
 
-00:06:36.520 --> 00:06:42.200
- easier for you to complete. And so students who are tired, who are busy, who just came
+00:03:07.130 --> 00:03:08.760
+meeting. We pretty
 
-00:06:42.200 --> 00:06:48.240
- off of a summer vacation, they're like, "Well, I don't really want to work hard this week.
+00:03:08.760 --> 00:03:12.450
+much all without,
+without even coordinating,
+we just knew that we weren't
 
-00:06:48.240 --> 00:06:52.920
- I'm going to work twice as hard next week. So I'm going to have AI do the homework this
+00:03:12.450 --> 00:03:13.440
+going to prohibit
 
-00:06:52.920 --> 00:06:58.480
- week." Yay. So they do that and they're like, "Phew, I got 100% and AI did it." And then
+00:03:13.440 --> 00:03:17.380
+AI in programming classes. We wanted
+to find a way to teach with AI and
 
-00:06:58.480 --> 00:07:01.840
- they promise that the second week, they'll work twice as hard and learn everything in
+00:03:17.380 --> 00:03:18.040
+we wanted to find
 
-00:07:01.840 --> 00:07:05.560
- the first week and everything in the second week. And they're like, "Oh, wow. I wonder
+00:03:18.040 --> 00:03:24.440
+a way to use AI wisely. So for about
+a year, year and a half, I kind of
 
-00:07:05.560 --> 00:07:10.080
- if AI could do this second week homework." And then they do have AI do the second week
+00:03:24.440 --> 00:03:26.880
+adjusted my class.
 
-00:07:10.080 --> 00:07:15.440
- homework. And they keep doing this, not because they're bad. Students are bad. I mean, students
+00:03:26.880 --> 00:03:32.610
+More paper stuff, et cetera, et
+cetera. And it had mixed results. The
 
-00:07:15.440 --> 00:07:22.080
- are mostly tired. School is hard, especially when you're taking a course that has a schedule
+00:03:32.610 --> 00:03:33.520
+thing I didn't like
 
-00:07:22.080 --> 00:07:26.680
- and a teacher like me that's telling you what to do every week. That's ... When I finally
+00:03:33.520 --> 00:03:38.960
+about it was, and this is true going
+back over a decade, every time I
 
-00:07:26.680 --> 00:07:30.840
- graduated with my PhD, someone asked me, "Do you miss school?" I said, "I don't want any
+00:03:38.960 --> 00:03:40.400
+build something
 
-00:07:30.840 --> 00:07:35.280
- more deadlines. I don't want to be told to do any homework on a time." Learning's fun,
+00:03:40.400 --> 00:03:44.890
+that tries to force students to do
+something my way rather than the
 
-00:07:35.280 --> 00:07:40.680
- but having deadlines isn't. Unfortunately, those two things are connected. If you're
+00:03:44.890 --> 00:03:46.560
+easiest way for them,
 
-00:07:40.680 --> 00:07:46.340
- not forced to do something, you will delay it. So here's the problem. Let's just say
+00:03:46.560 --> 00:03:49.940
+I harm the students who want to
+learn and I don't really stop the
 
-00:07:46.340 --> 00:07:51.080
- weeks one through five in this particular course are tractable for AI. And AI is not
+00:03:49.940 --> 00:03:51.080
+students who don't
 
-00:07:51.080 --> 00:07:56.440
- really learning anything. AI is no smarter at week five than it was at week one. Okay.
+00:03:51.080 --> 00:03:55.380
+want to learn from taking the
+easy way out. So really from last
 
-00:07:56.440 --> 00:08:00.920
- You're not teaching AI anything as you're going through this. If you went through it,
+00:03:55.380 --> 00:03:57.940
+semester onward, I'm just
 
-00:08:00.920 --> 00:08:07.720
- you'd be learning something. But AI is already smarter than you and smarter than whatever.
+00:03:57.940 --> 00:04:02.860
+treating AI like stack overflow.
+I'm not uniquely thinking about it,
 
-00:08:07.720 --> 00:08:14.560
- So the problem is, is that you get to week six. And for whatever reason, AI can't solve
+00:04:02.860 --> 00:04:04.220
+not doing anything
 
-00:08:14.560 --> 00:08:19.400
- your problem. So then what you're forced to do in week six is you're really forced to
+00:04:04.220 --> 00:04:08.530
+to help it, not do anything to stop
+it. As a teacher, you might think
 
-00:08:19.400 --> 00:08:27.320
- either drop the class or you have to learn six weeks of material in one week. And you've
+00:04:08.530 --> 00:04:09.340
+it's great to go
 
-00:08:27.320 --> 00:08:34.400
- been tired and busy and you've got other classes. And it doesn't happen. And seven days later,
+00:04:09.340 --> 00:04:16.020
+to college and snap your fingers
+and get A's in all your classes. And
 
-00:08:34.400 --> 00:08:39.480
- the class is going to take another step. Seven more days, class is taking another step. And
+00:04:16.020 --> 00:04:17.920
+in one day you get
 
-00:08:39.480 --> 00:08:42.760
- this is part of the class where the class is starting to speed up. We call it the knee
+00:04:17.920 --> 00:04:22.280
+a degree and you graduate and
+you want to get a great job.
 
-00:08:42.760 --> 00:08:47.720
- of the curve. So you picked the exact wrong time to not know what was going on in this
+00:04:22.280 --> 00:04:24.520
+Unfortunately, when you go
 
-00:08:47.720 --> 00:08:53.400
- class. And usually you have to drop the class or get a very low grade in the class because
+00:04:24.520 --> 00:04:28.910
+to school, you're supposed to learn
+something. So I'm a teacher and I'm
 
-00:08:53.400 --> 00:08:59.680
- about the one third to one half point is the place in most classes where programming classes
+00:04:28.910 --> 00:04:30.520
+part of your schooling.
 
-00:08:59.680 --> 00:09:06.560
- where AI just can't do it. Before AI, I always made my assessments real work. So writing
+00:04:30.520 --> 00:04:35.030
+So I feel that my job is to take
+some set of materials, maybe a
 
-00:09:06.560 --> 00:09:10.640
- Django applications is the learning objective of the course. Then I want my assignments
+00:04:35.030 --> 00:04:37.080
+programming language,
 
-00:09:10.640 --> 00:09:15.000
- to be writing Django applications. And so the key thing there is, if I want you to know
+00:04:37.080 --> 00:04:41.110
+and change how you know about it,
+right? You don't know something
 
-00:09:15.000 --> 00:09:19.640
- how to do something and then use AI to do it, but you actually learn how to do it and
+00:04:41.110 --> 00:04:42.360
+before and you do know
 
-00:09:19.640 --> 00:09:24.720
- AI makes it better for you. Great. I just taught you how to use AI to solve the learning
+00:04:42.360 --> 00:04:47.490
+something after. And I got 15 weeks
+to do that. And believe me, I don't
 
-00:09:24.720 --> 00:09:28.800
- objective of my course, which you will then be able to do when you get in your job. So
+00:04:47.490 --> 00:04:48.080
+want to waste
 
-00:09:28.800 --> 00:09:33.260
- my assignments integrate across many sources. I mentioned, I don't give you a little single
+00:04:48.080 --> 00:04:54.100
+your time. I really don't. If I could
+grab a little USB thing and plug
 
-00:09:33.260 --> 00:09:37.960
- paragraph that completely describes it and then grade that. No, you got to look at sample
+00:04:54.100 --> 00:04:55.520
+it into the back
 
-00:09:37.960 --> 00:09:42.760
- code. You got to look at some code walkthroughs and demos. I'm explaining concepts, right?
+00:04:55.520 --> 00:04:59.060
+of your neck like they did in the
+Matrix and teach you something, I
 
-00:09:42.760 --> 00:09:45.160
- So then what you got to do is you got to learn the concepts and then you got to pull from
+00:04:59.060 --> 00:05:00.280
+would invent that and
 
-00:09:45.160 --> 00:09:51.080
- places and you got to synthesize all that together. And so the problem is that AI just
+00:05:00.280 --> 00:05:06.080
+I would do that. The human mind just
+does not accept new knowledge that
 
-00:09:51.080 --> 00:09:56.800
- wants to look at a few paragraphs and then write some code because it can't do that.
+00:05:06.080 --> 00:05:07.420
+fast, okay?
 
-00:09:56.800 --> 00:10:04.640
- Like let's write a database application to store and retrieve autos and auto data. Well,
+00:05:07.420 --> 00:05:11.940
+And so we have to come up with a
+way and we only have 15 weeks or 10
 
-00:10:04.640 --> 00:10:08.720
- that's not what my assignments are. My assignments are look at this code, adapt it, look at that
+00:05:11.940 --> 00:05:13.360
+weeks or whatever.
 
-00:10:08.720 --> 00:10:13.040
- code, adapt it, look at this, read this thing, adapt it, watch this lecture, adapt all that
+00:05:13.360 --> 00:05:17.570
+So we have a short period of time
+and a lot of material to cover. So
 
-00:10:13.040 --> 00:10:17.600
- stuff together and synthesize it together and then build a piece of software, not just
+00:05:17.570 --> 00:05:18.640
+how do we take a
 
-00:10:17.600 --> 00:10:23.000
- to solve the problem, but to solve the problem using the techniques that you saw in all the
+00:05:18.640 --> 00:05:24.210
+lot of material and cover it in a
+short period of time? And the answer
 
-00:10:23.000 --> 00:10:28.920
- stuff that was in the class. Now that doesn't mean that you can't give AI enough context.
+00:05:24.210 --> 00:05:25.560
+is you break it into
 
-00:10:28.920 --> 00:10:35.320
- If you were really organized and you figured out every single asset that was in the course
+00:05:25.560 --> 00:05:33.560
+small doable chunks. The education
+word for this is the zone of proximal
 
-00:10:35.320 --> 00:10:41.320
- this week and you could somehow feed it into AI and build AI's understanding up and said,
+00:05:33.560 --> 00:05:34.760
+development. And
 
-00:10:41.320 --> 00:10:50.400
- "Hey, now using the stuff I just gave you, write an automobile tracking application."
+00:05:34.760 --> 00:05:39.640
+that is the way you learn is someone
+like me with an assignment or
 
-00:10:50.400 --> 00:10:56.600
- You might get it. It might. It's not dumb. It might. And if you are smart enough to give
+00:05:39.640 --> 00:05:41.300
+whatever pushes you
 
-00:10:56.600 --> 00:11:02.920
- it enough context to solve one of my assignments, actually kind of gain some respect for you.
+00:05:41.300 --> 00:05:45.310
+outside your comfort zone just a
+little bit and then we hang out with
 
-00:11:02.920 --> 00:11:07.060
- And my teaching assistants will sit down in a meeting and tell me, "Oh yeah, I feed it
+00:05:45.310 --> 00:05:46.320
+you and help you
 
-00:11:07.060 --> 00:11:12.520
- all into AI. I've got these 14 things in AI and then I tell it to write the code." Boof!
+00:05:46.320 --> 00:05:49.600
+through that. And then you learn
+something. And then a week later, you
 
-00:11:12.520 --> 00:11:16.200
- They probably fed the sample solution in as well. And so yeah, the AI is pretty smart
+00:05:49.600 --> 00:05:50.480
+got a new comfort
 
-00:11:16.200 --> 00:11:21.880
- at that point. So my autograders for the software look for specific techniques, not just any
+00:05:50.480 --> 00:05:53.670
+zone, we push you just a little bit
+out of that comfort zone. So we're
 
-00:11:21.880 --> 00:11:27.280
- old technique, but the specific techniques from my course materials in your solution.
+00:05:53.670 --> 00:05:54.360
+keeping you under
 
-00:11:27.280 --> 00:11:31.640
- You can't just take and argue with me and say, "You told me to write an automobile database
+00:05:54.360 --> 00:05:58.590
+a little bit of stress each week
+that hopefully you're adding some
 
-00:11:31.640 --> 00:11:36.220
- and I wrote an automobile database." Too bad. It didn't pass the autograder. Another technique
+00:05:58.590 --> 00:06:00.600
+stuff up and you're retaining
 
-00:11:36.220 --> 00:11:43.520
- I have is cumulative exams. So like in week one, two, three, and four, in order to discourage
+00:06:00.600 --> 00:06:04.150
+it. So some teachers teach too much
+in a week and then you don't retain
 
-00:11:43.520 --> 00:11:50.440
- you from just using AI, I say there'll be a midterm. And that midterm will be cumulative.
+00:06:04.150 --> 00:06:05.080
+it. I try to figure
 
-00:11:50.440 --> 00:11:55.520
- And so if you take weeks one through five plus a little bit and you think you can do
+00:06:05.080 --> 00:06:09.850
+out how much I can teach you in
+one week that you'll retain so your
 
-00:11:55.520 --> 00:12:01.640
- that in one week with AI, great. Good luck with you. The exams are going to be more difficult.
+00:06:09.850 --> 00:06:12.640
+knowledge builds. Naturally,
 
-00:12:01.640 --> 00:12:07.000
- They're going to be potentially as difficult as weeks one through five combined. And if
+00:06:12.640 --> 00:06:16.060
+what you find is in the beginning
+of classes, these own amount that I
 
-00:12:07.000 --> 00:12:11.840
- you know everything in week one through five, they're pretty easy. But if you don't, you're
+00:06:16.060 --> 00:06:16.960
+can teach you in a
 
-00:12:11.840 --> 00:12:18.600
- not going to do it. And so I generally use about half or a little under half of my scores.
+00:06:16.960 --> 00:06:21.020
+week is smaller than what I can in
+later, right? Because in the later
 
-00:12:18.600 --> 00:12:24.960
- Grades are calculated based on exams. And so if you get 100% on the assignments and
+00:06:21.020 --> 00:06:22.000
+classes, I can
 
-00:12:24.960 --> 00:12:29.760
- you don't do well on the exams, you kind of have a 50% in the class. And so that's another
+00:06:22.000 --> 00:06:25.540
+assume that all you'd remember
+most of the stuff that I've already
 
-00:12:29.760 --> 00:12:36.600
- motivation to not just depend on AI, because AI won't be able to do the exam for you. And
+00:06:25.540 --> 00:06:26.640
+taught you in earlier
 
-00:12:36.600 --> 00:12:42.640
- so I mean, I do let people do some exams online, but sometimes they're just so big that AI
+00:06:26.640 --> 00:06:31.920
+classes. And this is just natural.
+It's how you build classes. The
 
-00:12:42.640 --> 00:12:48.640
- can't get it right. And the autograders, like I said, are too specific. So here's my recommendations.
+00:06:31.920 --> 00:06:32.760
+problem is, is these
 
-00:12:48.640 --> 00:12:52.900
- Don't just rush to the assignments and just smash them out with AI. I understand you're
+00:06:32.760 --> 00:06:39.250
+simple early assignments are much
+easier for you to complete. And so
 
-00:12:52.900 --> 00:12:58.020
- tired and you don't have enough time. The problem is, is that that strategy will initially
+00:06:39.250 --> 00:06:40.580
+students who are tired,
 
-00:12:58.020 --> 00:13:03.840
- lead often to success, but that'll reinforce your bad choice of not studying, right? If
+00:06:40.580 --> 00:06:46.140
+who are busy,
+who just came off of a summer
+vacation, they're like, "Well,
 
-00:13:03.840 --> 00:13:07.600
- you skim the material before and at least while you're working, and if AI is helping
+00:06:46.140 --> 00:06:46.960
+I don't really
 
-00:13:07.600 --> 00:13:11.440
- you, maybe some pieces will stick in your mind as you're going through. And don't be
+00:06:46.960 --> 00:06:50.620
+want to work hard this week. I'm
+going to work twice as hard next week.
 
-00:13:11.440 --> 00:13:15.480
- so impatient in the first few weeks. The first few weeks are the easy part of the class on
+00:06:50.620 --> 00:06:51.240
+So I'm going
 
-00:13:15.480 --> 00:13:20.800
- purpose. So if you don't give yourself a chance to learn in the easy part of the class, you're
+00:06:51.240 --> 00:06:55.710
+to have AI do the homework this week."
+Yay. So they do that and they're
 
-00:13:20.800 --> 00:13:24.280
- not going to learn in the hard part of the class. Now, if you already know the material
+00:06:55.710 --> 00:06:56.480
+like, "I got
 
-00:13:24.280 --> 00:13:34.200
- because that's the easy class for you. Great. You'll be using AI. You know how to use AI.
+00:06:56.480 --> 00:07:00.400
+100% and AI did it." And then they
+promise that the second week they'll
 
-00:13:34.200 --> 00:13:37.560
- You could do it in your sleep. So that's not the student I'm talking to. I'm talking about
+00:07:00.400 --> 00:07:00.920
+work twice as
 
-00:13:37.560 --> 00:13:41.760
- the student that's actually learning this material. And again, the key is a programming
+00:07:00.920 --> 00:07:03.090
+hard and learn everything in the
+first week and everything in the
 
-00:13:41.760 --> 00:13:46.400
- course designed to stretch you and teach you a little bit more every week so that when
+00:07:03.090 --> 00:07:03.920
+second week. And they're
 
-00:13:46.400 --> 00:13:54.400
- you're done, you can do something big. AI is great and getting better. This is a circuit
+00:07:03.920 --> 00:07:08.540
+like, "Oh, wow. I wonder if AI could
+do this second week homework." And
 
-00:13:54.400 --> 00:13:58.960
- layout tool that I'm building for a course, an upcoming course I'm going to teach called
+00:07:08.540 --> 00:07:09.160
+then they do have
 
-00:13:58.960 --> 00:14:05.600
- computer architecture for everybody. Hardware, how chips are made. This is based on a piece
+00:07:09.160 --> 00:07:13.080
+AI do the second week homework. And
+they keep doing this, not because
 
-00:14:05.600 --> 00:14:11.320
- of software that I learned in grad school like 25 plus years ago called Magic, came
+00:07:13.080 --> 00:07:14.400
+they're bad. Students
 
-00:14:11.320 --> 00:14:15.200
- from a university in California, Berkeley. That's why it's called Mystic because it's
+00:07:14.400 --> 00:07:19.130
+are bad. I mean, students are mostly
+tired. School is hard, especially
 
-00:14:15.200 --> 00:14:22.620
- like my own version of Magic. This does circuit layout. All those layers are polysilicon,
+00:07:19.130 --> 00:07:20.040
+when you're taking
 
-00:14:22.620 --> 00:14:26.720
- n-dope, silicon, p-dope, silicon, metal. You don't need to know this. It's just not a hardware
+00:07:20.040 --> 00:07:23.960
+a course that has a schedule and a
+teacher like me that's telling you
 
-00:14:26.720 --> 00:14:34.080
- class. And literally, I just talked AI through building all this. This is only a couple hundred
+00:07:23.960 --> 00:07:24.860
+what to do every
 
-00:14:34.080 --> 00:14:41.000
- lines of code. And it's a reasonable facsimile of this semi-professional software called
+00:07:24.860 --> 00:07:29.300
+week. When I finally graduated with
+my PhD, someone asked me, "Do you
 
-00:14:41.000 --> 00:14:49.600
- Magic. And the only part that I really helped in was the circuit simulation. Maybe the AI
+00:07:29.300 --> 00:07:30.160
+miss school?" I
 
-00:14:49.600 --> 00:14:53.440
- will figure that out too eventually, but I used some recursion and some other tricks
+00:07:30.160 --> 00:07:32.490
+said, "I don't want any more deadlines.
+I don't want to be told to do
 
-00:14:53.440 --> 00:14:58.800
- to make the little pluses and minuses go. But I've been doing these kinds of small
+00:07:32.490 --> 00:07:33.200
+any homework on
 
-00:14:58.800 --> 00:15:06.320
- tasks with AI for a while, and I'll just say I'm really starting to believe. I'm starting
+00:07:33.200 --> 00:07:37.120
+a time." Learning's fun, but having
+deadlines isn't. Unfortunately,
 
-00:15:06.320 --> 00:15:13.980
- to believe that AI is more of a partner than barely capable of doing the simplest things.
+00:07:37.120 --> 00:07:37.760
+those two things are
 
-00:15:13.980 --> 00:15:19.600
- And as I increasingly trust and believe in AI as my partner, I'm starting to communicate
+00:07:37.760 --> 00:07:43.430
+connected. If you're not forced to
+do something, you will delay it. So
 
-00:15:19.600 --> 00:15:28.360
- with it as if it's more intelligent. So my conversations with AI are longer, more jargon-loaded,
+00:07:43.430 --> 00:07:46.040
+here's the problem.
 
-00:15:28.360 --> 00:15:35.400
- as if I was talking to someone who is almost as good as me. And I will say that as I increase
+00:07:46.040 --> 00:07:49.450
+Let's just say weeks one through
+five in this particular course are
 
-00:15:35.400 --> 00:15:41.240
- the sophistication with which I communicate with AI, I am getting better results from
+00:07:49.450 --> 00:07:50.640
+tractable for AI. And
 
-00:15:41.240 --> 00:15:47.080
- AI. And so this goes back to if you're good at programming and you're good at understanding
+00:07:50.640 --> 00:07:54.560
+AI is not really learning anything.
+AI is no smarter at week five than
 
-00:15:47.080 --> 00:15:52.160
- problems, then your communication with AI can be at a much higher level with much more
+00:07:54.560 --> 00:07:55.240
+it was at week
 
-00:15:52.160 --> 00:15:58.720
- detail and you will get better results. So thanks for listening. I hope to see you in
+00:07:55.240 --> 00:07:59.580
+one. You're not teaching AI anything
+as you're going through this. If
 
-00:15:58.720 --> 00:16:06.040
- class or online, perhaps in the Ann Arbor campus, or perhaps in an online venue. Cheers.
+00:07:59.580 --> 00:08:00.920
+you went through it,
+
+00:08:00.920 --> 00:08:05.800
+you'd be learning something. But
+AI is already smarter than you and
+
+00:08:05.800 --> 00:08:07.740
+smarter than whatever.
+
+00:08:07.740 --> 00:08:13.350
+So the problem is, is that you get
+to week six. And for whatever reason,
+
+00:08:13.350 --> 00:08:14.560
+AI can't solve
+
+00:08:14.560 --> 00:08:18.270
+your problem. So then what you're
+forced to do in week six is you're
+
+00:08:18.270 --> 00:08:19.420
+really forced to
+
+00:08:19.420 --> 00:08:26.280
+either drop the class or you have to
+learn six weeks of material in one
+
+00:08:26.280 --> 00:08:27.360
+week. And you've
+
+00:08:27.360 --> 00:08:32.300
+been tired and busy and you've got
+other classes. And it doesn't happen.
+
+00:08:32.300 --> 00:08:34.440
+And seven days later,
+
+00:08:34.440 --> 00:08:38.450
+the class is going to take another
+step. Seven more days, class taking
+
+00:08:38.450 --> 00:08:39.520
+another step. And
+
+00:08:39.520 --> 00:08:42.130
+this is part of the class where the
+class is starting to speed up. We
+
+00:08:42.130 --> 00:08:42.800
+call it the knee
+
+00:08:42.800 --> 00:08:46.790
+of the curve. So you picked the
+exact wrong time to not know what was
+
+00:08:46.790 --> 00:08:47.760
+going on in this
+
+00:08:47.760 --> 00:08:52.060
+class. And usually you have to drop
+the class or get a very low grade
+
+00:08:52.060 --> 00:08:53.440
+in the class because
+
+00:08:53.440 --> 00:08:57.740
+about the one third to one half
+point is the place in most classes
+
+00:08:57.740 --> 00:08:59.720
+where programming classes
+
+00:08:59.720 --> 00:09:05.440
+where AI just can't do it. Before AI,
+I always made my assessments real
+
+00:09:05.440 --> 00:09:06.600
+work. So writing
+
+00:09:06.600 --> 00:09:09.910
+Django applications is the learning
+objective of the course. Then I
+
+00:09:09.910 --> 00:09:10.760
+want my assignments
+
+00:09:10.760 --> 00:09:14.250
+to be writing Django applications.
+And so the key thing there is, if I
+
+00:09:14.250 --> 00:09:15.040
+want you to know
+
+00:09:15.040 --> 00:09:18.730
+how to do something and then use
+AI to do it, but you actually learn
+
+00:09:18.730 --> 00:09:19.720
+how to do it and
+
+00:09:19.720 --> 00:09:24.060
+AI makes it better for you. Great.
+I just taught you how to use AI to
+
+00:09:24.060 --> 00:09:24.760
+solve the learning
+
+00:09:24.760 --> 00:09:27.650
+objective of my course, which you
+will then be able to do when you get
+
+00:09:27.650 --> 00:09:28.840
+in your job. So
+
+00:09:28.840 --> 00:09:32.540
+my assignments integrate across many
+sources. I mentioned, I don't give
+
+00:09:32.540 --> 00:09:33.300
+you a little single
+
+00:09:33.300 --> 00:09:37.070
+paragraph that completely describes
+it and then grade that. No, you got
+
+00:09:37.070 --> 00:09:38.000
+to look at sample
+
+00:09:38.000 --> 00:09:40.910
+code. You got to look at some
+code walkthroughs and demos. I'm
+
+00:09:40.910 --> 00:09:42.800
+explaining concepts, right?
+
+00:09:42.800 --> 00:09:44.550
+So then what you got to do is you
+got to learn the concepts and then
+
+00:09:44.550 --> 00:09:45.200
+you got to pull from
+
+00:09:45.200 --> 00:09:49.830
+places and you got to synthesize all
+that together. And so the problem
+
+00:09:49.830 --> 00:09:50.880
+is, is that AI
+
+00:09:50.880 --> 00:09:55.370
+just wants to look at a few paragraphs
+and then write some code because
+
+00:09:55.370 --> 00:09:56.840
+it can't do that.
+
+00:09:56.840 --> 00:10:02.590
+Like let's write a database application
+to store and retrieve autos and
+
+00:10:02.590 --> 00:10:04.680
+auto data. Well,
+
+00:10:04.680 --> 00:10:07.430
+that's not what my assignments are.
+My assignments are look at this
+
+00:10:07.430 --> 00:10:08.640
+code, adapt it, look at
+
+00:10:08.640 --> 00:10:11.740
+that code, adapt it, look at this,
+read this thing, adapt it, watch
+
+00:10:11.740 --> 00:10:12.800
+this lecture, adapt
+
+00:10:12.800 --> 00:10:15.890
+all that stuff together and synthesize
+it together and then build a
+
+00:10:15.890 --> 00:10:17.080
+piece of software.
+
+00:10:17.080 --> 00:10:20.400
+Not just to solve the problem,
+but to solve the problem using the
+
+00:10:20.400 --> 00:10:21.560
+techniques that you
+
+00:10:21.560 --> 00:10:26.180
+saw in all the stuff that was in the
+class. Now that doesn't mean that
+
+00:10:26.180 --> 00:10:26.920
+you can't give
+
+00:10:26.920 --> 00:10:31.260
+AI enough context. If you were
+really organized and you figured out
+
+00:10:31.260 --> 00:10:33.920
+every single asset that
+
+00:10:33.920 --> 00:10:38.160
+was in the course this week and you
+could somehow feed it into AI and
+
+00:10:38.160 --> 00:10:39.960
+build AI's understanding
+
+00:10:39.960 --> 00:10:45.700
+up and said, okay, now using the
+stuff I just gave you, write an auto
+
+00:10:45.700 --> 00:10:47.760
+tracking, automobile
+
+00:10:47.760 --> 00:10:54.000
+tracking application. You might
+get it. It might. It's not dumb. It
+
+00:10:54.000 --> 00:10:54.960
+might. And if you
+
+00:10:54.960 --> 00:10:58.660
+are smart enough to give it
+enough context to solve one of my
+
+00:10:58.660 --> 00:11:00.400
+assignments, I actually
+
+00:11:00.400 --> 00:11:04.320
+kind of gained some respect for you.
+And my teaching assistants will
+
+00:11:04.320 --> 00:11:05.320
+sit down in a meeting
+
+00:11:05.320 --> 00:11:09.460
+and tell me, oh yeah, I feed it all
+into AI. I've got these 14 things
+
+00:11:09.460 --> 00:11:10.360
+in AI and then I
+
+00:11:10.360 --> 00:11:14.280
+tell it to write the code. They
+probably fed the sample solution in as
+
+00:11:14.280 --> 00:11:15.280
+well. And so yeah,
+
+00:11:15.280 --> 00:11:19.220
+the AI is pretty smart at that
+point. So my auto graders for the
+
+00:11:19.220 --> 00:11:20.600
+software look for specific
+
+00:11:20.600 --> 00:11:24.590
+techniques, not just any old
+technique, but the specific techniques
+
+00:11:24.590 --> 00:11:26.040
+from my course materials
+
+00:11:26.040 --> 00:11:29.410
+in your solution. You can't just
+take and argue with me and says, you
+
+00:11:29.410 --> 00:11:30.320
+told me to write
+
+00:11:30.320 --> 00:11:33.610
+an auto automobile database and I
+wrote an automobile database. Too bad.
+
+00:11:33.610 --> 00:11:34.280
+It didn't pass
+
+00:11:34.280 --> 00:11:40.070
+the auto grader. Another technique
+I have is cumulative exams. So like
+
+00:11:40.070 --> 00:11:40.800
+in week one,
+
+00:11:40.800 --> 00:11:44.460
+two, three, and four, in order to
+discourage you from just using AI, I
+
+00:11:44.460 --> 00:11:45.280
+say there'll be
+
+00:11:45.280 --> 00:11:52.260
+a midterm and that midterm will be
+cumulative. And so if you take weeks
+
+00:11:52.260 --> 00:11:53.640
+one through five
+
+00:11:53.640 --> 00:11:57.560
+plus a little bit and you think you
+can do that in one week with AI,
+
+00:11:57.560 --> 00:11:58.600
+great, good luck
+
+00:11:58.600 --> 00:12:02.570
+with you. The exams are going to be
+more difficult. They're going to be
+
+00:12:02.570 --> 00:12:04.240
+potentially as difficult
+
+00:12:04.240 --> 00:12:07.910
+as weeks one through five combined.
+And if you know everything in week
+
+00:12:07.910 --> 00:12:08.560
+one through five,
+
+00:12:08.560 --> 00:12:13.070
+they're pretty easy. But if you
+don't, you're not going to do it. And
+
+00:12:13.070 --> 00:12:14.440
+so I generally use
+
+00:12:14.440 --> 00:12:20.600
+about half or a little under half
+of my scores. Grades are calculated
+
+00:12:20.600 --> 00:12:22.600
+based on exams. And
+
+00:12:22.600 --> 00:12:25.140
+so if you get a hundred percent on
+the exam assignments and you don't
+
+00:12:25.140 --> 00:12:26.200
+do well on the exams,
+
+00:12:26.200 --> 00:12:31.660
+you kind of have a 50% in the class.
+And so that's another motivation
+
+00:12:31.660 --> 00:12:32.920
+to not just depend
+
+00:12:32.920 --> 00:12:37.610
+on AI because AI won't be able to
+do the exam for you. And so, I mean,
+
+00:12:37.610 --> 00:12:39.000
+I do let people do
+
+00:12:39.000 --> 00:12:42.620
+some exams online, but sometimes
+they're just so big that AI can't get
+
+00:12:42.620 --> 00:12:43.440
+it right. And the
+
+00:12:43.440 --> 00:12:46.910
+auto graders, like I said,
+are too specific. So here's my
+
+00:12:46.910 --> 00:12:48.920
+recommendations. Don't just
+
+00:12:48.920 --> 00:12:52.510
+rush to the assignments and just
+smash them out with AI. I understand
+
+00:12:52.510 --> 00:12:53.480
+you're tired and
+
+00:12:53.480 --> 00:12:57.560
+you don't have enough time. The
+problem is, is that that strategy will
+
+00:12:57.560 --> 00:12:58.440
+initially lead
+
+00:12:58.440 --> 00:13:02.400
+off into success, but that'll reinforce
+your bad choice of not studying,
+
+00:13:02.400 --> 00:13:03.920
+right? If you
+
+00:13:03.920 --> 00:13:06.930
+skim the material before, and at
+least while you're working, and if AI
+
+00:13:06.930 --> 00:13:07.720
+is helping you,
+
+00:13:07.720 --> 00:13:11.240
+maybe some pieces will stick in your
+mind as you're going through. And
+
+00:13:11.240 --> 00:13:12.120
+don't be so impatient
+
+00:13:12.120 --> 00:13:15.570
+in the first few weeks. The first
+few weeks are the easy part of the
+
+00:13:15.570 --> 00:13:16.840
+class on purpose.
+
+00:13:16.840 --> 00:13:19.960
+So if you don't give yourself a chance
+to learn in the easy part of the
+
+00:13:19.960 --> 00:13:20.800
+class, you're
+
+00:13:20.800 --> 00:13:23.790
+not going to learn in the hard part
+of the class. Now, if you already
+
+00:13:23.790 --> 00:13:24.280
+know the material
+
+00:13:24.280 --> 00:13:31.160
+because because that's the easy
+class for you. Great. You'll be using
+
+00:13:31.160 --> 00:13:33.040
+AI. You know how to
+
+00:13:33.040 --> 00:13:36.320
+use AI. You could do it in your
+sleep. So that's not the student I'm
+
+00:13:36.320 --> 00:13:37.160
+talking to. I'm
+
+00:13:37.160 --> 00:13:40.460
+talking about the student that's
+actually learning this material. And
+
+00:13:40.460 --> 00:13:40.940
+again, the key
+
+00:13:40.940 --> 00:13:44.600
+is a programming course designed to
+stretch you and teach you a little
+
+00:13:44.600 --> 00:13:45.440
+bit more every
+
+00:13:45.440 --> 00:13:51.460
+week, so that when you're done, you
+can do something big. AI is great
+
+00:13:51.460 --> 00:13:53.680
+and getting better.
+
+00:13:53.680 --> 00:13:56.980
+This is a circuit layout tool
+that I'm building for a course, an
+
+00:13:56.980 --> 00:13:58.440
+upcoming course I'm going
+
+00:13:58.440 --> 00:14:03.140
+to teach called computer architecture
+for everybody. Hardware, how
+
+00:14:03.140 --> 00:14:04.360
+chips are made. This
+
+00:14:04.360 --> 00:14:08.910
+is based on a piece of software that
+I learned in grad school like 25
+
+00:14:08.910 --> 00:14:10.400
+plus years ago called
+
+00:14:10.400 --> 00:14:13.930
+magic came from a university
+California, Berkeley. That's why it's
+
+00:14:13.930 --> 00:14:15.240
+called Mystic. Because it's
+
+00:14:15.240 --> 00:14:20.140
+like my own version of magic.
+This does circuit layout. All those
+
+00:14:20.140 --> 00:14:22.640
+layers are polysilicon and
+
+00:14:22.640 --> 00:14:26.050
+dope silicon p dope silicon metal.
+You don't need to know this. It's
+
+00:14:26.050 --> 00:14:28.980
+not hardware class.
+
+00:14:28.980 --> 00:14:32.740
+And literally, I just talked AI
+through building all this, the only
+
+00:14:32.740 --> 00:14:34.120
+this is only a couple hundred
+
+00:14:34.120 --> 00:14:38.620
+lines of code. And it's a
+reasonable facsimile of this semi
+
+00:14:38.620 --> 00:14:41.040
+professional software called
+
+00:14:41.040 --> 00:14:46.050
+magic. And the only part that I
+really helped in was the circuit
+
+00:14:46.050 --> 00:14:48.360
+simulation. Because that
+
+00:14:48.360 --> 00:14:51.730
+and you know, maybe I'll figure
+that out too, eventually. But I use
+
+00:14:51.730 --> 00:14:52.940
+some recursion and some
+
+00:14:52.940 --> 00:14:57.670
+other tricks to make the little
+pluses and minuses go. But I've been
+
+00:14:57.670 --> 00:14:58.400
+doing these kinds
+
+00:14:58.400 --> 00:15:04.120
+of small tasks with AI for a while.
+And I'll just say, I'm really
+
+00:15:04.120 --> 00:15:06.000
+starting to believe I'm
+
+00:15:06.000 --> 00:15:10.630
+starting to believe that AI is
+more of a partner than like, barely
+
+00:15:10.630 --> 00:15:12.800
+capable of doing the simplest
+
+00:15:12.800 --> 00:15:17.790
+things. And as I increasingly trust
+and believe in AI as my partner, I'm
+
+00:15:17.790 --> 00:15:19.580
+starting to communicate
+
+00:15:19.580 --> 00:15:24.880
+with it as if it's more intelligent.
+So my conversations with AI are
+
+00:15:24.880 --> 00:15:26.620
+longer, more jargon
+
+00:15:26.620 --> 00:15:32.230
+loaded, as if I was talking to someone
+who is almost as good as me. And
+
+00:15:32.230 --> 00:15:33.080
+so and I will
+
+00:15:33.080 --> 00:15:38.600
+say that as I increase the sophistication
+with which I communicate with
+
+00:15:38.600 --> 00:15:39.960
+AI, I am getting
+
+00:15:39.960 --> 00:15:44.110
+better results from AI. And so
+this goes back to if you're good at
+
+00:15:44.110 --> 00:15:45.820
+programming, and you're
+
+00:15:45.820 --> 00:15:49.830
+good at understanding problems, then
+your communication with AI can be
+
+00:15:49.830 --> 00:15:50.760
+at a much higher
+
+00:15:50.760 --> 00:15:56.400
+level with much more detail, and you
+will get better results. So thanks
+
+00:15:56.400 --> 00:15:57.760
+for listening.
+
+00:15:57.760 --> 00:16:02.150
+I hope to see you on in class or
+online, perhaps in the Ann Arbor
+
+00:16:02.150 --> 00:16:04.040
+campus, or perhaps in an
+
+00:16:04.040 --> 00:16:06.080
+online venue. Cheers

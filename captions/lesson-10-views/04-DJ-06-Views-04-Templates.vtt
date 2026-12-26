@@ -1,532 +1,776 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.660
- Hello, now we're going to talk about the other half of the views, the templates.
+00:00:00.000 --> 00:00:04.030
+Hello, now we're going to talk about
+the other half of the views, the
 
-00:00:04.660 --> 00:00:09.000
- So the templates are our way of creating HTML, and again,
+00:00:04.030 --> 00:00:04.680
+templates.
 
-00:00:09.000 --> 00:00:14.280
- just to ground everything that we've got here, you know, we're in the views.
+00:00:04.680 --> 00:00:08.980
+So the templates are a way
+of creating HTML, and again,
 
-00:00:14.280 --> 00:00:17.640
- And the views are really sort of the code, the Python code that we drive.
+00:00:08.980 --> 00:00:14.280
+just to ground everything that
+we've got here, we're in the views.
 
-00:00:17.640 --> 00:00:22.320
- We're going to get the forms in a bit, but views kind of merge stuff from the templates,
+00:00:14.280 --> 00:00:17.210
+And the views are really sort of
+the code, the Python code that we
 
-00:00:22.320 --> 00:00:27.560
- merge stuff from the models, put, you know, send stuff in and make pages, right?
+00:00:17.210 --> 00:00:17.640
+drive.
+
+00:00:17.640 --> 00:00:21.360
+We're going to get the forms in a
+bit, but views kind of merge stuff
+
+00:00:21.360 --> 00:00:21.560
+from
+
+00:00:21.560 --> 00:00:26.460
+the templates, merge stuff from
+the models, send stuff in and make
+
+00:00:26.460 --> 00:00:27.560
+pages, right?
 
 00:00:27.560 --> 00:00:30.160
- So this is going to look a lot like HTML.
+So this is going to
+look a lot like HTML.
 
 00:00:30.160 --> 00:00:32.040
- It doesn't have to be HTML.
+It doesn't have to be HTML.
 
-00:00:32.040 --> 00:00:39.720
- It can be things, but other than HTML, but templates in our class will mostly be HTML.
+00:00:32.040 --> 00:00:37.360
+It can be things other than HTML,
+but templates in our class will
+
+00:00:37.360 --> 00:00:39.720
+mostly be HTML.
 
 00:00:39.720 --> 00:00:42.680
- And so they're, they're kind of the last little piece of the puzzle,
+And so they're kind of the last
+little piece of the puzzle,
 
 00:00:42.680 --> 00:00:44.760
- to start building user interfaces.
+to start building user interfaces.
 
-00:00:44.760 --> 00:00:48.960
- And from this point on, we're going to be, you know, making user interfaces,
+00:00:44.760 --> 00:00:49.200
+And from this point on, we're going
+to be making user interfaces rather
 
-00:00:48.960 --> 00:00:54.040
- rather than introducing the parts of a Django application that have the user interface.
+00:00:49.200 --> 00:00:49.380
+than
 
-00:00:54.040 --> 00:00:58.880
- So this is the text from the Django website.
+00:00:49.380 --> 00:00:53.160
+introducing the parts of a Django
+application that have the user
 
-00:00:58.880 --> 00:01:03.280
- You know, it's about convenient ways to generate HTML dynamically.
+00:00:53.160 --> 00:00:54.040
+interface.
+
+00:00:54.040 --> 00:00:59.260
+So this is the text
+from the Django website.
+
+00:00:59.260 --> 00:01:03.280
+It's about convenient ways
+to generate HTML dynamically.
 
 00:01:03.280 --> 00:01:05.480
- And there's a couple of different templating engines.
+And there's a couple of
+different templating engines.
 
 00:01:05.480 --> 00:01:07.400
- We're using the default one.
+We're using the default one.
 
 00:01:07.400 --> 00:01:11.560
- And there is some data that we pass into the template.
+And there is some data that
+we pass into the template.
 
-00:01:11.560 --> 00:01:15.440
- There's a process that's called rendering, and then we get the HTML back.
+00:01:11.560 --> 00:01:14.950
+There's a process that's called
+rendering, and then we get the HTML
+
+00:01:14.950 --> 00:01:15.440
+back.
 
 00:01:15.440 --> 00:01:19.160
- And we return to the browser with that HTTP response,
+And we return to the browser
+with that HTTP response,
 
 00:01:19.160 --> 00:01:20.720
- which we've already been doing.
+which we've already been doing.
 
-00:01:20.720 --> 00:01:23.640
- It's not, it's not, the request response cycle is the same.
+00:01:20.720 --> 00:01:24.280
+It's not the request-response cycle
+is the same, the difference is,
 
-00:01:23.640 --> 00:01:25.960
- The difference is, instead of writing Python code,
+00:01:24.280 --> 00:01:27.480
+instead of writing Python code
+to concatenate a bunch of things
 
-00:01:25.960 --> 00:01:30.960
- to concatenate a bunch of things together, we are going to use a template engine.
+00:01:27.480 --> 00:01:28.160
+together,
 
-00:01:30.960 --> 00:01:33.320
- So this is the kind of stuff that we've been doing all along.
+00:01:28.160 --> 00:01:30.940
+we are going to use
+a template engine.
+
+00:01:30.940 --> 00:01:33.320
+So this is the kind of stuff
+that we've been doing all along.
 
 00:01:33.320 --> 00:01:37.880
- We have a, a, a, a class in a view, a view class,
+We have a class in a view,
+a view class,
 
-00:01:37.880 --> 00:01:40.240
- rest main view that extends this view.
+00:01:37.880 --> 00:01:41.650
+rest main view that extends this
+view, in comes perhaps the request
 
-00:01:40.240 --> 00:01:44.360
- In comes perhaps the request object, and then maybe even another parameter.
+00:01:41.650 --> 00:01:42.200
+object.
 
-00:01:44.360 --> 00:01:45.320
- That's not changing.
+00:01:42.200 --> 00:01:45.280
+And then maybe even another
+parameter, that's not changing.
 
-00:01:45.320 --> 00:01:48.880
- What we're doing here is we're using concatenation.
+00:01:45.280 --> 00:01:48.880
+What we're doing here is
+we're using concatenation.
 
 00:01:48.880 --> 00:01:51.000
- Concatenation, these little plus signs.
+Concatenation,
+these little plus signs.
 
 00:01:51.000 --> 00:01:53.480
- Escaping, we're doing all the escaping and concatenating.
+Escaping, we're doing all the
+escaping and concatenating.
 
-00:01:53.480 --> 00:01:55.960
- And then we are sending back a response.
+00:01:53.480 --> 00:01:55.920
+And then we are sending
+back a response.
 
-00:01:55.960 --> 00:01:58.600
- So what goes back as a response, what comes in as a request,
+00:01:55.920 --> 00:01:58.600
+So what goes back as a response,
+what comes in as a request,
 
 00:01:58.600 --> 00:02:00.120
- what goes back as a response.
+what goes back as a response.
 
-00:02:00.120 --> 00:02:04.080
- We're still gonna do that, we're just gonna get rid of that middle bit and
+00:02:00.120 --> 00:02:03.960
+We're still gonna do that, we're
+just gonna get rid of that middle bit
+
+00:02:03.960 --> 00:02:04.080
+and
 
 00:02:04.080 --> 00:02:07.280
- make it a little prettier and make it a little, a little more sense.
+make it a little prettier and
+make it a little more sense.
 
 00:02:07.280 --> 00:02:11.200
- If, if you look at that, if you, oops, if you look at that.
+If you look at that, if you,
+oops, if you look at that,
 
 00:02:11.200 --> 00:02:13.600
- If you look at it, you gotta get it syntactically right.
+if you look at it, you gotta
+get it syntactically right.
 
 00:02:13.600 --> 00:02:17.080
- You got indentation problems, that's three lines of Python.
+You got indentation problems,
+that's three lines of Python.
 
-00:02:17.080 --> 00:02:20.840
- I'm using triple quotes, I'm using plus, I gotta get all that matching together.
+00:02:17.080 --> 00:02:20.360
+I'm using triple quotes, I'm using
+plus, I gotta get all that matching
 
-00:02:22.120 --> 00:02:25.800
- And then like, eventually I'm gonna be in the, the HTML is going back.
+00:02:20.360 --> 00:02:20.800
+together.
 
-00:02:25.800 --> 00:02:29.120
- I'll be using single quotes and double quotes and all those kinds of things.
+00:02:20.800 --> 00:02:25.800
+And then eventually I'm gonna be in,
+the HTML is going back.
+
+00:02:25.800 --> 00:02:28.530
+I'll be using single quotes and
+double quotes and all those kinds of
+
+00:02:28.530 --> 00:02:29.120
+things.
 
 00:02:29.120 --> 00:02:31.720
- And JavaScript's gonna look really ugly here.
+And JavaScript's gonna
+look really ugly here.
 
-00:02:31.720 --> 00:02:35.560
- Indenting of the HTML kind of will fight with the indenting of the Python.
+00:02:31.720 --> 00:02:35.000
+Indenting of the HTML kind of will
+fight with the indenting of the
+
+00:02:35.000 --> 00:02:35.560
+Python.
 
 00:02:35.560 --> 00:02:39.280
- So this is just general, I mean, I've only done short ones.
+So this is just general, I mean,
+I've only done short ones.
 
-00:02:39.280 --> 00:02:42.280
- Cuz I only wanted to show you a little bit before we showed you templates.
+00:02:39.280 --> 00:02:41.640
+Cuz I only wanted to show you a
+little bit before we showed you
 
-00:02:42.280 --> 00:02:47.100
- So the basic process is a, a, a bit of software,
+00:02:41.640 --> 00:02:42.280
+templates.
 
-00:02:47.100 --> 00:02:49.880
- a, a template software that Django provides us.
+00:02:42.280 --> 00:02:47.400
+So the basic process
+is a bit of software,
 
-00:02:49.880 --> 00:02:52.800
- We're using the, the built in Django one.
+00:02:47.400 --> 00:02:51.670
+a template software that Django
+provides us, we're using the built in
+
+00:02:51.670 --> 00:02:52.800
+Django one.
 
 00:02:52.800 --> 00:02:57.080
- And basically template is some HTML with some hotspots in it that says,
+And basically template is some HTML
+with some hotspots in it that says,
 
-00:02:57.080 --> 00:03:00.660
- put data here, and then the rest of it is just HTML.
+00:02:57.080 --> 00:03:00.640
+put data here, and then the
+rest of it is just HTML.
 
-00:03:00.660 --> 00:03:06.560
- And then we pass the data in, in some kind of an object, you know, dictionary, etc.
+00:03:00.640 --> 00:03:06.000
+And then we pass the data in, in
+some kind of an object, dictionary,
+
+00:03:06.000 --> 00:03:06.560
+etc.
 
 00:03:06.560 --> 00:03:10.720
- And then, then a bit of code pulls all that stuff together and
+And then a bit of code pulls
+all that stuff together and
 
 00:03:10.720 --> 00:03:14.960
- then produces the HTML with all the data placed in it.
+then produces the HTML with
+all of the data placed in it.
 
-00:03:14.960 --> 00:03:19.160
- Often the render data that we're passing in is coming from a model, for example.
+00:03:14.960 --> 00:03:18.240
+Often the render data that we're
+passing in is coming from a model, for
 
-00:03:19.160 --> 00:03:23.920
- You know, you might talk to a database, load up a bunch of rows, and then put it in.
+00:03:18.240 --> 00:03:19.200
+example.
 
-00:03:23.920 --> 00:03:28.400
- But in the simplest form, what we've got is we've got like a little dictionary.
+00:03:19.200 --> 00:03:23.420
+We might talk to a database, load
+up a bunch of rows, and then put it
+
+00:03:23.420 --> 00:03:23.920
+in.
+
+00:03:23.920 --> 00:03:27.690
+But in the simplest form, what
+we've got is we've got like a little
+
+00:03:27.690 --> 00:03:28.400
+dictionary,
 
 00:03:28.400 --> 00:03:30.240
- Call this the context.
+call this the context.
 
-00:03:30.240 --> 00:03:32.160
- You could call it the render data.
+00:03:30.240 --> 00:03:33.520
+You could call it the render data,
+and then you have the render
 
-00:03:32.160 --> 00:03:34.240
- And then you have the render template.
+00:03:33.520 --> 00:03:34.240
+template.
 
-00:03:34.240 --> 00:03:36.120
- So the render template is really HTML.
+00:03:34.240 --> 00:03:36.160
+So the render template
+is really HTML, and
 
-00:03:36.120 --> 00:03:38.840
- And that's what makes it a lot easier to look at.
+00:03:36.160 --> 00:03:38.880
+that's what makes it a
+lot easier to look at.
 
-00:03:38.840 --> 00:03:40.740
- Because you're not putting double quotes around anything.
+00:03:38.880 --> 00:03:40.740
+Because you're not putting
+double quotes around anything,
 
-00:03:40.740 --> 00:03:42.120
- There's no concatenation.
-
-00:03:42.120 --> 00:03:44.400
- But there are special characters.
+00:03:40.740 --> 00:03:44.400
+there's no concatenation,
+but there are special characters.
 
 00:03:44.400 --> 00:03:49.400
- And what the double curly brace surrounding it says is, instead of that,
+And what the double curly brace
+surrounding it says is instead of that,
 
-00:03:49.400 --> 00:03:53.520
- take this bit out and replace it with whatever's in the variable dat from
+00:03:49.400 --> 00:03:53.200
+take this bit out and replace it
+with whatever's in the variable dat
+
+00:03:53.200 --> 00:03:53.520
+from
 
 00:03:53.520 --> 00:03:54.680
- the render data.
+the render data.
 
 00:03:54.680 --> 00:03:58.520
- And so that's how, when it's all said and done, this is replaced.
+And so that's how, when it's all
+said and done, this is replaced.
 
-00:03:58.520 --> 00:04:03.800
- And the fun stuff replaces curly brace, curly brace dat in the final output.
+00:03:58.520 --> 00:04:02.960
+And the fun stuff replaces curly
+brace, curly brace dat in the final
 
-00:04:03.800 --> 00:04:06.960
- And if you thought about it for a while, you could probably write a render engine.
+00:04:02.960 --> 00:04:03.800
+output.
+
+00:04:03.800 --> 00:04:06.390
+And if you thought about it for a
+while, you could probably write a
+
+00:04:06.390 --> 00:04:06.960
+render engine.
 
 00:04:06.960 --> 00:04:08.400
- They're not that hard.
+They're not that hard.
 
-00:04:08.400 --> 00:04:11.120
- Now you'll see they have some sophisticated features eventually.
+00:04:08.400 --> 00:04:11.220
+Now you'll see they have some
+sophisticated features eventually, so
 
-00:04:11.120 --> 00:04:13.520
- So you probably don't want to write your own render engine.
+00:04:11.220 --> 00:04:13.520
+you probably don't want to
+write your own render engine.
 
-00:04:13.520 --> 00:04:18.800
- But you could imagine a Python assignment where I say, write me a function that
+00:04:13.520 --> 00:04:18.200
+But you could imagine a Python
+assignment where I say, write me a
 
-00:04:18.800 --> 00:04:24.280
- takes a dictionary that looks like that, and then key value dat fun stuff.
+00:04:18.200 --> 00:04:18.800
+function that
 
-00:04:24.280 --> 00:04:27.720
- And then take some text file that has curly brace, curly brace dat, curly brace,
+00:04:18.800 --> 00:04:23.470
+takes a dictionary that looks like
+that, and then key value dat fun
+
+00:04:23.470 --> 00:04:24.280
+stuff.
+
+00:04:24.280 --> 00:04:27.480
+And then take some text file, has
+curly brace, curly brace, dat, curly
+
+00:04:27.480 --> 00:04:27.720
+brace,
 
 00:04:27.720 --> 00:04:31.760
- curly brace, and then find that and then replace it with that string.
+curly brace, and then find that and
+then replace it with that string.
 
 00:04:31.760 --> 00:04:33.280
- You could write that code.
+You could write that code.
 
 00:04:33.280 --> 00:04:34.520
- You don't want to write that code.
+You don't want to write that code.
 
 00:04:34.520 --> 00:04:37.200
- Django has already written that code for you.
+Django has already
+written that code for you.
 
 00:04:37.200 --> 00:04:38.760
- So here's the code in action.
+So here's the code in action.
 
-00:04:38.760 --> 00:04:41.800
- And so this is, we're gonna call this.
+00:04:38.760 --> 00:04:41.840
+And so this is,
+we're gonna call this.
 
-00:04:41.800 --> 00:04:45.680
- We're in the application name tmpl, temple.
+00:04:41.840 --> 00:04:45.680
+We're in the application
+named tmpl, temple.
 
 00:04:45.680 --> 00:04:51.000
- And so we have the application temple, we have the view game, and
+And so we have the application
+temple, we have the view game, and
 
 00:04:51.000 --> 00:04:52.320
- then we have a number 200.
+then we have a number 200.
 
-00:04:52.320 --> 00:04:57.240
- And that's what we put in our urls.py to route the game view.
+00:04:52.320 --> 00:04:57.630
+And that's what we put in our urls.py
+to route the game view and take
 
-00:04:57.240 --> 00:04:58.320
- And take one parameter.
+00:04:57.630 --> 00:04:58.320
+one parameter.
 
 00:04:58.320 --> 00:05:02.120
- Remember that slugs are a special version of strings that are letters,
+Remember that slugs are a special
+version of strings that are letters,
 
 00:05:02.120 --> 00:05:04.120
- numbers, and dashes, I believe.
+numbers, and dashes, I believe.
 
 00:05:04.120 --> 00:05:07.800
- And so the entire request coming in from the browser is coming into
+And so the entire request coming
+in from the browser is coming into
 
 00:05:07.800 --> 00:05:09.200
- the variable request.
+the variable request.
 
-00:05:09.200 --> 00:05:12.120
- This number 200 is coming in the variable,
+00:05:09.200 --> 00:05:13.920
+This number 200 is coming in the
+variable from the urls coming in the
 
-00:05:12.120 --> 00:05:15.240
- from the url is coming in the variable guess.
+00:05:13.920 --> 00:05:15.240
+variable guess.
 
-00:05:15.240 --> 00:05:21.920
- And so instead of us concatenating together, we are going to create a context.
+00:05:15.240 --> 00:05:21.190
+And so instead of us concatenating
+together, we are going to create a
+
+00:05:21.190 --> 00:05:21.920
+context.
 
 00:05:21.920 --> 00:05:25.920
- What I call a context was just as a dictionary of key value pairs.
+What I call a context was just as
+a dictionary of key value pairs.
 
-00:05:25.920 --> 00:05:29.520
- And the key for guess is g-u-e-s-s, it's a string.
+00:05:25.920 --> 00:05:29.480
+And the key for guess is g-u-e-s-s,
+it's a string.
 
-00:05:29.520 --> 00:05:32.080
- That guess will matter inside the template.
+00:05:29.480 --> 00:05:32.080
+That guess will matter
+inside the template.
 
 00:05:32.080 --> 00:05:35.320
- And then we pull this number 200 and we convert it to an integer.
+And then we pull this number 200
+and we convert it to an integer.
 
-00:05:35.320 --> 00:05:36.640
- And then we pass it in.
+00:05:35.320 --> 00:05:36.600
+And then we pass it in.
 
-00:05:36.640 --> 00:05:41.960
- And this render, we pass it the request object, we pass it the name of a template.
+00:05:36.600 --> 00:05:40.680
+And this render, we pass it the
+request object, we pass it the name of
 
-00:05:41.960 --> 00:05:44.240
- And then we pass the context,
+00:05:40.680 --> 00:05:41.920
+a template.
 
-00:05:44.240 --> 00:05:48.160
- the key value pairs to be substituted in that.
+00:05:41.920 --> 00:05:47.380
+And then we pass the context, the
+key value pairs to be substituted in
 
-00:05:48.160 --> 00:05:49.800
- So let's take a look.
+00:05:47.380 --> 00:05:48.120
+that.
 
-00:05:49.800 --> 00:05:55.320
- So if we look at this template, it has a series of curly brace like hot spots,
+00:05:48.120 --> 00:05:49.760
+So let's take a look.
 
-00:05:55.320 --> 00:05:59.000
- places where you would replace stuff.
+00:05:49.760 --> 00:05:54.860
+So if we look at this template, it
+has a series of curly brace like hot
 
-00:05:59.000 --> 00:06:01.360
- And so the curly, double curly brace just says,
+00:05:54.860 --> 00:05:55.280
+spots,
 
-00:06:01.360 --> 00:06:04.800
- retrieve the string that is under guess and put it in.
+00:05:55.280 --> 00:05:58.960
+places where you
+would replace stuff.
+
+00:05:58.960 --> 00:06:02.760
+And so the curly, double curly brace
+just says retrieve the string that
+
+00:06:02.760 --> 00:06:03.320
+is under
+
+00:06:03.320 --> 00:06:04.800
+guess and put it in.
 
 00:06:04.800 --> 00:06:09.440
- And so that's how we get your guess was 200 in the ultimate output.
+And so that's how we get your guess
+was 200 in the ultimate output.
 
 00:06:09.440 --> 00:06:13.800
- And then we have curly brace percent all the way to percent curly brace.
+And then we have curly brace percent
+all the way to percent curly brace.
 
 00:06:13.800 --> 00:06:16.240
- And this is a series of if then else's.
+And this is a series
+of if then else's.
 
 00:06:16.240 --> 00:06:17.760
- So you could put logic in here too.
+So you can put logic in here too.
 
 00:06:17.760 --> 00:06:21.240
- You don't have to just take this string and put it in.
+You don't have to just put,
+take this string and put it in.
 
-00:06:21.240 --> 00:06:24.680
- So what we're doing is we're basically saying if the guess is less than 42,
+00:06:21.240 --> 00:06:23.880
+So what we're doing is we're basically
+saying if the guess is less than
 
-00:06:24.680 --> 00:06:26.080
- we print out too low.
+00:06:23.880 --> 00:06:24.640
+42,
+
+00:06:24.640 --> 00:06:26.080
+we print out too low.
 
 00:06:26.080 --> 00:06:29.320
- If it's above 42, we print too high.
+If it's above 42, we print too high.
 
 00:06:29.320 --> 00:06:32.240
- And of course, if it is 42, we print out just right.
+And of course, if it is 42,
+we print out just right.
 
-00:06:32.240 --> 00:06:36.880
- And since our guess was 200, it prints out too high.
+00:06:32.240 --> 00:06:36.000
+And since our guess was 200,
+it prints out too high.
 
-00:06:36.880 --> 00:06:41.840
- And so basically, this makes this view code a lot simpler and
+00:06:36.000 --> 00:06:41.840
+And so basically this makes
+this view code a lot simpler and
 
 00:06:41.840 --> 00:06:45.640
- doesn't put a less than and greater than and concatenations.
+doesn't put a less than and
+greater than and concatenations.
 
 00:06:45.640 --> 00:06:48.440
- It's all substituted by this render routine.
+It's all substituted
+by this render routine.
 
 00:06:48.440 --> 00:06:52.000
- Now the render routine returns an HTTP response request.
+Now the render routine returns
+an HTTP response request.
 
 00:06:52.000 --> 00:06:54.680
- So when we get that back, we just return it.
+So when we get that back,
+we just return it.
 
 00:06:54.680 --> 00:06:58.120
- So we hand back to Django the HTTP response request and
+So we hand back to Django
+the HTTP response request and
 
 00:06:58.120 --> 00:07:03.040
- then the page is displayed in our browser.
+then the page is
+displayed in our browser.
 
 00:07:03.040 --> 00:07:05.080
- Remember that we have a Django project.
+Remember that we have
+a Django project.
 
 00:07:05.080 --> 00:07:06.600
- And this is the Django project.
+And this is the Django project.
 
 00:07:06.600 --> 00:07:09.440
- In my case, the Django project is DJ4E samples.
+In my case, the Django
+project is DJ4E samples.
 
 00:07:09.440 --> 00:07:13.080
- And I have a bunch of little applications, all these things.
+And I have a bunch of little
+applications, all these things.
 
 00:07:13.080 --> 00:07:15.960
- As a matter of fact, Temple is the one we're working at right now.
+As a matter of fact, Temple is the
+one we're working at right now.
 
-00:07:15.960 --> 00:07:19.500
- Those are just different pieces of sample source code that I've built for
+00:07:15.960 --> 00:07:19.400
+Those are just different pieces of
+sample source code that I've built
 
-00:07:19.500 --> 00:07:21.400
- this class to talk about.
+00:07:19.400 --> 00:07:19.480
+for
+
+00:07:19.480 --> 00:07:21.400
+this class to talk about.
 
 00:07:21.400 --> 00:07:23.680
- And so those are applications.
+And so those are applications.
 
-00:07:23.680 --> 00:07:26.360
- So it's just that Django terminology.
+00:07:23.680 --> 00:07:26.400
+So it's just that
+Django terminology.
 
-00:07:26.360 --> 00:07:30.280
- Project made up of one or more applications and folders, okay.
+00:07:26.400 --> 00:07:30.200
+Project made up of one or more
+applications and folders, okay?
 
-00:07:30.280 --> 00:07:35.600
- And so the problem is these templates, when Django starts up,
+00:07:30.200 --> 00:07:35.640
+And so the problem is, is these
+templates, when Django starts up,
 
-00:07:35.600 --> 00:07:39.480
- based on the settings.py, it loads all these files up.
+00:07:35.640 --> 00:07:40.600
+based on the settings.py, it loads
+all these files up, loads them all
 
-00:07:39.480 --> 00:07:41.040
- Loads them all up.
+00:07:40.600 --> 00:07:41.080
+up.
 
-00:07:41.040 --> 00:07:46.680
- And so it loads them all up and the templates are actually global.
+00:07:41.080 --> 00:07:46.720
+And so it loads them all up and
+the templates are actually global.
 
-00:07:46.680 --> 00:07:47.760
- And we'll see this in a bit.
+00:07:46.720 --> 00:07:47.800
+And we'll see this in a bit.
 
-00:07:47.760 --> 00:07:51.040
- They're global across all of the applications.
+00:07:47.800 --> 00:07:51.080
+They're global across
+all of the applications.
 
-00:07:51.040 --> 00:07:58.160
- And so the problem is is that if you have a template name like detail.html.
+00:07:51.080 --> 00:07:58.160
+And so the problem is,
+is that if you have a template name
+like detail.html.
 
-00:07:58.160 --> 00:08:02.040
- And you have a whole bunch of applications like I do, all of which want to have
+00:07:58.160 --> 00:08:01.640
+And you have a whole bunch of
+applications like I do, all of which
 
-00:08:02.040 --> 00:08:05.600
- a template named detail.html, it doesn't work.
+00:08:01.640 --> 00:08:02.080
+wanna have a
+
+00:08:02.080 --> 00:08:05.600
+template named detail.html,
+it doesn't work.
 
 00:08:05.600 --> 00:08:10.720
- Cuz which detail.html, it'd be template/detail in two folders.
+Cuz which detail.html, it'd be
+template/detail in two folders.
 
 00:08:10.720 --> 00:08:12.640
- It's not clear which one you're talking about.
+It's not clear which one
+you're talking about.
 
 00:08:12.640 --> 00:08:17.880
- So we've adopted a convention that we take the application name and
+So we've adopted a convention that
+we take the application name and
 
 00:08:17.880 --> 00:08:21.800
- we make a sub-folder inside of templates that's the application name.
+we make a subfolder inside of
+templates that's the application name.
 
 00:08:21.800 --> 00:08:25.960
- And then we use this favs/detail.html or
+And then we use this
+fabs/detail.html or
 
 00:08:25.960 --> 00:08:29.400
- pics/detail.html as the name of the template.
+pics/detail.html as the
+name of the template.
 
 00:08:29.400 --> 00:08:32.240
- So in a sense we're introducing a sub-folder.
+So in a sense we're
+introducing a subfolder.
 
 00:08:32.240 --> 00:08:36.040
- It's a little jarring at first cuz you see it's the same.
+It's a little jarring at first
+cuz you see it's the same.
 
 00:08:36.040 --> 00:08:37.280
- It's a good convention.
+It's a good convention.
 
 00:08:37.280 --> 00:08:40.880
- I mean, it's unfortunate we have to have the convention.
+I mean, it's unfortunate we
+have to have the convention.
 
 00:08:40.880 --> 00:08:45.120
- But because these names end up being global across your entire
+But because these names end up
+being global across your entire
 
-00:08:45.120 --> 00:08:51.480
- Django project in each application, and to get them properly named,
+00:08:45.120 --> 00:08:50.080
+Django project in each application
+and to get them a name.
+
+00:08:50.080 --> 00:08:51.480
+To get them properly named,
 
 00:08:51.480 --> 00:08:55.360
- it's necessary to introduce this extra level of redirection.
+it's necessary to introduce
+this extra level of redirection.
 
-00:08:55.360 --> 00:08:59.800
- We get the logins, there's templates that are stored outside in other applications.
+00:08:55.360 --> 00:08:59.130
+We get the logins, there's templates
+that are stored outside in other
+
+00:08:59.130 --> 00:08:59.800
+applications.
 
 00:08:59.800 --> 00:09:02.760
- So sometimes you wanna get a template in some other application.
+So sometimes you wanna get a
+template in some other application.
 
 00:09:02.760 --> 00:09:07.040
- So there's all kind of reasons this is a great idea.
+So there's all kind of
+reasons this is a great idea.
 
 00:09:07.040 --> 00:09:08.880
- It just isn't the prettiest thing in the world.
+It just isn't the prettiest
+thing in the world.
 
 00:09:08.880 --> 00:09:11.800
- So just, when you see it, don't freak out.
+So just when you see it,
+don't freak out.
 
-00:09:11.800 --> 00:09:15.600
- I try to call it out in the slides.
+00:09:11.800 --> 00:09:15.560
+I try to call it out in the slides.
 
-00:09:15.600 --> 00:09:20.160
- And so we put these paths that includes the application name twice.
+00:09:15.560 --> 00:09:20.160
+And so we put these paths that
+includes the application name twice.
 
-00:09:20.160 --> 00:09:25.440
- It's weird, but it is necessary to do this because of the notion that
+00:09:20.160 --> 00:09:25.400
+It's weird, but it is necessary to
+do this because of the notion that
 
-00:09:25.440 --> 00:09:30.400
- all these template names are global across the entire application.
+00:09:25.400 --> 00:09:30.400
+all these template names are global
+across the entire application.
 
-00:09:30.400 --> 00:09:32.560
- But if then we called this the template name,
+00:09:30.400 --> 00:09:33.160
+But if then we call this the
+template name with the name of the
 
-00:09:32.560 --> 00:09:35.520
- with the name of the application prefixed, away it goes.
+00:09:33.160 --> 00:09:33.760
+application
 
-00:09:35.520 --> 00:09:39.560
- Django could have made that a little easier for us, but they basically didn't.
+00:09:33.760 --> 00:09:35.520
+prefixed, away it goes.
+
+00:09:35.520 --> 00:09:39.000
+Django could have made that a little
+easier for us, but they basically
+
+00:09:39.000 --> 00:09:39.560
+didn't.
 
 00:09:39.560 --> 00:09:40.880
- And so we have to do this.
+And so we have to do this.
 
 00:09:40.880 --> 00:09:43.720
- But everybody does it the same way.
+But everybody does it the same way.
 
 00:09:43.720 --> 00:09:47.440
- So now what I wanna talk about is the actual templating language itself.
+So now what I wanna talk about is the
+actual templating language itself.
 
 00:09:47.440 --> 00:09:49.920
- I showed you a couple examples, the double curly braces.
+I showed you a couple examples,
+the double curly braces.
 
-00:09:49.920 --> 00:09:53.680
- But it turns out there are lots of things that you can do with double curly braces
+00:09:49.920 --> 00:09:52.560
+But it turns out there are lots of
+things that you can do with double
 
-00:09:53.680 --> 00:09:54.760
- in the template language.
+00:09:52.560 --> 00:09:53.680
+curly braces
 
-00:09:54.760 --> 00:10:04.760
- [MUSIC]
+00:09:53.680 --> 00:09:54.800
+in the template language.
+
+00:09:54.800 --> 00:10:04.800
+[MUSIC]

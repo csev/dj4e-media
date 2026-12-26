@@ -1,499 +1,995 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.480
- So now we're going to talk about how you use JavaScript in a browser and as I said before
+00:00:00.000 --> 00:00:03.600
+So now we're going to talk about
+how you use JavaScript in a browser,
 
-00:00:04.480 --> 00:00:08.520
-This is just only one of the possible ways that you might use JavaScript
+00:00:03.600 --> 00:00:04.440
+and as I said before,
 
-00:00:08.520 --> 00:00:16.560
-But this is pretty much what we'd call vanilla JavaScript or basic JavaScript or JavaScript without jQuery or JavaScript without Node
+00:00:04.440 --> 00:00:08.480
+this is just only one of the
+possible ways that you might use
+JavaScript.
 
-00:00:16.560 --> 00:00:18.960
+00:00:08.480 --> 00:00:12.670
+But this is pretty much what we'd
+call vanilla JavaScript or basic
+JavaScript or
+
+00:00:12.670 --> 00:00:16.520
+JavaScript without Vue or JavaScript
+without jQuery or JavaScript without
+Node.
+
+00:00:16.520 --> 00:00:22.650
 This was the original JavaScript
+purpose, right? It was to be in the
 
-00:00:18.960 --> 00:00:24.740
- JavaScript purpose right it was to be in the browser augment HTML
+00:00:22.650 --> 00:00:24.700
+browser, augment HTML.
 
-00:00:24.740 --> 00:00:29.960
- So here we have a happy little bit of HTML
+00:00:24.700 --> 00:00:28.640
+So here we have a
+happy little bit of
 
-00:00:30.000 --> 00:00:34.300
- We got some HTML you got a body you got a paragraph tag and we got this script tag
+00:00:29.420 --> 00:00:33.300
+HTML. We got some HTML, you got a
+body, you got a paragraph tag, and we
 
-00:00:34.300 --> 00:00:41.720
- So the script tag says we're moving out of HTML as syntax and we are then writing some JavaScript code
+00:00:33.300 --> 00:00:34.320
+got this script tag.
 
-00:00:41.720 --> 00:00:44.240
- And we are talking to the document
+00:00:34.320 --> 00:00:39.650
+So the script tag says we're moving
+out of HTML as syntax, and we are
 
-00:00:44.240 --> 00:00:48.420
- Document the DOM is in a sense that part of your browser
+00:00:39.650 --> 00:00:41.720
+then writing some JavaScript code.
 
-00:00:48.420 --> 00:00:53.400
- That's like the pixels that you're seeing and so this JavaScript code can write
+00:00:41.720 --> 00:00:44.260
+And we are talking to the document.
 
-00:00:53.400 --> 00:00:59.160
- To what you're seeing on the screen by going through this const or this variable called document
+00:00:44.260 --> 00:00:49.160
+Document, the DOM, is in a sense
+that part of your browser that's like
 
-00:00:59.680 --> 00:01:01.680
- document dot write
+00:00:49.160 --> 00:00:50.760
+the pixels that you're seeing.
 
-00:01:01.680 --> 00:01:07.420
- writes onto the screen and so if you take a look at this code it's it's it's coming down
+00:00:50.760 --> 00:00:55.540
+So this JavaScript code can write
+to what you're seeing on the screen
 
-00:01:07.420 --> 00:01:10.820
- It's outcomes the title outcomes the body the paragraph comes out
+00:00:55.540 --> 00:00:56.720
+by going through this
 
-00:01:10.820 --> 00:01:15.520
- Then it drops into JavaScript and then this little string gets written out and it goes back in
+00:00:57.160 --> 00:01:00.720
+const, or this variable called
+document. Document.write
 
-00:01:15.520 --> 00:01:21.400
- The no script tag is in case there's no JavaScript which is really rare these days and then the paragraph comes out
+00:01:00.720 --> 00:01:06.050
+writes onto the screen. And so if
+you take a look at this code, it's
 
-00:01:21.400 --> 00:01:25.560
- So the point is is that this has created a three line web page
+00:01:06.050 --> 00:01:07.360
+coming down,
 
-00:01:25.760 --> 00:01:31.680
- The first and the fourth a third line come from HTML and the second line comes from JavaScript
+00:01:07.360 --> 00:01:11.330
+the title out comes to the body, the
+paragraph comes out, then it drops
 
-00:01:31.680 --> 00:01:34.040
- Not that this is a particularly useful example
+00:01:11.330 --> 00:01:12.200
+into JavaScript,
 
-00:01:34.040 --> 00:01:36.860
- It just points out that
+00:01:12.200 --> 00:01:15.480
+and then this little string gets
+written out, then it goes back in.
 
-00:01:36.860 --> 00:01:42.560
- JavaScript has access to the screen when it's running inside of a web page
+00:01:15.480 --> 00:01:19.000
+The no script tag is in case there's
+no JavaScript, which is really
 
-00:01:42.560 --> 00:01:46.440
- That's powerful and we're gonna drive a truck through all that
+00:01:19.000 --> 00:01:21.360
+rare these days,
+and then the paragraph comes out.
 
-00:01:46.440 --> 00:01:51.360
- So whenever I learn a new programming language, the first thing I got to do is print a debug statement
+00:01:21.480 --> 00:01:25.920
+So the point is is that this has
+created a three line web page, the
 
-00:01:52.040 --> 00:01:58.940
- And the debug statement is called alert and you say alert you put a string in it and it stops
+00:01:25.920 --> 00:01:28.360
+first and the third line come from
 
-00:01:58.940 --> 00:02:03.380
- This stops the program and you have to press ok then it continues on so that way
+00:01:28.360 --> 00:01:32.550
+HTML, and the second line comes
+from JavaScript. Not that this is a
 
-00:02:03.380 --> 00:02:08.280
- I'm like did that code run or not and I just put a little alert hello world in there and then poof up it goes
+00:01:32.550 --> 00:01:34.040
+particularly useful example,
 
-00:02:08.280 --> 00:02:13.900
- And then just pops up a little dialogue and you press ok and it continues. So that's really quite nice
+00:01:34.040 --> 00:01:36.840
+it just points out that
 
-00:02:13.900 --> 00:02:15.900
- And so here's a little example of that
+00:01:36.840 --> 00:01:42.170
+JavaScript has access to the screen
+when it's running inside of a web
 
-00:02:15.900 --> 00:02:18.840
- where we're cruising along
+00:01:42.170 --> 00:01:42.520
+page.
 
-00:02:19.480 --> 00:02:26.800
- The paragraph is written out and one of the things that you'll notice is that this alert box actually stops the JavaScript
+00:01:42.520 --> 00:01:46.400
+That's powerful, and we're going
+to drive a truck through all that.
 
-00:02:26.800 --> 00:02:34.560
- So we switch into JavaScript the browser is still parsing the page and you'll see sometimes the little spinner is still spinning
+00:01:46.400 --> 00:01:49.870
+So whenever I learn a new programming
+language, the first thing I got
 
-00:02:34.560 --> 00:02:38.640
- So it stops it puts up the alert dialog box here
+00:01:49.870 --> 00:01:51.320
+to do is print a debug statement.
 
-00:02:38.640 --> 00:02:44.580
- I am and waits until you press ok and in a sense your browser is paused at that point
+00:01:52.440 --> 00:01:54.760
+And the debug statement
+is called alert,
 
-00:02:44.920 --> 00:02:51.100
- Because literally it doesn't know what you're gonna do and this JavaScript has every right to change every bit of this page because the
+00:01:54.760 --> 00:01:59.120
+and you say alert, you put a string
+in it, and it stops, it stops the
 
-00:02:51.100 --> 00:02:53.340
- JavaScript is in the page
+00:01:59.120 --> 00:02:01.560
+program, and you have to press OK,
 
-00:02:53.340 --> 00:02:55.840
- using a document
+00:02:01.560 --> 00:02:05.000
+then it continues on. So that way
+I'm like, did that code run or not?
 
-00:02:55.840 --> 00:03:02.760
- So it pauses until you press ok and then it picks back up and then and then it will write hello world and the second
+00:02:05.000 --> 00:02:07.950
+And I just put a little alert hello
+world in there, and then poof, up
 
-00:03:02.760 --> 00:03:10.520
- Paragraph will come but alert you just stick it in your JavaScript and whatever is happening bang. It stops right there and everything stops
+00:02:07.950 --> 00:02:10.280
+it goes, and then just
+pops up a little dialogue,
 
-00:03:11.840 --> 00:03:15.500
- and so that's that's it's pretty cool thing and so it's a
+00:02:10.280 --> 00:02:14.160
+and you press OK, and it continues.
+So that's really quite nice. And so
 
-00:03:15.500 --> 00:03:17.720
- You can't use it too much
+00:02:14.160 --> 00:02:15.960
+here's a little example of that,
 
-00:03:17.720 --> 00:03:22.440
- You can't use it in a loop and if you do it too many times your browser like why is this page throwing up?
+00:02:15.960 --> 00:02:19.080
+where we're cruising along,
 
-00:03:22.440 --> 00:03:26.440
- So many alert boxes, but in a pinch. It's the simplest thing
+00:02:19.800 --> 00:02:21.800
+the paragraph is written out,
 
-00:03:26.440 --> 00:03:34.600
- So there's three ways to get JavaScript into your web page one is in line in the document
+00:02:21.800 --> 00:02:24.720
+and one of the things that you'll
+notice is that this alert box
 
-00:03:34.600 --> 00:03:37.960
- And that's what I just showed you with a data script data data slash script
+00:02:24.720 --> 00:02:26.760
+actually stops the JavaScript.
 
-00:03:38.200 --> 00:03:43.120
- It can be we've done and we've done this before it's part of an event and an HTML tag
+00:02:26.760 --> 00:02:28.440
+So we switch into JavaScript,
 
-00:03:43.120 --> 00:03:48.800
- I'll show you that or you can put the JavaScript in its own little file usually ending in dot JS
+00:02:28.440 --> 00:02:32.460
+the browser is still parsing the
+page, and you'll see sometimes the
 
-00:03:48.800 --> 00:03:51.960
- So here's the second one. This is the one
+00:02:32.460 --> 00:02:34.680
+little spinner is still spinning.
 
-00:03:51.960 --> 00:03:56.840
- Where we're putting in an onclick method and so we've been doing this, right?
+00:02:34.680 --> 00:02:40.010
+So it stops, it puts up the alert
+dialogue box, here I am, and waits
 
-00:03:56.840 --> 00:04:02.880
- We've been doing on click methods where we'll have an href and then on click and then say something and in this one
+00:02:40.010 --> 00:02:41.080
+until you press OK.
 
-00:04:03.200 --> 00:04:10.160
- This part here in the middle that is just JavaScript and that's why it has semicolons to end each line white space doesn't matter
+00:02:41.080 --> 00:02:44.600
+And in a sense, your browser
+is paused at that point,
 
-00:04:10.160 --> 00:04:12.160
- This isn't Python
+00:02:45.160 --> 00:02:47.950
+because literally, it doesn't know
+what you're going to do, and this
 
-00:04:12.160 --> 00:04:14.320
- Don't need new lines, etc
+00:02:47.950 --> 00:02:50.680
+JavaScript has every right to
+change every bit of this page,
 
-00:04:14.320 --> 00:04:21.360
- So when we click on this click me button that is going to start running this code now the page is already fully
+00:02:50.680 --> 00:02:53.000
+because the JavaScript
+is in the page,
 
-00:04:21.360 --> 00:04:26.080
- fully rendered and the click me button is waiting to be clicked and
+00:02:53.000 --> 00:02:55.960
+using a document.
 
-00:04:26.080 --> 00:04:32.160
- Onclick that's when a click happens event driven programming then it runs the alert pauses
+00:02:55.960 --> 00:02:59.960
+So it pauses until you press OK, and
+then it picks back up, and then it
 
-00:04:32.760 --> 00:04:34.760
- Better change the color there
+00:02:59.960 --> 00:03:03.560
+will write hello world,
+and the second paragraph will come.
 
-00:04:34.760 --> 00:04:37.400
- It runs it runs the alert
+00:03:03.560 --> 00:03:07.200
+But alert, you just stick it in
+your JavaScript, and whatever's
 
-00:04:37.400 --> 00:04:41.400
- Come I can't get it to be yellow
+00:03:07.200 --> 00:03:10.600
+happening, bang, it stops right
+there, and everything stops.
 
-00:04:41.400 --> 00:04:44.280
- There's yellow
+00:03:12.120 --> 00:03:15.560
+And so that's a, that's, it's a
+pretty cool thing, and so it's a,
 
-00:04:44.280 --> 00:04:45.720
- Clear it
+00:03:15.560 --> 00:03:19.470
+you can't use it too much, you can't
+use it in a loop, and if you do it
 
-00:04:45.720 --> 00:04:49.960
- Go back up and be yellow. Thank you for being yellow
+00:03:19.470 --> 00:03:21.000
+too many times,
+your browser will be like,
 
-00:04:49.960 --> 00:04:55.760
- So you click on it it runs this JavaScript which runs the alert which pops the box up
+00:03:21.000 --> 00:03:24.920
+why is this page throwing up so many
+alert boxes? But in a pinch, it's
 
-00:04:55.760 --> 00:05:00.000
- Then you press the okay, and then it continues on this code now the return falls
+00:03:24.920 --> 00:03:26.440
+the simplest thing.
 
-00:05:00.800 --> 00:05:05.320
- Is telling the anchor tag not to follow the link?
+00:03:26.440 --> 00:03:32.600
+So there's three ways to get
+JavaScript into your web page.
 
-00:05:05.320 --> 00:05:13.720
- Right. And so that basically says I the on click method have processed this particular click and so that's what the return false does
+00:03:32.600 --> 00:03:36.120
+One is inlining the document, and
+that's what I just showed you, with a
 
-00:05:13.720 --> 00:05:16.680
- So we are basically just have
+00:03:36.120 --> 00:03:37.960
+da-da-da-da script,
+da-da-da-da-slash script.
 
-00:05:16.680 --> 00:05:24.160
- JavaScript in the middle of a tag that's triggered when an event happens so event-based programming
+00:03:38.520 --> 00:03:41.920
+It can be, we've done, and we've
+done this before, it's part of an
 
-00:05:24.160 --> 00:05:30.640
- The other thing we can do is we can make this in a completely separate file
+00:03:41.920 --> 00:03:43.160
+event, an HTML tag,
 
-00:05:30.880 --> 00:05:32.880
- So we're gonna have this file called script.js
+00:03:43.160 --> 00:03:47.040
+I'll show you that, or you can put
+the JavaScript in its own little
 
-00:05:32.880 --> 00:05:36.760
- Now it doesn't need a script tag because it knows that it's JavaScript
+00:03:47.040 --> 00:03:48.920
+file, usually ending in .js.
 
-00:05:36.760 --> 00:05:40.640
- so that's just code this happens to be one line that's got a document dot write hello world and
+00:03:48.920 --> 00:03:52.040
+So here's the second one.
+This is the one
 
-00:05:40.640 --> 00:05:43.880
- Now we embed it with a script tag in a slash script
+00:03:52.040 --> 00:03:56.610
+where we're putting in an onClick
+method, and so we've been doing this,
 
-00:05:43.880 --> 00:05:49.520
- But now we just say source equals script it pulls it in it loads and runs and parses that whole thing and
+00:03:56.610 --> 00:03:56.840
+right?
 
-00:05:49.520 --> 00:05:56.080
- As a side effect it writes out, you know one paragraph. Hello world on the second paragraph and of course
+00:03:56.840 --> 00:04:01.240
+We've been doing onClick methods,
+where we'll have an href,
+and then onClick,
 
-00:05:56.720 --> 00:06:02.200
- Usually this isn't doing work. Usually this is defining a bunch of functions that we're going to use later
+00:04:01.240 --> 00:04:02.920
+and then say something,
+and in this one,
+
+00:04:03.480 --> 00:04:06.760
+this part here in the middle, that
+is just JavaScript, and that's why
+
+00:04:06.760 --> 00:04:10.200
+it has semicolons to end each line.
+White space doesn't matter,
+
+00:04:10.200 --> 00:04:12.280
+this isn't Python,
+
+00:04:12.280 --> 00:04:14.520
+don't need new lines, etc.
+
+00:04:14.520 --> 00:04:18.870
+So when we click on this click
+me button, that is going to start
+
+00:04:18.870 --> 00:04:21.400
+running this code.
+Now the page is already fully,
+
+00:04:21.400 --> 00:04:26.640
+fully rendered, and the click me
+button is waiting to be clicked, and
+
+00:04:26.640 --> 00:04:27.160
+onClick,
+
+00:04:27.160 --> 00:04:31.040
+that's when a click happens, event-driven
+programming, then it runs the
+
+00:04:31.040 --> 00:04:32.200
+alert, pauses,
+
+00:04:33.000 --> 00:04:35.000
+better change the color there,
+
+00:04:35.000 --> 00:04:37.720
+it runs it, runs the alert.
+
+00:04:37.720 --> 00:04:41.560
+How come I can't
+get it to be yellow?
+
+00:04:41.560 --> 00:04:44.440
+There it's yellow.
+
+00:04:44.440 --> 00:04:46.040
+Clear it,
+
+00:04:46.040 --> 00:04:47.480
+go back up,
+
+00:04:47.480 --> 00:04:49.080
+and be yellow.
+
+00:04:49.080 --> 00:04:53.720
+Thank you for being yellow. So you
+click on it, it runs this JavaScript,
+
+00:04:53.720 --> 00:04:54.520
+which runs the alert,
+
+00:04:54.520 --> 00:04:58.400
+which pops the box up, then you press
+the OK, and then it continues on
+
+00:04:58.400 --> 00:05:00.200
+this code. Now the return false
+
+00:05:01.880 --> 00:05:05.320
+is telling the anchor tag
+not to follow the link,
+
+00:05:05.320 --> 00:05:10.120
+right? And so that basically says I,
+the onClick method, have processed
+
+00:05:10.120 --> 00:05:11.480
+this particular click,
+
+00:05:11.480 --> 00:05:16.760
+and so that's what the return false
+does. So we are basically just have
+
+00:05:16.760 --> 00:05:21.320
+JavaScript in the middle of a tag
+that's triggered when an event
+
+00:05:21.320 --> 00:05:24.220
+happens, so event-based programming.
+
+00:05:24.220 --> 00:05:30.350
+The other thing we can do is we can
+make this in a completely separate
+
+00:05:30.350 --> 00:05:30.680
+file.
+
+00:05:30.840 --> 00:05:32.920
+So we're going to have
+this file called script.js.
+
+00:05:32.920 --> 00:05:36.760
+Now it doesn't need a script tag
+because it knows that it's JavaScript,
+
+00:05:36.760 --> 00:05:38.520
+so that's just code.
+This happens to be one line
+
+00:05:38.520 --> 00:05:40.600
+that's got a
+document.writeHelloWorld,
+
+00:05:40.600 --> 00:05:44.260
+and now we embed it with a script
+tag and a slash script, but now we
+
+00:05:44.260 --> 00:05:45.560
+just say source equals script.
+
+00:05:45.560 --> 00:05:49.240
+It pulls it in, it loads and
+runs and parses that whole thing,
+
+00:05:49.240 --> 00:05:53.810
+and as a side effect, it writes out,
+you know, one paragraph hello
+
+00:05:53.810 --> 00:05:56.120
+world on the second paragraph.
+And of course,
+
+00:05:56.600 --> 00:06:00.070
+usually this isn't doing work.
+Usually this is defining a bunch of
+
+00:06:00.070 --> 00:06:02.200
+functions that we're
+going to use later,
 
 00:06:02.200 --> 00:06:06.080
- And so usually this is script.js is a function function function function
+and so usually this is script.js
+is a function, function, function,
 
-00:06:06.080 --> 00:06:10.320
- So we're kind of loading a library of functions that we're going to use later
+00:06:06.080 --> 00:06:06.360
+function,
 
-00:06:10.320 --> 00:06:16.640
- But I just put this document right so you can kind of see when it's happening as the document is loading
+00:06:06.360 --> 00:06:09.970
+so we're kind of loading a library
+of functions that we're going to use
 
-00:06:16.640 --> 00:06:24.400
- So in any programming language we can make errors as a programmer right we can make syntax errors
+00:06:09.970 --> 00:06:10.360
+later,
 
-00:06:24.960 --> 00:06:26.960
- the problem is
+00:06:10.360 --> 00:06:13.590
+but I just put this document right
+so you can kind of see when it's
 
-00:06:26.960 --> 00:06:32.960
- When you're looking at a web page and then that web page there's a JavaScript syntax error
+00:06:13.590 --> 00:06:16.600
+happening as the
+document is loading.
 
-00:06:32.960 --> 00:06:39.720
- They decided a long time ago not to bother the poor user with a JavaScript syntax error
+00:06:16.600 --> 00:06:22.460
+So in any programming language,
+we can make errors as a programmer,
 
-00:06:39.720 --> 00:06:47.000
- Because really the person unless you're writing it in the first place the person looking at the screen of you know
+00:06:22.460 --> 00:06:24.520
+right? We can make syntax errors.
 
-00:06:47.000 --> 00:06:50.400
- Amazon calm or or dr. Chuck calm
+00:06:25.240 --> 00:06:27.240
+The problem is
 
-00:06:51.320 --> 00:06:55.880
- If I got a syntax error in dr. Chuck calm why tell you that there's a syntax error?
+00:06:27.240 --> 00:06:31.320
+when you're looking at a web page
+and in that web page there's a
 
-00:06:55.880 --> 00:06:58.480
- so what it actually does is it just like
+00:06:31.320 --> 00:06:33.080
+JavaScript syntax error,
 
-00:06:58.480 --> 00:07:03.440
- Well, I best I guess I'll stop running the JavaScript because it's got a problem
+00:06:33.080 --> 00:06:38.410
+they decided a long time ago not
+to bother the poor user with a
 
-00:07:03.440 --> 00:07:08.520
- But I'm not going to tell the user which means my page is broken and I don't even know that so it stops
+00:06:38.410 --> 00:06:39.720
+JavaScript syntax error,
 
-00:07:08.520 --> 00:07:12.920
- And so syntax errors happen and it just stops the execution
+00:06:39.720 --> 00:06:43.800
+because really the person, unless
+you're writing it in the first place,
 
-00:07:12.920 --> 00:07:19.880
- So let's take a look at a little example here a little example where we have two chunks of JavaScript
+00:06:43.800 --> 00:06:45.960
+the person looking at the screen of,
 
-00:07:19.880 --> 00:07:23.600
- We come in we got the first one and this first one has a syntax error
+00:06:45.960 --> 00:06:50.440
+you know, amazon.com
+or or drchuck.com,
 
-00:07:23.600 --> 00:07:29.560
- Okay, and that means the alerts not going to work now. What happens is is it in effect?
+00:06:51.640 --> 00:06:54.900
+if I got a syntax error in drchuck.com,
+why tell you that there's a
 
-00:07:29.560 --> 00:07:33.960
- Ignores everything after that point if it's executing through a script file
+00:06:54.900 --> 00:06:55.880
+syntax error?
 
-00:07:33.960 --> 00:07:38.040
- It might be defining a bunch of functions if it finds a syntax error a third of the way through
+00:06:55.880 --> 00:06:58.440
+So what it actually
+does is it just like,
 
-00:07:38.040 --> 00:07:42.720
- The other two-thirds don't matter because it is stopped parsing that file
+00:06:58.440 --> 00:07:03.010
+well, I guess I'll stop running
+the JavaScript because it's got a
 
-00:07:42.720 --> 00:07:46.720
- Until the end of the script tag and then when it sees a new script tag
+00:07:03.010 --> 00:07:03.320
+problem,
 
-00:07:46.720 --> 00:07:52.280
- Hope Springs eternal and it starts parsing it again. And so that's why when this page runs
+00:07:03.320 --> 00:07:06.040
+but I'm not going to tell the user,
+which means my page is broken and I
 
-00:07:52.280 --> 00:07:59.520
- When this page runs you see first paragraph this goes blows up
+00:07:06.040 --> 00:07:07.000
+don't even know that.
 
-00:07:59.520 --> 00:08:06.240
- Which means it skips down to here then you see two paragraph come out and then you see the alert second time
+00:07:07.000 --> 00:07:10.520
+So it stops,
+and so syntax errors happen,
 
-00:08:06.240 --> 00:08:11.960
- you never see any of these alerts because that error is on the first line of the JavaScript which
+00:07:10.520 --> 00:07:13.080
+and it just stops the execution.
 
-00:08:13.840 --> 00:08:19.540
- Invalidates the rest of the JavaScript, but until another script tag and sometimes what you're doing
+00:07:13.080 --> 00:07:16.440
+So let's take a look at
+a little example here,
 
-00:08:19.540 --> 00:08:24.280
- You're like including one library another library and another library another library
+00:07:16.440 --> 00:07:20.440
+a little example where we have two
+chunks of JavaScript. We come in, we
 
-00:08:24.280 --> 00:08:30.960
- If you have a syntax error in that library that you're including most of that library won't actually be activated, right and
+00:07:20.440 --> 00:07:21.160
+got the first one,
 
-00:08:30.960 --> 00:08:36.280
- But it doesn't mean if you have like five libraries that you're loading with five script tags
+00:07:21.640 --> 00:07:23.640
+and this first one
+has a syntax error.
 
-00:08:36.280 --> 00:08:41.600
- Just because the first library has a syntax error. It can still load the other four other four libraries, but it's just
+00:07:23.640 --> 00:07:28.730
+Okay, and that means the alert's not
+going to work. Now what happens is,
 
-00:08:42.120 --> 00:08:46.040
- It punts there could be hundreds of lines of code here
+00:07:28.730 --> 00:07:29.560
+is it in effect
 
-00:08:46.040 --> 00:08:52.640
- And it all is for not because it saw a syntax error and ignored the rest of it up to the end of that script tag
+00:07:29.560 --> 00:07:33.750
+ignores everything after that point.
+If it's executing through a script
 
-00:08:52.640 --> 00:09:02.440
- Now the end user can't see the error so when you're doing software development you got to put in extra effort because when you're like
+00:07:33.750 --> 00:07:33.960
+file,
 
-00:09:02.440 --> 00:09:05.980
- writing code and hinting refresh writing code and hitting refresh well
+00:07:33.960 --> 00:07:36.980
+it might be defining a bunch of
+functions. If it finds a syntax error a
 
-00:09:05.980 --> 00:09:09.200
- Yeah, that's the user hitting the refresh in the browser
+00:07:36.980 --> 00:07:38.360
+third of the way through,
 
-00:09:09.200 --> 00:09:15.920
- But if you're writing JavaScript you want to see what's wrong and so we have places that we have to look to see if there
+00:07:38.360 --> 00:07:42.280
+the other two-thirds don't matter
+because it has stopped parsing that
 
-00:09:15.920 --> 00:09:22.820
- Are actually JavaScript errors in our code and once we start developing JavaScript. I assure you that there will be errors in your code
+00:07:42.280 --> 00:07:42.840
+file
 
-00:09:22.820 --> 00:09:24.820
- There's always errors in my code and
+00:07:42.840 --> 00:07:46.860
+until the end of the script tag. And
+then when it sees a new script tag,
 
-00:09:24.820 --> 00:09:30.560
- So all of these situations whether it's all these browsers Firefox Chrome
+00:07:46.860 --> 00:07:47.800
+hope springs eternal,
 
-00:09:30.560 --> 00:09:36.640
- Safari they all have some kind of a web developer console that you unlock and then you can go
+00:07:48.360 --> 00:07:52.440
+and it starts parsing it again. And
+so that's why when this page runs,
 
-00:09:36.640 --> 00:09:42.480
- There's always one of these tabs that says console and console is all the error messages that are coming out
+00:07:52.440 --> 00:07:57.320
+when this page runs,
+you see first paragraph,
 
-00:09:42.480 --> 00:09:49.240
- And so if you made that same bit of code and you had the console turned on you would see a happy little error
+00:07:57.320 --> 00:08:02.680
+this goes, blows up, which means
+it skips down to here. Then you see
 
-00:09:49.240 --> 00:09:52.480
- That says syntax error on line three of that file
+00:08:02.680 --> 00:08:04.040
+two paragraph come out,
 
-00:09:52.480 --> 00:09:57.480
- I mean it would just run the okay is the later in the file, but it will tell us that
+00:08:04.040 --> 00:08:07.920
+and then you see the alert second
+time. You never see any of these
 
-00:09:57.480 --> 00:10:01.120
- So you'll find that once you start developing JavaScript
+00:08:07.920 --> 00:08:09.720
+alerts because that error is on
 
-00:10:01.600 --> 00:10:09.240
- You're making a big mistake if you don't have this this little developer console open almost all the time at least to the development to the JavaScript
+00:08:09.720 --> 00:08:14.170
+the first line of the JavaScript,
+which invalidates the rest of the
 
-00:10:09.240 --> 00:10:15.360
- Console because that's how you debug your JavaScript you it'll literally just like silently you're like
+00:08:14.170 --> 00:08:15.480
+JavaScript, but
 
-00:10:15.360 --> 00:10:19.920
- My change something and nothing happened. I changed something and nothing happened. I'm going crazy
+00:08:16.040 --> 00:08:19.480
+until another script tag.
+And sometimes what you're doing,
 
-00:10:19.920 --> 00:10:24.660
- Well, look at the console you change something but there was a syntax error above it
+00:08:19.480 --> 00:08:23.560
+you're like including one library,
+another library, and another library,
 
-00:10:24.660 --> 00:10:28.320
- And so it didn't matter what you said after that. It really ignores everything after that
+00:08:23.560 --> 00:08:24.280
+and another library.
 
-00:10:28.320 --> 00:10:32.880
- So that's why it's so important to have a debugger console doing all the time
+00:08:24.280 --> 00:08:27.860
+If you have a syntax error in that
+library that you're including, most
 
-00:10:32.880 --> 00:10:39.860
- Thankfully all modern browsers have a good debugger console in the old days Firefox was the only one they had a thing called firebug
+00:08:27.860 --> 00:08:31.080
+of that library won't actually
+be activated, right, and
 
-00:10:39.860 --> 00:10:45.720
- Which was this console which had to install it and add it and it's a person wrote it as an open source project
+00:08:31.080 --> 00:08:35.270
+but it doesn't mean if you have like
+five libraries that you're loading
 
-00:10:45.720 --> 00:10:52.680
- And it got so popular that people just put it into the browsers rather than making you install it. So it was pretty cool
+00:08:35.270 --> 00:08:36.360
+with five script tags,
 
-00:10:52.680 --> 00:10:56.640
- so back to debugging there is a
+00:08:36.360 --> 00:08:39.040
+just because the first library has
+a syntax error, it can still load
 
-00:10:57.760 --> 00:11:04.280
- Function called console dot log and it allows you to log variables and strings and whatever and unlike the alert
+00:08:39.040 --> 00:08:41.560
+the other four,
+other four libraries, but it's just,
 
-00:11:04.280 --> 00:11:09.840
-It just shows up in that console that that that that that that that that that that that that so you can put it
+00:08:42.440 --> 00:08:45.960
+it pumps. There could be
+hundreds of lines of code here,
 
-00:11:09.840 --> 00:11:14.680
- Inside of a loop. You don't have to press. Okay, it doesn't stop anything. It's really
+00:08:45.960 --> 00:08:50.530
+and it all is for naught because it
+saw a syntax error and ignored the
 
-00:11:14.680 --> 00:11:22.280
- More of a debug print, right? And so in this particular example, you know, you it just runs
+00:08:50.530 --> 00:08:52.680
+rest of it up to the
+end of that script tag.
 
-00:11:22.280 --> 00:11:27.720
- It doesn't stop the alert stops everything and so I use the alert like what is going on?
+00:08:52.680 --> 00:08:59.400
+Now, the end user can't see the
+error, so when you're doing software
 
-00:11:27.760 --> 00:11:31.100
- But if I'm really debugging something like in a loop, I'll use console log
+00:08:59.400 --> 00:08:59.960
+development,
 
-00:11:31.100 --> 00:11:34.680
- So it comes in console log comes out. It says alert
+00:08:59.960 --> 00:09:02.850
+you've got to put in extra effort,
+because when you're like writing
 
-00:11:34.680 --> 00:11:39.520
- I clicked on it so you don't see that the second log comes out and away you go
+00:09:02.850 --> 00:09:06.040
+code and hitting refresh, writing
+code and hitting refresh, well,
 
-00:11:39.520 --> 00:11:42.000
- And so this this is a better debugging mechanism
+00:09:06.040 --> 00:09:09.920
+yeah, that's the user hitting the
+refresh in the browser, but if you're
 
-00:11:42.000 --> 00:11:45.800
- And if you look at systems that I've built when I have a really complex JavaScript
+00:09:09.920 --> 00:09:11.800
+writing JavaScript,
+you want to see what's wrong.
 
-00:11:45.800 --> 00:11:50.720
- I will sometimes leave console log statements in it. So if you use Sakai and
+00:09:12.440 --> 00:09:16.320
+And so we have places that we have
+to look to see if there are actually
 
-00:11:50.720 --> 00:11:54.640
- You're at a school that uses Sakai and you do console log
+00:09:16.320 --> 00:09:17.880
+JavaScript errors in our code,
 
-00:11:54.760 --> 00:12:01.320
- You will see error messages in your production system that I left in there because of the parts of the code that were so
+00:09:17.880 --> 00:09:21.480
+and once we start developing JavaScript,
+I assure you that there will
 
-00:12:01.320 --> 00:12:06.600
- JavaScript was so tricky. I'm like I want to be able to talk to you if your stuff breaks and
+00:09:21.480 --> 00:09:24.280
+be errors in your code.
+There's always errors in my code.
 
-00:12:06.600 --> 00:12:13.240
- I want any developer to be able to pop this window open and get a clue as to why some of the JavaScript stuff is
+00:09:24.280 --> 00:09:30.680
+And so all of these situations, whether
+it be browsers, Firefox, Chrome,
 
-00:12:13.240 --> 00:12:18.320
- Breaking because there's just so much complex JavaScript in it. And so I leave a few little debugging clues
+00:09:30.680 --> 00:09:34.560
+Safari, they all have some kind of
+a web developer console that you
 
-00:12:18.320 --> 00:12:22.520
- and if you go into the auto grader, you can watch this and I
+00:09:34.560 --> 00:09:35.000
+unlock,
 
-00:12:23.080 --> 00:12:27.880
- Just like debugging and it's sort of not all that costly. I don't put a ton of them in because
+00:09:35.640 --> 00:09:39.520
+and then you can go, there's always
+one of these tabs that says console,
 
-00:12:27.880 --> 00:12:33.480
- Then it looks a little sloppy. But yeah, I do put I do put a few console logs in
+00:09:39.520 --> 00:09:42.600
+and console is all the error
+messages that are coming up.
 
-00:12:33.480 --> 00:12:36.520
- so
+00:09:42.600 --> 00:09:46.830
+And so if you made that same bit of
+code and you had the console turned
 
-00:12:36.520 --> 00:12:41.040
- So you can use a debugger it's a full feature debugger you can view the source you can inspect
+00:09:46.830 --> 00:09:47.080
+on,
 
-00:12:41.040 --> 00:12:46.200
- So you probably by now have figured out to how to inspect elements so you can look through the and what you're looking through
+00:09:47.080 --> 00:09:51.650
+you would see a happy little error
+that says syntax error on line three
 
-00:12:46.200 --> 00:12:47.840
- There is the document object model
+00:09:51.650 --> 00:09:52.600
+of that file.
 
-00:12:47.840 --> 00:12:53.160
- but they also have a the full pitch feature debugger where if you're looking in the source code you
+00:09:52.600 --> 00:09:56.900
+I mean, it would just run the okays
+later in the file, but it will tell
 
-00:12:53.160 --> 00:12:58.680
- can go on to the line that that you're interested in and click and then that will set a
+00:09:56.900 --> 00:10:01.100
+us that. So you'll find that once
+you start developing JavaScript,
 
-00:12:58.680 --> 00:13:04.240
- Breakpoint and what you but it doesn't but usually the codes already executed
+00:10:01.800 --> 00:10:05.420
+you're making a big mistake if you
+don't have this little developer
 
-00:13:04.240 --> 00:13:09.080
- So you you have to set the breakpoint and you got to refresh the page and it remembers where you set the breakpoint
+00:10:05.420 --> 00:10:07.240
+console open almost all the time,
 
-00:13:09.080 --> 00:13:14.360
- And then it stops it. Okay, and so you you kind of set the breakpoint and hit refresh
+00:10:07.240 --> 00:10:11.460
+at least to the JavaScript console,
+because that's how you debug your
 
-00:13:15.280 --> 00:13:18.280
- You'll figure it out because by the time it's all done
+00:10:11.460 --> 00:10:15.320
+JavaScript. It'll literally
+just like silently, you're like,
 
-00:13:18.280 --> 00:13:21.720
- It can't go back in time. It's past that line
+00:10:15.320 --> 00:10:18.460
+I changed something and nothing
+happened. I changed something and
 
-00:13:21.720 --> 00:13:26.440
- So you have to see the line set the breakpoint refresh the page then it knows to breakpoint
+00:10:18.460 --> 00:10:21.160
+nothing happened. I'm going crazy.
+Well, look at the console.
 
-00:13:26.440 --> 00:13:29.480
- catch the breakpoint as
+00:10:21.160 --> 00:10:25.040
+You changed something, but there was
+a syntax error above it, and so it
 
-00:13:29.480 --> 00:13:36.240
- It's going by rather than going back in time because it doesn't remember they can't run time backwards just forwards
+00:10:25.040 --> 00:10:26.440
+didn't matter what
+you said after that.
 
-00:13:36.240 --> 00:13:44.920
- So that gives you a little sense of what it is like to do JavaScript in the browser and now we're going to just look at
+00:10:26.520 --> 00:10:29.800
+It really ignores everything
+after that. So that's why it's so
 
-00:13:44.920 --> 00:13:52.040
- JavaScript as if it were a regular programming language and this applies whether it's in the browser and the server and view or whatever
+00:10:29.800 --> 00:10:32.920
+important to have a debugger
+console doing all the time.
+
+00:10:32.920 --> 00:10:36.920
+Thankfully, all modern browsers
+have a good debugger console. In the
+
+00:10:36.920 --> 00:10:37.400
+old days,
+
+00:10:37.400 --> 00:10:39.880
+Firefox was the only one that
+had a thing called firebug,
+
+00:10:39.880 --> 00:10:43.260
+which was this console which had to
+install it and add it, and it's a
+
+00:10:43.260 --> 00:10:45.640
+person wrote it as an
+open source project,
+
+00:10:45.640 --> 00:10:49.920
+and it got so popular that people
+just put it into the browsers rather
+
+00:10:49.920 --> 00:10:52.760
+than making you install it.
+So it was pretty cool.
+
+00:10:54.280 --> 00:10:56.760
+So back to debugging, there is a
+
+00:10:56.760 --> 00:11:01.670
+function called console.log, and
+it allows you to log variables and
+
+00:11:01.670 --> 00:11:04.280
+strings and whatever,
+and unlike the alert,
+
+00:11:04.280 --> 00:11:06.840
+it just shows up in that console.
+
+00:11:06.840 --> 00:11:12.170
+So you can put it inside of a loop.
+You don't have to press OK. It
+
+00:11:12.170 --> 00:11:14.920
+doesn't stop anything. It's really
+
+00:11:14.920 --> 00:11:20.280
+more of a debug print, right?
+And so in this particular example,
+
+00:11:21.000 --> 00:11:24.680
+you know, it just runs. It doesn't
+stop. The alert stops everything,
+
+00:11:24.680 --> 00:11:26.040
+and so I use the alert like,
+
+00:11:26.040 --> 00:11:29.690
+"What is going on?" But if I'm
+really debugging something, like in a
+
+00:11:29.690 --> 00:11:31.160
+loop, I'll use console.log.
+
+00:11:31.160 --> 00:11:35.750
+So it comes in. Console.log comes
+out. It says alert. I clicked on it.
+
+00:11:35.750 --> 00:11:36.520
+So you don't see that.
+
+00:11:36.520 --> 00:11:38.760
+The second log comes out,
+
+00:11:38.760 --> 00:11:41.960
+and away you go. And so this is
+a better debugging mechanism.
+
+00:11:41.960 --> 00:11:45.040
+And if you look at systems that I've
+built when I have a really complex
+
+00:11:45.040 --> 00:11:45.800
+JavaScript,
+
+00:11:45.800 --> 00:11:50.440
+I will sometimes leave console.log
+statements in it.
+So if you use Sakai,
+
+00:11:51.480 --> 00:11:54.390
+and you're at a school that uses
+Sakai, and you do console.log, you
+
+00:11:54.390 --> 00:11:57.480
+will see error messages
+in your production system
+
+00:11:57.480 --> 00:12:01.360
+that I left in there because of the
+parts of the code that were so, the
+
+00:12:01.360 --> 00:12:03.080
+JavaScript was so tricky.
+
+00:12:03.080 --> 00:12:06.360
+I'm like, "I want to be able to
+talk to you if your stuff breaks,
+
+00:12:06.360 --> 00:12:10.280
+and I want any developer to be
+able to pop this window open
+
+00:12:10.280 --> 00:12:12.980
+and get a clue as to why some of
+the JavaScript stuff is breaking,
+
+00:12:12.980 --> 00:12:15.480
+because there's just so much
+complex JavaScript in it."
+
+00:12:15.480 --> 00:12:18.440
+And so I leave a few
+little debugging clues,
+
+00:12:19.000 --> 00:12:21.880
+and if you go into the autograder,
+you can watch this.
+
+00:12:21.880 --> 00:12:26.820
+I just like debugging, and it's
+sort of not all that costly. I don't
+
+00:12:26.820 --> 00:12:27.800
+put a ton of them in because
+
+00:12:27.800 --> 00:12:33.480
+then it looks a little sloppy, but
+yeah, I do put a few console.logs in.
+
+00:12:33.480 --> 00:12:39.720
+So you can use a debugger. It's a
+full-featured debugger. You can view
+
+00:12:39.720 --> 00:12:41.000
+the source. You can inspect.
+
+00:12:41.000 --> 00:12:44.570
+You probably by now have figured
+out how to inspect elements, so you
+
+00:12:44.570 --> 00:12:46.120
+can look through the,
+and what you're looking through
+
+00:12:46.120 --> 00:12:49.640
+there is the document object model,
+but they also have the full-featured
+
+00:12:49.640 --> 00:12:52.840
+debugger, where if you're
+looking in the source code,
+
+00:12:52.840 --> 00:12:57.550
+you can go on to the line that you're
+interested in and click, and then
+
+00:12:57.550 --> 00:13:00.140
+that will set a breakpoint.
+
+00:13:00.140 --> 00:13:04.760
+But usually the code's
+already executed, so you
+
+00:13:04.760 --> 00:13:07.830
+have to set the breakpoint, then
+you got to refresh the page, and it
+
+00:13:07.830 --> 00:13:10.360
+remembers where you set the
+breakpoint, and then it stops it.
+
+00:13:10.360 --> 00:13:14.360
+Okay, and so you kind of set the
+breakpoint and then hit refresh.
+
+00:13:15.240 --> 00:13:18.360
+You'll figure it out,
+because by the time it's all done,
+
+00:13:18.360 --> 00:13:22.570
+it can't go back in time. It's past
+that line, so you have to see the
+
+00:13:22.570 --> 00:13:26.440
+line, set the breakpoint, refresh the
+page, then it knows to breakpoint,
+
+00:13:26.440 --> 00:13:28.840
+catch the breakpoint
+
+00:13:28.840 --> 00:13:32.720
+as it's going by, rather than going
+back in time, because it doesn't
+
+00:13:32.720 --> 00:13:36.200
+remember. It can't run time
+backwards, just forwards.
+
+00:13:36.200 --> 00:13:41.590
+So that gives you a little sense of
+what it is like to do JavaScript in
+
+00:13:41.590 --> 00:13:42.840
+the browser,
+
+00:13:43.320 --> 00:13:46.400
+and now we're going to just look at
+JavaScript as if it were a regular
+
+00:13:46.400 --> 00:13:47.960
+programming language, and this
+
+00:13:47.960 --> 00:13:52.060
+applies whether it's in the browser,
+in the server, in Vue, or whatever.

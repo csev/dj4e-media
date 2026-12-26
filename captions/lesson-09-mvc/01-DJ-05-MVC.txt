@@ -4,14 +4,14 @@ to understanding how everything works in web servers,
 but it's a great set of terminology that we use
 among web developers, and I think as you move into
 your role as a web developer, you ought to understand this.
-So this is a picture of the request response cycle.
+So this is a picture of the request-response cycle.
 At the bottom we have the browser,
-and at the top we have a web server talking on port 80,
-the user clicks on a page, clicks on a link,
+and at the top we have a web server talking on port 80.
+The user clicks on a page, clicks on a link,
 the browser intercepts that link, opens a connection
 up to the web server, sends a get request,
 the web server does its work, and returns a web page.
-And so that's sort of the basic request response cycle.
+And so that's sort of the basic request-response cycle.
 And now we're going to, as in much of this class,
 really expand what we're going to do
 when we're in that web server.
@@ -21,7 +21,7 @@ that allow us to say this aspect, this part of the work
 that's going to be done in the web server,
 it's either the model, it's the view, or the controller.
 And so it's, the most value that it has is to say,
-oh that part right there, that's controller.
+oh, that part right there, that's controller.
 So model view controller is independent
 of the programming language that you use,
 independent of the operating system that you use.
@@ -31,7 +31,7 @@ So the three parts of it, it'd be probably better
 to call it controller view model,
 or model controller view model, or something like that.
 But model view controller rolls off our tongue better.
-So the definition in my mind of these terms
+So the definition, in my mind, of these terms
 is the controller is this sort of abstract idea
 of what happens next, what is the sequence of events
 that happen, and then where do we start from,
@@ -44,7 +44,7 @@ And one of the things that the request response cycle
 often does is either interacts by storing data
 in a database, like an insert, or it edits something
 and puts it in a database, or it just reads stuff
-down the database and shows it to us in the view.
+from the database and shows it to us in the view.
 And so that's called the model.
 The database itself, and sort of the notion
 that we have persistent storage inside the application,
@@ -60,10 +60,10 @@ that we often have to do for each request.
 Sometimes if it's like a form that's been sent to us,
 we have some data that we have to receive,
 validate, and then process, and then store it
-in a database maybe, and so that's often thought of
-as the model work.
+in a database maybe.
+And so that's often thought of as the model work.
 Then once we've done that, we make a decision,
-like I've stored this, where do we want to send the user?
+like I stored this, where do we want to send the user?
 What do we want to show next?
 What page to show next?
 Maybe we show them a thank you page,
@@ -75,8 +75,8 @@ from the database, and so we retrieve that using the model,
 and then we produce, perhaps using a template,
 some HTML response, and then put it back.
 So these are the four typical steps that we break down.
-Say, in comes an HTTP request, first thing we do is,
-if it has data that we're supposed to do something with,
+Say, in comes an HTTP request, first thing we do
+is if it has data that we're supposed to do something with,
 we handle it, maybe store that data in a database,
 then we talk to the database and retrieve more data
 to produce the next output that we're gonna make,
@@ -107,17 +107,19 @@ That's kind of controller activity.
 So it might say, I'll store the data.
 It might, let's see here, can I, yeah.
 So it might say, you know, here I go,
-I'm gonna store some data, and then I'm actually
-just gonna send you to a different place.
+I'm gonna store some data,
+and then I'm actually just gonna send you
+to a different place.
 So I'm not even gonna give you an HTML.
 And we'll talk about that redirect,
 that's called a redirect in a bit.
-Sometimes there is no data, and so sometimes
-you get some data, you route it to the right view,
+Sometimes there is no data,
+and so sometimes you get some data,
+you route it to the right view,
 and maybe some data has to be retrieved from the database,
 merged together, and result is processed.
-So when we think of views.py, that is, to me,
-both the controller and the view production.
+So when we think of views.py,
+that is to me, both the controller and the view production.
 So sometimes it's making decisions about where to go next.
 Sometimes it's just handling incoming data
 or sending data out.
@@ -126,20 +128,22 @@ because the models.py is where we basically
 do all the work to talk to the database,
 whether it is storing stuff in the database
 or retrieving stuff in the database.
-We use the Django model capability to implement
-the concept in model view controller of models.
+We use the Django model capability
+to implement the concept in model view controller of models.
 So just a quick summary.
-I like to think of urls.py, and some of the views.py
+I like to think of urls.py and some of the views.py
 is the controller.
 The models, of course, is all the things
 that talk to the database.
 And then the views are like the second half of views.py.
-So produce using templates and forms.py and et cetera,
-et cetera, that produce the output and send it out.
+So produce using templates and forms.py,
+and et cetera, et cetera to produce the output
+and send it out.
 And so that's how I map the model view controller
 onto the Django architecture.
 And again, Django architecture was probably inspired
-by the model view controller, and that's why it takes
-some of its names of some of its capabilities
+by the model view controller,
+and that's why it takes some of its names
+of some of its capabilities
 from the model view controller concept.
 (upbeat music)

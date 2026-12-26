@@ -1,358 +1,709 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:09.000
- I want to talk a little bit about how you, or us, we can create our own tags and then use them throughout our markup.
+00:00:00.000 --> 00:00:05.510
+Now I want to talk a little bit about
+how you or us, we can create our
 
-00:00:09.000 --> 00:00:15.000
- So what is this whole thing about creating new tags? Well, programmers hate to repeat themselves.
+00:00:05.510 --> 00:00:07.360
+own tags and then use them
 
-00:00:15.000 --> 00:00:22.000
- It's just from the third week of learning how to write software, it's all about don't repeat yourself, D-R-Y.
+00:00:07.360 --> 00:00:12.220
+throughout our markup. So what is
+this whole thing about creating new
 
-00:00:22.000 --> 00:00:29.000
- And that's because if you write the same code over and over, especially if there are tiny changes in that code
+00:00:12.220 --> 00:00:14.480
+tags? Well, programmers hate
 
-00:00:29.000 --> 00:00:36.000
- or little like if then else's, it really causes errors. And if you have a bunch of code, and by now you've seen this in this course,
+00:00:14.480 --> 00:00:18.240
+to repeat themselves. It's just from
+the third week of learning how to
 
-00:00:36.000 --> 00:00:43.000
- if you cut and paste and make small changes and then paste and make small changes and paste and make small changes,
+00:00:18.240 --> 00:00:20.160
+write software, it's all about
 
-00:00:43.000 --> 00:00:48.000
- it's convenient, you're repeating yourself and then making changes.
+00:00:20.160 --> 00:00:25.200
+don't repeat yourself, D-R-Y. And
+that's because if you write the same
 
-00:00:48.000 --> 00:00:52.000
- But what if you started with a bug and all that stuff, you paste it, or you find a bug later,
+00:00:25.200 --> 00:00:27.280
+code over and over, especially
 
-00:00:52.000 --> 00:00:57.000
- and now you've got 40 places and you've got to make the same tiny change? It's really frustrating.
+00:00:27.280 --> 00:00:31.080
+if there are tiny changes in that
+code or little like if then else's,
 
-00:00:57.000 --> 00:01:04.000
- And this just means that a big part of software is how to avoid repeating ourselves.
+00:00:31.080 --> 00:00:32.880
+it really causes errors. And
 
-00:01:04.000 --> 00:01:11.000
- Things like functions with parameters, object-oriented approaches with base classes that we're extending,
+00:00:32.880 --> 00:00:37.500
+if you have a bunch of code, and by
+now you've seen this in this course,
 
-00:01:11.000 --> 00:01:17.000
- class-based views in Django versus just function views. I mean, the function views are simpler and easier to understand,
+00:00:37.500 --> 00:00:39.200
+if you cut and paste and make
 
-00:01:17.000 --> 00:01:22.000
- class-based views are beautiful and elegant, but hard to understand.
+00:00:39.200 --> 00:00:42.680
+small changes and then paste and
+make small changes and paste and make
 
-00:01:22.000 --> 00:01:28.000
-Like templates, like the navigation that you've been building. We say extends basebootstrap.html.
+00:00:42.680 --> 00:00:43.440
+small changes,
 
-00:01:28.000 --> 00:01:35.000
- That's a way to not put the same navigation tech HTML in every page.
+00:00:43.440 --> 00:00:48.390
+it's convenient. You're repeating
+yourself and then making changes. But
 
-00:01:35.000 --> 00:01:42.000
- And like the percent URL, you can change the remap URLs and urls.py and not have to make changes in your templates.
+00:00:48.390 --> 00:00:49.280
+what if you started with
 
-00:01:42.000 --> 00:01:46.000
- Again, we don't like to repeat ourselves.
+00:00:49.280 --> 00:00:52.750
+a bug and all that stuff, you paste
+it, or you find a bug later and now
 
-00:01:46.000 --> 00:01:53.000
- So what we've been doing up to this point is we've been doing all of our templating in the server.
+00:00:52.750 --> 00:00:54.080
+you got 40 places and
 
-00:01:53.000 --> 00:01:58.000
- And so if you go way, way back to when we were just looking at views for the first time,
+00:00:54.080 --> 00:00:58.330
+you got to make the same tiny change.
+It's really frustrating. And this
 
-00:01:58.000 --> 00:02:02.000
- this is a function-based view here, but you see this render.
+00:00:58.330 --> 00:01:00.000
+just means that a big part
 
-00:02:02.000 --> 00:02:07.000
- Now, if you recall what render does is it takes a template plus a context.
+00:01:00.000 --> 00:01:05.610
+of software is how to avoid repeating
+ourselves. Things like functions
 
-00:02:07.000 --> 00:02:15.000
- In this case, it's a dictionary that's mapping ZAP to 42 and says render this, give me back some HTML.
+00:01:05.610 --> 00:01:07.520
+with parameters, object
 
-00:02:15.000 --> 00:02:17.000
- And then we send it back to the browser.
+00:01:07.520 --> 00:01:12.010
+oriented approaches with base
+classes that we're extending,
+the class-based
 
-00:02:17.000 --> 00:02:21.000
- And if you look at the template, you see we've got these little curly braces, double curly braces.
+00:01:12.010 --> 00:01:13.440
+views in Django versus
 
-00:02:21.000 --> 00:02:27.000
- It says ZAP says go into the template and grab the ZAP value and put it in here.
+00:01:13.440 --> 00:01:16.710
+just function views. I mean, the
+function views are simpler and easier
 
-00:02:27.000 --> 00:02:30.000
- And so this is just kind of our model view controller.
+00:01:16.710 --> 00:01:18.000
+to understand, the class-based
 
-00:02:30.000 --> 00:02:36.000
- And this is the big picture. I promised you wouldn't see it very often after the middle of the class.
+00:01:18.000 --> 00:01:23.210
+views are beautiful and elegant, but
+hard to understand. Like templates,
 
-00:02:36.000 --> 00:02:39.000
- But here it is again. And we take these templates.
+00:01:23.210 --> 00:01:24.640
+like the navigation
 
-00:02:39.000 --> 00:02:45.000
- We pull data into the templates from the models, we make context, and we send that back to the browser.
+00:01:24.640 --> 00:01:30.150
+that you've been building. And we
+say extends baseboostrap.html. That's
 
-00:02:45.000 --> 00:02:50.000
- Classic request response cycle model view controller.
+00:01:30.150 --> 00:01:31.360
+a way to not put the
 
-00:02:50.000 --> 00:02:58.000
- So what we're going to do now is we're going to take a little tiny bit of that template processing and move it into the browser.
+00:01:31.360 --> 00:01:36.870
+same navigation tech HTML in every
+page. And like the percent URL, you
 
-00:02:58.000 --> 00:03:07.000
- We're still going to have a server-based template, but we're also going to have a little tiny template in the browser.
+00:01:36.870 --> 00:01:38.880
+can change the remap URLs
 
-00:03:07.000 --> 00:03:09.000
- Let's take a look at how we would do this.
+00:01:38.880 --> 00:01:43.220
+and urls.py and not have to make
+changes in your templates. Again, we
 
-00:03:09.000 --> 00:03:13.000
- And we're doing this by creating our own tag.
+00:01:43.220 --> 00:01:44.960
+don't like to repeat ourselves.
 
-00:03:13.000 --> 00:03:19.000
- And so we have a tag. See, it says less than DJ4E dash greeting greater than.
+00:01:46.560 --> 00:01:50.170
+So what we've been doing up to this
+point is we've been doing all of
 
-00:03:19.000 --> 00:03:23.000
- That's a tag. It's a tag we invented.
+00:01:50.170 --> 00:01:51.200
+our templating
 
-00:03:23.000 --> 00:03:27.000
- And so we can pass some parameters, attributes.
+00:01:51.200 --> 00:01:55.890
+in the server. And so if you go way,
+way back to when we were just
 
-00:03:27.000 --> 00:03:29.000
- We get to define what those attributes do.
+00:01:55.890 --> 00:01:57.200
+looking at views for the
 
-00:03:29.000 --> 00:03:32.000
- We can have a tag that has an ID on it so we can mess with it.
+00:01:57.200 --> 00:02:02.000
+first time, this is a function-based
+view here, but you see this render.
 
-00:03:32.000 --> 00:03:41.000
- I put up a button that says click me, and that script type equals module source equals dot slash 16 DJ4E greet dot JS.
+00:02:02.000 --> 00:02:02.960
+Now, if you recall what
 
-00:03:41.000 --> 00:03:47.000
- That's the code that adds the DJ4E greeting tag to the browser.
+00:02:02.960 --> 00:02:07.460
+render does is it takes a template
+plus a context. In this case, it's a
 
-00:03:47.000 --> 00:03:55.000
- So once that's imported, it goes and creates the tag and then we can use the tag.
+00:02:07.460 --> 00:02:09.360
+dictionary that's mapping
 
-00:03:55.000 --> 00:04:00.000
- And then the little script is simply changing the name attribute.
+00:02:09.360 --> 00:02:14.650
+zap to 42 and says, render this,
+give me back some HTML, and then we
 
-00:04:00.000 --> 00:04:02.000
- And so we're passing almost as a parameter.
+00:02:14.650 --> 00:02:16.960
+send it back to the browser.
 
-00:04:02.000 --> 00:04:04.000
- Think of it like a function or a macro.
+00:02:16.960 --> 00:02:19.710
+And if you look at the template,
+you'll see we've got these little
 
-00:04:04.000 --> 00:04:08.000
- It's like a HTML template, which we're about to see in a moment.
+00:02:19.710 --> 00:02:21.280
+curly braces, double curly braces.
 
-00:04:08.000 --> 00:04:10.000
- So name is the thing we're passing in.
+00:02:21.280 --> 00:02:26.460
+It says zap says go into the template
+and grab the zap value and put it
 
-00:04:10.000 --> 00:04:17.000
- And not only are we passing it in, but we can change it dynamically based on a DOM event.
+00:02:26.460 --> 00:02:28.160
+in here. And so this is just
 
-00:04:17.000 --> 00:04:19.000
- And that's what the due change is doing.
+00:02:28.160 --> 00:02:31.430
+kind of our model view controller.
+And this is the big picture. I
 
-00:04:19.000 --> 00:04:23.000
- So let's take a look at what this template is.
+00:02:31.430 --> 00:02:33.200
+promised you wouldn't see it very
 
-00:04:23.000 --> 00:04:29.000
- And so the concept of a custom element, that's something that's been in browsers for quite some time.
+00:02:33.200 --> 00:02:37.970
+often after the middle of the class,
+but here it is again. And we take
 
-00:04:29.000 --> 00:04:35.000
- And if you just write your own custom element, you can do everything we're doing here.
+00:02:37.970 --> 00:02:40.240
+these templates, we pull data
 
-00:04:35.000 --> 00:04:38.000
- But it's a lot more verbose.
+00:02:40.240 --> 00:02:44.060
+into the templates from the models,
+we make context, and we send that
 
-00:04:38.000 --> 00:04:45.000
- And so what we do is using object orientation, we're grabbing a little tiny library called LitElement.
+00:02:44.060 --> 00:02:45.360
+back to the browser.
 
-00:04:45.000 --> 00:04:50.000
- So LitElement is a custom element that has a lot of base capabilities into it.
+00:02:45.360 --> 00:02:50.400
+Classic request response cycle
+model view controller. So what we're
 
-00:04:50.000 --> 00:04:55.000
- And so we're extending LitElement to make a class called simple greeting.
+00:02:50.400 --> 00:02:50.960
+going to do now
 
-00:04:55.000 --> 00:05:00.000
- And that just means there's a lot of boilerplate that we don't have to repeat.
+00:02:50.960 --> 00:02:55.600
+is we're going to take a little
+tiny bit of that template processing
 
-00:05:00.000 --> 00:05:04.000
- So in it, we tell it our interaction with the outside world.
+00:02:55.600 --> 00:02:57.760
+and move it into the browser.
 
-00:05:04.000 --> 00:05:08.000
- And we say there is a property called name, which turns into an attribute on the tag.
+00:02:57.760 --> 00:03:02.410
+We're still going to have a server-based
+template, but we're also going
 
-00:05:08.000 --> 00:05:11.000
- If you look back at the tag, we have a constructor.
+00:03:02.410 --> 00:03:04.320
+to have a little tiny
 
-00:05:11.000 --> 00:05:15.000
- And in that constructor, we call our parent super.
+00:03:04.320 --> 00:03:09.360
+template in the browser. Let's take
+a look at how we would do this. And
 
-00:05:15.000 --> 00:05:18.000
- That's the constructor of LitElement.
+00:03:09.360 --> 00:03:11.520
+we're doing this by creating
 
-00:05:18.000 --> 00:05:22.000
- And then we set our default value so it's named somebody.
+00:03:11.520 --> 00:03:17.030
+our own tag. And so we have a tag.
+See it says less than DJ4E dash
 
-00:05:22.000 --> 00:05:26.000
- And there's this whole thing, I won't go into it in great detail.
+00:03:17.030 --> 00:03:19.120
+greeting greater than.
 
-00:05:26.000 --> 00:05:38.000
- There's a thing called a shadow DOM, where you can inherit the CSS and other styling from the enclosing document.
+00:03:19.120 --> 00:03:24.840
+That's a tag. It's a tag we
+invented. And so we can pass some
 
-00:05:38.000 --> 00:05:43.000
- Or you can have your own CSS inside the LitElement.
+00:03:24.840 --> 00:03:26.880
+parameters, attributes,
 
-00:05:43.000 --> 00:05:51.000
- I'm choosing not to isolate my markup from the enclosing document.
+00:03:26.880 --> 00:03:30.550
+we get to define what those attributes
+do. We can have a tag that has
 
-00:05:51.000 --> 00:05:58.000
- And so I'm doing this create render root that says just put my macro, put my text into the enclosing document.
+00:03:30.550 --> 00:03:31.840
+an ID on it. So we can mess
 
-00:05:58.000 --> 00:06:06.000
- And whatever HTML, whatever CSS, JavaScript libraries, et cetera, they're just inherited into my code.
+00:03:31.840 --> 00:03:36.530
+with it. I put up a button that
+says click me and that script type
 
-00:06:06.000 --> 00:06:14.000
- You can make these web components in a way that they can go into any HTML and they bring their styling with them.
+00:03:36.530 --> 00:03:38.960
+equals module source equals dot
 
-00:06:14.000 --> 00:06:18.000
- I tend to use these where I'm going to build an application.
+00:03:38.960 --> 00:03:45.700
+slash 16 DJ4E greet dot JS.
+That's the code that adds the DJ4E
 
-00:06:18.000 --> 00:06:24.000
- I want my styling, I want my font, and I want my colors and my spacing and whatever.
+00:03:45.700 --> 00:03:47.840
+greeting tag to the browser.
 
-00:06:24.000 --> 00:06:30.000
- I want that to be like bootstrap across the whole thing, which is kind of how we're doing it in this class.
+00:03:47.840 --> 00:03:53.350
+So once that's imported, it goes
+and creates the tag and then we can
 
-00:06:30.000 --> 00:06:41.000
- And so I don't like shadow DOM, but that's another approach, is to make these templates super isolated using shadow DOM.
+00:03:53.350 --> 00:03:54.480
+use the tag.
 
-00:06:41.000 --> 00:06:44.000
- But the meat of all this is the render.
+00:03:55.680 --> 00:04:00.300
+And then the little script is simply
+changing the name attribute. And
 
-00:06:44.000 --> 00:06:49.000
- And again, let's go back and think about the render in the view that I just showed you.
+00:04:00.300 --> 00:04:01.360
+so we're passing almost
 
-00:06:49.000 --> 00:06:51.000
- What is the render to?
+00:04:01.360 --> 00:04:05.120
+as a parameter. Think of it like
+a function or a macro. It's like a
 
-00:06:51.000 --> 00:06:55.000
- It takes some templated HTML and it makes replacements.
+00:04:05.120 --> 00:04:06.480
+HTML template, which we're
 
-00:06:55.000 --> 00:07:01.000
- And you'll notice that this one has curly braces, $this.name.
+00:04:06.480 --> 00:04:10.230
+about to see in a moment. So name
+is the thing we're passing in. And
 
-00:07:01.000 --> 00:07:08.000
- Well, this is the JavaScript object instance variable, and .name is an object attribute.
+00:04:10.230 --> 00:04:12.320
+not only are we passing it in,
 
-00:07:08.000 --> 00:07:09.000
- Let's go back.
+00:04:12.320 --> 00:04:16.980
+but we can change it dynamically
+based on a DOM event. And that's what
 
-00:07:09.000 --> 00:07:15.000
- That's name equals the attribute name equals world, name equals first, and then later I set that to be second.
+00:04:16.980 --> 00:04:18.320
+the do change is doing.
 
-00:07:15.000 --> 00:07:19.000
- And the return HTML back quote, the back quote is very important.
+00:04:18.880 --> 00:04:24.900
+So let's take a look at what this
+template is. And so the concept of a
 
-00:07:19.000 --> 00:07:20.000
- It's not a forward quote.
+00:04:24.900 --> 00:04:26.400
+custom element,
 
-00:07:20.000 --> 00:07:23.000
- It's a dynamically rendered template.
+00:04:26.400 --> 00:04:29.980
+that's something that's been in
+browsers for quite some time. And if
 
-00:07:23.000 --> 00:07:32.000
- And what's cool about this is it's responsive, which means that if you change the name attribute on this DJ4E greeting tag,
+00:04:29.980 --> 00:04:31.280
+you just write your
 
-00:07:32.000 --> 00:07:36.000
- that text in the browser will re-render with the new stuff.
+00:04:31.280 --> 00:04:35.610
+own custom element, you can do
+everything we're doing here. But it's a
 
-00:07:36.000 --> 00:07:44.000
- And so that's what's happening when you say click me and it turns from hello first to hello second.
+00:04:35.610 --> 00:04:38.800
+lot more verbose. And so
 
-00:07:44.000 --> 00:07:47.000
- And so this is, we're not going to have you write too many of these.
+00:04:38.800 --> 00:04:43.130
+what we do is using object orientation,
+we're grabbing a little tiny
 
-00:07:47.000 --> 00:07:48.000
- I'm going to give them to you.
+00:04:43.130 --> 00:04:45.520
+library called LitElement.
 
-00:07:48.000 --> 00:07:52.000
- I'm just showing you how this sort of works.
+00:04:45.520 --> 00:04:49.950
+So LitElement is a custom element
+that has a lot of base capabilities
 
-00:07:52.000 --> 00:08:01.000
- Now, this may seem familiar and you may have taken other classes or you may have learned about things like React or Vue or Svelte,
+00:04:49.950 --> 00:04:51.440
+into it. And so we're
 
-00:08:01.000 --> 00:08:08.000
- or even Java server faces or JSP template tags or spring time leaf.
+00:04:51.440 --> 00:04:55.930
+extending LitElement to make a class
+called simple greeting. And that
 
-00:08:08.000 --> 00:08:17.000
- There's all kinds of what I'll call custom component ecosystems, ways that you can have a tag that you invent.
+00:04:55.930 --> 00:04:57.360
+just means there's a
 
-00:08:17.000 --> 00:08:18.000
- Right.
+00:04:57.360 --> 00:05:02.080
+lot of boilerplate that we don't
+have to repeat. So in it, we tell it
 
-00:08:18.000 --> 00:08:26.000
- Like in React, you can make a function called my button and then you have a new thing called my button and then you can use the my button tag.
+00:05:02.080 --> 00:05:03.600
+our interaction with the
 
-00:08:26.000 --> 00:08:27.000
- Right.
+00:05:03.600 --> 00:05:06.920
+outside world. And we say there is
+a property called name, which turns
 
-00:08:27.000 --> 00:08:34.000
- And so it's there's many ways and I'm not going to tell you not to use React or Vue or Svelte.
+00:05:06.920 --> 00:05:07.920
+into an attribute on
 
-00:08:34.000 --> 00:08:38.000
- I like lit and I'm including lit here because it's kind of the simplest.
+00:05:07.920 --> 00:05:11.720
+the tag. If you look back at the
+tag, we have a constructor and we in
 
-00:08:38.000 --> 00:08:45.000
- It's really almost a foundational capability rather than a fancy custom component ecosystem.
+00:05:11.720 --> 00:05:13.680
+that constructor, we call
 
-00:08:45.000 --> 00:08:53.000
- And going forward, you know, this seems to me to be just a cool part of the browser and we can use it however we want.
+00:05:13.680 --> 00:05:18.890
+our parent super, that's the
+constructor of LitElement. And then we
 
-00:08:53.000 --> 00:09:00.000
- And if you look at the trend and the templating, not just the little bits of the template,
+00:05:18.890 --> 00:05:20.960
+set our default value. So
 
-00:09:00.000 --> 00:09:09.000
- but eventually whole templates and then much of the view, much of the controller moves into the browser.
+00:05:20.960 --> 00:05:25.530
+it's named somebody. And there's
+this whole thing, I won't go into it
 
-00:09:09.000 --> 00:09:13.000
- And in the most extreme, the controller and Vue end up completely in the browser.
+00:05:25.530 --> 00:05:27.440
+in great detail. There's a thing
 
-00:09:13.000 --> 00:09:18.000
- The model is partially in the browser and partially in the server.
+00:05:27.440 --> 00:05:35.410
+called a shadow DOM, where you can
+inherit the CSS and other styling
 
-00:09:18.000 --> 00:09:26.000
- And then we have JSON and web services so that the actual persistent and permanent data is still stored in the server.
+00:05:35.410 --> 00:05:38.320
+from the enclosing document.
 
-00:09:26.000 --> 00:09:33.000
- But pretty much all the markup is in the browser and that makes it so that it can be very, very responsive.
+00:05:38.960 --> 00:05:45.000
+Or you can have your own CSS inside
+the LitElement. I'm choosing not
 
-00:09:33.000 --> 00:09:37.000
- And ironically, JSON is the next topic in this class.
+00:05:45.000 --> 00:05:46.880
+to isolate my markup
 
-00:09:37.000 --> 00:09:44.000
- So we're first learning about how to make these tags and then we'll learn how to feed data from the server in these tags.
+00:05:46.880 --> 00:05:53.030
+from the enclosing document. And so
+I'm doing this create render route
 
-00:09:44.000 --> 00:09:55.000
- And so a kind of a very modern futuristic application will tend to have the model view in the controller often running mostly in JavaScript.
+00:05:53.030 --> 00:05:53.920
+that says,
 
-00:09:55.000 --> 00:09:57.000
- You need a little bit from the server to get it started.
+00:05:53.920 --> 00:05:59.090
+just put my macro, put my text
+into the enclosing document. And
 
-00:09:57.000 --> 00:10:06.000
- But then you have this thing called REST web services and the views will read and write data in the database using REST web services.
+00:05:59.090 --> 00:06:01.440
+whatever HTML, whatever CSS,
 
-00:10:06.000 --> 00:10:16.000
- And so that's kind of what we're going to go do next, and that is how to talk and exchange data from the browser in JavaScript and the server.
+00:06:02.480 --> 00:06:07.410
+JavaScript libraries, et cetera,
+they're just inherited into my code.
 
-00:10:16.000 --> 00:10:23.000
- So in this section, we talked about JavaScript and the browser, document object model, what is the window,
+00:06:07.410 --> 00:06:08.880
+You can make these web
 
-00:10:23.000 --> 00:10:32.000
- adding handlers, adding DOM event handlers, window event handlers, how we can grab and change data in the document object model,
+00:06:08.880 --> 00:06:12.580
+components in a way that they can go
+into any HTML and they bring their
 
-00:10:32.000 --> 00:10:37.000
- how we can extend the document object model, how we can fiddle with the CSS like show and hide,
+00:06:12.580 --> 00:06:13.840
+styling with them.
 
-00:10:37.000 --> 00:10:43.000
- and then how we can use fetch to make network requests and we finished making web components.
+00:06:13.840 --> 00:06:18.120
+I tend to use these where I'm going
+to build an application, I want my
 
-00:10:43.000 --> 00:10:54.000
- So there's a lot to this and it gets really fun when we start moving model data back and forth between the server and the JavaScript.
+00:06:18.120 --> 00:06:20.160
+styling, I want my font,
 
-00:11:02.000 --> 00:11:04.920
- (jazz piano music)
+00:06:20.160 --> 00:06:24.760
+and I want my colors and my spacing
+and whatever. I want that to be
+
+00:06:24.760 --> 00:06:26.560
+like bootstrap across the whole
+
+00:06:26.560 --> 00:06:30.560
+thing, which is kind of how we're
+doing it in this class. And so I don't
+
+00:06:30.560 --> 00:06:32.080
+like shadow DOM, but
+
+00:06:32.080 --> 00:06:36.640
+that's another approach
+is to make these templates
+
+00:06:36.640 --> 00:06:44.320
+super isolated using shadow DOM. But
+the meat of all this is the render.
+
+00:06:44.320 --> 00:06:45.600
+And again, let's go back
+
+00:06:45.600 --> 00:06:49.610
+and think about the render in the
+view that I just showed you. What is
+
+00:06:49.610 --> 00:06:52.320
+the render to? It takes some
+
+00:06:52.320 --> 00:06:57.400
+templated HTML and it makes replacements.
+And you'll notice that this
+
+00:06:57.400 --> 00:06:58.880
+one has curly braces,
+
+00:06:59.600 --> 00:07:05.570
+$this.name. Well,
+this is the JavaScript object
+instance variable and .name
+
+00:07:05.570 --> 00:07:07.840
+is an object attribute.
+
+00:07:07.840 --> 00:07:11.520
+Let's go back. That's name equals.
+The attribute name equals world,
+
+00:07:11.520 --> 00:07:12.800
+name equals first, and then
+
+00:07:12.800 --> 00:07:17.120
+later I set that to be second. And
+the return HTML back quote, the back
+
+00:07:17.120 --> 00:07:18.960
+quote's very important. It's
+
+00:07:18.960 --> 00:07:23.660
+not a forward quote. It's a dynamically
+rendered template. And what's
+
+00:07:23.660 --> 00:07:26.320
+cool about this is it's
+
+00:07:26.320 --> 00:07:30.640
+responsive, which means that if you
+change the name attribute on this
+
+00:07:30.640 --> 00:07:32.000
+DJ4E greeting tag,
+
+00:07:32.000 --> 00:07:36.790
+that text in the browser will
+re-render with the new stuff.
+And so that's
+
+00:07:36.790 --> 00:07:37.360
+what's happening
+
+00:07:37.360 --> 00:07:43.360
+when you say click me and it turns
+from hello first to hello second.
+
+00:07:43.360 --> 00:07:45.520
+And so this is, we're not
+
+00:07:45.520 --> 00:07:48.000
+going to have you write too many
+of these. I'm going to give them to
+
+00:07:48.000 --> 00:07:49.840
+you. I'm just showing you
+
+00:07:49.840 --> 00:07:54.820
+how this sort of works. Now, this
+may seem familiar and you may have
+
+00:07:54.820 --> 00:07:56.400
+taken other classes
+
+00:07:56.400 --> 00:08:00.280
+or you may have learned about things
+like React or Vue or Svelte or
+
+00:08:00.280 --> 00:08:03.840
+even Java server faces or
+
+00:08:03.840 --> 00:08:10.480
+JSP template tags or Springtimeleaf.
+There's all kinds of what I'll
+
+00:08:10.480 --> 00:08:12.960
+call custom component ecosystems,
+
+00:08:12.960 --> 00:08:18.470
+ways that you can have a tag that
+you invent, right? Like in React, you
+
+00:08:18.470 --> 00:08:19.120
+can make a function
+
+00:08:19.120 --> 00:08:23.840
+called my button and then you have
+a new thing called my button and
+
+00:08:23.840 --> 00:08:25.200
+then you can use the my
+
+00:08:25.200 --> 00:08:31.170
+button tag, right? And so it's,
+there's many ways and I'm not going to
+
+00:08:31.170 --> 00:08:32.480
+tell you not to use
+
+00:08:32.480 --> 00:08:36.060
+React or Vue or Svelte. I like lit
+and I'm including lit here because
+
+00:08:36.060 --> 00:08:37.120
+it's kind of the
+
+00:08:37.120 --> 00:08:41.390
+simplest. It's really almost a
+foundational capability rather than a
+
+00:08:41.390 --> 00:08:42.800
+fancy custom component
+
+00:08:43.360 --> 00:08:48.530
+ecosystem. And going forward, you
+know, this seems to me to be just a
+
+00:08:48.530 --> 00:08:50.080
+cool part of the browser and
+
+00:08:50.080 --> 00:08:55.310
+we can use it however we want.
+And if you look at the trend and the
+
+00:08:55.310 --> 00:08:58.320
+templating, not just the
+
+00:08:58.320 --> 00:09:01.920
+little bits of the template, but
+eventually whole templates and then
+
+00:09:01.920 --> 00:09:04.480
+much of the view, much of the
+
+00:09:04.480 --> 00:09:09.650
+controller moves into the browser.
+And in the most extreme, the
+
+00:09:09.650 --> 00:09:12.160
+controller and view
+end up completely
+
+00:09:12.160 --> 00:09:16.730
+in the browser. The model is partially
+in the browser and partially in
+
+00:09:16.730 --> 00:09:18.160
+the server. And then we
+
+00:09:18.160 --> 00:09:23.330
+have JSON and web services so that
+the actual persistent and permanent
+
+00:09:23.330 --> 00:09:24.960
+data is still stored in
+
+00:09:24.960 --> 00:09:29.270
+the server. But pretty much all the
+markup is in the browser and that
+
+00:09:29.270 --> 00:09:30.800
+makes it so that it can be
+
+00:09:30.800 --> 00:09:35.970
+very, very responsive. And ironically,
+JSON is the next topic in this
+
+00:09:35.970 --> 00:09:38.400
+class. So we're first learning
+
+00:09:38.400 --> 00:09:41.980
+about how to make these tags and then
+we'll learn how to feed data from
+
+00:09:41.980 --> 00:09:43.920
+the server in these tags.
+
+00:09:43.920 --> 00:09:50.030
+And so a kind of a very modern
+futuristic application will tend to have
+
+00:09:50.030 --> 00:09:51.200
+the model view
+
+00:09:51.200 --> 00:09:54.940
+in the controller often running mostly
+in JavaScript. You need a little
+
+00:09:54.940 --> 00:09:55.920
+bit from the server
+
+00:09:55.920 --> 00:09:59.500
+to get it started. But then you
+have this thing called REST web
+
+00:09:59.500 --> 00:10:01.360
+services and the views will read
+
+00:10:01.360 --> 00:10:07.320
+and write data in the database using
+REST web services. And so that's
+
+00:10:07.320 --> 00:10:08.880
+kind of what we're going
+
+00:10:08.880 --> 00:10:13.650
+to go do next. And that is how to
+talk and exchange data from the
+
+00:10:13.650 --> 00:10:15.120
+browser in JavaScript
+
+00:10:15.120 --> 00:10:19.810
+and the server. So in this section,
+we talked about JavaScript and the
+
+00:10:19.810 --> 00:10:22.160
+browser, document object model,
+
+00:10:22.160 --> 00:10:27.200
+what is the window, adding handlers,
+adding DOM event handlers, window
+
+00:10:27.200 --> 00:10:28.480
+event handlers,
+
+00:10:28.480 --> 00:10:32.680
+how we can grab and change data in
+the document object model, how we
+
+00:10:32.680 --> 00:10:34.080
+can extend the document object
+
+00:10:34.080 --> 00:10:37.800
+model, how we can fiddle with the
+CSS like show and hide, and then how
+
+00:10:37.800 --> 00:10:39.040
+we can use fetch to make
+
+00:10:39.040 --> 00:10:43.930
+network requests. And we finished
+making web components. So there's a
+
+00:10:43.930 --> 00:10:46.400
+lot to this and it gets
+
+00:10:46.400 --> 00:11:00.170
+really fun when we start moving
+model data back and forth between the
+
+00:11:00.170 --> 00:11:05.120
+server and the JavaScript.

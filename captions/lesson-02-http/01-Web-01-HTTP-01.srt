@@ -1,215 +1,570 @@
 1
-00:00:00,000 --> 00:00:04,780
- Hello and welcome to our lecture on dynamic web content.
+00:00:00,000 --> 00:00:04,800
+Hello, and welcome to our
+lecture on dynamic web content.
 
 2
-00:00:04,780 --> 00:00:14,340
- It may seem kind of weird to be talking about building web applications and to, when we start out talking about building web applications, that we're going to talk about protocols and stuff.
+00:00:04,800 --> 00:00:07,160
+It may seem kind of weird to
+be talking about building web
 
 3
-00:00:14,340 --> 00:00:24,880
- But in a way, when you are building a web application, if you don't understand the protocol and you just sort of say, "I changed this little bit of code and hit refresh and some magic happened,"
+00:00:07,160 --> 00:00:11,160
+applications and when we start
+out talking about building web
 
 4
-00:00:24,880 --> 00:00:31,780
- you really are cheating yourself in terms of becoming a really good web application developer.
+00:00:11,160 --> 00:00:14,320
+applications that we're going to
+talk about protocols and stuff.
 
 5
-00:00:31,780 --> 00:00:44,980
- Because ultimately, these protocols are what enable web applications and as you go forward and use frameworks, you don't need to know all these things in detail, but when you debug your applications, you absolutely do.
+00:00:14,320 --> 00:00:18,560
+But in a way, when you're
+building a web application, if
 
 6
-00:00:44,980 --> 00:01:00,280
- And I don't know if you've had your Firefox console or looked at things and watched, there's so much complexity going on and when you're using a web application, hopefully everything works and that complexity is hidden from you.
+00:00:18,560 --> 00:00:20,520
+you don't understand the
+protocol and you just sort of
 
 7
-00:01:00,280 --> 00:01:16,020
- So if you have some interest in this and want to go even lower to sort of more the network protocols, not just the HTTP protocols, I've written a free book on networking called Introduction to Networking, How the Internet Works that you are welcome.
+00:00:20,520 --> 00:00:22,840
+say, I changed this little bit
+of code and I hit refresh and
 
 8
-00:01:16,020 --> 00:01:22,740
- It's, you can buy a print if you want, but it's also completely free like every book that I write these days.
+00:00:22,840 --> 00:00:28,840
+some magic happened, you really
+are cheating yourself in terms
 
 9
-00:01:22,740 --> 00:01:36,520
- And so if we take a look at what we're going to really be talking about in this lecture and in this web application course is the technologies, the different technologies that are used to in effect produce a web page, right?
+00:00:28,840 --> 00:00:31,800
+of becoming a really good
+web application developer.
 
 10
-00:01:36,520 --> 00:01:50,220
-So we have a web page over here, you go to URL www.dj4e.com/page1.htm and, you know, here comes a page and this is like a super simple page.
+00:00:31,800 --> 00:00:34,400
+Because ultimately,
+these protocols are what enable web
 
 11
-00:01:50,220 --> 00:01:58,780
- But there are so many technologies like how browsers work with JavaScript and jQuery and CSS and eventually Vue and things like that.
+00:00:34,400 --> 00:00:39,200
+applications and as you go
+forward and use frameworks, you
 
 12
-00:01:58,780 --> 00:02:05,720
- That's a whole set of front end technologies and then there's sort of back end technologies like Django or Flask and databases.
+00:00:39,200 --> 00:00:42,040
+don't need to know all
+these things in detail.
 
 13
-00:02:05,720 --> 00:02:17,080
- And we're going to learn in this, my focus in this class is less about how to make it all look beautiful, although that's important, and more about how to deal with the back end.
+00:00:42,040 --> 00:00:45,040
+But when you debug your
+applications, you absolutely do.
 
 14
-00:02:17,080 --> 00:02:29,780
- So what we're going to see is these technologies that define the look and feel and the interactivity of your web pages, but also then how data and HTML, CSS and JavaScript are served up by the remote server.
+00:00:45,040 --> 00:00:50,320
+And I don't know if you've had
+your Firefox console or looked
 
 15
-00:02:29,780 --> 00:02:37,820
- And so the Internet here is in the middle, the browser is sitting on your laptop or your phone or whatever and has all these technologies built into it.
+00:00:50,320 --> 00:00:53,880
+at things and watched,
+there's so much complexity going on.
 
 16
-00:02:37,820 --> 00:02:43,940
- It makes requests and then server comes back with responses.
+00:00:53,880 --> 00:00:57,520
+And when you're using a web
+application, then hopefully
 
 17
-00:02:43,940 --> 00:02:53,620
- And so the simplest version of this protocol is that you click on a tag and when you click on that tag, you get a new web page.
+00:00:57,520 --> 00:01:00,280
+everything works and that
+complexity is hidden from you.
 
 18
-00:02:53,620 --> 00:03:01,180
- Now, if you watch your debug console, you will see that sometimes it's 120 different request response cycles used to construct the page.
+00:01:00,280 --> 00:01:04,600
+So if you have some interest in
+this and want to go even lower
 
 19
-00:03:01,180 --> 00:03:03,880
- But in a sense, they're all the same.
+00:01:04,600 --> 00:01:08,520
+to sort of more of the network
+protocols, not just the HTTP
 
 20
-00:03:03,880 --> 00:03:13,920
- Now, as we move to things like HTTP/2, there are ways to pull down multiple documents in a single connection, but we'll stick with the old HTTP/1 way of thinking about it.
+00:01:08,520 --> 00:01:12,320
+protocols, I've written a
+free book on networking called
 
 21
-00:03:13,920 --> 00:03:19,920
- In the simplest form, the browser asks for a document and then retrieves the document and then shows the document.
+00:01:12,320 --> 00:01:14,880
+Introduction to Networking,
+How the Internet Works, that you
 
 22
-00:03:19,920 --> 00:03:23,720
- And that is the basic request response cycle.
+00:01:14,880 --> 00:01:18,600
+are welcome, you can buy print
+if you want, but it's also
 
 23
-00:03:23,720 --> 00:03:31,400
- So if you look at how this works, that browser is an application running inside your computer on your laptop or your phone.
+00:01:18,600 --> 00:01:22,720
+completely free like every
+book that I write these days.
 
 24
-00:03:31,400 --> 00:03:32,920
- That is a piece of code.
+00:01:22,720 --> 00:01:26,120
+And so if we take a look at
+what we're going to really be
 
 25
-00:03:32,920 --> 00:03:38,600
- And in that, it's got a connection to the screen or the keyboard or the mouse or whatever.
+00:01:26,120 --> 00:01:29,600
+talking about in this lecture
+and in this web application
 
 26
-00:03:38,600 --> 00:03:47,980
- And it's watching for events, meaning that you're going to go and you're going to click somewhere and then this application is going to respond to the events.
+00:01:29,600 --> 00:01:33,720
+course is the technologies,
+the different technologies that
 
 27
-00:03:47,980 --> 00:03:52,680
- So on a web page, in the simplest case, you got stuff that you can click on and stuff that you can't.
+00:01:33,720 --> 00:01:36,520
+are used to, in effect,
+produce a web page.
 
 28
-00:03:52,680 --> 00:03:57,080
- And you go find your way through whatever to click on part of that web page.
+00:01:36,520 --> 00:01:38,160
+So we have a web page over here.
 
 29
-00:03:57,080 --> 00:04:06,920
- And that click is intercepted by the application, whether it's Chrome or Firefox or Safari, running on your piece of equipment.
+00:01:38,160 --> 00:01:47,080
+You go to URL
+www.dj4e.com/page1.htm and here
 
 30
-00:04:06,920 --> 00:04:17,920
- And then that application then opens what's called a network socket, a socket across the network to a web server and sends a request.
+00:01:47,080 --> 00:01:47,720
+comes a page.
 
 31
-00:04:17,920 --> 00:04:22,000
- And that request, as we'll see in a bit, is a specially formatted request.
+00:01:47,720 --> 00:01:50,240
+And this is like a
+super simple page.
 
 32
-00:04:22,000 --> 00:04:27,060
-It has a GET command and then it has the URL that it wants to get from the web server.
+00:01:50,240 --> 00:01:52,920
+But there are so many technologies,
+like how browsers
 
 33
-00:04:27,060 --> 00:04:32,240
- And then the web server does a bunch of work inside itself, a bunch of work inside itself,
+00:01:52,920 --> 00:01:56,520
+work with JavaScript and
+jQuery and CSS and eventually
 
 34
-00:04:32,240 --> 00:04:37,960
- maybe reading disk files and running the programs, generating what it is that you want.
+00:01:56,520 --> 00:01:58,800
+Vue and things like that.
 
 35
-00:04:37,960 --> 00:04:41,920
- And then it sends the response back on that same socket connection.
+00:01:58,800 --> 00:02:00,960
+That's a whole set of
+front end technologies.
 
 36
-00:04:41,920 --> 00:04:47,000
- So there's like this socket connection through which all of this stuff is viewed.
+00:02:00,960 --> 00:02:03,320
+And then there's sort of
+back end technologies,
 
 37
-00:04:47,000 --> 00:04:51,400
- And so the HTML is the kind of the basic thing that comes back.
+00:02:03,320 --> 00:02:05,760
+like Django or Flask and databases.
 
 38
-00:04:51,400 --> 00:04:57,180
- As we go further, we'll see that it's not just HTML that comes back, but other things as well come back.
+00:02:05,760 --> 00:02:08,080
+And we're going to learn--
 
 39
-00:04:57,180 --> 00:05:02,840
- And so when the browser receives that HTML, then it says, oh, I know what HTML is.
+00:02:08,080 --> 00:02:10,040
+my focus in this class
+is less about how
 
 40
-00:05:02,840 --> 00:05:05,560
- I've got this header one tag.
+00:02:10,040 --> 00:02:13,000
+to make it all look beautiful,
+although that's important,
 
 41
-00:05:05,560 --> 00:05:09,100
- Here, let me change the color of this thing so you can see that.
+00:02:13,000 --> 00:02:17,120
+and more about how to
+deal with the back end.
 
 42
-00:05:09,100 --> 00:05:11,400
- See it a little better.
+00:02:17,120 --> 00:02:19,120
+So what we're going to
+see is these technologies
 
 43
-00:05:11,400 --> 00:05:12,800
- Yellow is way better.
+00:02:19,120 --> 00:02:22,020
+that define the look and
+feel and the interactivity
 
 44
-00:05:12,800 --> 00:05:20,000
- OK, so when the browser receives this page, it sort of sees it and it looks at it.
+00:02:22,020 --> 00:02:26,720
+of your web pages, but also
+then how data and HTML, CSS,
 
 45
-00:05:20,000 --> 00:05:21,800
- And then it looks at all the HTML.
+00:02:26,720 --> 00:02:29,800
+and JavaScript are served
+up by the remote server.
 
 46
-00:05:21,800 --> 00:05:25,960
- And so part of this course is to understand the syntax of HTML.
+00:02:29,800 --> 00:02:31,800
+And so the internet
+here is in the middle.
 
 47
-00:05:25,960 --> 00:05:31,560
- That itself is how to build good HTML and CSS and how to make it look beautiful.
+00:02:31,800 --> 00:02:34,960
+The browser is sitting on
+your laptop or your phone
 
 48
-00:05:31,560 --> 00:05:35,720
- But ultimately, something in that HTML, plus its CSS, plus its JavaScript,
+00:02:34,960 --> 00:02:37,160
+or whatever, and it has all
+these technologies built
 
 49
-00:05:35,720 --> 00:05:37,680
- leads to a visual display of the page.
+00:02:37,160 --> 00:02:37,840
+into it.
 
 50
-00:05:37,680 --> 00:05:39,720
- And then that's the thing that you see.
+00:02:37,840 --> 00:02:39,760
+It makes requests,
+and then the server
 
 51
-00:05:39,720 --> 00:05:45,240
- And so this is the request-response cycle.
+00:02:39,760 --> 00:02:43,920
+comes back with responses.
 
 52
-00:05:45,240 --> 00:05:49,520
- So up next, we're going to talk about what these network sockets are or the things
+00:02:43,920 --> 00:02:47,880
+And so the simplest
+version of this protocol
 
 53
-00:05:49,520 --> 00:05:53,000
- that fundamentally underlie this request-response cycle.
+00:02:47,880 --> 00:02:49,680
+is that you click on a tag.
 
 54
-00:05:55,960 --> 00:05:59,320
- [MUSIC PLAYING]
+00:02:49,680 --> 00:02:53,720
+And when you click on that tag,
+you get a new web page.
+
+55
+00:02:53,720 --> 00:02:55,880
+Now, if you watch
+your debug console,
+
+56
+00:02:55,880 --> 00:02:59,360
+you will see that sometimes it's
+120 different request response
+
+57
+00:02:59,360 --> 00:03:01,840
+cycles used to construct the page.
+
+58
+00:03:01,840 --> 00:03:04,040
+But in a sense,
+they're all the same.
+
+59
+00:03:04,040 --> 00:03:06,360
+Now, as we move to
+things like HTTP/2,
+
+60
+00:03:06,360 --> 00:03:08,880
+there are ways to pull
+down multiple documents
+
+61
+00:03:08,880 --> 00:03:10,400
+in a single connection, but we'll
+
+62
+00:03:10,400 --> 00:03:13,960
+stick with the old HTTP/1
+way of thinking about it.
+
+63
+00:03:13,960 --> 00:03:16,280
+In the simplest form, the browser
+
+64
+00:03:16,280 --> 00:03:18,920
+asks for a document and
+then retrieves the document
+
+65
+00:03:18,920 --> 00:03:20,000
+and then shows the document.
+
+66
+00:03:20,000 --> 00:03:23,840
+And that is the basic
+request response cycle.
+
+67
+00:03:23,840 --> 00:03:26,040
+So if you look at how this works,
+
+68
+00:03:26,040 --> 00:03:28,320
+that browser is an
+application running
+
+69
+00:03:28,320 --> 00:03:31,440
+inside your computer on
+your laptop or your phone.
+
+70
+00:03:31,440 --> 00:03:32,960
+That is a piece of code.
+
+71
+00:03:32,960 --> 00:03:35,560
+And in that, it's got a connection
+
+72
+00:03:35,560 --> 00:03:38,640
+to the screen or the keyboard
+or the mouse or whatever.
+
+73
+00:03:38,640 --> 00:03:41,640
+And it's watching
+for events, meaning
+
+74
+00:03:41,640 --> 00:03:44,680
+that you're going to go and
+you're going to click somewhere.
+
+75
+00:03:44,680 --> 00:03:46,440
+And then this application is going
+
+76
+00:03:46,440 --> 00:03:48,040
+to respond to the events.
+
+77
+00:03:48,040 --> 00:03:49,560
+So on a web page,
+in the simplest case,
+
+78
+00:03:49,560 --> 00:03:52,680
+you got stuff that you can click
+on and stuff that you can't.
+
+79
+00:03:52,680 --> 00:03:55,120
+And you go find your
+way through whatever
+
+80
+00:03:55,120 --> 00:03:57,080
+to click on part of that web page.
+
+81
+00:03:57,080 --> 00:04:00,360
+And that click is intercepted
+by the application,
+
+82
+00:04:00,360 --> 00:04:04,080
+whether it's Chrome or
+Firefox or Safari running
+
+83
+00:04:04,080 --> 00:04:06,920
+on your piece of equipment.
+
+84
+00:04:06,920 --> 00:04:09,640
+And then that application then opens
+
+85
+00:04:09,640 --> 00:04:13,880
+what's called a network socket,
+a socket across the network
+
+86
+00:04:13,880 --> 00:04:17,920
+to a web server and sends a request.
+
+87
+00:04:17,920 --> 00:04:19,640
+And that request,
+as we'll see in a bit,
+
+88
+00:04:19,640 --> 00:04:21,960
+is a specially formatted request.
+
+89
+00:04:21,960 --> 00:04:24,200
+It has a get command, and then it
+
+90
+00:04:24,200 --> 00:04:27,040
+has the URL that it wants
+to get from the web server.
+
+91
+00:04:27,040 --> 00:04:31,000
+And then the web server does
+a bunch of work inside itself,
+
+92
+00:04:31,000 --> 00:04:34,040
+a bunch of work inside itself,
+maybe reading disk spiles
+
+93
+00:04:34,040 --> 00:04:36,360
+and running the programs, generating
+
+94
+00:04:36,360 --> 00:04:38,040
+what it is that you want.
+
+95
+00:04:38,040 --> 00:04:40,160
+And then it sends the response back
+
+96
+00:04:40,160 --> 00:04:42,040
+on that same socket connection.
+
+97
+00:04:42,040 --> 00:04:44,880
+So there's like this socket
+connection through which
+
+98
+00:04:44,880 --> 00:04:47,080
+all of this stuff is viewed.
+
+99
+00:04:47,080 --> 00:04:51,440
+And so the HTML is the
+basic thing that comes back.
+
+100
+00:04:51,440 --> 00:04:54,400
+As we go further, we'll see that
+it's not just HTML that comes
+
+101
+00:04:54,400 --> 00:04:57,200
+back, but other things
+as well come back.
+
+102
+00:04:57,200 --> 00:05:01,200
+And so when the browser receives
+that HTML, then it says,
+
+103
+00:05:01,200 --> 00:05:02,840
+oh, I know what HTML is.
+
+104
+00:05:02,840 --> 00:05:05,560
+I've got this header one tag.
+
+105
+00:05:05,560 --> 00:05:07,640
+Here, let me change
+the color of this thing
+
+106
+00:05:07,640 --> 00:05:09,120
+so you can see that.
+
+107
+00:05:09,120 --> 00:05:11,360
+See it a little better.
+
+108
+00:05:11,360 --> 00:05:12,800
+Yellow is way better.
+
+109
+00:05:12,800 --> 00:05:17,240
+OK, so when the browser
+receives this page,
+
+110
+00:05:17,240 --> 00:05:19,920
+it sort of sees it
+and it looks at it.
+
+111
+00:05:19,920 --> 00:05:21,800
+And then it looks at all the HTML.
+
+112
+00:05:21,800 --> 00:05:25,960
+And so part of this course is to
+understand the syntax of HTML.
+
+113
+00:05:25,960 --> 00:05:30,080
+That itself is how to
+build good HTML and CSS
+
+114
+00:05:30,080 --> 00:05:31,520
+and how to make it look beautiful.
+
+115
+00:05:31,520 --> 00:05:34,280
+But ultimately,
+something in that HTML plus its CSS
+
+116
+00:05:34,280 --> 00:05:37,680
+plus its JavaScript leads to
+a visual display of the page.
+
+117
+00:05:37,680 --> 00:05:39,680
+And then that's the thing you see.
+
+118
+00:05:39,680 --> 00:05:42,640
+And so this is the request response.
+
+119
+00:05:42,640 --> 00:05:45,240
+Cycle.
+
+120
+00:05:45,240 --> 00:05:48,240
+So up next, we're going to
+talk about what these network
+
+121
+00:05:48,240 --> 00:05:51,760
+sockets are or the things
+that fundamentally underlie
+
+122
+00:05:51,760 --> 00:05:54,360
+this request response cycle.

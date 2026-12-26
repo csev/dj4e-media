@@ -1,202 +1,470 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:15.020
- Hello. I have a confession to make. Perhaps you've taken a class from me where I misled
+00:00:00.000 --> 00:00:13.810
+Hello. I have a confession to make.
+Perhaps you've taken a class from
 
-00:00:15.020 --> 00:00:23.760
- you on what's going on in Python. First, we've got to take a look into the past. The following
+00:00:13.810 --> 00:00:15.020
+me where I misled
 
-00:00:23.760 --> 00:00:30.960
- two slides are from chapter two of my Python for Everybody textbook and course that's available
+00:00:15.020 --> 00:00:21.890
+you on what's going on in Python.
+But first we gotta take a look into
 
-00:00:30.960 --> 00:00:36.920
- all over the place. It's introduced more people to programming in the millions than any other
+00:00:21.890 --> 00:00:23.760
+the past. The following
 
-00:00:36.920 --> 00:00:44.480
- course in the world. These slides are misleading, and at worst, they are 100% wrong. Let's take
+00:00:23.760 --> 00:00:29.160
+two slides are from chapter two of
+my Python for Everybody textbook and
 
-00:00:44.480 --> 00:00:51.140
- a look at the slides and see why. Here's a slide. It's like the fifth slide of that
+00:00:29.160 --> 00:00:30.940
+course that's available
 
-00:00:51.140 --> 00:00:55.220
- class. A variable is a named place in memory where a programmer can store data and then
+00:00:30.940 --> 00:00:35.410
+all over the place. It's introduced
+more people to programming in the
 
-00:00:55.220 --> 00:00:59.880
- later retrieve it using the name of the variable. Programmers get to choose the names of the
+00:00:35.410 --> 00:00:36.900
+millions than any other
 
-00:00:59.880 --> 00:01:04.280
- variables. They're like labels in memory location, and you can change the contents of a variable
+00:00:36.900 --> 00:00:42.140
+course in the world. These slides
+are misleading, and at worst, they
 
-00:01:04.280 --> 00:01:09.240
- in a later statement. So x equals 12 takes a little drawer, labels it x, puts a 12 in
+00:00:42.140 --> 00:00:44.480
+are 100% wrong. Let's take
 
-00:01:09.240 --> 00:01:16.600
- there. Y equals 14, puts a 14 in a drawer, and labels it y. But then if you change it,
+00:00:44.480 --> 00:00:50.080
+a look at the slides and see why.
+Here's a slide. It's like the fifth
 
-00:01:16.600 --> 00:01:25.320
- like x equals 100 later, that replaces the value 12.2 with the value 100. This is what's
+00:00:50.080 --> 00:00:51.320
+slide of that class.
 
-00:01:25.320 --> 00:01:32.240
- really happening. A Python variable is a symbolic name that is a pointer or reference to an
+00:00:51.320 --> 00:00:54.800
+A variable is a named place in memory
+where a programmer can store data
 
-00:01:32.240 --> 00:01:38.160
- object. You can kind of see why I didn't explain this in the very beginning. We actually can
+00:00:54.800 --> 00:00:55.560
+and then later
 
-00:01:38.160 --> 00:01:44.840
- use the ID function to say, where is this variable pointing to? Now, not all Pythons,
+00:00:55.560 --> 00:00:59.020
+retrieve it using the name of the
+variable. Programmers get to choose
 
-00:01:44.840 --> 00:01:52.400
- this is the CPython, the Python that is written in C. The CPython, we can ask it, where is
+00:00:59.020 --> 00:00:59.860
+the names of the
 
-00:01:52.400 --> 00:01:57.960
- it? So if we say x equals 42 and then y equals x, you'd think that'd be two locations in
+00:00:59.860 --> 00:01:02.550
+variables. They're like labels in
+memory location, and you can change
 
-00:01:57.960 --> 00:02:03.120
- memory, but it's not. It's two pointers to one location in memory. And we can figure
+00:01:02.550 --> 00:01:04.120
+the contents of a variable
 
-00:02:03.120 --> 00:02:09.320
- this out by saying, print ID of x, which is like, hey, where would we find x in memory?
+00:01:04.120 --> 00:01:08.110
+in a later statement. So x equals
+12, takes a little drawer, labels it
 
-00:02:09.320 --> 00:02:16.200
- And it's got a number. And then we say, print ID of y, and it's the same place. So we only
+00:01:08.110 --> 00:01:09.240
+x, puts a 12 in
 
-00:02:16.200 --> 00:02:23.180
- have one 42. We don't have two 42s, but we have an x pointer and a y pointer that points
+00:01:09.240 --> 00:01:15.640
+there. y equals 14, puts a 14 in a
+drawer, and labels it y. But then if
 
-00:02:23.180 --> 00:02:31.920
- to it. So for example, we can say, take the object 300. It's an integer. And we say x
+00:01:15.640 --> 00:01:16.600
+you change it,
 
-00:02:31.920 --> 00:02:39.840
- equals 300. The 300 exists somewhere, and x, when we say x equals 300, it points at
+00:01:16.600 --> 00:01:23.700
+like x equals 100 later, that
+replaces the value 12.2 with the value
 
-00:02:39.840 --> 00:02:45.480
- that object that exists somewhere, and it has a location. And then what happens, if
+00:01:23.700 --> 00:01:25.320
+100. This is what's
 
-00:02:45.480 --> 00:02:52.040
- we say x equals 2,000, the 2,000 is a different object in a different location, and x then
+00:01:25.320 --> 00:01:30.280
+really happening. A Python variable
+is a symbolic name that is a
 
-00:02:52.040 --> 00:02:58.680
- points to the 2,000. The old object, integer 300, may still be there, but it's on what
+00:01:30.280 --> 00:01:32.280
+pointer or reference to an
 
-00:02:58.680 --> 00:03:04.360
- we'd call a free list. Some might be on a free list, but the idea is that you're changing
+00:01:32.280 --> 00:01:36.790
+object. You can kind of see why
+I didn't explain this in the very
 
-00:03:04.360 --> 00:03:09.820
- the pointer x to point to the integer 2,000, rather than changing the contents of a drawer
+00:01:36.790 --> 00:01:38.160
+beginning. We actually can
 
-00:03:09.820 --> 00:03:15.240
- labeled x to be 2,000. Again, if we say y equals x, you'll see that y does not make
+00:01:38.160 --> 00:01:43.900
+use the id function to say, where is
+this variable pointing to? Now not
 
-00:03:15.240 --> 00:03:22.960
- a copy of 2,000. It simply points to where the same 2,000 that x is pointing to. So y
+00:01:43.900 --> 00:01:44.840
+all Pythons,
 
-00:03:22.960 --> 00:03:31.480
- equals x says, take the address that x points to, and put that address in y. Now if we switch
+00:01:44.840 --> 00:01:50.640
+this is the CPython, the Python that
+is written in C. The CPython, we
 
-00:03:31.480 --> 00:03:38.720
- to more complex objects, like a list, it makes a little more sense. x equals list says, let's
+00:01:50.640 --> 00:01:52.400
+can ask it, where is
 
-00:03:38.720 --> 00:03:44.960
- make a list. And we can say, print id of x, and that says, this is where it's at. And
+00:01:52.400 --> 00:01:56.800
+it? So if we say x equals 42 and then
+y equals x, you'd think that'd be
 
-00:03:44.960 --> 00:03:51.560
- we can append hello to it. Now the thing is, that didn't change where x was, but it did
+00:01:56.800 --> 00:01:57.960
+two locations in
 
-00:03:51.560 --> 00:03:56.440
- change what was in x. So x append hello adds hello to the end of my list. And I can say,
+00:01:57.960 --> 00:02:02.800
+memory, but it's not. It's two
+pointers to one location in memory. And
 
-00:03:56.440 --> 00:04:04.360
- where's x? Print id of x, and it's in the same location. Now if I make a copy, not exactly
+00:02:02.800 --> 00:02:03.120
+we can figure
 
-00:04:04.360 --> 00:04:11.600
- a copy, when I say y equals x, that makes a new y that points at the same place. And
+00:02:03.120 --> 00:02:07.980
+this out by saying, print id of x,
+which is like, hey, where would we
 
-00:04:11.600 --> 00:04:18.240
- that's why, if we do an x.append world and print y, we see hello world, even though we
+00:02:07.980 --> 00:02:09.320
+find x in memory?
 
-00:04:18.240 --> 00:04:26.840
- appended to x. And that is because y and x are pointing to the same place. So y equals
+00:02:09.320 --> 00:02:14.140
+And it's got a number. And then we
+say, print id of y, and it's the
 
-00:04:26.840 --> 00:04:33.400
- x is not copying, as we might expect in the drawer analogy, it's not copying it, it's
+00:02:14.140 --> 00:02:16.200
+same place. So we only
 
-00:04:33.400 --> 00:04:41.320
- just adding a new pointer. Now sometimes you actually want to make a full copy of something.
+00:02:16.200 --> 00:02:21.600
+have one 42. We don't have two 42s,
+but we have an x pointer and a y
 
-00:04:41.320 --> 00:04:47.520
- You want an, you got a list, you want an independent list. And so this is a pattern that we would
+00:02:21.600 --> 00:02:23.180
+pointer that points
 
-00:04:47.520 --> 00:04:52.240
- call copy constructor. There's other ways to describe this. We make a list, x equals
+00:02:23.180 --> 00:02:30.960
+to it. So for example, we can say,
+take the object 300. It's an integer.
 
-00:04:52.240 --> 00:04:58.200
- list, print id of x, it's at a location, we append hello to it, x is in the same place.
+00:02:30.960 --> 00:02:31.900
+And we say x
 
-00:04:58.200 --> 00:05:04.140
- Now instead of saying y equals x, we say y equals list paren x. List is the constructor
+00:02:31.900 --> 00:02:38.970
+equals 300. The 300 exists somewhere.
+And x, when we say x equals 300,
 
-00:05:04.140 --> 00:05:11.240
- for lists. And that says, read through the list x and make full and independent copies
+00:02:38.970 --> 00:02:39.940
+it points at
 
-00:05:11.240 --> 00:05:15.760
- of everything in that list and make a new list and have y point to that. That's what
+00:02:39.940 --> 00:02:44.830
+that object that exists somewhere,
+and it has a location. And then what
 
-00:05:15.760 --> 00:05:22.840
- it's saying. So if we say, where is y, print id of y, we see that the x is in one location
+00:02:44.830 --> 00:02:45.480
+happens, if
 
-00:05:22.840 --> 00:05:29.640
- and the y is a list that's in another location. And then if we add world to x and we print
+00:02:45.480 --> 00:02:50.650
+we say x equals 2000, the 2000 is
+a different object in a different
 
-00:05:29.640 --> 00:05:34.400
- it, we see hello world. But why? Because it's an independent copy stored at a different
+00:02:50.650 --> 00:02:52.040
+location, and x then
 
-00:05:34.400 --> 00:05:42.040
- location, print y just says hello. Okay, so that is a copy constructor. So if you ask
+00:02:52.040 --> 00:02:57.760
+points to the 2000. The old object,
+integer 300, may still be there,
 
-00:05:42.040 --> 00:05:49.480
- chat GPT, like, what's a Python variable? chat GPT is wrong. It is bought into the simplification.
+00:02:57.760 --> 00:02:58.660
+but it's on what
 
-00:05:49.480 --> 00:05:53.840
- Now if you dig in a little deeper, you can say, are you sure it's not a location, but
+00:02:58.660 --> 00:03:02.930
+we'd call a free list. Some might
+be on a free list. But the idea is
 
-00:05:53.840 --> 00:05:59.120
- it really a pointer to a location, blah, blah, blah, blah, blah, blah, blah. But perhaps
+00:03:02.930 --> 00:03:04.360
+that you're changing
 
-00:05:59.120 --> 00:06:05.400
- it's because so many textbooks like mine start in the beginning with that grand oversimplification.
+00:03:04.360 --> 00:03:08.630
+the pointer x to point to the integer
+2000, rather than changing the
 
-00:06:05.400 --> 00:06:13.120
- Now I'm very, very sorry to have misled you back in Python for everybody. But the notion
+00:03:08.630 --> 00:03:09.820
+contents of a drawer
 
-00:06:13.120 --> 00:06:18.840
- of a variable being a drawer is not wrong. It's just wrong in Python. Things like languages
+00:03:09.820 --> 00:03:14.390
+labeled x to be 2000. Again, if we
+say y equals x, you'll see that y
 
-00:06:18.840 --> 00:06:25.560
- like C or Fortran or COBOL, they tend to have this drawer model where the variable x is
+00:03:14.390 --> 00:03:15.860
+does not make a copy
 
-00:06:25.560 --> 00:06:30.640
- one drawer and the variable y is another drawer and they have independent things. When you
+00:03:15.860 --> 00:03:22.760
+of 2000. It simply points to where
+the same 2000 that x is pointing to.
 
-00:06:30.640 --> 00:06:39.040
- get around to it, when you learn C and I recommend my C programming for everybody course www.ccfree.com.
+00:03:22.760 --> 00:03:23.800
+So y equals x
 
-00:06:39.040 --> 00:06:45.000
- In chapters five and six of that, you learn about pointers and data. And the difference,
+00:03:23.800 --> 00:03:30.960
+says, take the address that x points
+to and put that address in y. Now
 
-00:06:45.000 --> 00:06:51.360
- the key here is that Python was written in C. In the internal implementation of Python,
+00:03:30.960 --> 00:03:31.700
+if we switch to
 
-00:06:51.360 --> 00:06:56.640
- it's C code. And so the notion of a pointer and the data that the pointer points to is
+00:03:31.700 --> 00:03:37.420
+more complex objects like a list,
+it makes a little more sense. x
 
-00:06:56.640 --> 00:07:02.420
- completely natural in C. It's just been sort of hidden for us. We can take a look at it
+00:03:37.420 --> 00:03:38.740
+equals list says, let's
 
-00:07:02.420 --> 00:07:07.680
- using the ID function and get a sense of how variables and assignment statements really
+00:03:38.740 --> 00:03:43.750
+make a list. And we can say, print
+ID of x. And that says, this is
 
-00:07:07.680 --> 00:07:13.360
- work. So again, sorry to have misled you. I guess it's better late than never for me
+00:03:43.750 --> 00:03:44.980
+where it's at. And
 
-00:07:13.360 --> 00:07:29.160
- to talk to you about the real way that assignment statements work in Python. Cheers.
+00:03:44.980 --> 00:03:50.340
+we can append hello to it. Now the
+thing is, that didn't change where x
+
+00:03:50.340 --> 00:03:51.580
+was, but it did
+
+00:03:51.580 --> 00:03:55.050
+change what was in x. So x append
+hello adds hello to the end of my
+
+00:03:55.050 --> 00:03:56.460
+list. And I can say,
+
+00:03:56.460 --> 00:04:02.840
+where's x? Print ID of x. And it's
+in the same location. Now if I make
+
+00:04:02.840 --> 00:04:04.380
+a copy, not exactly
+
+00:04:04.380 --> 00:04:09.950
+a copy, when I say y equals x, that
+makes a new y that points at the
+
+00:04:09.950 --> 00:04:11.620
+same place. And
+
+00:04:11.620 --> 00:04:17.070
+that's why if we do an x.append world
+and print y, we see hello world,
+
+00:04:17.070 --> 00:04:18.260
+even though we
+
+00:04:18.260 --> 00:04:24.600
+appended to x. And that is because
+y and x are pointing to the same
+
+00:04:24.600 --> 00:04:26.860
+place. So y equals
+
+00:04:26.860 --> 00:04:31.990
+x is not copying, as we might expect
+in the drawer analogy, it's not
+
+00:04:31.990 --> 00:04:33.420
+copying it, it's
+
+00:04:33.420 --> 00:04:39.140
+just adding a new pointer. Now
+sometimes you actually want to make a
+
+00:04:39.140 --> 00:04:41.340
+full copy of something.
+
+00:04:41.340 --> 00:04:45.820
+You want an, you got a list, you
+want an independent list. And so this
+
+00:04:45.820 --> 00:04:47.540
+is a pattern that we would
+
+00:04:47.540 --> 00:04:51.340
+call copy constructor. There's other
+ways to describe this. We make a
+
+00:04:51.340 --> 00:04:52.260
+list, x equals
+
+00:04:52.260 --> 00:04:56.980
+list, print ID of x, it's at a location,
+we append hello to it, x is in
+
+00:04:56.980 --> 00:04:58.220
+the same place.
+
+00:04:58.220 --> 00:05:02.790
+Now instead of saying y equals x,
+we say y equals list parent x. List
+
+00:05:02.790 --> 00:05:04.140
+is the constructor
+
+00:05:04.140 --> 00:05:09.510
+for lists. And that says, read
+through the list x and make full and
+
+00:05:09.510 --> 00:05:11.220
+independent copies
+
+00:05:11.220 --> 00:05:15.030
+of everything in that list and make
+a new list and have y point to that.
+
+00:05:15.030 --> 00:05:15.780
+That's what
+
+00:05:15.780 --> 00:05:21.300
+it's saying. So if we say, where is
+y, print ID of y, we see that the x
+
+00:05:21.300 --> 00:05:22.820
+is in one location
+
+00:05:22.820 --> 00:05:27.920
+and the y is a list that's in
+another location. And then if we add
+
+00:05:27.920 --> 00:05:29.740
+world to x and we print
+
+00:05:29.740 --> 00:05:33.280
+it, we see hello world. But why?
+Because it's an independent copy
+
+00:05:33.280 --> 00:05:34.420
+stored at a different
+
+00:05:34.420 --> 00:05:41.520
+location, print y just says hello.
+Okay, so that is a copy constructor.
+
+00:05:41.520 --> 00:05:42.060
+So if you ask
+
+00:05:42.060 --> 00:05:47.460
+chat GPT, like, what's a Python
+variable? Chat GPT is wrong. It is
+
+00:05:47.460 --> 00:05:49.500
+bought into the simplification.
+
+00:05:49.500 --> 00:05:52.940
+Now if you dig in a little deeper,
+you can say, are you sure it's not a
+
+00:05:52.940 --> 00:05:53.860
+location, but
+
+00:05:53.860 --> 00:05:57.780
+it really a pointer to a location,
+blah, blah, blah, blah, blah, blah,
+
+00:05:57.780 --> 00:05:59.140
+blah. But perhaps
+
+00:05:59.140 --> 00:06:03.170
+it's because so many textbooks like
+mine start in the beginning with
+
+00:06:03.170 --> 00:06:05.420
+that grand oversimplification.
+
+00:06:05.420 --> 00:06:10.720
+Now, I'm very, very sorry to have
+misled you back in Python for
+
+00:06:10.720 --> 00:06:13.140
+everybody. But the notion
+
+00:06:13.140 --> 00:06:18.100
+of a variable being a drawer is not
+wrong, it's just wrong in Python.
+
+00:06:18.100 --> 00:06:18.840
+Things like languages
+
+00:06:18.840 --> 00:06:24.110
+like C or Fortran or COBOL, they
+tend to have this drawer model where
+
+00:06:24.110 --> 00:06:25.540
+the variable x is
+
+00:06:25.540 --> 00:06:29.040
+one drawer and the variable y
+is another drawer and they have
+
+00:06:29.040 --> 00:06:30.620
+independent things. When you
+
+00:06:30.620 --> 00:06:34.670
+get around to it, when you learn C
+and I recommend my C programming for
+
+00:06:34.670 --> 00:06:39.060
+everybody course www.ccfree.com,
+
+00:06:39.060 --> 00:06:43.980
+in chapters five and six of that,
+you learn about pointers and data.
+
+00:06:43.980 --> 00:06:44.980
+And the difference,
+
+00:06:44.980 --> 00:06:49.240
+the key here is that Python was
+written in C. In the internal
+
+00:06:49.240 --> 00:06:51.380
+implementation of Python,
+
+00:06:51.380 --> 00:06:55.300
+it's C code. And so the notion of
+a pointer and the data that the
+
+00:06:55.300 --> 00:06:56.640
+pointer points to is
+
+00:06:56.640 --> 00:07:01.280
+completely natural in C. It's just
+been sort of hidden for us. We can
+
+00:07:01.280 --> 00:07:02.420
+take a look at it
+
+00:07:02.420 --> 00:07:06.460
+using the ID function and get a
+sense of how variables and assignment
+
+00:07:06.460 --> 00:07:07.680
+statements really
+
+00:07:07.680 --> 00:07:12.810
+work. So again, sorry to have misled
+you. I guess it's better late than
+
+00:07:12.810 --> 00:07:13.380
+never for me
+
+00:07:13.380 --> 00:07:24.950
+to talk to you about the real way
+that assignment statements work in
+
+00:07:24.950 --> 00:07:28.740
+Python. Cheers.

@@ -1,327 +1,476 @@
 1
 00:00:00,000 --> 00:00:04,480
- So now we're in the second half of our data modeling exploration.
+So now we're in the second half
+of our data modeling exploration.
 
 2
-00:00:04,480 --> 00:00:06,060
- We've talked about one to many and
+00:00:04,480 --> 00:00:07,870
+We've talked about one to many, and
+now we're going to talk about many
 
 3
-00:00:06,060 --> 00:00:08,680
- now we're going to talk about many to many.
+00:00:07,870 --> 00:00:08,700
+to many.
 
 4
-00:00:08,680 --> 00:00:14,920
- Just to remember, we are in the bowels of a Django application and
+00:00:08,700 --> 00:00:14,400
+Just to remember, we are in the
+bowels of a Django application,
 
 5
-00:00:14,920 --> 00:00:21,280
- we're really very much talking about the model.py file and how we mess with that.
+00:00:14,400 --> 00:00:19,600
+and we're really very much talking
+about the model.py file and
 
 6
-00:00:21,280 --> 00:00:23,240
- We're talking a little bit about the shell and
+00:00:19,600 --> 00:00:21,300
+how we mess with that.
 
 7
-00:00:23,240 --> 00:00:28,040
- how we can sort of look at the model.py and store stuff in the database.
+00:00:21,300 --> 00:00:24,990
+We're talking a little bit about the
+shell and how we can sort of look
 
 8
-00:00:28,040 --> 00:00:34,320
- How we can like migrate, make migrations, and update the database and
+00:00:24,990 --> 00:00:26,200
+at the model.py
 
 9
-00:00:34,320 --> 00:00:36,960
- then read and write data from the database through the models.
+00:00:26,200 --> 00:00:28,040
+and store stuff in the database.
 
 10
-00:00:36,960 --> 00:00:39,880
- And so, this, we're sort of narrowing in.
+00:00:28,040 --> 00:00:32,360
+How we can like migrate, make
+migrations, and update the database.
 
 11
-00:00:39,880 --> 00:00:43,600
- Eventually, we're gonna see all the rest of the Django application.
+00:00:32,360 --> 00:00:37,000
+And then read and write data from
+the database through the models.
 
 12
-00:00:43,600 --> 00:00:46,320
- The views, the forms, the templates.
+00:00:37,000 --> 00:00:39,920
+And so, this,
+we're sort of narrowing in.
 
 13
-00:00:46,320 --> 00:00:49,000
- We've done a little bit with routing and a little bit with admin.
+00:00:39,920 --> 00:00:43,600
+Eventually, we're gonna see all
+the rest of the Django application.
 
 14
-00:00:49,000 --> 00:00:53,040
- But just remember that we're gonna look at each of these pieces in turn and
+00:00:43,600 --> 00:00:46,320
+The views, the forms, the templates.
 
 15
-00:00:53,040 --> 00:00:55,760
- eventually make some sense out of them.
+00:00:46,320 --> 00:00:49,000
+We've done a little bit with
+routing and a little bit with admin.
 
 16
-00:00:55,760 --> 00:01:01,080
- So, in this data model, which I think is a really cool data model because
+00:00:49,000 --> 00:00:52,960
+But just remember that we're gonna
+look at each of these pieces in turn,
 
 17
-00:01:01,080 --> 00:01:07,340
- it shows two one to many relationships and two many to many relationships.
+00:00:52,960 --> 00:00:53,040
+and
 
 18
-00:01:07,340 --> 00:01:10,200
- One very simple and one a little bit more complex.
+00:00:53,040 --> 00:00:55,760
+eventually make some
+sense out of them.
 
 19
-00:01:10,200 --> 00:01:14,680
- Both the genre and the author are example of one to many.
+00:00:55,760 --> 00:01:00,280
+So, in this data model, which I
+think is a really cool data model
 
 20
-00:01:14,680 --> 00:01:19,240
- And just sort of foreshadowing, see the one dot dot asterisk there on both ends
+00:01:00,280 --> 00:01:01,080
+because
 
 21
-00:01:19,240 --> 00:01:24,280
- of the links, well that basically says one or more up to an infinite.
+00:01:01,080 --> 00:01:06,620
+it shows two one to many
+relationships and two many to many
 
 22
-00:01:24,280 --> 00:01:27,200
- The other one's zero dot dot, the line's kind of covering it.
+00:01:06,620 --> 00:01:07,360
+relationships.
 
 23
-00:01:27,200 --> 00:01:29,360
- Zero or more and one or more.
+00:01:07,360 --> 00:01:10,240
+One very simple and one a
+little bit more complex.
 
 24
-00:01:29,360 --> 00:01:34,960
- So the one to many has one on one side, sometimes it has zero or one.
+00:01:10,240 --> 00:01:14,680
+Both the genre and the author
+are example of one to many.
 
 25
-00:01:34,960 --> 00:01:39,360
- But one on one side and then zero dot dot star or one dot dot star.
+00:01:14,680 --> 00:01:18,440
+And just sort of foreshadowing,
+see the one dot dot asterisk there?
 
 26
-00:01:39,360 --> 00:01:42,080
- So many to many is a different kind of creature.
+00:01:18,440 --> 00:01:23,320
+On both ends of the links, well
+that basically says one or more.
 
 27
-00:01:42,080 --> 00:01:47,680
- So remember how in the last modeling exercise, I kinda,
+00:01:23,320 --> 00:01:26,460
+Up to an infinite, the other one's
+zero dot dot, the line's kind of
 
 28
-00:01:47,680 --> 00:01:52,480
- you'll notice I showed you genre and author and then I kinda stopped talking
+00:01:26,460 --> 00:01:27,200
+covering it.
 
 29
-00:01:52,480 --> 00:01:55,000
- about them, I only talked about language and book instance.
+00:01:27,200 --> 00:01:29,400
+Zero or more and one or more.
 
 30
-00:01:55,000 --> 00:01:59,120
- So in this one, we're gonna talk about genre and author and
+00:01:29,400 --> 00:01:35,000
+So the one to many has one on one
+side, sometimes it has zero or one.
 
 31
-00:01:59,120 --> 00:02:03,520
- that's because genre and author are kinda problematic.
+00:01:35,000 --> 00:01:39,400
+But one on one side and then zero
+dot dot star or one dot dot star.
 
 32
-00:02:03,520 --> 00:02:08,080
- Cuz really, each book can have multiple authors and
+00:01:39,400 --> 00:01:42,120
+So many to many is a
+different kind of creature.
 
 33
-00:02:08,080 --> 00:02:10,960
- each book can be multiple genres.
+00:01:42,120 --> 00:01:48,960
+So remember how in the last modeling
+exercise, I kinda, you'll notice,
 
 34
-00:02:10,960 --> 00:02:14,680
- And so in that previous lecture, I kept these really simple.
+00:01:48,960 --> 00:01:52,450
+I showed you genre and author and
+then I kinda stopped talking about
 
 35
-00:02:14,680 --> 00:02:19,560
- And you see this syntax here where I'm just kinda making a spreadsheet or
+00:01:52,450 --> 00:01:52,840
+them.
 
 36
-00:02:19,560 --> 00:02:24,400
- another way to be thinking about it'd be a single wide table with all my data in
+00:01:52,840 --> 00:01:55,000
+I only talked about
+language and book instance.
 
 37
-00:02:24,400 --> 00:02:27,080
- one table, but I'm starting to put commas in.
+00:01:55,000 --> 00:01:59,040
+So, in this one, we're gonna
+talk about genre and author.
 
 38
-00:02:27,080 --> 00:02:29,760
- And so when you have commas in a user interface,
+00:01:59,040 --> 00:02:03,520
+And that's because genre and
+author are kinda problematic.
 
 39
-00:02:29,760 --> 00:02:33,760
- you think of this as perhaps a multi-select where you have a list of things and
+00:02:03,520 --> 00:02:07,800
+Cuz really, each book can
+have multiple authors.
 
 40
-00:02:33,760 --> 00:02:36,400
- you can highlight more than one of those things.
+00:02:07,800 --> 00:02:10,960
+And each book can
+be multiple genres.
 
 41
-00:02:36,400 --> 00:02:41,920
- And so anytime you sort of see this pattern, it's another form of replication.
+00:02:10,960 --> 00:02:14,680
+And so, in that previous lecture,
+I kept these really simple.
 
 42
-00:02:41,920 --> 00:02:46,800
- And that is that the Raspberry Pi book can be of the tech genre and
+00:02:14,680 --> 00:02:18,680
+And you see this syntax here where
+I'm just kinda making a spreadsheet.
 
 43
-00:02:46,800 --> 00:02:51,120
- the kids genre, and the wizard stay up late book can be of the tech genre and
+00:02:18,680 --> 00:02:23,540
+Or another way to be thinking about
+it, it'd be a single wide table
 
 44
-00:02:51,120 --> 00:02:52,840
- the thinking genre, right?
+00:02:23,540 --> 00:02:23,960
+with all my
 
 45
-00:02:52,840 --> 00:02:56,400
- Some books have one genre, some books have two genres,
+00:02:23,960 --> 00:02:27,080
+data in one table,
+but I'm starting to put commas in.
 
 46
-00:02:56,400 --> 00:02:58,880
- some books have one author, some have two.
+00:02:27,080 --> 00:02:29,760
+And so when you have
+commas in a user interface,
 
 47
-00:02:58,880 --> 00:03:03,440
- But then the problem is they might have ten authors or 20 authors.
+00:02:29,760 --> 00:02:32,000
+you think of this as
+perhaps a multi-select.
 
 48
-00:03:03,440 --> 00:03:06,360
- And so how do we represent these things?
+00:02:32,000 --> 00:02:35,240
+Where you have a list of things and
+you can highlight more than one of
 
 49
-00:03:06,360 --> 00:03:13,040
- And if you're sort of looking at either a UI or sort of a UI or
+00:02:35,240 --> 00:02:36,400
+those things.
 
 50
-00:03:13,040 --> 00:03:17,120
- just kind of a flat data table, you start seeing these commas.
+00:02:36,400 --> 00:02:41,000
+And so anytime you sort of see
+this pattern, it's another form of
 
 51
-00:03:17,120 --> 00:03:19,640
- And as soon as you see the commas, you think to yourself,
+00:02:41,000 --> 00:02:41,920
+replication.
 
 52
-00:03:19,640 --> 00:03:24,720
- that is an indicator that this might be a many-to-many relationship.
+00:02:41,920 --> 00:02:46,800
+And that is that the Raspberry Pi
+book can be of the tech genre and
 
 53
-00:03:24,720 --> 00:03:30,480
- So if this were a one-to-many, not one-to-one, this was a one-to-many.
+00:02:46,800 --> 00:02:50,440
+the kids genre and the wizard stay
+up late book can be of the tech
 
 54
-00:03:30,480 --> 00:03:34,080
- This was a one-to-many relationship, sort of like what we did with languages.
+00:02:50,440 --> 00:02:51,120
+genre and
 
 55
-00:03:34,080 --> 00:03:38,840
- We would have a book and that would have a genre foreign key in it that would point
+00:02:51,120 --> 00:02:52,840
+the thinking genre, right?
 
 56
-00:03:38,840 --> 00:03:43,040
- to a row in a genre table and that would make some sense, right?
+00:02:52,840 --> 00:02:56,400
+Some books have one genre,
+some books have two genres.
 
 57
-00:03:43,040 --> 00:03:47,760
- But that doesn't make sense because we have to have genres more than one.
+00:02:56,400 --> 00:02:58,880
+Some books have one author,
+some have two.
 
 58
-00:03:47,760 --> 00:03:49,320
- You could basically decide for
+00:02:58,880 --> 00:03:03,440
+But then the problem is they might
+have ten authors or 20 authors.
 
 59
-00:03:49,320 --> 00:03:52,360
- your application developers that you can't have more than one genre.
+00:03:03,440 --> 00:03:06,360
+And so how do we
+represent these things?
 
 60
-00:03:52,360 --> 00:03:55,440
- But the application developers would say, sorry, we're librarians and
+00:03:06,360 --> 00:03:13,040
+And if you're sort of looking at
+either a UI or sort of a UI or
 
 61
-00:03:55,440 --> 00:03:57,800
- we know that there's more than one genre.
+00:03:13,040 --> 00:03:17,120
+just kind of a flat data table,
+you start seeing these commas.
 
 62
-00:03:57,800 --> 00:03:59,040
- So you, the programmer,
+00:03:17,120 --> 00:03:19,640
+And as soon as you see the commas,
+you think to yourself,
 
 63
-00:03:59,040 --> 00:04:02,760
- have got to come up with a data model that represents that.
+00:03:19,640 --> 00:03:24,720
+that is an indicator that this might
+be a many-to-many relationship.
 
 64
-00:04:02,760 --> 00:04:07,640
- And so if this was a one-to-many, you could have like a genre ID and
+00:03:24,720 --> 00:03:30,480
+So if this were a one-to-many, not
+one-to-one, this was a one-to-many.
 
 65
-00:04:07,640 --> 00:04:11,120
- each book would be able to pick a row out of the genre and so
+00:03:30,480 --> 00:03:33,340
+This was a one-to-many relationship,
+sort of like what we did with
 
 66
-00:04:11,120 --> 00:04:13,760
- they would sort of mark themselves.
+00:03:33,340 --> 00:03:34,080
+languages.
 
 67
-00:04:13,760 --> 00:04:19,480
- Now, this is another moment where it's a warning sign.
+00:03:34,080 --> 00:03:38,560
+We would have a book and that would
+have a genre foreign key in it that
 
 68
-00:04:19,480 --> 00:04:24,480
- And you're like, well, maybe we would just have two foreign keys and
+00:03:38,560 --> 00:03:38,840
+would point
 
 69
-00:04:24,480 --> 00:04:28,760
- we just, how about books are only allowed to have two genres, you know?
+00:03:38,840 --> 00:03:43,040
+to a row in a genre table, and
+that would make some sense, right?
 
 70
-00:04:28,760 --> 00:04:33,040
- Maybe one's not enough, but two's enough, and let's make it three.
+00:03:43,040 --> 00:03:47,470
+But that doesn't make sense because
+we have to have genres more than
 
 71
-00:04:33,040 --> 00:04:38,560
- And so, and people who are doing data modeling earlier, early in their career,
+00:03:47,470 --> 00:03:47,760
+one.
 
 72
-00:04:38,560 --> 00:04:42,920
- they were like, yeah, I'll just make a genre ID01, genre ID02, and
+00:03:47,760 --> 00:03:49,320
+You could basically decide for
 
 73
-00:04:42,920 --> 00:04:46,320
- then later like genre ID03, and away you go.
+00:03:49,320 --> 00:03:52,360
+your application developers that
+you can't have more than one genre.
 
 74
-00:04:46,320 --> 00:04:49,680
- And this is completely wrong.
+00:03:52,360 --> 00:03:55,440
+But the application developers would
+say, sorry, we're librarians, and
 
 75
-00:04:49,680 --> 00:04:53,800
- Because genres, of course, is a weird example, but if it's authors,
+00:03:55,440 --> 00:03:57,800
+we know that there's
+more than one genre.
 
 76
-00:04:53,800 --> 00:04:57,760
- there are plenty of books with eight or nine, ten, eleven authors, right?
+00:03:57,800 --> 00:03:59,040
+So you, the programmer,
 
 77
-00:04:57,760 --> 00:05:01,840
- And so this, when you see yourself thinking this in your head that like,
+00:03:59,040 --> 00:04:02,760
+have got to come up with a data
+model that represents that.
 
 78
-00:05:01,840 --> 00:05:06,560
- well, I'll just add like an array of things here, no.
+00:04:02,760 --> 00:04:07,520
+And so if this was a one-to-many,
+you could have like a genre ID.
 
 79
-00:05:06,560 --> 00:05:14,200
- And it has to do with, it violates the basic notion of relations and connections.
+00:04:07,520 --> 00:04:10,920
+And each book would be able to
+pick a row out of the genre, and
 
 80
-00:05:14,200 --> 00:05:18,800
- And how you model stuff to the extent that you can with connections.
+00:04:10,920 --> 00:04:13,800
+so they would sort
+of mark themselves.
 
 81
-00:05:18,800 --> 00:05:23,280
- And so that leads us to what's called the many to many.
+00:04:13,800 --> 00:04:19,520
+Now, this is another moment
+where it's a warning sign.
 
 82
-00:05:23,280 --> 00:05:33,280
- [MUSIC]
+00:04:19,520 --> 00:04:24,420
+And you're like, well, maybe we
+would just have two foreign keys.
+
+83
+00:04:24,420 --> 00:04:27,980
+And we just, how about books are
+only allowed to have two genres, you
+
+84
+00:04:27,980 --> 00:04:28,800
+know?
+
+85
+00:04:28,800 --> 00:04:31,000
+Maybe one's not enough,
+but two's enough.
+
+86
+00:04:31,000 --> 00:04:33,080
+Oh, man, let's make it three.
+
+87
+00:04:33,080 --> 00:04:38,170
+And so, and people who are doing
+data modeling earlier, early in their
+
+88
+00:04:38,170 --> 00:04:38,560
+career,
+
+89
+00:04:38,560 --> 00:04:42,920
+they were like, yeah, I'll just
+make a genre ID01, genre ID02, and
+
+90
+00:04:42,920 --> 00:04:46,360
+then later like genre ID03,
+and away you go.
+
+91
+00:04:46,360 --> 00:04:49,720
+And this is completely wrong.
+
+92
+00:04:49,720 --> 00:04:53,800
+Because genres, of course, is a
+weird example, but if it's authors,
+
+93
+00:04:53,800 --> 00:04:57,280
+there are plenty of books with
+eight or nine, ten, eleven authors,
+
+94
+00:04:57,280 --> 00:04:57,800
+right?
+
+95
+00:04:57,800 --> 00:05:01,880
+And so this, when you see yourself
+thinking this in your head that like,
+
+96
+00:05:01,880 --> 00:05:06,560
+oh, I'll just add like an
+array of things here, no.
+
+97
+00:05:06,560 --> 00:05:12,880
+And it has to do with it, it violates
+the basic notion of relations and
+
+98
+00:05:12,880 --> 00:05:17,740
+connections, and how you model stuff
+to the extent that you can with
+
+99
+00:05:17,740 --> 00:05:18,800
+connections.
+
+100
+00:05:18,800 --> 00:05:23,160
+And so that leads us to what's
+called the many to many.
+
+101
+00:05:23,160 --> 00:05:33,160
+[MUSIC]

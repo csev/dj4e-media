@@ -1,1586 +1,2291 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:04.600
- Hello and welcome to another Django for Everybody walkthrough.
+Hello and welcome to another
+Django for Everybody walkthrough.
 
 00:00:04.600 --> 00:00:09.920
- So you are probably at this point working on your autos assignment.
+So you are probably at this point
+working on your autos assignment.
 
 00:00:09.920 --> 00:00:14.320
- This is our first real create, read, update, and delete assignment.
+This is our first real create,
+read, update, and delete assignment.
 
 00:00:14.320 --> 00:00:18.240
- And we're going to, a lot of what this assignment is,
+And we're going to,
+a lot of what this assignment is,
 
 00:00:18.240 --> 00:00:23.400
- is to look at the code I've given you in DJ4E samples and pull it in.
+is to look at the code I've given
+you in DJ4E samples and pull it in.
 
 00:00:23.400 --> 00:00:26.520
- Don't, do not clone the repository for this assignment.
+Don't, do not clone the
+repository for this assignment.
 
-00:00:26.520 --> 00:00:31.120
- The DJ4E samples is a monster, it's got all kinds of stuff in it that's way too
+00:00:26.520 --> 00:00:30.740
+The DJ4E samples is a monster, it's
+got all kinds of stuff in it that's
 
-00:00:31.120 --> 00:00:35.560
- complex, and you do not want, you want to start with a nice clean application.
+00:00:30.740 --> 00:00:31.120
+way too
+
+00:00:31.120 --> 00:00:34.710
+complex, and you do not want,
+you want to start with a nice clean
+
+00:00:34.710 --> 00:00:35.560
+application.
 
 00:00:35.560 --> 00:00:38.240
- Your previous assignment was to make a really tiny application.
+Your previous assignment was to
+make a really tiny application.
 
-00:00:38.240 --> 00:00:39.800
- Now we're going to extend that application.
+00:00:38.240 --> 00:00:39.780
+Now we're going to
+extend that application.
 
-00:00:39.800 --> 00:00:47.840
- And that's why you've already have this DJ4E projects in your, wherever it is, okay?
+00:00:39.780 --> 00:00:46.420
+And that's why you already have this
+DJ4E projects in your, wherever it
 
-00:00:47.840 --> 00:00:53.640
- And so, so what this is, is this assignment is to evolve that using the sample code.
+00:00:46.420 --> 00:00:47.840
+is, okay?
 
-00:00:53.640 --> 00:00:56.120
- But what I'm really going to do is I'm going to walk through the sample code
+00:00:47.840 --> 00:00:52.400
+And so, so what this is, is this
+assignment is to evolve that using
 
-00:00:56.120 --> 00:00:58.240
- because there's new concepts in this sample code.
+00:00:52.400 --> 00:00:53.640
+the sample code.
 
-00:00:58.240 --> 00:01:02.040
- So this is more of a lecture about the sample code than exactly how to do
+00:00:53.640 --> 00:00:55.840
+But what I'm really going to do is
+I'm going to walk through the sample
 
-00:01:02.040 --> 00:01:02.920
- the assignment.
+00:00:55.840 --> 00:00:56.080
+code,
 
-00:01:02.920 --> 00:01:09.400
- But importantly, you need to understand every single line because literally
+00:00:56.080 --> 00:00:58.160
+because there's new concepts
+in this sample code.
 
-00:01:09.400 --> 00:01:15.400
- every program that we're going to write for the next n weeks is a variation on
+00:00:58.160 --> 00:01:00.720
+So this is more of a lecture
+about the sample code,
 
-00:01:15.400 --> 00:01:16.400
- this crud, right?
+00:01:00.720 --> 00:01:02.840
+than exactly how to
+do the assignment.
 
-00:01:16.400 --> 00:01:21.520
- And so these, these views, these default views, the get or 404,
+00:01:02.840 --> 00:01:07.200
+But importantly, you need to
+understand every single line.
 
-00:01:21.520 --> 00:01:24.840
- all that stuff are really foundational things.
+00:01:07.200 --> 00:01:11.920
+Because literally, every program
+that we're going to write for
 
-00:01:24.840 --> 00:01:27.720
- And what we're going to find is the right way to write this code,
+00:01:11.920 --> 00:01:16.320
+the next n weeks is a
+variation on this crud, right?
 
-00:01:27.720 --> 00:01:32.600
- like everything in Django, is really small and succinct, okay?
+00:01:16.320 --> 00:01:21.480
+And so these views,
+these default views, the get or 404,
 
-00:01:32.600 --> 00:01:35.640
- So, let's take a look at the code.
+00:01:21.480 --> 00:01:24.760
+all that stuff are really
+foundational things.
 
-00:01:35.640 --> 00:01:37.680
- Let's just, well, let's go ahead and run the code.
+00:01:24.760 --> 00:01:28.040
+And what we're going to find is
+the right way to write this code,
 
-00:01:37.680 --> 00:01:42.640
- Go to autos, and you got to log in.
+00:01:28.040 --> 00:01:32.600
+like everything in Django,
+is really small and succinct, okay?
 
-00:01:42.640 --> 00:01:45.040
- And so the idea of this is there are two tables.
+00:01:32.600 --> 00:01:35.600
+So let's take a look at the code.
 
-00:01:45.040 --> 00:01:52.640
- There is a table of makes, so I'm going to add a make.
+00:01:35.600 --> 00:01:40.160
+Let's just, well,
+let's go ahead and run the code.
 
-00:01:52.640 --> 00:01:54.000
- And then I'm going to add an auto.
+00:01:40.160 --> 00:01:42.640
+Go to autos, and you got to log in.
 
-00:01:54.000 --> 00:02:01.480
- And the cool thing about this is this is neon one, mileage one, two, three, four,
+00:01:42.640 --> 00:01:45.000
+And so the idea of this
+is there are two tables.
 
-00:02:01.480 --> 00:02:04.920
- Sakai car, and then I have this cool drop down.
+00:01:45.000 --> 00:01:52.640
+There is a table of makes,
+so I'm going to add a make.
 
-00:02:04.920 --> 00:02:10.960
- And so this is a, there's a whole bunch of forms going on here.
+00:01:52.640 --> 00:01:53.960
+And then I'm going to add an auto.
 
-00:02:10.960 --> 00:02:12.000
- There's drop downs.
+00:01:53.960 --> 00:02:01.120
+And the cool thing about this is
+this is neon one, mileage 1234,
 
-00:02:12.000 --> 00:02:14.680
- There's a many to one relationship going on.
+00:02:01.120 --> 00:02:04.920
+Sakai car, and then I
+have this cool drop down.
 
-00:02:14.680 --> 00:02:18.120
- Then I have this list, and I can update it and delete it.
+00:02:04.920 --> 00:02:10.920
+And so there's a whole bunch
+of forms going on here.
 
-00:02:18.120 --> 00:02:20.400
- So that's where our full crud is.
+00:02:10.920 --> 00:02:14.640
+There's drop downs, there's a
+many to one relationship going on.
 
-00:02:20.400 --> 00:02:24.240
- And so we can add makes, view makes, add autos, etc.
+00:02:14.640 --> 00:02:18.080
+Then I have this list,
+and I can update it and delete it.
 
-00:02:24.240 --> 00:02:25.600
- And so that's all the sample.
+00:02:18.080 --> 00:02:20.360
+So that's where our full crud is.
 
-00:02:25.600 --> 00:02:28.400
- So it's very close to what it is that you have to write.
+00:02:20.360 --> 00:02:24.160
+And so we can add makes,
+view makes, add autos, etc.
 
-00:02:28.400 --> 00:02:31.600
- It's just don't go grab and all that stuff.
+00:02:24.160 --> 00:02:25.560
+And so that's all the sample.
 
-00:02:31.600 --> 00:02:33.680
- So let's start by taking a look.
+00:02:25.560 --> 00:02:28.360
+So it's very close to what
+it is that you have to write.
 
-00:02:33.680 --> 00:02:36.960
- So I'm here sitting in my DJ4E samples.
+00:02:28.360 --> 00:02:31.560
+It's just don't go
+grabbing all that stuff.
 
-00:02:36.960 --> 00:02:44.560
- And if you look, you see all of my various applications under a project.
+00:02:31.560 --> 00:02:33.640
+So let's start by taking a look.
 
-00:02:44.560 --> 00:02:46.000
- And so we've got the autos.
+00:02:33.640 --> 00:02:39.160
+So I'm here sitting
+in my DJ4E samples.
+
+00:02:39.160 --> 00:02:44.520
+And if you look, you see all of my
+various applications under a project.
+
+00:02:44.520 --> 00:02:46.000
+And so we've got the autos.
 
 00:02:46.000 --> 00:02:50.400
- But I really wanna start with the authentication code.
+But I really want to start
+with the authentication code.
 
 00:02:50.400 --> 00:02:56.480
- The code that, if I go here, back to samples, let me log out.
+The code that, if I go here,
+back to samples, let me log out.
 
 00:02:56.480 --> 00:02:59.160
- The code that allows me to log in.
+The code that allows me to log in.
 
-00:02:59.160 --> 00:03:02.680
- So if I go straight to autos, see if I've logged out.
+00:02:59.160 --> 00:03:02.640
+So if I go straight to autos,
+see if I've logged out.
 
-00:03:02.680 --> 00:03:06.440
- Right, so you'll notice that what it does when I go straight to autos,
+00:03:02.640 --> 00:03:06.440
+Right, so you'll notice that what
+it does when I go straight to autos,
 
-00:03:06.440 --> 00:03:11.400
- is it routes me to log in, and then with the next to go back to autos.
+00:03:06.440 --> 00:03:11.840
+is it routes me to log in, and then
+with the next to go back to autos.
 
-00:03:11.400 --> 00:03:19.640
- So this view in autos, the slash autos has protected itself with login mixing.
+00:03:11.840 --> 00:03:17.910
+So this view in autos, the slash
+autos, has protected itself with login
+
+00:03:17.910 --> 00:03:19.640
+mixin.
 
 00:03:19.640 --> 00:03:21.640
- And so, and later we'll do logging.
+And so, and later we'll do login.
 
-00:03:21.640 --> 00:03:25.760
- Your login won't quite look like this, but this is the one I have on samples.
+00:03:21.640 --> 00:03:24.830
+Your login won't quite look like
+this, but this is the one I have on
+
+00:03:24.830 --> 00:03:25.760
+samples.
 
 00:03:25.760 --> 00:03:27.320
- You don't have to make it pretty yet.
+You don't have to
+make it pretty yet.
 
 00:03:27.320 --> 00:03:29.560
- An upcoming assignment's gonna make everything pretty.
+An upcoming assignment's
+gonna make everything pretty.
 
 00:03:29.560 --> 00:03:32.040
- So now we're at autos and we're logged in.
+So now we're at autos
+and we're logged in.
 
 00:03:32.040 --> 00:03:34.920
- Okay, and your application has to have some more things here.
+Okay, and your application has
+to have some more things here.
 
 00:03:34.920 --> 00:03:39.480
- But I'm more interested in showing you really the essence of the views
+But I'm more interested in showing
+you really the essence of the views
 
 00:03:39.480 --> 00:03:41.640
- in this autos, right?
+in this autos, right?
 
-00:03:41.640 --> 00:03:44.880
- So if we just, let's just review just briefly.
+00:03:41.640 --> 00:03:51.640
+So let's just review briefly about
+how the auto login works, right?
 
-00:03:44.880 --> 00:03:51.600
- Let's just review briefly about how the auto login works, right?
+00:03:51.640 --> 00:03:56.160
+So if I look at
+dj4e-samples/settings.py,
 
-00:03:51.600 --> 00:03:56.440
- So if I look at dj4e-samples/settings.py.
-
-00:03:56.440 --> 00:04:03.080
- You need to have this auth plugged in, right?
+00:03:56.160 --> 00:04:03.080
+You need to have this
+auth plugged in, right?
 
 00:04:03.080 --> 00:04:07.240
- So that basically is, that's a bunch of code, some views, etc.
+So that basically is, that's a
+bunch of code, some views, etc.
 
-00:04:07.240 --> 00:04:10.080
- That comes from Django, and that's been there all along
+00:04:07.240 --> 00:04:10.560
+That comes from Django, and that's
+been there all along when you did
 
-00:04:10.080 --> 00:04:12.000
- when you did your start project.
+00:04:10.560 --> 00:04:11.000
+your start
+
+00:04:11.000 --> 00:04:12.000
+project.
 
 00:04:12.000 --> 00:04:16.560
- Of course, then somewhere in here we've gotta have the autos,
+Of course, then you're somewhere in
+here, we've gotta have the autos,
 
-00:04:16.560 --> 00:04:22.160
- wherever autos is, yeah, autos app config, you get to pull the autos app in.
+00:04:16.560 --> 00:04:21.140
+wherever autos is, yeah, autos app
+config, you get to pull the autos
 
-00:04:22.160 --> 00:04:29.920
- And if I take a look at dj4e-samples/urls.py, then I can find autos here.
+00:04:21.140 --> 00:04:21.400
+app in.
 
-00:04:29.920 --> 00:04:35.880
- And there needs to be some kind of a link that basically says, at the top level,
+00:04:21.400 --> 00:04:29.040
+And if I take a look at
+dj4e-samples/urls.py, then I can find autos
 
-00:04:35.880 --> 00:04:41.240
- everything below autos is delegated to the urls file in autos.py.
+00:04:29.040 --> 00:04:29.960
+here.
 
-00:04:41.240 --> 00:04:44.960
- But also then, there is the accounts, right?
+00:04:29.960 --> 00:04:34.360
+And there needs to be some kind of
+a link that basically says at the
 
-00:04:44.960 --> 00:04:49.400
- And so if you recall, this is a bunch of views that come from Django for us.
+00:04:34.360 --> 00:04:35.920
+top level,
 
-00:04:49.400 --> 00:04:51.120
- It's pre-installed for us.
+00:04:35.920 --> 00:04:41.280
+everything below autos is delegated
+to the urls file in autos.py.
 
-00:04:51.120 --> 00:04:55.880
- And the thing that we've gotta do is we've gotta build a,
+00:04:41.280 --> 00:04:45.000
+But also then,
+there is the accounts, right?
 
-00:04:55.880 --> 00:05:04.080
- we've gotta provide this a template with the name registration.html.
+00:04:45.000 --> 00:04:49.440
+And so recall, this is a bunch of
+views that come from Django for us.
 
-00:05:04.080 --> 00:05:11.080
- So I think I've got this in home/templates/registration, yes, I do.
+00:04:49.440 --> 00:04:51.160
+It's pre-installed for us.
 
-00:05:11.080 --> 00:05:13.200
- So I've got actually two logins.
+00:04:51.160 --> 00:04:55.520
+And the thing that we've gotta
+do is we've gotta build a,
 
-00:05:13.200 --> 00:05:15.800
- I've got a really simple one is login.html.
+00:04:55.520 --> 00:05:04.120
+we've gotta provide this a template
+with the name registration.html.
+
+00:05:04.120 --> 00:05:11.080
+So I think I've got this in
+home/templates, registration, yes I do.
+
+00:05:11.080 --> 00:05:13.240
+So I've got actually two logins.
+
+00:05:13.240 --> 00:05:15.800
+I've got a really simple
+one is login.html.
 
 00:05:15.800 --> 00:05:17.600
- And this is the one I recommend that you start with.
+And this is the one I
+recommend that you start with.
 
 00:05:17.600 --> 00:05:19.920
- Later we'll use the social login.
+Later we'll use the social login.
 
-00:05:19.920 --> 00:05:21.520
- And this is very simple.
-
-00:05:21.520 --> 00:05:22.840
- It's a login page.
+00:05:19.920 --> 00:05:22.840
+And this is very simple,
+it's a login page.
 
 00:05:22.840 --> 00:05:25.600
- It uses the Django forms capability.
+It uses the Django forms capability.
 
 00:05:25.600 --> 00:05:28.480
- If form.errors, that means that there was a validation error and
+If form.errors, that means that
+there was a validation error and
 
-00:05:28.480 --> 00:05:31.600
- it came back and re-displayed this page and showed you an error.
+00:05:28.480 --> 00:05:31.640
+it came back and redisplayed this
+page and showed you an error.
 
-00:05:31.600 --> 00:05:36.920
- And then we make a simple postform with a URL that is a reverse lookup to
+00:05:31.640 --> 00:05:35.360
+And then we make a simple
+post form with a URL that
 
-00:05:36.920 --> 00:05:39.880
- a view with the name of login.
+00:05:35.360 --> 00:05:38.480
+is a reverse lookup to a
+view with the name of login.
 
-00:05:39.880 --> 00:05:43.880
- Then we put the CRSRF token in and then we take the form and
+00:05:38.480 --> 00:05:43.760
+And we put the CRSRF token in,
+and then we take the form.
 
-00:05:43.880 --> 00:05:46.440
- I'm just making this with paragraph tags.
+00:05:43.760 --> 00:05:46.480
+And I'm just making this
+with paragraph tags.
 
-00:05:46.440 --> 00:05:48.120
- And so that's a simple login.
+00:05:46.480 --> 00:05:48.160
+And so that's a simple login.
 
-00:05:48.120 --> 00:05:50.080
- That's not the actual one we're showing.
+00:05:48.160 --> 00:05:50.120
+That's not the actual
+one we're showing.
 
-00:05:50.080 --> 00:05:53.840
- And then the next is a hidden value that you've gotta pass in so
+00:05:50.120 --> 00:05:53.880
+And then the next is a hidden
+value that you've gotta pass in, so
 
-00:05:53.840 --> 00:06:00.120
- that when you actually successfully log in, it knows to come back to autos
+00:05:53.880 --> 00:05:59.200
+that when you actually successfully
+log in, it knows to come back to
 
-00:06:00.120 --> 00:06:00.800
- when it's all done.
+00:05:59.200 --> 00:06:00.160
+autos,
 
-00:06:00.800 --> 00:06:03.840
- And it come back here after the login has been done.
+00:06:00.160 --> 00:06:00.840
+when it's all done.
 
-00:06:03.840 --> 00:06:09.680
- And so that registration/login, you can put this in any of your applications.
+00:06:00.840 --> 00:06:03.840
+It come back here after
+the login has been done.
 
-00:06:09.680 --> 00:06:13.080
- But you wanna name it registration/login.html.
+00:06:03.840 --> 00:06:08.490
+And so that registration/login,
+you can put this in any of your
 
-00:06:13.080 --> 00:06:18.240
- So if I take a look real quick and I go into home templates,
+00:06:08.490 --> 00:06:09.680
+applications.
+
+00:06:09.680 --> 00:06:13.040
+But you wanna name it
+registration/login.html.
+
+00:06:13.040 --> 00:06:18.240
+So if I take a look real quick,
+and I go into Home Templates,
 
 00:06:18.240 --> 00:06:21.480
- these are all the templates, when they do an LS,
+these are all the templates,
+when they do an LS,
 
 00:06:21.480 --> 00:06:26.400
- you'll see that I have a home templates home and a home templates registration.
+you'll see that I have a Home
+Templates Home and a Home Templates
+Registration.
 
 00:06:27.440 --> 00:06:31.680
- You can add more than one folder here, and if I do look at what's in
+You can add more than one folder
+here, and if I do look at what's in
 
-00:06:31.680 --> 00:06:35.320
- registration, you see that I've got this simple login and
+00:06:31.680 --> 00:06:36.000
+registration, you see that I've got
+this simple login, and then later,
 
-00:06:35.320 --> 00:06:39.960
- then later the more complex login that will give us the GitHub login capabilities.
+00:06:36.000 --> 00:06:39.960
+the more complex login that will give
+us the GitHub login capabilities.
 
 00:06:39.960 --> 00:06:42.960
- So we can log in using, what that means is log in use social.
+So we can log in using, what
+that means is log in use social.
 
 00:06:42.960 --> 00:06:45.160
- The point is, is underneath this templates,
+The point is,
+is underneath this templates,
 
-00:06:45.160 --> 00:06:49.760
- you don't have to just have one subfolder, you can have more than one subfolders.
+00:06:45.160 --> 00:06:48.780
+you don't have to just have one
+subfolder, you can have more than one
+
+00:06:48.780 --> 00:06:49.760
+subfolders.
 
 00:06:49.760 --> 00:06:54.720
- And so that is the necessary configuration to make it so
+And so that is the necessary
+configuration to make it so
 
-00:06:54.720 --> 00:07:01.480
- that when we tell our views to add the LoginRequiredMixin, which we'll see in just a second.
+00:06:54.720 --> 00:06:59.680
+that when we tell our views to add
+the login mixin, which we'll see in
 
-00:07:01.480 --> 00:07:04.200
- We tell our views to use the LoginRequiredMixin,
+00:06:59.680 --> 00:07:01.440
+just a second.
 
-00:07:04.200 --> 00:07:06.580
- then it knows where to get the template from.
+00:07:01.440 --> 00:07:04.200
+When we tell our views
+to use the login mixin,
 
-00:07:06.580 --> 00:07:08.040
- So that's just part of it.
+00:07:04.200 --> 00:07:06.560
+then it knows where to
+get the template from.
 
-00:07:08.040 --> 00:07:11.360
- And your instructions tell you how to do that.
+00:07:06.560 --> 00:07:10.740
+So that's just part of it, and your
+instructions tell you how to do
 
-00:07:11.360 --> 00:07:14.840
- So any application that you're gonna build or any project you're gonna build,
+00:07:10.740 --> 00:07:11.360
+that.
 
-00:07:14.840 --> 00:07:20.560
- you have to put those in settings.py, urls.py, and then make the template.
+00:07:11.360 --> 00:07:14.600
+So any application that you're gonna
+build or any project you're gonna
+
+00:07:14.600 --> 00:07:14.840
+build,
+
+00:07:14.840 --> 00:07:19.770
+you have to put those in settings.py,
+urls.py, and then make the
+
+00:07:19.770 --> 00:07:20.560
+template.
 
 00:07:20.560 --> 00:07:22.880
- And then you have to start using LoginRequiredMixin and
+And then you have to start
+using login mixin, and
 
 00:07:22.880 --> 00:07:25.520
- then everything just magically starts coming together.
+then everything just magically
+starts coming together.
 
-00:07:25.520 --> 00:07:29.640
- So let's take a look at the actual autos application.
+00:07:25.520 --> 00:07:29.600
+So let's take a look at the
+actual autos application.
 
-00:07:29.640 --> 00:07:35.720
- We'll look at a couple of different things here, autos slash urls.
+00:07:29.600 --> 00:07:35.560
+We'll look at a couple of
+different things here, autos/urls.
 
-00:07:35.720 --> 00:07:43.340
- And I'm gonna do a multi, I'm gonna tab so I can switch back between files really fast.
+00:07:35.560 --> 00:07:42.460
+And I'm gonna do a multi, I'm gonna
+tab so I can switch back between
 
-00:07:43.340 --> 00:07:45.680
- You probably have a better text editor than me.
+00:07:42.460 --> 00:07:43.360
+files really fast.
 
-00:07:45.680 --> 00:07:50.880
- So I've got urls, I'm gonna take a look at the views, nope, nope, nope, autos.
+00:07:43.360 --> 00:07:45.680
+You probably have a better
+text editor than me.
 
-00:07:53.800 --> 00:08:00.760
- Views.py, then I'm going to look at autos.model.py.
+00:07:45.680 --> 00:07:50.330
+So I've got urls, I'm gonna take a
+look at the views, nope, nope, nope,
 
-00:08:00.760 --> 00:08:08.860
- Models.py, and then I'm gonna look at autos.forms.py.
+00:07:50.330 --> 00:07:50.880
+autos.
 
-00:08:08.860 --> 00:08:19.160
- And so let's sort of work through these four files, urls, views, models, forms.
+00:07:53.800 --> 00:08:00.360
+Views.py, then I'm going
+to look at autos/model.py.
 
-00:08:19.160 --> 00:08:22.160
- Probably let's do models first.
+00:08:00.360 --> 00:08:08.840
+Models.py, and then I'm
+gonna look at autos/forms.py.
 
-00:08:23.000 --> 00:08:26.880
- So this is pretty straightforward.
+00:08:08.840 --> 00:08:17.910
+And so let's sort of work through
+these four files, urls, views, models,
+
+00:08:17.910 --> 00:08:19.160
+forms.
+
+00:08:19.160 --> 00:08:23.040
+Probably let's do models first.
+
+00:08:23.040 --> 00:08:26.880
+So this is pretty straightforward.
 
 00:08:26.880 --> 00:08:31.120
- We're going to make a make object class.
+We're going to make
+a make object class.
 
 00:08:31.120 --> 00:08:34.360
- It's gonna have one character field with some validators in it.
+It's gonna have one character
+field with some validators in it.
 
 00:08:34.360 --> 00:08:36.120
- We kind of played with that with forms.
+We kind of played
+with that with forms.
 
 00:08:36.120 --> 00:08:39.080
- You can put validators in models.
+You can put validators in models.
 
-00:08:39.080 --> 00:08:44.280
- We've previously seen validators in form, but there's a validator that basically says
+00:08:39.080 --> 00:08:42.680
+We've previously seen validators in
+form, but there's a validator that
 
-00:08:44.280 --> 00:08:48.560
- we're not gonna accept data coming into this database table unless there's
+00:08:42.680 --> 00:08:44.280
+basically says
 
-00:08:48.560 --> 00:08:50.320
- at least two characters.
+00:08:44.280 --> 00:08:47.960
+we're not gonna accept data
+coming into this database table,
+
+00:08:47.960 --> 00:08:50.320
+unless there's at
+least two characters.
 
 00:08:50.320 --> 00:08:53.880
- These underscore underscore str, you've been doing this for a while.
+These underscore underscore str,
+you've been doing this for a while.
 
-00:08:53.880 --> 00:08:59.000
- That basically is if you take a model object on actual make and you print it,
+00:08:53.880 --> 00:08:58.290
+That basically is if you take a
+model object on actual make and you
+
+00:08:58.290 --> 00:08:59.000
+print it,
 
 00:08:59.000 --> 00:09:00.800
- it says which of the fields.
+it says which of the fields.
 
 00:09:00.800 --> 00:09:02.600
- In this case, there's only one field.
+In this case,
+there's only one field.
 
 00:09:02.600 --> 00:09:06.600
- And so that just says when we're converting a model to a string,
+And so that just says when we're
+converting a model to a string,
 
 00:09:06.600 --> 00:09:10.080
- a model object to a string, we get to decide how that looks.
+a model object to a string,
+we get to decide how that looks.
 
-00:09:10.080 --> 00:09:16.680
- Okay, and then we have an automobile.
+00:09:13.000 --> 00:09:18.240
+Okay, and then we have an
+automobile, and it's got a nickname
 
-00:09:16.680 --> 00:09:20.600
- And it's got a nickname with a min length validator, max length of 200,
+00:09:18.240 --> 00:09:21.500
+with a min length validator, max
+length of 200, a mileage which is an
 
-00:09:20.600 --> 00:09:24.960
- a mileage which is an integer field, a comments which is a 300 character field.
+00:09:21.500 --> 00:09:21.880
+integer
 
-00:09:24.960 --> 00:09:29.960
- And then a foreign key into, this is a one to many or many to one relationship,
+00:09:21.880 --> 00:09:24.960
+field, a comments which
+is a 300 character field.
+
+00:09:24.960 --> 00:09:29.370
+And then a foreign key into,
+this is a one to many or many to one
+
+00:09:29.370 --> 00:09:29.960
+relationship,
 
 00:09:29.960 --> 00:09:32.720
- not a many to many, just a foreign key into make.
+not a many to many,
+just a foreign key into make.
 
-00:09:32.720 --> 00:09:36.840
- And then we're gonna do on delete cascade, which really means if you delete a make,
+00:09:32.720 --> 00:09:36.000
+And then we're gonna do on delete
+cascade, which really means if you
+
+00:09:36.000 --> 00:09:36.840
+delete a make,
 
 00:09:36.840 --> 00:09:40.760
- then the corresponding auto entries will automatically be deleted.
+then the corresponding auto entries
+will automatically be deleted.
 
-00:09:40.760 --> 00:09:44.040
- And so this is a pretty straightforward model, actually very, very simple.
+00:09:40.760 --> 00:09:43.370
+And so this is a pretty straightforward
+model, actually very, very
 
-00:09:44.040 --> 00:09:47.960
- And once again, we're always defining this str__self.
+00:09:43.370 --> 00:09:44.040
+simple.
 
-00:09:47.960 --> 00:09:52.200
- So that we know that if you're just showing it like in the admin interface, or
+00:09:44.040 --> 00:09:47.120
+And once again, we're always defining
+this str underscore underscore
 
-00:09:52.200 --> 00:09:55.720
- if you're just printing it, or just converting the model itself to a string,
+00:09:47.120 --> 00:09:48.120
+self, so
 
-00:09:55.720 --> 00:10:00.160
- the field among these fields that is supposed to be used is the nickname field,
+00:09:48.120 --> 00:09:52.000
+that we know that if you're just
+showing it like in the admin interface,
 
-00:10:00.160 --> 00:10:01.720
- just to show to end user.
+00:09:52.000 --> 00:09:52.200
+or
 
-00:10:01.720 --> 00:10:03.120
- So that's the models file.
+00:09:52.200 --> 00:09:55.250
+if you're just printing it, or just
+converting the model itself to a
 
-00:10:03.120 --> 00:10:08.160
- Let's look at the forms file next.
+00:09:55.250 --> 00:09:55.720
+string,
 
-00:10:08.160 --> 00:10:13.040
- So the forms file is interesting because we've seen forms that are just forms by
+00:09:55.720 --> 00:09:58.860
+the field among these fields that
+is supposed to be used is the
 
-00:10:13.040 --> 00:10:17.920
- themselves, but this is a special kind of form, and then it's a model form.
+00:09:58.860 --> 00:10:00.160
+nickname field,
 
-00:10:17.920 --> 00:10:21.880
- In that, we normally, in the other models, we had all these fields, right?
+00:10:00.160 --> 00:10:01.680
+just to show to end user.
+
+00:10:01.680 --> 00:10:03.080
+So that's the models file.
+
+00:10:03.080 --> 00:10:08.120
+Let's look at the forms file next.
+
+00:10:08.120 --> 00:10:12.080
+So the forms file is interesting,
+because we've seen forms that are
+
+00:10:12.080 --> 00:10:13.040
+just forms by
+
+00:10:13.040 --> 00:10:17.170
+themselves, but this is a special
+kind of form, and then it's a model
+
+00:10:17.170 --> 00:10:17.920
+form.
+
+00:10:17.920 --> 00:10:21.640
+In that, we normally, in the other
+models, we had all these fields,
+
+00:10:21.640 --> 00:10:21.880
+right?
 
 00:10:21.880 --> 00:10:24.640
- And we put them in, and it looked a lot like a model file,
+And we put them in, and it
+looked a lot like a model file,
 
 00:10:24.640 --> 00:10:28.480
- where we'd have a character field, a positive integer field.
+where we'd have a character field,
+a positive integer field.
 
-00:10:28.480 --> 00:10:31.840
- But what we're basically saying is, you know what?
+00:10:28.480 --> 00:10:33.090
+But what we're basically saying is,
+you know what, we're gonna make a
 
-00:10:31.840 --> 00:10:33.720
- We're gonna make a form here.
+00:10:33.090 --> 00:10:33.720
+form here.
 
-00:10:33.720 --> 00:10:40.760
- And really, all we're wanna do is take all the fields from the make model and
+00:10:33.720 --> 00:10:39.170
+And really, all we're wanting to
+do is take all the fields from the
 
-00:10:40.760 --> 00:10:42.480
- make them form fields.
+00:10:39.170 --> 00:10:40.600
+make model,
 
-00:10:42.480 --> 00:10:44.640
- So a form and a model are two different things.
+00:10:40.600 --> 00:10:42.520
+and make them form fields.
 
-00:10:44.640 --> 00:10:49.040
- A form is something that goes between sort of the view and the template.
+00:10:42.520 --> 00:10:44.680
+So a form and a model
+are two different things.
 
-00:10:49.040 --> 00:10:53.920
- And as you'll see, it also goes down into the models automatically.
+00:10:44.680 --> 00:10:50.120
+A form is something that goes between
+sort of the view and the template.
 
-00:10:53.920 --> 00:10:57.480
- But you gotta, so this is just like make all the fields, right?
+00:10:50.120 --> 00:10:53.960
+And as you'll see, it also goes
+down into the models automatically.
 
-00:10:57.480 --> 00:11:02.440
- Let's make a form, cuz form objects don't have to be associated with models.
+00:10:53.960 --> 00:10:57.520
+But you gotta, so this is just
+like make all the fields, right?
 
-00:11:02.440 --> 00:11:07.080
- But in this case, we're going to sort of derive a form object from a model.
+00:10:57.520 --> 00:11:01.600
+Let's make a form, because form
+objects don't have to be associated
 
-00:11:07.080 --> 00:11:10.960
- And so instead of extending form, we're extending model form.
+00:11:01.600 --> 00:11:02.480
+with models.
 
-00:11:10.960 --> 00:11:17.000
- So that's a model form must have, and this is just some data that says,
+00:11:02.480 --> 00:11:06.450
+But in this case, we're going to
+sort of derive a form object from a
 
-00:11:17.000 --> 00:11:21.440
- the model that we're going to pull all our fields from is the make model.
+00:11:06.450 --> 00:11:07.120
+model.
+
+00:11:07.120 --> 00:11:11.000
+And so instead of extending form,
+we're extending model form.
+
+00:11:11.000 --> 00:11:17.000
+So that's a model form, must have,
+and this is just some data that says,
+
+00:11:17.000 --> 00:11:20.780
+the model that we're going to pull
+all our fields from is the make
+
+00:11:20.780 --> 00:11:21.440
+model.
 
 00:11:21.440 --> 00:11:26.440
- And it only has one thing, which is a name, that's it, okay?
+And it only has one thing,
+which is a name, that's it, okay?
 
 00:11:26.440 --> 00:11:30.520
- So this is auto generating a form that if we changed it and
+So this is auto generating a
+form that if we changed it and
 
-00:11:30.520 --> 00:11:34.840
- added another field here, then this make form would automatically have a field.
+00:11:30.520 --> 00:11:34.210
+added another field here, then this
+make form would automatically have
 
-00:11:34.840 --> 00:11:37.560
- You can give it a list of fields, underscore, underscore, all, underscore,
+00:11:34.210 --> 00:11:34.840
+a field.
+
+00:11:34.840 --> 00:11:37.240
+You can give it a list of fields,
+underscore, underscore, all,
+
+00:11:37.240 --> 00:11:37.560
+underscore,
 
 00:11:37.560 --> 00:11:40.320
- underscore, is like a signal to say, just give me all of them.
+underscore, is like a signal to say,
+just give me all of them.
 
 00:11:40.320 --> 00:11:42.600
- Now there might be some internal things like created at or
+Now there might be some internal
+things like created at or
 
 00:11:42.600 --> 00:11:45.200
- updated at or something that you don't wanna use.
+updated at, or something
+that you don't want to use.
 
 00:11:45.200 --> 00:11:52.600
- So that's a form, remember how forms work, covered that before.
+So that's a form, remember how
+forms work, covered that before.
 
 00:11:52.600 --> 00:11:53.840
- Let's take a look at our URLs.
+Let's take a look at our URLs.
 
-00:11:53.840 --> 00:11:58.120
- Now, a lot of this looks pretty similar to things that we've done, right?
+00:11:53.840 --> 00:11:57.520
+Now, a lot of this looks pretty
+similar to things that we've done,
 
-00:11:58.120 --> 00:12:03.320
- We basically have a main table,
+00:11:57.520 --> 00:11:58.120
+right?
 
-00:12:03.320 --> 00:12:07.560
- which is our autos table and our lookup table, which is our makes table.
+00:11:58.120 --> 00:12:04.540
+We basically have a main table,
+which is our autos table and
 
-00:12:07.560 --> 00:12:11.000
- And we have sort of three things.
+00:12:04.540 --> 00:12:07.560
+our lookup table,
+which is our makes table.
 
-00:12:11.000 --> 00:12:15.320
- There is the main list view, which is list all the autos.
+00:12:07.560 --> 00:12:11.040
+And we have sort of three things.
 
-00:12:15.320 --> 00:12:20.440
- There is the main, the make list view, which is list all the makes.
+00:12:11.040 --> 00:12:15.320
+There is the main list view,
+which is list all the autos.
 
-00:12:20.440 --> 00:12:23.360
- And then we can make a new one, which doesn't have a primary key,
+00:12:15.320 --> 00:12:20.480
+There is the main, the make list
+view, which is list all the makes.
 
-00:12:23.360 --> 00:12:25.760
- cuz part of the idea is the create is making a new thing,
+00:12:20.480 --> 00:12:23.400
+And then we can make a new one,
+which doesn't have a primary key,
 
-00:12:25.760 --> 00:12:27.960
- which is gonna generate a primary key.
+00:12:23.400 --> 00:12:25.760
+because part of the idea is the
+create is making a new thing,
 
-00:12:27.960 --> 00:12:30.080
- And then we're gonna have a update and a delete.
+00:12:25.760 --> 00:12:28.000
+which is going to
+generate a primary key.
 
-00:12:30.080 --> 00:12:34.520
- And so we have a read, a create, update, delete.
+00:12:28.000 --> 00:12:30.120
+And then we're going to
+have an update and a delete.
 
-00:12:34.520 --> 00:12:37.920
- So it's not exactly crud, but you see all four of these things.
+00:12:30.120 --> 00:12:34.600
+And so we have a read,
+a create, update, delete.
 
-00:12:37.920 --> 00:12:40.800
- And so we've got views and we name these views so
+00:12:34.600 --> 00:12:37.960
+So it's not exactly crud, but
+you see all four of these things.
 
-00:12:40.800 --> 00:12:45.400
- that we can reference them in our views themselves and in our templates.
+00:12:37.960 --> 00:12:40.840
+And so we've got views,
+and we name these views so
 
-00:12:45.400 --> 00:12:47.920
- So we can make links in between them, okay?
+00:12:40.840 --> 00:12:45.440
+that we can reference them in our
+views themselves and in our templates.
 
-00:12:47.920 --> 00:12:53.680
- Okay, so these are pretty straightforward and not all that different.
+00:12:45.440 --> 00:12:47.960
+So we can make links
+in between them, okay?
 
-00:12:53.680 --> 00:12:58.680
- So the fun starts to happen when we're in the views.py.
+00:12:47.960 --> 00:12:53.720
+Okay, so these are pretty straightforward
+and not all that different.
 
-00:12:58.680 --> 00:13:08.600
- So LoginRequiredMixin, if you remember from the authz walkthrough.
+00:12:53.720 --> 00:12:58.720
+So the fun starts to happen
+when we're in the views.py.
 
-00:13:08.600 --> 00:13:10.680
- You just add this to a view and
+00:12:58.720 --> 00:13:03.400
+So login mixin,
 
-00:13:10.680 --> 00:13:17.040
- it just basically says you cannot get to this view unless you're logged in.
+00:13:03.400 --> 00:13:08.620
+if you remember from
+the Authz walkthrough,
 
-00:13:17.040 --> 00:13:22.280
- And if you aren't logged in, it will bounce to the login.html file and
+00:13:08.620 --> 00:13:12.680
+you just add this to a view
+and it just basically says,
 
-00:13:22.280 --> 00:13:23.600
- then bounce back after you're done.
+00:13:12.680 --> 00:13:17.040
+you cannot get to this view
+unless you're logged in.
 
-00:13:23.600 --> 00:13:26.680
- And so login require mixin is all we need to do.
+00:13:17.040 --> 00:13:22.320
+And if you aren't logged in, it will
+bounce to the login.html file and
 
-00:13:26.680 --> 00:13:31.180
- If you go with the authz sample, you'll see like I did that by hand.
+00:13:22.320 --> 00:13:23.640
+then bounce back after you're done.
 
-00:13:31.180 --> 00:13:34.600
- But you don't wanna do it by hand, you just call LoginRequiredMixin.
+00:13:23.640 --> 00:13:26.680
+So login required mixin
+is all we need to do.
+
+00:13:26.680 --> 00:13:31.200
+If you go with the Authz sample,
+you'll see like I did that by hand.
+
+00:13:31.200 --> 00:13:34.600
+But you don't want to do it by hand,
+you just call login mixin.
 
 00:13:34.600 --> 00:13:40.040
- Now, so this main view is a list view.
+Now, so this main
+view is a list view.
 
 00:13:40.040 --> 00:13:43.040
- And so let's go take a look at what this is gonna look like.
+And so let's go take a look at
+what this is going to look like.
 
 00:13:43.040 --> 00:13:44.520
- This is the list view.
+This is the list view.
 
 00:13:44.520 --> 00:13:49.040
- So we're gonna take however many autos we have.
+So we're going to take
+however many autos we have.
 
 00:13:49.040 --> 00:13:50.400
- We're gonna loop through that list.
+We're going to loop
+through that list.
 
 00:13:50.400 --> 00:13:52.440
- We're gonna retrieve all the autos from the database.
+We're going to retrieve all
+the autos from the database.
 
 00:13:52.440 --> 00:13:54.520
- Then we're gonna have an add the auto link.
+Then we're going to have
+an add the auto link.
 
 00:13:54.520 --> 00:13:58.240
- Then a view the makes link with a count of how many makes there are and
+Then a view the makes link with a
+count of how many makes there are and
 
 00:13:58.240 --> 00:13:59.440
- add a make.
+add a make.
 
-00:13:59.440 --> 00:14:04.080
- So let me also then go into autos templates.
+00:13:59.440 --> 00:14:04.120
+So let me also then go
+into autos templates.
 
-00:14:04.080 --> 00:14:10.640
- Templates, autos again, yeah, I'm sorry about that, and autolist.
+00:14:04.120 --> 00:14:10.640
+Templates, autos again, yeah,
+I'm sorry about that, and autolist.
 
 00:14:10.640 --> 00:14:16.440
- So this is the template that makes that.
+So this is the template
+that makes that.
 
 00:14:16.440 --> 00:14:18.600
- And so there's a few things that we get.
+And so there's a few
+things that we get.
 
 00:14:18.600 --> 00:14:19.880
- We get an autolist.
+We get an autolist.
 
 00:14:19.880 --> 00:14:24.800
- Now the names of these are not forced upon you, but
+Now the names of these are
+not forced upon you but
 
-00:14:24.800 --> 00:14:26.760
- there's conventions that turn out in a moment.
+00:14:24.800 --> 00:14:27.360
+there's conventions that turn out
+in a moment, they're going to look
 
-00:14:26.760 --> 00:14:29.640
- They're gonna look really useful, okay?
+00:14:27.360 --> 00:14:28.720
+really useful.
 
-00:14:29.640 --> 00:14:31.600
- So we're gonna get an autolist.
+00:14:28.720 --> 00:14:32.640
+Okay, so we're going to get an
+autolist and if we go back into our
 
-00:14:31.600 --> 00:14:37.400
- And if we go back into our views, we see that we say get all of
+00:14:32.640 --> 00:14:32.960
+views,
 
-00:14:37.400 --> 00:14:42.920
- the objects from the auto table, all the auto class objects,
+00:14:32.960 --> 00:14:40.960
+we see that we say get all of
+the objects from the auto table,
 
-00:14:42.920 --> 00:14:48.880
- retrieve them all, pass them in to the context as auto_list.
+00:14:40.960 --> 00:14:44.200
+all the auto class objects,
+retrieve them all,
+
+00:14:44.200 --> 00:14:48.880
+pass them in to the context
+as auto underscore list.
 
 00:14:48.880 --> 00:14:53.160
- Now, we also wanna be able to show that little count, this number two.
+Now we also want to be able to show
+that little count, this number two.
 
 00:14:53.160 --> 00:14:57.520
- So we're gonna ask, go ahead to the make objects all, but
+So we're going to ask, go ahead
+to the make objects all, but
 
 00:14:57.520 --> 00:15:01.080
- don't give me a list of them, count them and give me a number.
+don't give me a list of them,
+count them and give me a number.
 
 00:15:01.080 --> 00:15:03.920
- So make count is stuck in there.
+So make count is stuck in there.
 
-00:15:03.920 --> 00:15:07.720
- And you'll see, if make count is greater than zero,
+00:15:03.920 --> 00:15:07.680
+And you'll see if make
+count is greater than zero,
 
-00:15:07.720 --> 00:15:11.680
- we can show the add an auto button.
+00:15:07.680 --> 00:15:14.880
+we can show the add an
+auto button and it also,
 
-00:15:11.680 --> 00:15:17.760
- And it also somewhere, yeah, shows the make count, view all the makes,
+00:15:14.880 --> 00:15:18.960
+somewhere, yeah, shows the make count,
+view all the makes, add a make,
 
-00:15:17.760 --> 00:15:20.360
- add a make, and the make count comes out here.
+00:15:18.960 --> 00:15:19.080
+and
 
-00:15:20.360 --> 00:15:22.240
- So that's another thing we put in.
+00:15:19.080 --> 00:15:20.320
+the make count comes out here.
 
-00:15:22.240 --> 00:15:24.680
- The autolist, we're going to go through, and
+00:15:20.320 --> 00:15:22.200
+So that's another thing we put in.
 
-00:15:24.680 --> 00:15:29.440
- that iteration variable of auto is gonna go through each of the separate things.
+00:15:22.200 --> 00:15:26.610
+The autolist we're going to go
+through and that iteration variable of
 
-00:15:29.440 --> 00:15:35.760
- And nickname, make, etc., that's right straight out of the models.py file.
+00:15:26.610 --> 00:15:27.000
+auto is
 
-00:15:35.760 --> 00:15:38.320
- There's the four things that every auto has.
+00:15:27.000 --> 00:15:31.440
+going to go through each of the
+separate things and nickname, make, etc.
 
-00:15:38.320 --> 00:15:39.840
- And we're just printing all this stuff out.
+00:15:31.440 --> 00:15:35.720
+That's right straight out
+of the models.py file.
 
-00:15:39.840 --> 00:15:43.960
- You also get the primary key.
+00:15:35.720 --> 00:15:38.280
+There's the four things
+that every auto has.
 
-00:15:43.960 --> 00:15:49.720
- And so we're gonna make a update URL, and that URL is to autos auto update.
+00:15:38.280 --> 00:15:39.800
+And we're just printing
+all this stuff out.
+
+00:15:39.800 --> 00:15:43.960
+You also get the primary key.
+
+00:15:43.960 --> 00:15:47.320
+And so we're going
+to make a update URL.
+
+00:15:47.320 --> 00:15:49.720
+And that URL is to
+autos auto update.
 
 00:15:49.720 --> 00:15:54.800
- So if we look in urls.py, we see this auto update looks up,
+So if we look in urls.py,
+we see this auto update looks up.
 
 00:15:54.800 --> 00:15:57.120
- this gives us a path to the view.
+This gives us a path to the view.
 
 00:15:57.120 --> 00:16:02.440
- But that particular path needs one parameter, which is a primary key.
+But that particular path needs one
+parameter, which is a primary key.
 
-00:16:02.440 --> 00:16:08.800
- And so that means that this URL template tag autos has to have the auto ID.
+00:16:02.440 --> 00:16:08.380
+And so that means that this URL
+template tag autos has to have the auto
 
-00:16:08.800 --> 00:16:14.240
- But because we're looping through the models, you got one, right?
+00:16:08.380 --> 00:16:08.800
+ID.
 
-00:16:14.240 --> 00:16:18.520
- So, and you do an auto create, that's pretty straightforward.
+00:16:08.800 --> 00:16:14.920
+But because we're looping through
+the models, you got one, right?
 
-00:16:18.520 --> 00:16:22.040
- But one of the rules is, is you have to have at least one make before you can do
+00:16:14.920 --> 00:16:18.520
+So, and you do an auto create,
+that's pretty straightforward.
 
-00:16:22.040 --> 00:16:27.240
- an auto, because if you recall, add an auto has to have this dropdown list
+00:16:18.520 --> 00:16:21.640
+But one of the rules is, is you have
+to have at least one make before
+
+00:16:21.640 --> 00:16:22.040
+you can do
+
+00:16:22.040 --> 00:16:27.040
+an auto, because if you recall, add
+an auto has to have this dropdown
+
+00:16:27.040 --> 00:16:27.240
+list
 
 00:16:27.240 --> 00:16:31.800
- populateable, and that's being pulled from the make table, okay?
+populateable, and that's being
+pulled from the make table, okay?
 
-00:16:31.800 --> 00:16:36.600
- And so that's basically the way around this, that's the main view.
+00:16:31.800 --> 00:16:35.200
+And so that's basically
+the way around this.
 
-00:16:37.720 --> 00:16:42.880
- Now, just like I showed you before, it turns out that there are.
+00:16:35.200 --> 00:16:36.560
+That's the main view.
 
-00:16:42.880 --> 00:16:58.080
- Here we go, okay, obtain, yeah, that's the autos view.
+00:16:37.720 --> 00:16:42.840
+Now, just like I showed you before,
+it turns out that there are.
+
+00:16:42.840 --> 00:16:50.520
+Here we go.
+
+00:16:50.520 --> 00:16:53.480
+Okay, obtain.
+
+00:16:53.480 --> 00:16:58.080
+Yeah, that's the autos view.
 
 00:16:58.080 --> 00:17:05.520
- So, and then if we do the make view, we're doing the same kind of thing.
+So, and then if we do the make view,
+we're doing the same kind of thing.
 
-00:17:05.520 --> 00:17:09.600
- If we go and look at the make list, we're doing the same basic kind of thing,
+00:17:05.520 --> 00:17:07.440
+If we go and look at the make list.
 
-00:17:09.600 --> 00:17:11.120
- view all the makes.
+00:17:07.440 --> 00:17:11.120
+We're doing the same basic kind
+of thing, view all the makes.
 
 00:17:11.120 --> 00:17:14.760
- This is the, and now we got update and delete.
+This is the,
+and now we got update and delete.
 
 00:17:14.760 --> 00:17:16.560
- We are, this way you don't need to count.
+We are, this way you
+don't need to count.
 
 00:17:16.560 --> 00:17:19.040
- We just want to grab all of the objects.
+We just want to grab
+all of the objects.
 
 00:17:19.040 --> 00:17:21.760
- We want to put it in a context under make list.
+We want to put it in a
+context under make list.
 
 00:17:21.760 --> 00:17:28.120
- And then we do make list on HTML, and this is even simpler.
+And then we do make list on HTML,
+and this is even simpler.
 
-00:17:28.120 --> 00:17:33.360
- It's just going through the make list, it comes in through the context.
+00:17:28.120 --> 00:17:33.400
+It's just going through the make list,
+it comes in through the context.
 
-00:17:33.360 --> 00:17:35.800
- If there's none, we don't print this out.
+00:17:33.400 --> 00:17:35.840
+If there's none,
+we don't print this out.
 
-00:17:35.800 --> 00:17:39.780
- And then we put out the name of it, and then we have an update and
+00:17:35.840 --> 00:17:39.800
+And then we put out the name of it,
+and then we have an update and
 
-00:17:39.780 --> 00:17:43.320
- a delete button that goes to the update and delete.
+00:17:39.800 --> 00:17:43.360
+a delete button that goes
+to the update and delete.
 
-00:17:43.320 --> 00:17:47.520
- And of course those, if you look in urls.py, those also,
+00:17:43.360 --> 00:17:47.560
+And of course those,
+if you look in urls.py, those also,
 
-00:17:47.520 --> 00:17:52.120
- the update and delete have primary key requirements.
+00:17:47.560 --> 00:17:52.120
+the update and delete have
+primary key requirements.
 
-00:17:52.120 --> 00:17:57.360
- And so you have a primary key that you gotta pass in here to make that URL the
+00:17:52.120 --> 00:17:56.920
+And so you have a primary key that
+you gotta pass in here to make that
 
-00:17:57.360 --> 00:17:58.400
- proper kind of URL.
+00:17:56.920 --> 00:17:57.320
+URL
 
-00:17:58.400 --> 00:18:02.840
- And then just some links to go back to the various things so
+00:17:57.320 --> 00:17:58.440
+the proper kind of URL.
 
-00:18:02.840 --> 00:18:08.360
- that we can get back to autos, view makes,
+00:17:58.440 --> 00:18:02.880
+And then just some links to go
+back to the various things so
 
-00:18:08.360 --> 00:18:13.640
- add a new make, cancel, all that stuff, okay?
+00:18:02.880 --> 00:18:08.380
+that we can get back
+to autos, view makes,
 
-00:18:13.640 --> 00:18:21.800
- So that is the views.py for listing the autos and the makes, okay?
+00:18:08.380 --> 00:18:13.640
+add a new make, cancel,
+all that stuff, okay?
 
-00:18:21.800 --> 00:18:29.400
- Now, we want to make the make create view, okay?
+00:18:13.640 --> 00:18:21.760
+So that is the views.py for listing
+the autos and the makes, okay?
+
+00:18:21.760 --> 00:18:29.400
+Now, we want to make the
+make create view, okay?
 
 00:18:29.400 --> 00:18:34.720
- So if we take a look at the make create view, that is how to make.
+So if we take a look at the make
+create view, that is how to make.
 
 00:18:34.720 --> 00:18:40.680
- That's going to create this form, make this bigger here.
+That's going to create this form,
+make this bigger here.
 
-00:18:40.680 --> 00:18:46.240
- Create this form, we're going to put in a thing called chevy, vy.
+00:18:40.680 --> 00:18:46.160
+Create this form, we're going to
+put in a thing called Chevy, by.
 
-00:18:46.240 --> 00:18:51.640
- So we need a way to make this form, right?
+00:18:46.160 --> 00:18:51.640
+So we need a way to
+make this form, right?
 
 00:18:51.640 --> 00:18:55.760
- And so we're going to make it a login required.
+And so we're going to
+make it a login required.
 
 00:18:55.760 --> 00:18:57.200
- We're not going to let folks do this.
+We're not going to
+let folks do this.
 
 00:18:57.200 --> 00:19:00.560
- We're going to have some variables that are class wide,
+We're going to have some
+variables that are class wide,
 
 00:19:00.560 --> 00:19:02.800
- like what template we want to use.
+like what template we want to use.
 
 00:19:02.800 --> 00:19:07.840
- And success URL is after we have done this right.
+And success URL is after
+we have done this right.
 
 00:19:07.840 --> 00:19:10.880
- Now, if you just submit it and it complains, it doesn't do it.
+Now if you just submit it and
+it complains, it doesn't do it.
 
 00:19:10.880 --> 00:19:14.320
- But once you've done it right, where do you want to go afterwards?
+But once you've done it right,
+where do you want to go afterwards?
 
 00:19:14.320 --> 00:19:18.080
- So chevy, where do you want to go afterwards?
+So Chevy, where do you
+want to go afterwards?
 
 00:19:18.080 --> 00:19:19.760
- This is a controller function.
+This is a controller function.
 
 00:19:19.760 --> 00:19:22.440
- Boom, I want to go back to the auto list.
+Boom, I want to go
+back to the auto list.
 
-00:19:22.440 --> 00:19:27.560
- And so the success URL is go to autos colon all,
+00:19:22.440 --> 00:19:27.520
+And so the success URL
+is go to autos colon all,
 
-00:19:27.560 --> 00:19:33.560
- which in urls.py is this main view, that's the name of the main view, okay?
+00:19:27.520 --> 00:19:30.520
+which in urls.py is this main view.
 
-00:19:33.560 --> 00:19:40.400
- And so if we go here, which template to use and which success URL?
+00:19:30.520 --> 00:19:33.520
+That's the name of
+the main view, okay?
 
-00:19:40.400 --> 00:19:46.680
- If we do a get request, we're going to build a form for the make.
+00:19:33.520 --> 00:19:40.400
+And so if we go here, which template
+to use and which success URL?
 
-00:19:46.680 --> 00:19:48.600
- That comes from make form.
+00:19:40.400 --> 00:19:46.640
+If we do a get request, we're
+going to build a form for the make.
 
-00:19:48.600 --> 00:19:54.120
- But really, it comes from the make model, which is just one string field.
+00:19:46.640 --> 00:19:48.560
+That comes from make form.
 
-00:19:54.120 --> 00:19:55.640
- It's simple as that, right?
+00:19:48.560 --> 00:19:53.640
+But really, it comes from the make
+model, which is just one string
 
-00:19:55.640 --> 00:19:56.840
- We're reusing this.
+00:19:53.640 --> 00:19:54.080
+field.
 
-00:19:56.840 --> 00:20:00.360
- We're just saying let's make a form that pulls from here.
+00:19:54.080 --> 00:19:55.600
+It's simple as that, right?
 
-00:20:00.360 --> 00:20:03.960
- We have to pass a form in because models
+00:19:55.600 --> 00:19:56.800
+We're reusing this.
 
-00:20:03.960 --> 00:20:07.320
- can't be used to create this kind of a screen.
+00:19:56.800 --> 00:20:00.320
+We're just saying let's make
+a form that pulls from here.
 
-00:20:07.320 --> 00:20:11.360
- That screen comes from a form, okay?
+00:20:00.320 --> 00:20:03.920
+We have to pass a
+form in because models
 
-00:20:11.360 --> 00:20:15.600
- And so if we take a look at the template, oops.
+00:20:03.920 --> 00:20:07.280
+can't be used to create
+this kind of a screen.
 
-00:20:18.280 --> 00:20:22.040
- If we look at the make create template.
+00:20:07.280 --> 00:20:11.320
+That screen comes from a form, okay?
 
-00:20:22.040 --> 00:20:28.280
- Oh, make form.
+00:20:11.320 --> 00:20:15.560
+And so if we take a look
+at the template, oops.
 
-00:20:28.280 --> 00:20:34.840
- So that is, yeah, that's the template we're going to use to make form.
+00:20:18.240 --> 00:20:21.800
+If we look at the
+make create template.
 
-00:20:34.840 --> 00:20:38.240
- We're going to need form as table, right?
+00:20:21.800 --> 00:20:30.560
+Oh, make form.
 
-00:20:38.240 --> 00:20:41.080
- So that's from how we did forms.
+00:20:30.560 --> 00:20:36.000
+So that is, yeah, that's the template
+we're going to use to make form.
 
-00:20:41.080 --> 00:20:43.440
- Put the CSRF token, you make a table.
+00:20:36.000 --> 00:20:38.240
+We're going to need
+form as table, right?
 
-00:20:43.440 --> 00:20:46.240
- That could be as paragraphs or as tables, but whatever.
+00:20:38.240 --> 00:20:41.040
+So that's from how we did forms.
 
-00:20:46.240 --> 00:20:47.880
- You need this form object.
+00:20:41.040 --> 00:20:44.680
+Put the CSRF token, you make a table
+that could be as paragraphs or as
 
-00:20:47.880 --> 00:20:50.920
- So you need to pass the form object in, and so here we are.
+00:20:44.680 --> 00:20:45.040
+tables.
 
-00:20:50.920 --> 00:20:54.280
- We're going to make a form, and then we're going to pass the form object in.
+00:20:45.040 --> 00:20:47.840
+But whatever,
+you need this form object.
+
+00:20:47.840 --> 00:20:50.080
+So you need to pass
+the form object in.
+
+00:20:50.080 --> 00:20:50.920
+And so here we are.
+
+00:20:50.920 --> 00:20:53.240
+We're going to make a form, and
+then we're going to pass the form
+
+00:20:53.240 --> 00:20:54.280
+object in.
 
 00:20:54.280 --> 00:20:59.320
- And then we're going to render it at self.template, autos.makeform, HTML.
+And then we're going to render it at
+self.template, autos.makeform.html.
 
 00:20:59.320 --> 00:21:02.600
- And then we're going to return that for the get.
+And then we're going to
+return that for the get.
 
 00:21:02.600 --> 00:21:07.480
- And then when we hit the button, the submit button, add to make.
+And then when we hit the button,
+the submit button, add to make.
 
 00:21:07.480 --> 00:21:09.840
- We hit the submit button.
+We hit the submit button.
 
 00:21:09.840 --> 00:21:15.400
- It's going to do, it's coming into the post because we made a form post.
+It's going to do, it's coming into
+the post because we made a form post.
 
 00:21:15.400 --> 00:21:16.480
- Comes in.
+Comes in.
 
 00:21:16.480 --> 00:21:19.040
- We're going to take the, oop, don't do that.
+We're going to take the,
+oops, don't do that.
 
 00:21:19.040 --> 00:21:19.840
- That's terrible.
+That's terrible.
 
-00:21:19.840 --> 00:21:22.240
- I hate it when VI does that, but here we go, we're back.
+00:21:19.840 --> 00:21:21.240
+I hate it when VI does that.
+
+00:21:21.240 --> 00:21:22.240
+But here we go, we're back.
 
 00:21:22.240 --> 00:21:37.280
- So post comes in, request.post has all the key value pairs,
+So post comes in, request.post
+has all the key value pairs,
 
 00:21:37.280 --> 00:21:41.080
- which are these key value pairs as defined by the form.
+which are these key value
+pairs as defined by the form.
 
-00:21:41.080 --> 00:21:45.120
- So let's make a make form with the initial data coming in from request post.
+00:21:41.080 --> 00:21:44.680
+So let's make a make form with the
+initial data coming in from request
 
-00:21:45.120 --> 00:21:48.960
- And given that the form generated it, it knows what the names of these fields are.
+00:21:44.680 --> 00:21:45.120
+post.
+
+00:21:45.120 --> 00:21:47.960
+And given that the form generated
+it, it knows what the names of these
+
+00:21:47.960 --> 00:21:48.960
+fields are.
 
 00:21:48.960 --> 00:21:52.440
- And this is something that hides behind how forms work.
+And this is something that
+hides behind how forms work.
 
 00:21:52.440 --> 00:21:55.640
- But it also checks to see if the form data is valid.
+But it also checks to see
+if the form data is valid.
 
 00:21:55.640 --> 00:21:59.400
- And that means, where are all these validator rules followed?
+And that means where all these
+validator rules followed.
 
 00:21:59.400 --> 00:22:05.360
- If the validator rules are not followed, if not form is valid,
+If the validator rules are not
+followed, if not form is valid,
 
 00:22:05.360 --> 00:22:06.920
- we're just going to send it back.
+we're just going to send it back.
 
 00:22:06.920 --> 00:22:11.760
- And so if I, so this code here, this if form is not valid code,
+And so if I, so this code here,
+this if form is not valid code,
 
 00:22:11.760 --> 00:22:17.240
- if I put in a single letter, A, and hit submit,
+if I put in a single letter,
+A, and hit submit,
 
 00:22:17.240 --> 00:22:20.160
- it's going to come back and re-render the form.
+it's going to come back
+and re-render the form.
 
-00:22:20.160 --> 00:22:25.200
- And all that error stuff, all that stuff is all handled by this form code.
+00:22:20.160 --> 00:22:24.860
+And all that error stuff, all that
+stuff is all handled by this form
 
-00:22:25.200 --> 00:22:29.920
- This Django form code figures out what is wrong.
+00:22:24.860 --> 00:22:25.200
+code.
 
-00:22:29.920 --> 00:22:34.040
- All right, let me move this over just a little bit so I can get back to it faster.
+00:22:25.200 --> 00:22:30.280
+This Django form code figures
+out what is wrong, right?
 
-00:22:34.040 --> 00:22:35.000
- There we go.
+00:22:30.280 --> 00:22:34.080
+Let me move this over just a little
+bit so I can get back to it faster.
 
-00:22:35.000 --> 00:22:37.680
- It figures out what's wrong with it, makes an error message.
+00:22:34.080 --> 00:22:35.000
+There we go.
 
-00:22:37.680 --> 00:22:39.440
- The error message came from models.py.
+00:22:35.000 --> 00:22:37.720
+It figures out what's wrong with it,
+makes an error message.
 
-00:22:42.120 --> 00:22:44.880
- Right here, no, right here.
+00:22:37.720 --> 00:22:44.840
+The error message came from models.py,
+right here, no, right here.
 
-00:22:44.880 --> 00:22:49.760
- And then went through forms.py because it is a form ultimately
+00:22:44.840 --> 00:22:49.080
+And then went through forms.py,
+because it is a form,
 
-00:22:49.760 --> 00:22:51.960
- that we inherited from model form.
+00:22:49.080 --> 00:22:52.360
+ultimately, that we inherited
+from model form, get it?
 
-00:22:51.960 --> 00:22:52.460
- Get it?
+00:22:52.360 --> 00:22:55.200
+And so that's cool.
 
-00:22:52.460 --> 00:22:55.240
- And so that's cool.
+00:22:55.200 --> 00:22:57.280
+So that's the error condition.
 
-00:22:55.240 --> 00:22:57.320
- So that's the error condition.
+00:22:57.280 --> 00:22:59.920
+And otherwise, we do form.save.
 
-00:22:57.320 --> 00:22:59.960
- And otherwise, we do form.save.
+00:22:59.920 --> 00:23:05.560
+Now the thing here that's really
+super cool is because this form is a
 
-00:22:59.960 --> 00:23:05.360
- Now the thing here that's really super cool is because this form
+00:23:05.560 --> 00:23:06.880
+model form.
 
-00:23:05.360 --> 00:23:10.760
- is a model form, it knows, and the field names are the same as the field names
+00:23:06.880 --> 00:23:11.520
+It knows, and the field names are
+the same as the field names in the
 
-00:23:10.760 --> 00:23:14.560
- in the model, and so it actually does a save on the model itself.
+00:23:11.520 --> 00:23:11.840
+model.
 
-00:23:14.560 --> 00:23:20.720
- So in a way, the form contains the model data that came from the post request,
+00:23:11.840 --> 00:23:14.600
+And so it actually does a
+save on the model itself.
 
-00:23:20.720 --> 00:23:22.160
- and then it saves it.
+00:23:14.600 --> 00:23:19.710
+So in a way, the form contains the
+model data that came from the post
 
-00:23:22.160 --> 00:23:28.640
- Okay, that saves the form, it puts it in.
+00:23:19.710 --> 00:23:20.760
+request,
+
+00:23:20.760 --> 00:23:24.160
+and then it saves it, okay?
+
+00:23:24.160 --> 00:23:28.640
+That saves the form, it puts it in.
 
 00:23:28.640 --> 00:23:30.960
- And then we just redirect back to the request URL.
+And then we just redirect
+back to the request URL.
 
 00:23:30.960 --> 00:23:35.800
- So this is pretty succinct, right?
+So this is pretty succinct, right?
 
-00:23:35.800 --> 00:23:39.440
- We pull in the old, we pull in the post data, we check to see if it's bad.
+00:23:35.800 --> 00:23:38.160
+We pull in the old,
+we pull in the post data.
 
-00:23:39.440 --> 00:23:44.840
- If it's bad, we send the form back to the exact template we did.
+00:23:38.160 --> 00:23:39.440
+We check to see if it's bad.
 
-00:23:44.840 --> 00:23:48.240
- And then we save it if it's good, and then we pop to the success URL.
+00:23:39.440 --> 00:23:43.480
+If it's bad, we send it back,
+send the form back to the exact same
+
+00:23:43.480 --> 00:23:44.800
+template we did.
+
+00:23:44.800 --> 00:23:48.240
+And then we save it if it's good,
+and then we pop to the success URL.
 
 00:23:48.240 --> 00:23:51.240
- That is a beautiful thing.
+That is a beautiful thing.
 
-00:23:51.240 --> 00:23:58.800
- But just like in Django all the time, this is a far wordier thing to do.
+00:23:51.240 --> 00:23:58.760
+But just like in Django all the time,
+this is a far wordier thing to do.
 
-00:23:58.800 --> 00:24:02.360
- Even though this is super succinct, and if you did this in almost any other
+00:23:58.760 --> 00:24:01.560
+Even though this is super succinct,
+and if you did this in any other,
 
-00:24:02.360 --> 00:24:06.320
- language, you'd be like 75 lines of code.
+00:24:01.560 --> 00:24:06.320
+almost any other language,
+you'd be like 75 lines of code.
 
-00:24:06.320 --> 00:24:10.960
- And here we have like 15 lines of code, but it turns out in Django,
+00:24:06.320 --> 00:24:08.920
+And here we have like
+15 lines of code.
 
-00:24:10.960 --> 00:24:13.760
- there's almost always a more succinct way to do it.
+00:24:08.920 --> 00:24:13.250
+But it turns out in Django, there's
+almost always a more succinct way
 
-00:24:13.760 --> 00:24:18.960
- We have a generic create view.
+00:24:13.250 --> 00:24:13.800
+to do it.
 
-00:24:18.960 --> 00:24:22.440
- You can take a look at the documentation for this generic create view.
+00:24:13.800 --> 00:24:18.960
+We have a generic create view.
 
-00:24:22.440 --> 00:24:28.200
- Django views, generic edit, let's just go and Google this stuff.
+00:24:18.960 --> 00:24:22.480
+You can take a look at the documentation
+for this generic create view.
 
-00:24:28.200 --> 00:24:33.720
- I always just put a dot here, and this usually gets me right to,
+00:24:22.480 --> 00:24:28.160
+Django views, generic edit,
+let's just go and Google this stuff.
 
-00:24:33.720 --> 00:24:36.680
- because that's the actual package in the class inside the package.
+00:24:30.080 --> 00:24:33.760
+I always just put a dot here,
+and this usually gets me right to,
+
+00:24:33.760 --> 00:24:36.680
+cuz that's the actual package
+in the class inside the package.
 
 00:24:36.680 --> 00:24:40.240
- No, no, sorry.
+No, no, sorry.
 
-00:24:40.240 --> 00:24:49.680
- It thought that that was a domain name, so the search didn't work.
+00:24:40.240 --> 00:24:49.720
+It thought that that was a domain
+name, so the search didn't work.
 
-00:24:49.680 --> 00:24:53.960
- But now I'll just say, Django something, it doesn't look like.
+00:24:49.720 --> 00:24:54.000
+But now I'll just say,
+Django something, doesn't look like.
 
-00:24:53.960 --> 00:24:57.320
- So at least it's gonna do the search for me.
+00:24:54.000 --> 00:24:57.360
+So at least it's gonna
+do the search for me.
 
-00:24:57.320 --> 00:25:00.280
- Generic editing views jump to the create view.
+00:24:57.360 --> 00:24:59.400
+Generic editing views
+jump to the create view.
 
-00:25:00.280 --> 00:25:02.920
- So you can read through all this stuff, right?
+00:25:00.320 --> 00:25:02.960
+So you can read through
+all this stuff, right?
 
-00:25:02.920 --> 00:25:04.000
- Generic create view.
+00:25:02.960 --> 00:25:08.860
+Generic create view, actually let's
+make a, do I have a reference to
 
-00:25:04.000 --> 00:25:09.680
- Actually, let's make a, do I have a reference to this?
+00:25:08.860 --> 00:25:09.680
+this?
 
-00:25:09.680 --> 00:25:22.120
- So there you go, take a look at that.
+00:25:09.680 --> 00:25:22.160
+So there you go,
+take a look at that.
 
-00:25:22.120 --> 00:25:27.760
- Now, this just like some of the other views that we've inherited,
+00:25:22.160 --> 00:25:27.800
+Now, this, just like some of the
+other views that we've inherited,
 
-00:25:27.760 --> 00:25:30.400
- have a ton of functionality in them.
+00:25:27.800 --> 00:25:30.400
+have a ton of functionality in them.
 
-00:25:30.400 --> 00:25:38.440
- So if I want to do an autocreate, this is all it takes.
+00:25:30.400 --> 00:25:38.400
+So if I want to do an auto create,
+this is all it takes.
 
-00:25:38.440 --> 00:25:41.040
- Now, autocreate and make create for all intents and
+00:25:38.400 --> 00:25:41.000
+Now, auto create and make create,
+for all intents and
 
-00:25:41.040 --> 00:25:44.480
- purposes do the exact same thing.
+00:25:41.000 --> 00:25:44.480
+purposes, do the exact same thing.
 
-00:25:44.480 --> 00:25:49.880
- So what happens in autocreate, because we're extending create view,
+00:25:44.480 --> 00:25:49.840
+So what happens in auto create,
+because we're extending create view,
 
-00:25:49.880 --> 00:25:52.120
- we have three bits of metadata.
+00:25:49.840 --> 00:25:52.080
+we have three bits of metadata.
 
-00:25:52.120 --> 00:25:56.680
- We tell it which model we wanna use, which fields from that model we want,
+00:25:52.080 --> 00:25:56.120
+We tell it which model we wanna use,
+which fields from that model we
 
-00:25:56.680 --> 00:25:59.640
- and where the success URL to go is.
+00:25:56.120 --> 00:25:56.840
+want, and
+
+00:25:56.840 --> 00:25:59.640
+where the success URL to go is.
 
 00:25:59.640 --> 00:26:04.560
- And then this generates all this code.
+And then this generates
+all this code.
 
 00:26:04.560 --> 00:26:06.480
- We inherited all that code.
+We inherited all that code.
 
-00:26:06.480 --> 00:26:10.320
- You'll notice that there's nothing hard-coded in here except the make form.
+00:26:06.480 --> 00:26:09.840
+You'll notice that there's nothing
+hard coded in here, except the make
+
+00:26:09.840 --> 00:26:10.320
+form.
 
 00:26:10.320 --> 00:26:14.720
- Now, we don't even have to make a form for the auto.
+Now, we don't even have to
+make a form for the auto,
 
 00:26:14.720 --> 00:26:20.120
- Because this code right here builds the form.
+because this code right
+here builds the form.
 
-00:26:20.120 --> 00:26:25.440
- And not only that, but it uses this name,
-
-00:26:25.440 --> 00:26:30.400
- auto, to pick the template.
+00:26:21.880 --> 00:26:30.400
+And not only that, but it uses this
+name, auto, to pick the template.
 
 00:26:30.400 --> 00:26:40.560
- So if I do auto_form, I have to use this, right?
+So if I do auto_form,
+I have to use this, right?
 
-00:26:40.560 --> 00:26:43.920
- I use this, that's my base bootstrap, don't worry too much about that.
+00:26:40.560 --> 00:26:43.240
+I use this, that's my base bootstrap,
+don't worry too much about that.
 
-00:26:43.920 --> 00:26:49.320
- And so it knows the name of the template that it's going to use.
+00:26:43.240 --> 00:26:49.320
+And so it knows the name of the
+template that it's going to use.
 
 00:26:49.320 --> 00:26:51.640
- I don't even have to tell it which template to use in here.
+I don't even have to tell it
+which template to use in here.
 
-00:26:51.640 --> 00:26:58.460
- Because it derives the template, auto_form.html is the template.
+00:26:51.640 --> 00:26:58.440
+Because it derives the template,
+auto_form.html is the template.
 
-00:26:58.460 --> 00:27:00.520
- Pretty cool, huh?
+00:26:58.440 --> 00:27:00.520
+Pretty cool, huh?
 
-00:27:00.520 --> 00:27:01.400
- Pretty awesome and cool.
+00:27:00.520 --> 00:27:01.440
+Pretty awesome and cool.
 
-00:27:01.400 --> 00:27:07.200
- So it automatically finds that, and the success URL.
+00:27:01.440 --> 00:27:07.200
+So it automatically finds that,
+and the success URL.
 
 00:27:07.200 --> 00:27:08.880
- And so this is all that's needed.
+And so this is all that's needed.
 
 00:27:08.880 --> 00:27:14.200
- As a matter of fact, I could, in this make create,
+As a matter of fact,
+I could in this make create,
 
 00:27:14.200 --> 00:27:16.920
- I could have deleted all this code from here to here.
+I could have deleted all
+this code from here to here.
 
 00:27:16.920 --> 00:27:22.280
- But instead, just do a create view, by extending create view.
+But instead, just do a create view,
+by extending create view.
 
-00:27:22.280 --> 00:27:27.200
- So I'm just showing you this because I want you to see what's really going on.
+00:27:22.280 --> 00:27:26.200
+So I'm just showing you this, because
+I want you to see what's really
+
+00:27:26.200 --> 00:27:27.200
+going on.
 
 00:27:27.200 --> 00:27:28.720
- But this is not how you write your code.
+But this is not how
+you write your code.
 
 00:27:28.720 --> 00:27:34.720
- This is how you write your code, okay?
+This is how you write
+your code, okay?
 
 00:27:34.720 --> 00:27:42.240
- So now, I wanna show you the hard way of doing an update.
+So now, I want to show you the
+hard way of doing an update.
 
 00:27:42.240 --> 00:27:43.120
- So what's an update?
+So what's an update?
 
 00:27:43.120 --> 00:27:45.160
- Let's take a look at the code.
+Let's take a look at the code.
 
 00:27:45.160 --> 00:27:49.800
- So let's take a look at View Makes.
+So let's take a look at view makes.
 
 00:27:49.800 --> 00:27:54.200
- Update is the thing that happens when we go here.
+Update is the thing that
+happens when we go here.
 
 00:27:54.200 --> 00:27:55.960
- And that's gonna go to Make Update.
+And that's gonna go to make update.
 
 00:27:55.960 --> 00:28:00.800
- So here's Make Update.
+So here's make update.
 
 00:28:00.800 --> 00:28:02.280
- Here's urls.py.
+Here's urls.py.
 
 00:28:02.280 --> 00:28:03.320
- It's this one.
+It's this one.
 
 00:28:03.320 --> 00:28:08.280
- Main, I mean, yeah, lookup primary key update.
+Main, I mean, yeah,
+lookup, primary key update.
 
-00:28:08.280 --> 00:28:14.760
- Which then if you look under here, it's going to be autos lookup one update, right?
+00:28:08.280 --> 00:28:12.980
+Which then if you look under here,
+it's going to be autos lookup one
 
-00:28:14.760 --> 00:28:17.620
- So I'm going to update the chevy one.
+00:28:12.980 --> 00:28:14.760
+update, right?
 
-00:28:17.620 --> 00:28:24.360
- It has to read the old data, has to show it to you, and then let us update it.
+00:28:14.760 --> 00:28:17.640
+So I'm going to
+update the chevy one.
+
+00:28:17.640 --> 00:28:23.080
+It has to read the old data, has
+to show it to you, and then let us
+
+00:28:23.080 --> 00:28:24.360
+update it.
 
 00:28:24.360 --> 00:28:28.320
- And then submit it, checking, of course, for any validation errors.
+And then submit it, checking, of
+course, for any validation errors.
 
-00:28:28.320 --> 00:28:31.360
- And then redirecting us back to a success url.
+00:28:28.320 --> 00:28:31.400
+And then redirecting us
+back to a success URL.
 
-00:28:31.360 --> 00:28:39.040
- So if we look at the views, we're going to, again, foreshadowing.
+00:28:31.400 --> 00:28:39.040
+So if we look at the views, we're
+going to, again, foreshadowing.
 
 00:28:39.040 --> 00:28:40.400
- There's a much easier way to do this.
+There's a much easier
+way to do this.
 
-00:28:40.400 --> 00:28:46.040
- So we set these variables, whichever the success url, which template we want in
+00:28:40.400 --> 00:28:45.050
+So we set these variables, whichever
+the success URL, which template we
+
+00:28:45.050 --> 00:28:46.040
+want in
 
 00:28:46.040 --> 00:28:48.320
- the model, okay?
+the model, okay?
 
 00:28:48.320 --> 00:28:50.520
- And then we have a get request.
+And then we have a get request.
 
-00:28:50.520 --> 00:28:57.520
- And because in the urls.py, there's this int pk, we're passed in this pk value.
+00:28:50.520 --> 00:28:56.660
+And because in the urls.py, there's
+this int pk, we're passed in this pk
+
+00:28:56.660 --> 00:28:57.520
+value.
 
 00:28:57.520 --> 00:29:04.800
- Now, this git object or 404 is really cool, okay?
+Now, this git object or
+404 is really cool, okay?
 
 00:29:04.800 --> 00:29:09.000
- So self.model, wait, sorry, this git object 404.
+So self.model, wait,
+sorry, this git object 404.
 
-00:29:09.000 --> 00:29:13.880
- Self.model pk equals pk, that's this parameter.
+00:29:09.000 --> 00:29:11.880
+Self.model pk equals pk.
 
-00:29:13.880 --> 00:29:17.560
- But we're passing pk equals, and it's common that they are the same name.
+00:29:11.880 --> 00:29:15.840
+That's this parameter,
+but we're passing pk equals, and
 
-00:29:17.560 --> 00:29:20.760
- But this is a parameter to get object or 404.
+00:29:15.840 --> 00:29:17.600
+it's common that they
+are the same name.
 
-00:29:20.760 --> 00:29:23.160
- The second one is the parameter that was called to our get.
+00:29:17.600 --> 00:29:20.760
+But this is a parameter
+to get_object_or_404.
 
-00:29:23.160 --> 00:29:28.480
- Self.model, of course, is make, right?
+00:29:20.760 --> 00:29:23.200
+The second one is the parameter
+that was called to our get.
 
-00:29:28.480 --> 00:29:37.280
- And get object or 404 basically checks to see if, so I'll do this update.
+00:29:23.200 --> 00:29:28.520
+Self.model, of course,
+is make, all right?
 
-00:29:37.280 --> 00:29:41.120
- Let's go to makes, let's do an update.
+00:29:28.520 --> 00:29:36.260
+And get_object_or_404 basically
+checks to see if, so I'll do this
+
+00:29:36.260 --> 00:29:37.320
+update.
+
+00:29:37.320 --> 00:29:41.120
+Let's go to makes,
+let's do an update.
 
 00:29:41.120 --> 00:29:44.600
- And what it's doing is it's taking this number, this three here,
+And what it's doing is it's
+taking this number, this 3 here,
 
 00:29:44.600 --> 00:29:49.200
- autos lookup three update, and it's retrieving the old data.
+autos lookup 3 update,
+and it's retrieving the old data.
 
-00:29:49.200 --> 00:29:56.200
- Now, what happens if I inadvertently have a number that doesn't exist in the database,
+00:29:49.200 --> 00:29:55.560
+Now, what happens if I inadvertently
+have a number that doesn't exist
 
-00:29:56.200 --> 00:30:05.200
- like 9999, and I do a get request to that one, I get page not found 404, right?
+00:29:55.560 --> 00:29:56.200
+in the database,
 
-00:30:05.200 --> 00:30:11.920
- And so what's happening here is somehow you say, hey, load this object and
+00:29:56.200 --> 00:30:03.160
+like 9,999, and I do a get request
+to that one,
+I get page not found 404,
 
-00:30:11.920 --> 00:30:18.560
- give it to me in the variable make, or just blow up and send out a 404 error, right?
+00:30:03.160 --> 00:30:05.200
+right?
+
+00:30:05.200 --> 00:30:11.800
+And so what's happening here is
+somehow you say, hey, load this object
+
+00:30:11.800 --> 00:30:11.880
+and
+
+00:30:11.880 --> 00:30:16.840
+give it to me in the variable make,
+or just blow up and send out a 404
+
+00:30:16.840 --> 00:30:18.560
+error, right?
 
 00:30:18.560 --> 00:30:20.560
- And so this is telling you what's going on,
+And so this is telling
+you what's going on,
 
 00:30:20.560 --> 00:30:23.760
- which of you, you just know make matches the given query.
+which of you, you just know
+make matches the given query.
 
 00:30:23.760 --> 00:30:27.120
- Now, generally you're not supposed to hand type these.
+Now, generally, you're not
+supposed to hand type these.
 
 00:30:27.120 --> 00:30:29.320
- Three works, and so it doesn't blow up.
+Three works,
+and so it doesn't blow up.
 
-00:30:29.320 --> 00:30:35.520
- So get object or 404 is a way of loading the old data and then protecting,
+00:30:29.320 --> 00:30:35.560
+So get_object_or_404 is a way of
+loading the old data, and then
 
-00:30:35.520 --> 00:30:38.800
- using that data or just blowing up.
+00:30:35.560 --> 00:30:36.160
+protecting,
+
+00:30:36.160 --> 00:30:38.800
+and using that data,
+or just blowing up.
 
 00:30:38.800 --> 00:30:41.200
- So don't go any farther at that point.
+So don't go any
+farther at that point.
 
-00:30:41.200 --> 00:30:45.120
- Now, then we're gonna make a form and we're gonna fill it with the old data.
+00:30:41.200 --> 00:30:44.740
+Now, then we're gonna make a form,
+and we're gonna fill it with the old
+
+00:30:44.740 --> 00:30:45.120
+data.
 
 00:30:45.120 --> 00:30:49.320
- So instance, what the instance is make, so that's the object.
+So instance, what the instance
+is make, so that's the object.
 
 00:30:49.320 --> 00:30:53.440
- Make a make form, here's a make form, all the fields from the model,
+Make a make form, here's a make
+form, all the fields from the model,
 
-00:30:53.440 --> 00:31:00.160
- inherit from the model make, and then pass it into the template make form.html,
+00:30:53.440 --> 00:30:59.720
+inherit from the model make, and
+then pass it into the template, make
+
+00:30:59.720 --> 00:31:00.160
+form.html,
 
 00:31:00.160 --> 00:31:01.320
- which we just looked at.
+which we just looked at.
 
 00:31:01.320 --> 00:31:05.880
- This form comes in, that's all we need.
+This form comes in,
+that's all we need.
 
 00:31:05.880 --> 00:31:10.840
- This is very generic looking, it really doesn't care too much.
+This is very generic looking,
+it really doesn't care too much.
 
-00:31:10.840 --> 00:31:16.000
- It's all pretty much encoded in this form, which is derived from the model.
+00:31:10.840 --> 00:31:15.490
+It's all pretty much encoded in
+this form, which is derived from the
 
-00:31:16.000 --> 00:31:21.920
- Then of course, we type a bunch of stuff in, blah, blah, blah, and we hit submit.
+00:31:15.490 --> 00:31:16.000
+model.
+
+00:31:16.000 --> 00:31:21.300
+Then, of course, we type a bunch of
+stuff in, blah, blah, blah, and we
+
+00:31:21.300 --> 00:31:21.920
+hit submit.
 
 00:31:23.280 --> 00:31:28.760
- And it does exactly the same thing as the create, and that it does well.
+And it does exactly the same thing
+as the create, in that it does, well,
 
-00:31:28.760 --> 00:31:33.960
- First, it has to do a get or 404 cuz we post to the thing with the primary key.
+00:31:28.760 --> 00:31:33.170
+first it has to do a get or 404,
+cuz we post to the thing with the
 
-00:31:33.960 --> 00:31:37.080
- We load it up to make sure we have an object to update.
+00:31:33.170 --> 00:31:33.960
+primary key.
 
-00:31:37.080 --> 00:31:44.960
- Then we create a new make form from that database and then change it.
+00:31:33.960 --> 00:31:40.120
+We load it up to make sure we have
+an object to update, then we create
 
-00:31:44.960 --> 00:31:49.520
- So this is the starting data, but then it alters it to the data.
+00:31:40.120 --> 00:31:44.960
+a new make form from that database,
+and then change it.
 
-00:31:49.520 --> 00:31:55.400
- So in this particular case, Chevrolet is the old value in the database.
+00:31:44.960 --> 00:31:48.760
+So this is like, this is the starting
+data, but then it alters it to
 
-00:31:55.400 --> 00:32:04.120
- And if I say bowtie, request post will have bowtie.
+00:31:48.760 --> 00:31:49.520
+the data.
 
-00:32:04.120 --> 00:32:08.120
- This will start as Chevrolet, but in this form object, then it will be bowtie.
+00:31:49.520 --> 00:31:55.440
+So in this particular case, Chevrolet
+is the old value in the database.
 
-00:32:08.120 --> 00:32:15.640
- Of course, if it's not valid, we're gonna return an error message right back here.
+00:31:55.440 --> 00:32:04.120
+And if I say, bowtie,
+request post will have bowtie.
 
-00:32:17.000 --> 00:32:21.000
- And if it is valid, we're gonna save it, and so this new bowtie is going to be
+00:32:04.120 --> 00:32:07.420
+This will start as Chevrolet, but
+in this form object, then it will be
 
-00:32:21.000 --> 00:32:24.440
- saved in there.
+00:32:07.420 --> 00:32:08.040
+bowtie.
 
-00:32:24.440 --> 00:32:28.560
- And so if we view our makes, we see that it's now bowtie, right?
+00:32:08.040 --> 00:32:15.110
+Of course, if it's not valid, we're
+gonna return an error message right
 
-00:32:28.560 --> 00:32:31.200
- And we're gonna redirect to success URL.
+00:32:15.110 --> 00:32:15.640
+back here.
 
-00:32:31.200 --> 00:32:35.920
- Now, at this point, I would hope you could predict about what's gonna happen next.
+00:32:15.640 --> 00:32:18.800
+And if it is valid,
+we're gonna save it.
 
-00:32:35.920 --> 00:32:44.800
- Auto update, extends update view, the generic editing view.
+00:32:18.800 --> 00:32:24.480
+And so this new bowtie is
+going to be saved in there.
 
-00:32:44.800 --> 00:32:47.320
- It says which model it is, which fields you want, and
+00:32:24.480 --> 00:32:28.600
+And so if we view our makes,
+we see that it's now bowtie, right?
 
-00:32:47.320 --> 00:32:52.120
- where to go when it's successful, okay?
+00:32:28.600 --> 00:32:31.240
+And we're gonna
+redirect to success URL.
 
-00:32:52.120 --> 00:32:56.680
- And then it does everything that's in here, right?
+00:32:31.240 --> 00:32:35.240
+Now, at this point, I would hope
+you could predict about what's gonna
 
-00:32:56.680 --> 00:32:57.600
- It does everything that's in here.
+00:32:35.240 --> 00:32:35.960
+happen next.
 
-00:32:57.600 --> 00:33:06.120
- And literally, I could go and say the exact same words for make delete,
+00:32:35.960 --> 00:32:44.840
+Auto-update extends update view,
+the generic editing view.
 
-00:33:06.120 --> 00:33:10.760
- which is what happens when you go in here and you delete.
+00:32:44.840 --> 00:32:47.280
+It says which model it is,
+which fields you want, and
 
-00:33:10.760 --> 00:33:16.480
- And then you have a cancel, there's a, oops.
+00:32:47.280 --> 00:32:48.440
+where to go when it's successful.
 
-00:33:16.480 --> 00:33:25.760
- There is a confirmed delete, and the name of this template is not randomly chosen.
+00:32:49.640 --> 00:32:56.720
+Okay, and then it does
+everything that's in here, right?
 
-00:33:25.760 --> 00:33:31.600
- It's gotta be called the confirmed delete, the model confirmed delete, right?
+00:32:56.720 --> 00:32:57.560
+It does everything that's in here.
 
-00:33:31.600 --> 00:33:34.440
- And there you go, you got a CSRF token.
+00:32:57.560 --> 00:33:06.120
+And literally, I could go and say
+the exact same words for make delete,
 
-00:33:34.440 --> 00:33:40.600
- You're handed the make as an object in this, so that produces this output.
+00:33:06.120 --> 00:33:10.800
+which is what happens when
+you go in here and you delete.
 
-00:33:40.600 --> 00:33:42.320
- There's no form in this one.
+00:33:10.800 --> 00:33:16.520
+And then you have a cancel,
+there's a, there is a, oops.
 
-00:33:42.320 --> 00:33:48.400
- There's just the make that gets loaded by object or 404.
+00:33:18.800 --> 00:33:21.800
+There is a confirm delete.
 
-00:33:48.400 --> 00:33:50.640
- And then it passes make in and renders it.
+00:33:21.800 --> 00:33:25.800
+And the name of this template
+is not randomly chosen.
+
+00:33:25.800 --> 00:33:30.800
+It's gotta be called the confirm
+delete, the model confirmed delete,
+
+00:33:30.800 --> 00:33:31.640
+right?
+
+00:33:31.640 --> 00:33:34.440
+And there you go,
+you got a CSRF token.
+
+00:33:34.440 --> 00:33:39.490
+You're handed the make as an object
+in this, so that produces this
+
+00:33:39.490 --> 00:33:40.600
+output.
+
+00:33:40.600 --> 00:33:45.840
+There's no form in this one, there's
+just the make that gets loaded
+
+00:33:45.840 --> 00:33:50.640
+by object or 404, and then it
+passes make in and renders it.
 
 00:33:50.640 --> 00:33:53.400
- And then when the post happens, it retrieves it.
+And then when the post happens,
+it retrieves it.
 
-00:33:53.400 --> 00:33:57.800
- If it's there with a 404, again, checking for bad data, and deleting it, and
+00:33:53.400 --> 00:33:57.750
+If it's there with a 404, again,
+checking for bad data and deleting it,
+
+00:33:57.750 --> 00:33:57.800
+and
 
 00:33:57.800 --> 00:33:59.960
- then hopping off to the success URL.
+then hopping off to the success URL.
 
 00:33:59.960 --> 00:34:03.560
- And it doesn't take much to guess what I'm gonna do next.
+And it doesn't take much to
+guess what I'm gonna do next.
 
 00:34:03.560 --> 00:34:07.280
- And that is, if you extend delete view, you get all that code for free.
+And that is, if you extend delete
+view, you get all that code for free.
 
-00:34:07.280 --> 00:34:10.720
- You just tell which model fields and where to go for success.
+00:34:07.280 --> 00:34:10.680
+You just tell which model, fields,
+and where to go for success.
 
-00:34:10.720 --> 00:34:13.840
- And so the key thing is, is as you're doing your homework,
+00:34:10.680 --> 00:34:16.080
+And so the key thing is, is as
+you're doing your homework, I'm sure
 
-00:34:13.840 --> 00:34:19.800
- I'm sure some of you are just gonna copy and paste all this stuff.
+00:34:16.080 --> 00:34:16.380
+some of you
 
-00:34:19.800 --> 00:34:21.200
- That's wrong.
+00:34:16.380 --> 00:34:19.760
+are just gonna like copy
+and paste all this stuff.
 
-00:34:21.200 --> 00:34:25.200
- This make create, the make create, the make update, and
+00:34:19.760 --> 00:34:21.160
+That's wrong.
 
-00:34:25.200 --> 00:34:30.960
- the make delete should be as short as auto create, auto update, and auto delete.
+00:34:21.160 --> 00:34:25.160
+This make create, the make create,
+the make update, and
 
-00:34:30.960 --> 00:34:33.160
- Because you're gonna do this a lot, right?
+00:34:25.160 --> 00:34:29.810
+the make delete should be as short
+as auto create, auto update, and
 
-00:34:33.160 --> 00:34:36.880
- You're gonna do these generic editing views a lot.
+00:34:29.810 --> 00:34:30.920
+auto delete.
 
-00:34:36.880 --> 00:34:40.240
- And we're gonna do crud over and over and over again.
+00:34:30.920 --> 00:34:33.120
+Because you're gonna
+do this a lot, right?
 
-00:34:40.240 --> 00:34:43.640
- And you really do not want to write 15 lines of code.
+00:34:33.120 --> 00:34:36.840
+You're gonna do these
+generic editing views a lot.
 
-00:34:43.640 --> 00:34:47.040
- That's unnecessary repetition, unnecessary cutting and
+00:34:36.840 --> 00:34:41.040
+And we're gonna do crud over and over
+and over again, and you really do
 
-00:34:47.040 --> 00:34:51.040
- pasting and changing code, if you can keep it really simple.
+00:34:41.040 --> 00:34:41.760
+not want
 
-00:34:51.040 --> 00:34:57.080
- So I can basically build a full set of crud forms and crud functionality
+00:34:41.760 --> 00:34:46.640
+to write 15 lines of code that's
+unnecessary repetition, unnecessary
 
-00:34:57.080 --> 00:35:01.240
- with validation for a model with this kind of code.
+00:34:46.640 --> 00:34:46.880
+cutting
+
+00:34:46.880 --> 00:34:51.000
+and pasting and changing code if
+you can keep it really simple.
+
+00:34:51.000 --> 00:34:56.000
+So I can basically build a
+full set of crud forms and crud
+
+00:34:56.000 --> 00:34:57.040
+functionality
+
+00:34:57.040 --> 00:35:01.240
+with validation for a model
+with this kind of code.
 
 00:35:01.240 --> 00:35:06.200
- And then I don't even have to have a forms.py, I just have a models.py.
+And then I don't even have to have
+a forms.py, I just have a models.py.
 
-00:35:06.200 --> 00:35:08.080
- So if you're doing your autos,
+00:35:06.200 --> 00:35:10.310
+So if you're doing your autos, you
+kind of would think I made a mistake
 
-00:35:08.080 --> 00:35:12.440
- you kind of would think I made a mistake if I'm making a forms.py.
+00:35:10.310 --> 00:35:10.560
+if I'm
 
-00:35:12.440 --> 00:35:18.280
- Because if I just use this views.py this way instead of making all of them look
+00:35:10.560 --> 00:35:16.200
+making a forms.py, because if I
+just use this views.py this way,
 
-00:35:18.280 --> 00:35:23.640
- like make update, then you're gonna save yourself a lot of time and energy.
+00:35:16.200 --> 00:35:22.110
+instead of making all of them look
+like make update, then you're gonna
 
-00:35:23.640 --> 00:35:25.000
- And we have to modify these things.
+00:35:22.110 --> 00:35:22.360
+save
 
-00:35:25.000 --> 00:35:28.240
- It's a lot easier to find all the changes and then modify them.
+00:35:22.360 --> 00:35:25.000
+yourself a lot of time and energy
+and we have to modify these things.
 
-00:35:28.240 --> 00:35:34.240
- So that is a walk through of the sample code
+00:35:25.000 --> 00:35:29.360
+It's a lot easier to find all
+the changes and then modify them.
 
-00:35:35.760 --> 00:35:40.040
- for autos and you're gonna do an assignment on this.
+00:35:29.360 --> 00:35:37.800
+So that is a walkthrough of
+the sample code for autos.
 
-00:35:40.040 --> 00:35:44.200
- But don't just copy everything.
+00:35:37.800 --> 00:35:42.970
+And you're gonna do an assignment
+on this, but don't just copy
+
+00:35:42.970 --> 00:35:44.200
+everything.
 
 00:35:44.200 --> 00:35:48.520
- I set this up so that the time you spend understanding what's going on,
+I set this up so that the time you
+spend understanding what's going on,
 
-00:35:48.520 --> 00:35:52.360
- particularly in the views, URLs you probably just copy,
+00:35:48.520 --> 00:35:50.400
+particularly in the views, right?
 
-00:35:52.360 --> 00:35:56.160
- models you just copy, the URLs you'll just copy.
+00:35:50.400 --> 00:35:55.590
+URLs you probably just copy, models
+you just copy, the URLs you'll just
+
+00:35:55.590 --> 00:35:56.160
+copy.
 
 00:35:56.160 --> 00:36:00.000
- But the views, don't just copy it, figure out what's really going on and
+But the views don't just copy it,
+figure out what's really going on and
 
 00:36:00.000 --> 00:36:04.760
- come up with the easier and more succinct way to do all this stuff.
+come up with the easier and more
+succinct way to do all this stuff,
 
-00:36:04.760 --> 00:36:09.160
- Okay, cuz Django is starting to look really beautiful at this point.
+00:36:04.760 --> 00:36:05.280
+okay?
 
-00:36:09.160 --> 00:36:11.320
- So I hope you found this helpful.
+00:36:05.280 --> 00:36:09.160
+Cuz Django is starting to look
+really beautiful at this point.
 
-00:36:11.320 --> 00:36:11.820
- Cheers.
-
+00:36:09.160 --> 00:36:11.720
+So I hope you found
+this helpful, cheers.

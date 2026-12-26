@@ -1,514 +1,610 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.240
- So the last topic we'll talk about here in object orientation
+00:00:00.000 --> 00:00:03.200
+So the last topic we'll talk
+about here in object orientation
 
-00:00:03.240 --> 00:00:05.400
- is the notion of inheritance.
+00:00:03.200 --> 00:00:05.400
+is the notion of inheritance.
 
 00:00:05.400 --> 00:00:07.800
- And this is a form of code reuse,
+And this is a form of code reuse,
 
 00:00:07.800 --> 00:00:10.240
- and it's one of the more advanced aspects
+and it's one of the
+more advanced aspects
 
-00:00:10.240 --> 00:00:11.880
- of object-oriented programming.
+00:00:10.240 --> 00:00:11.840
+of object-oriented programming.
 
-00:00:11.880 --> 00:00:14.640
- So just kind of understand what it is at a high level,
+00:00:11.840 --> 00:00:14.660
+So just kind of understand
+what it is at a high level,
 
-00:00:14.640 --> 00:00:16.480
- and then you know where to come back to
+00:00:14.660 --> 00:00:16.440
+and then you know
+where to come back to
 
-00:00:16.480 --> 00:00:20.040
- when you need to learn a bit more about inheritance.
+00:00:16.440 --> 00:00:20.000
+when you need to learn a
+bit more about inheritance.
 
-00:00:20.040 --> 00:00:23.880
- So the idea is instead of making a new class from scratch,
+00:00:20.000 --> 00:00:23.840
+So the idea is instead of
+making a new class from scratch,
 
-00:00:23.880 --> 00:00:25.240
- we actually make a new class
+00:00:23.840 --> 00:00:25.240
+we actually make a new class
 
 00:00:25.240 --> 00:00:26.800
- by starting with an existing class.
+by starting with an existing class.
 
-00:00:26.800 --> 00:00:29.600
- We are extending it, or another word for this
+00:00:26.800 --> 00:00:28.120
+We are extending it.
 
-00:00:29.600 --> 00:00:31.120
- is subclassing.
+00:00:28.120 --> 00:00:31.120
+Or another word for
+this is subclassing.
 
-00:00:31.120 --> 00:00:34.040
- And it's sort of a situation where you're like,
+00:00:31.120 --> 00:00:34.000
+And it's sort of a
+situation where you're like,
 
-00:00:34.040 --> 00:00:36.320
- I've got this code, and I've got this data,
+00:00:34.000 --> 00:00:36.280
+"I've got this code
+and I've got this data,
 
-00:00:36.320 --> 00:00:38.480
- and I just need to add a few things to it,
+00:00:36.280 --> 00:00:38.400
+"and I just need to
+add a few things to it,
 
-00:00:38.480 --> 00:00:40.680
- and then I'll have a whole new thing.
+00:00:38.400 --> 00:00:40.680
+"and then I'll have
+a whole new thing."
 
 00:00:40.680 --> 00:00:44.680
- And as you design objects and what we call object hierarchies,
+And as you design objects and
+what we call object hierarchies,
 
 00:00:44.680 --> 00:00:45.760
- you often do this.
+you often do this.
 
 00:00:45.760 --> 00:00:49.020
- And it's a form of sort of real clever code reuse.
+And it's a form of sort
+of real clever code reuse.
 
 00:00:49.020 --> 00:00:52.920
- But again, don't necessarily think
+But again, don't necessarily think
 
 00:00:52.920 --> 00:00:55.000
- that you're supposed to know when to use this
+that you're supposed to
+know when to use this
 
 00:00:55.000 --> 00:00:56.600
- or why to use this.
+or why to use this.
 
-00:00:56.600 --> 00:00:58.880
- Right now, it's just terminology, okay?
-
-00:00:58.880 --> 00:01:00.240
- Just terminology.
+00:00:56.600 --> 00:01:00.240
+Right now it's just terminology,
+okay, just terminology.
 
 00:01:00.240 --> 00:01:02.760
- We have what call these as parent-child relationships.
+We have what call these as
+parent-child relationships.
 
 00:01:02.760 --> 00:01:04.400
- The original class is called a parent,
+The original class
+is called a parent,
 
 00:01:04.400 --> 00:01:07.360
- and the new class is called the child class.
+and the new class is
+called the child class.
 
 00:01:07.360 --> 00:01:10.560
- So subclasses are another word for this.
+So subclasses are
+another word for this.
 
-00:01:10.560 --> 00:01:12.640
- You have a class, and then you subclass it.
+00:01:10.560 --> 00:01:12.620
+You have a class and
+then you subclass it.
 
-00:01:12.640 --> 00:01:15.200
- I think extending and inheriting and parent-child
+00:01:12.620 --> 00:01:15.200
+I think extending and
+inheriting and parent-child
 
 00:01:15.200 --> 00:01:19.200
- are probably better ways of expressing it than subclassing.
+are probably better ways of
+expressing it than subclassing.
 
 00:01:19.200 --> 00:01:20.680
- So here's a bit of code.
+So here's a bit of code.
 
 00:01:20.680 --> 00:01:22.600
- Let's take a look at this.
+Let's take a look at this.
 
-00:01:22.600 --> 00:01:24.460
- This code's unchanged.
+00:01:22.600 --> 00:01:24.440
+This code's unchanged.
 
-00:01:24.460 --> 00:01:27.460
- It's the party animal code that we've been saying all along.
+00:01:24.440 --> 00:01:27.460
+It's the party animal code that
+we've been saying all along.
 
-00:01:27.460 --> 00:01:30.700
- It's the one that we construct and put a name in.
+00:01:27.460 --> 00:01:30.840
+It's the one that we
+construct and put a name in.
 
-00:01:30.700 --> 00:01:32.800
- And now what we're going to do is extend it.
+00:01:30.840 --> 00:01:32.800
+And now what we're going
+to do is extend it.
 
 00:01:32.800 --> 00:01:34.760
- And so you'll notice that this code down here
+And so you'll notice
+that this code down here
 
 00:01:34.760 --> 00:01:36.760
- is the part that's doing the extending.
+is the part that's
+doing the extending.
 
 00:01:36.760 --> 00:01:39.560
- So we're making a new class, football fan.
+So we're making a new class,
+football fan,
 
 00:01:39.560 --> 00:01:41.880
- And by putting in parentheses before the colon,
+and by putting in
+parentheses before the colon,
 
-00:01:41.880 --> 00:01:45.800
- party animal, that says football fan inherits
+00:01:41.880 --> 00:01:45.280
+party animal, that says football fan
 
-00:01:45.800 --> 00:01:47.200
- everything that is party animal,
+00:01:45.280 --> 00:01:47.200
+inherits everything
+that is party animal,
 
 00:01:47.200 --> 00:01:50.560
- meaning the X, the name, the init, the party,
+meaning the X, the name,
+the init, the party,
 
 00:01:50.560 --> 00:01:53.680
- all those methods and data are sitting there.
+all those methods and
+data are sitting there.
 
-00:01:53.680 --> 00:01:55.520
- And now we're gonna add a new variable.
+00:01:53.680 --> 00:01:55.560
+And now we're going
+to add a new variable.
 
-00:01:55.520 --> 00:01:58.200
- So football fan has, in addition to all those other variables,
+00:01:55.560 --> 00:01:58.240
+So football fan has, in addition
+to all those other variables,
 
-00:01:58.200 --> 00:02:01.320
- it has points and it has a touchdown method.
+00:01:58.240 --> 00:02:01.360
+has points and it has
+a touchdown method.
 
-00:02:01.320 --> 00:02:04.920
- And we add seven to the points, and then we call the party.
+00:02:01.360 --> 00:02:04.960
+And we add seven to the points
+and then we call the party.
 
-00:02:04.920 --> 00:02:05.920
- And that does that.
+00:02:04.960 --> 00:02:05.960
+And that does that.
 
-00:02:05.920 --> 00:02:09.440
- So this is calling this method because football fan
+00:02:05.960 --> 00:02:09.480
+So this is calling this
+method because football fan
 
-00:02:09.440 --> 00:02:12.840
- includes X, name, and party, and init, and everything,
+00:02:09.480 --> 00:02:12.880
+includes X, name, and party,
+and init, and everything,
 
-00:02:12.840 --> 00:02:14.680
- and all this stuff, this constructor.
+00:02:12.880 --> 00:02:14.720
+and all this stuff,
+this constructor.
 
-00:02:14.680 --> 00:02:18.680
- So this football fan is really an amalgamation
+00:02:14.720 --> 00:02:18.720
+So this football fan is
+really an amalgamation
 
-00:02:18.680 --> 00:02:20.240
- of all these things together.
+00:02:18.720 --> 00:02:20.280
+of all these things together.
 
-00:02:20.240 --> 00:02:24.240
- Party animal is just this stuff, right?
+00:02:20.280 --> 00:02:24.080
+Party animal is just
+this stuff, right?
 
-00:02:24.240 --> 00:02:25.760
- And so we still have two classes.
+00:02:24.080 --> 00:02:25.760
+And so we still have two classes.
 
 00:02:25.760 --> 00:02:26.840
- We don't just have one.
+We don't just have one.
 
 00:02:26.840 --> 00:02:28.960
- We didn't erase the party animal class.
+We didn't erase the
+party animal class.
 
 00:02:28.960 --> 00:02:31.480
- And so we take a look at the code that we can run here.
+And so we take a look at the
+code that we can run here.
 
 00:02:31.480 --> 00:02:34.560
- We can say, oh, okay, let's make a party animal, Sally.
+We can say, oh, okay,
+let's make a party animal, Sally.
 
-00:02:34.560 --> 00:02:38.300
- And so that constructs an object like this
+00:02:34.560 --> 00:02:38.320
+And so that constructs
+an object like this
 
-00:02:38.300 --> 00:02:40.280
- and then stores that in S.
+00:02:38.320 --> 00:02:40.280
+and then stores that in S.
 
 00:02:40.280 --> 00:02:43.240
- And with an X starting out at zero.
+And with an X starting out at zero.
 
 00:02:43.240 --> 00:02:47.200
- And then we call S party, oops, better change that color.
+And then we call S party,
+oops, better change that color.
 
-00:02:47.200 --> 00:02:49.960
- Starts out at zero.
+00:02:48.680 --> 00:02:51.480
+Starts out at zero and then
+we call the party method
 
-00:02:49.960 --> 00:02:51.520
- And then we call the party method
+00:02:51.480 --> 00:02:53.440
+and that changes it to one, okay?
 
-00:02:51.520 --> 00:02:53.280
- and that changes it to one.
+00:02:53.440 --> 00:02:55.920
+So this is, this bit of code,
 
-00:02:53.280 --> 00:02:55.960
- Okay, and so this bit of code,
+00:02:55.920 --> 00:02:57.920
+it's as if this part
+doesn't matter at all
 
-00:02:55.960 --> 00:02:57.960
- it's as if this part doesn't matter at all
+00:02:57.920 --> 00:02:59.600
+because it is a party animal.
 
-00:02:57.960 --> 00:02:59.640
- because it is a party animal.
+00:02:59.600 --> 00:03:01.000
+It's not a football fan.
 
-00:02:59.640 --> 00:03:01.040
- It's not a football fan.
+00:03:01.000 --> 00:03:05.640
+But now if we take a look
+at this code down here,
 
-00:03:01.040 --> 00:03:05.700
- But now if we take a look at this code down here,
+00:03:05.640 --> 00:03:08.880
+take this code down here,
 
-00:03:05.700 --> 00:03:08.900
- take this code down here,
+00:03:08.880 --> 00:03:12.800
+we're going to construct a
+football fan and pass in gym.
 
-00:03:08.900 --> 00:03:12.840
- we're going to construct a football fan and pass in gym.
+00:03:12.800 --> 00:03:16.320
+So that actually uses the
+underscore init from party animal
 
-00:03:12.840 --> 00:03:16.360
-So that actually uses the __init__ from party animal
-
-00:03:16.360 --> 00:03:19.720
- because we extended party animal to make football fan.
+00:03:16.320 --> 00:03:19.720
+because we extended party
+animal to make football fans.
 
 00:03:19.720 --> 00:03:22.480
- So we inherited all of the good that was in there.
+So we inherited all of the
+good that was in there.
 
-00:03:22.480 --> 00:03:24.440
- So there it's going to make a name,
+00:03:22.480 --> 00:03:25.160
+So there it's gonna make a name,
+a variable X,
 
-00:03:24.440 --> 00:03:26.720
- a variable X which is going to start at zero,
+00:03:25.160 --> 00:03:26.720
+which is gonna start at zero.
 
-00:03:26.720 --> 00:03:28.660
- a variable name that's going to have gym in it,
+00:03:26.720 --> 00:03:28.640
+A variable name that's
+gonna have gym in it.
 
-00:03:28.660 --> 00:03:32.000
- and a variable points that's going to have a zero in it.
+00:03:28.640 --> 00:03:32.000
+And a variable points that's
+gonna have a zero in it.
 
-00:03:32.000 --> 00:03:35.620
- So this J variable has more things in it
+00:03:32.000 --> 00:03:35.600
+So this J variable
+has more things in it
 
-00:03:35.620 --> 00:03:37.440
- than the S variable has.
+00:03:35.600 --> 00:03:37.480
+than the S variable has.
 
-00:03:37.440 --> 00:03:40.780
- And so we can call the J party.
+00:03:37.480 --> 00:03:40.780
+And so we can call the J party.
 
 00:03:40.780 --> 00:03:45.320
- And if we call J party, that goes here and adds one to X.
+And if we call J party,
+that goes here and adds one to X.
 
 00:03:45.320 --> 00:03:46.160
- Right?
+Right?
 
 00:03:46.160 --> 00:03:47.440
- So that adds one to X.
+So that adds one to X.
 
 00:03:47.440 --> 00:03:49.100
- And then we call J touchdown.
+And then we call J touchdown.
 
-00:03:49.100 --> 00:03:53.260
- Well that comes down in here and adds seven to the points.
+00:03:49.100 --> 00:03:51.280
+Well that comes down in here
 
-00:03:53.260 --> 00:03:54.980
- Right?
+00:03:51.280 --> 00:03:54.080
+and adds seven to the points.
 
-00:03:54.980 --> 00:03:56.780
- And then calls party within us.
+00:03:54.080 --> 00:03:54.920
+Right?
 
-00:03:56.780 --> 00:04:00.260
- And so self.party is the current object,
+00:03:54.920 --> 00:03:56.720
+And then calls party within us.
 
-00:04:00.260 --> 00:04:02.980
- i.e. self and J are the same thing.
+00:03:56.720 --> 00:04:00.280
+And so self.party is
+the current object,
+
+00:04:00.280 --> 00:04:02.980
+i.e. self and J are the same thing.
 
 00:04:02.980 --> 00:04:03.820
- Right?
+Right?
 
 00:04:03.820 --> 00:04:04.660
- Self.party.
+Self.party.
 
-00:04:04.660 --> 00:04:07.700
- And then it goes up here and passes self in
+00:04:04.660 --> 00:04:07.720
+And then it goes up
+here and passes self in
 
-00:04:07.700 --> 00:04:09.700
- and it adds one to the X.
+00:04:07.720 --> 00:04:09.720
+and it adds one to the X.
 
-00:04:09.700 --> 00:04:12.060
- In this case of this J variable.
+00:04:09.720 --> 00:04:12.040
+In this case of this J variable.
 
-00:04:12.060 --> 00:04:14.300
- So this becomes two.
+00:04:12.040 --> 00:04:14.280
+So this becomes two.
 
-00:04:14.300 --> 00:04:15.740
- And that's where it prints out,
+00:04:14.280 --> 00:04:18.280
+And that's where it
+prints out seven and two.
 
-00:04:15.740 --> 00:04:19.380
- it prints out seven and two and away you go.
+00:04:18.280 --> 00:04:19.240
+And away you go.
 
-00:04:19.380 --> 00:04:23.440
- And so it's a way for you to kind of take all this stuff
+00:04:19.240 --> 00:04:23.440
+And so it's a way for you
+to kinda take all this stuff
 
 00:04:23.440 --> 00:04:27.720
- and stuff it into a class by making a new class
+and stuff it into a class
+by making a new class
 
-00:04:27.720 --> 00:04:29.460
- and just add the extending bits,
+00:04:27.720 --> 00:04:29.440
+and just add the extending bits.
 
-00:04:29.460 --> 00:04:32.620
- the bits that are in addition to the other stuff.
+00:04:29.440 --> 00:04:32.600
+The bits that are in
+addition to the other stuff.
 
-00:04:32.620 --> 00:04:36.500
- So like I said, inheritance is a powerful
+00:04:32.600 --> 00:04:33.720
+So like I said,
 
-00:04:36.500 --> 00:04:37.540
- and wonderful concept.
+00:04:33.720 --> 00:04:37.520
+inheritance is a powerful
+and wonderful concept.
 
-00:04:37.540 --> 00:04:41.180
- It's a form of, excellent form of reuse.
+00:04:37.520 --> 00:04:41.160
+It's a form of,
+excellent form of reuse.
 
-00:04:41.180 --> 00:04:46.180
- But basically the whole purpose of this lecture
+00:04:41.160 --> 00:04:46.160
+But basically the whole
+purpose of this lecture
 
-00:04:46.180 --> 00:04:48.980
- was so that I could in the future just use these words
+00:04:46.160 --> 00:04:48.980
+was so that I could in the
+future just use these words
 
-00:04:48.980 --> 00:04:51.780
- and you would understand them as compared to,
+00:04:48.980 --> 00:04:51.760
+and you would understand
+them as compared to,
 
-00:04:51.780 --> 00:04:52.740
- I just wanna say method.
+00:04:51.760 --> 00:04:52.760
+I just wanna say method.
 
-00:04:52.740 --> 00:04:54.020
- And I've been saying method all along
+00:04:52.760 --> 00:04:54.000
+And I've been saying
+method all along
 
-00:04:54.020 --> 00:04:55.980
- in this high time that I defined it.
+00:04:54.000 --> 00:04:55.960
+in this high time that I defined it.
 
-00:04:55.980 --> 00:04:58.660
- So let's just review one last time.
+00:04:55.960 --> 00:04:58.680
+So let's just review one last time.
 
-00:04:58.660 --> 00:05:00.620
- Class is a template.
+00:04:58.680 --> 00:05:00.640
+Class is a template.
 
-00:05:00.620 --> 00:05:04.180
- It is not actually a thing, it is a shape of a thing.
+00:05:00.640 --> 00:05:02.360
+It is not actually a thing.
 
-00:05:04.180 --> 00:05:07.020
- And we define it and say when we make one of these things,
+00:05:02.360 --> 00:05:04.200
+It is a shape of a thing.
 
-00:05:07.020 --> 00:05:08.340
- it's gonna have these variables in it,
+00:05:04.200 --> 00:05:07.000
+And we define it and say when
+we make one of these things
 
-00:05:08.340 --> 00:05:10.420
- it's gonna have these methods in it.
+00:05:07.000 --> 00:05:08.360
+it's gonna have these
+variables in it,
 
-00:05:10.420 --> 00:05:13.020
- Attributes, variables within a class.
+00:05:08.360 --> 00:05:10.400
+it's gonna have these methods in it.
 
-00:05:13.020 --> 00:05:15.540
- Method is a function that's inside of a class.
+00:05:10.400 --> 00:05:13.040
+Attributes, variables
+within a class.
 
-00:05:15.540 --> 00:05:20.300
- Object is once we construct a class, we get back an object.
+00:05:13.040 --> 00:05:15.520
+Method is a function
+that's inside of a class.
 
-00:05:20.300 --> 00:05:25.260
- And so object here is the snowman cookies.
+00:05:15.520 --> 00:05:18.800
+Object is once we construct a class,
 
-00:05:25.260 --> 00:05:28.260
- Class is the snowman cookie cutter.
+00:05:18.800 --> 00:05:20.280
+we get back an object.
 
-00:05:28.260 --> 00:05:30.220
- And a constructor is a bit of code
+00:05:20.280 --> 00:05:25.280
+And so object here is
+the snowman cookies.
 
-00:05:30.220 --> 00:05:34.900
- that sets up our object, our instance,
+00:05:25.280 --> 00:05:28.240
+Class is the snowman cookie cutter.
 
-00:05:34.900 --> 00:05:36.940
- when it first is created.
+00:05:28.240 --> 00:05:30.220
+And a constructor is a bit of code
 
-00:05:36.940 --> 00:05:40.580
- And inheritance is this ability to create a new class
+00:05:30.220 --> 00:05:34.920
+that sets up our object,
+our instance,
 
-00:05:40.580 --> 00:05:44.220
- but take all and import and affect all the capabilities
+00:05:34.920 --> 00:05:36.960
+when it first is created.
 
-00:05:44.220 --> 00:05:46.340
- of an existing class.
+00:05:36.960 --> 00:05:40.600
+And inheritance is this
+ability to create a new class
 
-00:05:46.340 --> 00:05:49.860
- So, object-oriented is awesome.
+00:05:40.600 --> 00:05:44.220
+but take all and import and
+affect all the capabilities
 
-00:05:49.860 --> 00:05:51.740
- For the rest of this class,
+00:05:44.220 --> 00:05:46.360
+of an existing class.
 
-00:05:51.740 --> 00:05:53.240
- we're not gonna write any object code,
+00:05:46.360 --> 00:05:49.860
+So, object-oriented is awesome.
+
+00:05:49.860 --> 00:05:51.720
+For the rest of this class,
+
+00:05:51.720 --> 00:05:53.240
+we're not gonna write
+any object code,
 
 00:05:53.240 --> 00:05:54.780
- we're not gonna use class at all,
+we're not gonna use class at all,
 
-00:05:54.780 --> 00:05:55.980
- but we're gonna use objects.
+00:05:54.780 --> 00:05:55.960
+but we're gonna use objects.
 
-00:05:55.980 --> 00:05:57.420
- And literally you've been using objects
+00:05:55.960 --> 00:05:57.400
+And literally you've
+been using objects
 
-00:05:57.420 --> 00:05:59.060
- from the beginning of this course.
+00:05:57.400 --> 00:05:59.080
+from the beginning of this course.
 
-00:05:59.060 --> 00:06:03.340
- As soon as you said print, whoops,
+00:05:59.080 --> 00:06:03.340
+As soon as you said print, whoops,
 
-00:06:03.340 --> 00:06:07.540
- as soon as you said, you know, x equals high,
+00:06:03.340 --> 00:06:08.340
+as soon as you said x equals high,
+that's an object.
 
-00:06:07.540 --> 00:06:08.780
- that's an object.
+00:06:08.340 --> 00:06:11.020
+And as soon as you said x.upper,
 
-00:06:08.780 --> 00:06:11.020
- And as soon as you said x.upper,
+00:06:11.020 --> 00:06:14.280
+you were calling a method, right?
 
-00:06:11.020 --> 00:06:14.300
- you were calling a method, right?
-
-00:06:14.300 --> 00:06:16.400
- You've been calling a method all along.
+00:06:14.280 --> 00:06:16.400
+You've been calling
+a method all along.
 
 00:06:16.400 --> 00:06:20.460
- When you're doing something like fh equals open,
+When you're doing something
+like fh equals open,
 
 00:06:20.460 --> 00:06:24.580
- this thing you're getting back, that's an object.
+this thing you're getting back,
+that's an object.
 
 00:06:24.580 --> 00:06:28.000
- And then you do fh.read or whatever,
+And then you do fh.read or whatever,
 
-00:06:28.000 --> 00:06:29.940
- you're calling a method in the dot operator.
+00:06:28.000 --> 00:06:29.960
+you're calling a method
+in the dot operator.
 
-00:06:29.940 --> 00:06:32.180
- So you've been using objects all along.
+00:06:29.960 --> 00:06:32.180
+So you've been using
+objects all along.
 
-00:06:32.180 --> 00:06:34.740
- I now am just finally explaining to you
+00:06:32.180 --> 00:06:34.720
+I now am just finally
+explaining to you
 
-00:06:34.740 --> 00:06:38.180
- when I say call the read method or call the upper method
+00:06:34.720 --> 00:06:38.160
+when I say call the read
+method or call the upper method
 
-00:06:38.180 --> 00:06:40.700
- or what's this little dot and why is that there?
+00:06:38.160 --> 00:06:40.680
+or what's this little dot
+and why is that there?
 
-00:06:40.700 --> 00:06:44.060
- So again, it's time for us to understand that
+00:06:40.680 --> 00:06:44.040
+So again, it's time for
+us to understand that
 
-00:06:44.060 --> 00:06:46.900
- but it will take you a long time
+00:06:44.040 --> 00:06:46.880
+but it will take you a long time
 
-00:06:46.900 --> 00:06:49.740
- before you encounter a problem that's large enough
+00:06:46.880 --> 00:06:49.720
+before you encounter a
+problem that's large enough
 
-00:06:49.740 --> 00:06:52.140
- where as part of your solution,
+00:06:49.720 --> 00:06:52.120
+where as part of your solution,
 
-00:06:52.140 --> 00:06:53.860
- you're going to make a new object.
+00:06:52.120 --> 00:06:53.840
+you're going to make a new object.
 
-00:06:53.860 --> 00:06:55.900
- But when you do, it's really a powerful thing.
+00:06:53.840 --> 00:06:55.880
+But when you do,
+it's really a powerful thing.
 
-00:06:55.900 --> 00:07:00.060
- I mean, it's a really bad idea for me as a teacher to say,
+00:06:55.880 --> 00:06:59.800
+I mean, it's a really bad
+idea for me as a teacher
 
-00:07:00.060 --> 00:07:01.260
- oh, write a bunch of objects.
+00:06:59.800 --> 00:07:01.240
+to say oh, write a bunch of objects.
 
-00:07:01.260 --> 00:07:03.420
- It's like, it's premature for that.
+00:07:01.240 --> 00:07:03.360
+It's like, it's premature for that.
 
-00:07:03.420 --> 00:07:06.900
- It's later is when you will actually learn
+00:07:03.360 --> 00:07:06.840
+It's later is when you
+will actually learn
 
-00:07:06.900 --> 00:07:08.240
- how to use objects and you'll be like,
+00:07:06.840 --> 00:07:08.200
+how to use objects
+and you'll be like,
 
-00:07:08.240 --> 00:07:11.980
- oh, thank heaven that these objects are here, okay?
+00:07:08.200 --> 00:07:11.960
+oh, thank heaven that these
+objects are here, okay?
 
-00:07:11.980 --> 00:07:14.380
- So that's all for now.
+00:07:11.960 --> 00:07:14.340
+So, that's all for now.
 
-00:07:14.380 --> 00:07:15.220
- Thanks for listening.
+00:07:14.340 --> 00:07:15.180
+Thanks for listening.
 
-00:07:15.220 --> 00:07:16.260
- See you on the net.
+00:07:15.180 --> 00:07:16.580
+See you on the net.
 
-00:07:16.260 --> 00:07:18.680
- (soft music)
+00:07:16.580 --> 00:07:19.160
+(gentle music)
 
-00:07:31.260 --> 00:07:33.840
- (gentle music)
+00:07:31.240 --> 00:07:33.820
+(gentle music)

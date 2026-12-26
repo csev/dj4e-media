@@ -1,301 +1,665 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.680
- So now I want to show you another example of many-to-many from an application that's
+00:00:00.000 --> 00:00:02.660
+So now I want to show you
+another example of many to many
 
-00:00:03.680 --> 00:00:07.680
- near and dear to my heart and that's the autograder that I use for most of my
+00:00:02.660 --> 00:00:04.880
+from an application that's
+near and dear to my heart
 
-00:00:07.680 --> 00:00:13.840
- online classes. So one of the things the autograder has to know is like who is in
+00:00:04.880 --> 00:00:06.580
+and that's the autograder that I use
 
-00:00:13.840 --> 00:00:19.560
- what course so that we can track grades based on people and courses and so this
+00:00:06.580 --> 00:00:09.180
+for most of my online classes.
 
-00:00:19.560 --> 00:00:23.760
- is the data model and it's a little bit different syntax you sort of see one to
+00:00:09.180 --> 00:00:11.860
+So one of the things the
+autograder has to know
 
-00:00:23.760 --> 00:00:27.320
- many it's using this a croat what's called crow's feet and you see this
+00:00:11.860 --> 00:00:14.660
+is like who is in what course
 
-00:00:27.320 --> 00:00:31.520
- little crow foot and that's like a many when it sort of spreads out and then you
+00:00:14.660 --> 00:00:18.340
+so that we can track grades
+based on people and courses.
 
-00:00:31.520 --> 00:00:36.440
- sort of have this one and there's various little ways and one or more or
+00:00:18.340 --> 00:00:20.700
+And so this is the data model
 
-00:00:36.440 --> 00:00:40.720
- zero or more and so there's little that's called a crow's foot diagram but
+00:00:20.700 --> 00:00:22.700
+and it's a little
+bit different syntax.
 
-00:00:40.720 --> 00:00:44.280
- these diagrams ultimately are capturing the same thing whether these
+00:00:22.700 --> 00:00:24.200
+You sort of see one to many.
 
-00:00:44.280 --> 00:00:47.520
- relationships are many-to-many or one-to-many and what the cardinality of
+00:00:24.200 --> 00:00:26.740
+It's using what's called crow's feet
 
-00:00:47.520 --> 00:00:53.760
- each end of the relationship is and this is showing a person table a course table
+00:00:26.740 --> 00:00:28.380
+and you see this little crow foot
 
-00:00:53.760 --> 00:00:58.040
- and a membership table and this is a very common thing that we have to solve
+00:00:28.380 --> 00:00:31.140
+and that's like a many
+when it sort of spreads out
 
-00:00:58.040 --> 00:01:03.240
- in educational systems and it will it's a little bit more sophisticated than the
+00:00:31.140 --> 00:00:33.520
+and then you sort of have this one
 
-00:01:03.240 --> 00:01:06.240
- previous one which I thought was beautifully elegant and simple but I
+00:00:33.520 --> 00:00:34.940
+and there's various little ways
 
-00:01:06.240 --> 00:01:13.160
- want to show you this one as well and so what we have here is basically a people
+00:00:34.940 --> 00:00:37.860
+and one or more or zero or more
 
-00:01:13.160 --> 00:01:18.640
- are in courses right a person can be in many courses and of course can have many
+00:00:37.860 --> 00:00:40.580
+and so there's little,
+it's called a crow's foot diagram.
 
-00:01:18.640 --> 00:01:22.120
- people so it's a many-to-many relationship we create a through table
+00:00:40.580 --> 00:00:43.980
+But these diagrams ultimately
+are capturing the same thing
 
-00:01:22.120 --> 00:01:28.280
- we'll call it a member table we end up just like before with two one to many's
+00:00:43.980 --> 00:00:45.700
+whether these relationships
+are many to many
 
-00:01:28.280 --> 00:01:32.600
- pointing out or many two ones pointing outwards so we have a person ID and a
+00:00:45.700 --> 00:00:47.740
+or one to many and
+what the cardinality
 
-00:01:32.600 --> 00:01:37.720
- course ID in the member table all three of these tables have primary keys of ID
+00:00:47.740 --> 00:00:49.580
+of each end of the relationship is.
 
-00:01:37.720 --> 00:01:44.160
- ID and ID and then we put the little tiny sort of virtual set in here so that
+00:00:49.580 --> 00:00:52.220
+And this is showing a person table,
 
-00:01:44.160 --> 00:01:48.600
- in at a person you can just look at a virtual set of their courses and in a
+00:00:52.220 --> 00:00:55.340
+a course table and
+a membership table
 
-00:01:48.600 --> 00:01:53.400
- course you can say who are the members of this course now we're going to do one
+00:00:55.340 --> 00:00:58.300
+and this is a very common
+thing that we have to solve
 
-00:01:53.400 --> 00:01:57.920
- more thing that's a little bit different here and that is often of the simplest
+00:00:58.300 --> 00:00:59.860
+in educational systems.
 
-00:01:57.920 --> 00:02:03.640
- of through tables is literally an ID and two foreign keys and as a matter of fact
+00:00:59.860 --> 00:01:02.940
+And it's a little bit
+more sophisticated
 
-00:02:03.640 --> 00:02:07.680
- some people Django doesn't like doing this but some people don't even include
+00:01:02.940 --> 00:01:04.580
+than the previous
+one which I thought
 
-00:02:07.680 --> 00:02:12.480
- the ID field and they just make the combination of the two foreign keys as a
+00:01:04.580 --> 00:01:06.100
+was beautifully elegant and simple
 
-00:02:12.480 --> 00:02:16.320
- unique guy you unique ID inside and if you're doing databases directly you can
+00:01:06.100 --> 00:01:08.100
+but I wanna show you
+this one as well.
 
-00:02:16.320 --> 00:02:21.800
- actually do that but here's a thing that you can also do so if you think about in
+00:01:08.100 --> 00:01:11.540
+And so what we have
+here is basically
 
-00:02:21.800 --> 00:02:27.000
- a teaching and learning situation people aren't just members of courses they are
+00:01:11.540 --> 00:01:16.380
+a people are in courses, right?
 
-00:02:27.000 --> 00:02:31.400
- members of courses and they have a role and is that role as a learner a teaching
+00:01:16.380 --> 00:01:17.940
+A person can be in many courses
 
-00:02:31.400 --> 00:02:35.480
- assistant or an instructor or perhaps they're the departmental administrator
+00:01:17.940 --> 00:01:19.100
+and a course can have many people
 
-00:02:35.480 --> 00:02:42.520
- right and that that is an attribute of the connection right the connection
+00:01:19.100 --> 00:01:21.100
+so it's a many to many relationship.
 
-00:02:42.520 --> 00:02:47.760
- between a person in a course is the membership and oh by the way they're not
+00:01:21.100 --> 00:01:24.060
+We create a through table,
+we'll call it a member table.
 
-00:02:47.760 --> 00:02:53.280
- just a member they're a member with some metadata okay and so sometimes we add
+00:01:24.060 --> 00:01:28.540
+We end up just like before
+with two one to many's
 
-00:02:53.280 --> 00:02:57.040
- data to the through table and it's actually quite useful and it's really
+00:01:28.540 --> 00:01:30.860
+pointing out or many to
+ones pointing outwards
 
-00:02:57.040 --> 00:03:01.920
- the only place to model this kind of data because somebody might be in a
+00:01:30.860 --> 00:01:34.720
+so we have a person ID and a
+course ID in the member table.
 
-00:03:01.920 --> 00:03:05.640
- course as a teacher and they might be in a different course as a student so you
+00:01:34.720 --> 00:01:37.280
+All three of these
+tables have primary keys
 
-00:03:05.640 --> 00:03:08.920
- can't just say this person is always a teacher or they're always a student you
+00:01:37.280 --> 00:01:41.340
+of ID, ID and ID and then
+we put the little tiny
 
-00:03:08.920 --> 00:03:13.400
- can't say that it depends on the context and so that's why at the connection
+00:01:41.340 --> 00:01:45.380
+sort of virtual set in
+here so that at a person
 
-00:03:13.400 --> 00:03:18.040
- between a particular person and a particular course we actually model the
+00:01:45.380 --> 00:01:47.940
+you can just look at a
+virtual set of their courses
 
-00:03:18.040 --> 00:03:25.080
- role that they have in that course so here we go so we're going to have a
+00:01:47.940 --> 00:01:51.380
+and of course you can say who
+are the members of this course.
 
-00:03:25.080 --> 00:03:33.520
- person in a course and we're going to have a through table a membership and so
+00:01:52.660 --> 00:01:53.980
+Now we're gonna do one more thing
 
-00:03:33.520 --> 00:03:37.440
- we're going to send these things back and forth to each other and this
+00:01:53.980 --> 00:01:55.220
+that's a little bit different here
 
-00:03:37.440 --> 00:03:42.960
- membership is the tricky one and so we have a foreign key over to person and a
+00:01:55.220 --> 00:01:58.940
+and that is often the
+simplest of through tables
 
-00:03:42.960 --> 00:03:46.800
- foreign key over to course and we're going to model some information we're
+00:01:58.940 --> 00:02:03.060
+is literally an ID
+and two foreign keys.
 
-00:03:46.800 --> 00:03:51.000
- going to model a created date at and this is a date time field this is another
+00:02:03.060 --> 00:02:04.860
+And as a matter of fact,
+some people,
 
-00:03:51.000 --> 00:03:56.680
- feature that basically says let's make a created underscore at and dear Django
+00:02:04.860 --> 00:02:06.180
+Django doesn't like doing this
 
-00:03:56.680 --> 00:04:01.440
- I'm not even going to set this value please when I create this a new record
+00:02:06.180 --> 00:02:09.140
+but some people don't
+even include the ID field
 
-00:04:01.440 --> 00:04:07.800
- here populate this at the current date and time and if I make a change to it
+00:02:09.140 --> 00:02:10.860
+and they just make the combination
 
-00:04:07.800 --> 00:04:13.240
- change the updated at and it's a common pattern and lots of tables to put these
+00:02:10.860 --> 00:02:14.580
+of the two foreign keys
+as a unique ID inside.
 
-00:04:13.240 --> 00:04:20.360
- two lines in and it's so common that we often call them the same field so you'll
+00:02:14.580 --> 00:02:16.060
+And if you're doing
+databases directly
 
-00:04:20.360 --> 00:04:23.800
- look in somebody's Django model and you'll see created at and you'll see
+00:02:16.060 --> 00:02:17.420
+you can actually do that.
 
-00:04:23.800 --> 00:04:30.480
- updated at and so that's another thing we're modeling at the connection in the
+00:02:17.420 --> 00:02:20.620
+But here's a thing
+that you can also do.
 
-00:04:30.480 --> 00:04:38.080
- through table and so the other thing we're going to do is have the role now
+00:02:20.620 --> 00:02:23.840
+So if you think about in a
+teaching and learning situation
 
-00:04:38.080 --> 00:04:42.160
- the example that you use in local library they they make this role I think
+00:02:23.840 --> 00:02:26.740
+people aren't just
+members of courses.
 
-00:04:42.160 --> 00:04:48.400
- a string which makes me kind of like feel bad because I don't like vertical
+00:02:26.740 --> 00:02:28.860
+They are members of courses
+and they have a role
 
-00:04:48.400 --> 00:04:54.640
- replication of string even if they're sort of from a from a fixed vocabulary
+00:02:28.860 --> 00:02:32.380
+and is that role as a learner,
+a teaching assistant
 
-00:04:54.640 --> 00:04:57.800
- so what we're going to do here is we're going to do something where we're going
+00:02:32.380 --> 00:02:34.180
+or an instructor or perhaps they're
 
-00:04:57.800 --> 00:05:03.800
- to create a set of integers and associate those integers with meaning and use them
+00:02:34.180 --> 00:02:36.340
+the departmental
+administrator, right?
 
-00:05:03.800 --> 00:05:08.320
- in the admin interface etc and so what I'm going to do here is these learner I
+00:02:36.340 --> 00:02:41.340
+And that is an attribute
+of the connection, right?
 
-00:05:08.320 --> 00:05:14.880
- a GSI instructor and admin are just integer numbers and then I'm going to
+00:02:41.340 --> 00:02:44.220
+The connection between
+a person and a course
 
-00:05:14.880 --> 00:05:20.760
- say I'm going to make this little tuple of tuples or a list of tuples as it were
+00:02:44.220 --> 00:02:47.340
+is the membership and oh by the way
 
-00:05:20.760 --> 00:05:26.000
- and you know the learner integer maps to the string learner so we can show that
+00:02:47.340 --> 00:02:49.580
+they're not just a member,
+they're a member
 
-00:05:26.000 --> 00:05:32.120
- in the user interface this here is a lot of UI stuff so in the admin UI this whole
+00:02:49.580 --> 00:02:52.020
+with some metadata, okay?
 
-00:05:32.120 --> 00:05:37.320
- member choices thing affects the admin UI when this is all said and done we
+00:02:52.020 --> 00:02:54.780
+And so sometimes we add
+data to the through table
 
-00:05:37.320 --> 00:05:41.600
- basically say the role is an integer field and I like that because it's short
+00:02:54.780 --> 00:02:56.500
+and it's actually quite useful
 
-00:05:41.600 --> 00:05:45.520
- and I love integers how many times have you heard me say I love integers integers
+00:02:56.500 --> 00:02:59.460
+and it's really the only place
+to model this kind of data
 
-00:05:45.520 --> 00:05:50.240
- are short and efficient and instead of instead of just being any number it
+00:02:59.460 --> 00:03:03.100
+because somebody might be
+in a course as a teacher
 
-00:05:50.240 --> 00:05:55.880
- really is the choices are pulled from this thing which is these possible
+00:03:03.100 --> 00:03:05.380
+and they might be in a
+different course as a student
 
-00:05:55.880 --> 00:06:02.100
- numbers which is 1 1,000 2,000 5,000 or 10,000 and the default value is learner
+00:03:05.380 --> 00:03:07.940
+so you can't just say this
+person is always a teacher
 
-00:06:02.100 --> 00:06:08.640
- which means it's a one so this is a nice this is basically not it you could make
+00:03:07.940 --> 00:03:10.020
+or they're always a student,
+you can't say that.
 
-00:06:08.640 --> 00:06:12.880
- an integer field and we could code in our Python code these these numbers and
+00:03:10.020 --> 00:03:12.560
+It depends on the
+context and so that's why
 
-00:06:12.880 --> 00:06:17.200
- these strings but there's a lot of value in using the administrator interface now
+00:03:12.560 --> 00:03:15.020
+at the connection between
+a particular person
 
-00:06:17.200 --> 00:06:22.560
- and having these values known inside the data model rather than just coding them
+00:03:15.020 --> 00:03:17.900
+and a particular course
+we actually model
 
-00:06:22.560 --> 00:06:27.040
- throughout all the Python code that we write so when this is all said and done
+00:03:17.900 --> 00:03:21.020
+the role that they
+have in that course.
 
-00:06:27.040 --> 00:06:31.800
- what we have is a two foreign keys you know two outbound foreign keys like you
+00:03:21.020 --> 00:03:23.500
+So here we go.
 
-00:06:31.800 --> 00:06:36.480
- would expect created a and updated at that's totally maintained by Django for
+00:03:23.500 --> 00:03:26.860
+So we're going to have
+a person in a course
 
-00:06:36.480 --> 00:06:41.920
- us and then modeled at the connection a role like are you a teacher are you a
+00:03:26.860 --> 00:03:32.820
+and we're going to have a
+through table, a membership
 
-00:06:41.920 --> 00:06:48.320
- student okay and so that's a little more sophisticated kind of many-to-many model
+00:03:32.820 --> 00:03:34.820
+and so we're gonna send these things
 
-00:06:48.320 --> 00:06:57.560
- and we can talk to this in the Django shell Python three many managed up p y
+00:03:34.820 --> 00:03:36.980
+back and forth to each other
 
-00:06:57.560 --> 00:07:03.440
- shell you know we import the models from the application models that this is
+00:03:36.980 --> 00:03:39.980
+and this membership
+is the tricky one
 
-00:07:03.440 --> 00:07:08.400
- really reading the models dot p y file from the many folder import the person
+00:03:39.980 --> 00:03:42.800
+and so we have a foreign
+key over to person
 
-00:07:08.400 --> 00:07:12.680
- model the course model membership those are Python classes we're going to make a
+00:03:42.800 --> 00:03:44.860
+and a foreign key over to course
 
-00:07:12.680 --> 00:07:17.840
- person and save it we're going to make a course and save it we can check the ID
+00:03:44.860 --> 00:03:46.700
+and we're gonna model
+some information.
 
-00:07:17.840 --> 00:07:23.280
- to prove that we can look at the all of the members values that's a that's a
+00:03:46.700 --> 00:03:49.140
+We're gonna model a created date at
 
-00:07:23.280 --> 00:07:29.840
- query set and then with nothing in it and then we can create a membership and
+00:03:49.140 --> 00:03:50.460
+and this is a date time field.
 
-00:07:29.840 --> 00:07:34.000
- we give membership that instructor this is that number right I think that was
+00:03:50.460 --> 00:03:53.220
+This is another feature
+that basically says
 
-00:07:34.000 --> 00:07:39.200
- like thousand or five thousand I think what that was and then courses see
+00:03:53.220 --> 00:03:55.620
+let's make a created underscore at
 
-00:07:39.200 --> 00:07:43.200
- oops how come it's not around there we go courses see in person is P that's
+00:03:55.620 --> 00:03:58.700
+and dear Django,
+I'm not even gonna set this value.
 
-00:07:43.200 --> 00:07:48.000
- taking from the P and C variable that we just created we are basically populating
+00:03:58.700 --> 00:04:02.400
+Please, when I create this,
+a new record here,
 
-00:07:48.000 --> 00:07:52.800
- the true table with the two objects from which we'll figure out what that foreign
+00:04:02.400 --> 00:04:06.180
+populate this at the
+current date and time
 
-00:07:52.800 --> 00:07:56.840
- key is and then we save it we can see that it's been saved by looking at ID
+00:04:06.180 --> 00:04:09.640
+and if I make a change to it,
+change the updated at
 
-00:07:56.840 --> 00:08:04.160
- and so we can see these things like see members values now we can see that this
+00:04:09.640 --> 00:04:12.460
+and this is a common
+pattern in lots of tables
 
-00:08:04.160 --> 00:08:08.920
- is the person who is a member of that particular course and we can see what
+00:04:12.460 --> 00:04:15.220
+to put these two lines in
 
-00:08:08.920 --> 00:08:14.200
- courses Ted is in and Ted's in Woodcraft and so this is just another example
+00:04:15.220 --> 00:04:19.780
+and it's so common that we
+often call them the same field
 
-00:08:14.200 --> 00:08:20.800
- using the shell to talk to some many-to-many relations so up next we're
+00:04:19.780 --> 00:04:21.940
+so you'll look in
+somebody's Django model
 
-00:08:20.800 --> 00:08:24.840
- going to show how we do these shell like operations but we're actually going to
+00:04:21.940 --> 00:04:24.460
+and you'll see created at
+and you'll see updated at
 
-00:08:24.840 --> 00:08:29.400
- just write Python code rather than typing Python code
+00:04:24.460 --> 00:04:26.740
+and so that's another
+thing we're modeling
+
+00:04:26.740 --> 00:04:31.740
+at the connection
+in the through table
+
+00:04:31.740 --> 00:04:36.820
+and so the other thing we're
+going to do is have the role.
+
+00:04:36.820 --> 00:04:40.820
+Now, the example that
+you use in local library,
+
+00:04:40.820 --> 00:04:43.480
+they make this role,
+I think, a string
+
+00:04:43.480 --> 00:04:47.420
+which makes me kind of like feel bad
+
+00:04:47.420 --> 00:04:50.940
+'cause I don't like vertical
+replication of string
+
+00:04:50.940 --> 00:04:55.520
+even if they're sort of
+from a fixed vocabulary
+
+00:04:55.520 --> 00:04:57.340
+so what we're gonna do here
+is we're gonna do something
+
+00:04:57.340 --> 00:05:01.160
+where we're going to
+create a set of integers
+
+00:05:01.160 --> 00:05:03.060
+and associate those
+integers with meaning
+
+00:05:03.060 --> 00:05:05.740
+and use them in the admin
+interface, et cetera
+
+00:05:05.740 --> 00:05:10.220
+and so what I'm gonna do here
+is these learner IA, GSI,
+
+00:05:10.220 --> 00:05:13.420
+instructor and admin
+are just integer numbers
+
+00:05:13.420 --> 00:05:15.340
+and then I'm going to say,
+
+00:05:15.340 --> 00:05:19.220
+I'm gonna make this
+little tuple of tuples
+
+00:05:19.220 --> 00:05:21.360
+or a list of tuples as it were
+
+00:05:21.360 --> 00:05:25.340
+and the learner integer
+maps to the string learner
+
+00:05:25.340 --> 00:05:27.440
+so we can show that
+in the user interface.
+
+00:05:27.440 --> 00:05:30.940
+This here is a lot of UI
+stuff so in the admin UI,
+
+00:05:30.940 --> 00:05:34.900
+this whole member choices
+thing affects the admin UI.
+
+00:05:34.900 --> 00:05:37.180
+When this is all said and done,
+
+00:05:37.180 --> 00:05:39.820
+we basically say the
+role is an integer field
+
+00:05:39.820 --> 00:05:41.780
+and I like that because it's short
+
+00:05:41.780 --> 00:05:43.380
+and I love integers.
+
+00:05:43.380 --> 00:05:45.180
+How many times have you
+heard me say I love integers?
+
+00:05:45.180 --> 00:05:47.500
+Integers are short and efficient
+
+00:05:47.500 --> 00:05:50.120
+and instead of this
+just being any number,
+
+00:05:50.120 --> 00:05:54.800
+it really is the choices
+are pulled from this thing
+
+00:05:54.800 --> 00:05:56.860
+which is these possible numbers
+
+00:05:56.860 --> 00:06:00.540
+which is one, 1,000,
+2,000, 5,000 or 10,000
+
+00:06:00.540 --> 00:06:04.380
+and the default value is
+learner which means it's a one
+
+00:06:04.380 --> 00:06:08.140
+so this is a nice,
+this is basically not,
+
+00:06:08.140 --> 00:06:09.420
+you could make an integer field
+
+00:06:09.420 --> 00:06:11.620
+and we could code in our Python code
+
+00:06:11.620 --> 00:06:14.220
+these numbers and these strings
+
+00:06:14.220 --> 00:06:15.460
+but there's a lot of value
+
+00:06:15.460 --> 00:06:17.740
+in using the administrator
+interface now
+
+00:06:17.740 --> 00:06:21.300
+and having these values
+known inside the data model
+
+00:06:21.300 --> 00:06:22.660
+rather than just coding them
+
+00:06:22.660 --> 00:06:24.900
+throughout all the Python
+code that we write.
+
+00:06:24.900 --> 00:06:27.300
+So when this is all said and done,
+
+00:06:27.300 --> 00:06:30.100
+what we have is two foreign keys,
+
+00:06:30.100 --> 00:06:32.900
+two outbound foreign keys
+like you would expect,
+
+00:06:32.900 --> 00:06:35.640
+created an updated app
+that's totally maintained
+
+00:06:35.640 --> 00:06:40.180
+by Django for us and then
+modeled at the connection a role
+
+00:06:40.180 --> 00:06:43.420
+like are you a teacher,
+are you a student, okay?
+
+00:06:43.420 --> 00:06:46.420
+And so that's a little
+more sophisticated
+
+00:06:46.420 --> 00:06:48.700
+kind of many-to-many model
+
+00:06:48.700 --> 00:06:53.700
+and we can talk to this
+in the Django shell,
+
+00:06:53.700 --> 00:06:59.020
+Python three, many, manage.py shell.
+
+00:06:59.020 --> 00:07:02.780
+You know, we import the models
+from the application models
+
+00:07:02.780 --> 00:07:05.660
+that this is really
+reading the models.py file
+
+00:07:05.660 --> 00:07:08.740
+from the many folder,
+import the person model,
+
+00:07:08.740 --> 00:07:12.180
+the course model, membership,
+those are Python classes.
+
+00:07:12.180 --> 00:07:14.740
+We're gonna make a
+person and save it.
+
+00:07:14.740 --> 00:07:17.020
+We're gonna make a
+course and save it.
+
+00:07:17.020 --> 00:07:19.540
+We can check the ID to prove that.
+
+00:07:19.540 --> 00:07:22.620
+We can look at all of
+the members' values,
+
+00:07:22.620 --> 00:07:27.620
+that's a query set and
+then with nothing in it
+
+00:07:27.620 --> 00:07:30.460
+and then we can create a membership
+
+00:07:30.460 --> 00:07:31.980
+and we give membership.instructor,
+
+00:07:31.980 --> 00:07:33.340
+this is that number, right?
+
+00:07:33.340 --> 00:07:36.940
+I think that was like 1,000
+or 5,000 I think what that was
+
+00:07:36.940 --> 00:07:41.740
+and then courses C, oops,
+how come it's not, there we go.
+
+00:07:41.740 --> 00:07:44.220
+Courses C and person is P,
+that's taking from
+
+00:07:44.220 --> 00:07:46.580
+the P and C variable
+that we just created.
+
+00:07:46.580 --> 00:07:49.120
+We are basically
+populating the true table
+
+00:07:49.120 --> 00:07:52.140
+with the two objects from
+which we'll figure out
+
+00:07:52.140 --> 00:07:54.780
+what that foreign key
+is and then we save it.
+
+00:07:54.780 --> 00:07:57.100
+We can see that it's been
+saved by looking at ID
+
+00:07:57.100 --> 00:08:03.300
+and so we can see these things
+like C members values now.
+
+00:08:03.300 --> 00:08:06.060
+We can see that this is
+the person who is a member
+
+00:08:06.060 --> 00:08:09.660
+of that particular course
+and we can see what courses
+
+00:08:09.660 --> 00:08:12.300
+Ted is in and Ted's in Woodcraft.
+
+00:08:12.300 --> 00:08:16.240
+And so this is just another
+example using the shell
+
+00:08:16.240 --> 00:08:20.180
+to talk to some
+many-to-many relations.
+
+00:08:20.180 --> 00:08:23.100
+So up next we're gonna show
+how we do the shell-like
+
+00:08:23.100 --> 00:08:25.980
+operations but we're actually
+gonna just write Python code
+
+00:08:25.980 --> 00:08:27.700
+rather than typing Python code.
+
+00:08:27.700 --> 00:08:30.280
+(upbeat music)
+
+00:08:36.060 --> 00:08:38.640
+(upbeat music)

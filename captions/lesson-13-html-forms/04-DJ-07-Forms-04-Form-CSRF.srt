@@ -1,339 +1,965 @@
 1
-00:00:00,000 --> 00:00:06,000
- Now that we've introduced CSRF conceptually, let's talk about how we actually implement it running in Django.
+00:00:00,000 --> 00:00:02,720
+So now that we've introduced
+CSRF conceptually,
 
 2
-00:00:06,000 --> 00:00:12,000
- If you remember, I didn't really point this out too much when we went through it.
+00:00:02,720 --> 00:00:05,140
+let's talk about how we
+actually implement it
 
 3
-00:00:12,000 --> 00:00:19,000
- This was my first forum where I showed you how data could be transported to the server using a post request.
+00:00:05,140 --> 00:00:06,200
+running in Django.
 
 4
-00:00:19,000 --> 00:00:27,000
- If you look at the top, I have this little annotation, @csrf_exempt, and there's a little import above it in the views file.
+00:00:06,200 --> 00:00:10,720
+So if you remember,
+I didn't really point this out
 
 5
-00:00:27,000 --> 00:00:34,000
- What I was basically telling Django is don't blow this up because I'm not handling CSRF properly.
+00:00:10,720 --> 00:00:11,900
+too much when we went through it.
 
 6
-00:00:34,000 --> 00:00:41,000
- What we're going to do is we're going to do the exact same view, except we're just not going to have that little thing.
+00:00:11,900 --> 00:00:16,260
+This was my first form
+where I showed you how data
 
 7
-00:00:41,000 --> 00:00:47,000
-We'll call this one fail_form. We're going to throw out a form. We're going to press submit.
+00:00:16,260 --> 00:00:19,600
+could be transported to the
+server using a post request.
 
 8
-00:00:47,000 --> 00:00:53,000
- Everything looks fine. The only difference is I did not turn off CSRF processing.
+00:00:19,600 --> 00:00:22,720
+If you look at the top,
+I have this little annotation
 
 9
-00:00:53,000 --> 00:01:01,000
- On a post request, CSRF processing is on by default, which means that we have to do something explicitly when we're making post forms.
+00:00:22,720 --> 00:00:25,860
+@csrf_exempt,
+and there's a little import above it
 
 10
-00:01:01,000 --> 00:01:05,000
- But I didn't do it yet, so this is what happens if you don't do it.
+00:00:25,860 --> 00:00:27,000
+in the views file.
 
 11
-00:01:05,000 --> 00:01:14,000
-You get a form and you type some stuff in and you hit submit, and boom, you get this forbidden message.
+00:00:27,900 --> 00:00:30,440
+And what I was basically
+telling Django is don't
 
 12
-00:01:14,000 --> 00:01:22,000
- That's a 403. Among all the HTTP responses, we've got 200, which is okay, we've got 302, which is moved,
+00:00:30,440 --> 00:00:34,760
+blow this up because I'm
+not handling CSRF properly.
 
 13
-00:01:22,000 --> 00:01:28,000
- and we've got 404, which is not found. 403 is you're not getting this page, but not because I don't have it,
+00:00:34,760 --> 00:00:37,520
+So what we're gonna do is
+we're gonna do the exact
 
 14
-00:01:28,000 --> 00:01:33,000
- but because you're not authorized to do it. This is it aborting and stopping the post.
+00:00:37,520 --> 00:00:40,600
+same view, except we're
+just not gonna have
 
 15
-00:01:33,000 --> 00:01:40,000
- It comes in, it looked up the session, and everything looked good, except the CSRF did not match.
+00:00:40,600 --> 00:00:41,440
+that little thing.
 
 16
-00:01:40,000 --> 00:01:49,000
- We are a legit server, so what we've got to do is we've got to actually add the CSRF to the post on the way out.
+00:00:41,440 --> 00:00:45,520
+So we'll call this one fail_form,
+and we're gonna
 
 17
-00:01:49,000 --> 00:01:58,000
- This is the exact same post, and I'm doing this at a low level, and I'll show you a much easier way to do it in a minute.
+00:00:45,520 --> 00:00:47,820
+throw out a form,
+we're gonna press Submit.
 
 18
-00:01:58,000 --> 00:02:04,000
- We have an input hidden. I just happen to know that CSRF middleware token is the proper name for it,
+00:00:47,820 --> 00:00:49,080
+Everything looks fine.
 
 19
-00:02:04,000 --> 00:02:08,000
- and I'm just going to have a placeholder, which is __token.
+00:00:49,080 --> 00:00:53,940
+The only difference is I did
+not turn off CSRF processing.
 
 20
-00:02:08,000 --> 00:02:13,000
-Then what I'm going to do is I'm going to call that middleware, CSRF, get token.
+00:00:53,940 --> 00:00:57,440
+So on a post request,
+CSRF processing is on by default,
 
 21
-00:02:13,000 --> 00:02:17,000
- Now that token is probably just a number sitting in the session, but I don't need to know that.
+00:00:57,440 --> 00:01:00,080
+which means that we have
+to do something explicitly
 
 22
-00:02:17,000 --> 00:02:20,000
- I just say, "Hey, give me the token for the current request."
+00:01:00,080 --> 00:01:03,360
+when we're making post forms,
+but I didn't do it yet,
 
 23
-00:02:20,000 --> 00:02:24,000
- Request is, of course, all that data that's coming in, it's got the sessions, it's got everything else in it.
+00:01:03,360 --> 00:01:06,000
+so this is what happens
+if you don't do it.
 
 24
-00:02:24,000 --> 00:02:31,000
- So, hey, give me that token. This is a big, long string, which is really just a big, long random number, a big, long random string.
+00:01:06,000 --> 00:01:11,000
+So you get a form, and you press,
+type some stuff in,
 
 25
-00:02:31,000 --> 00:02:34,000
- Then what I'm going to do is take whatever that big, long random number is,
+00:01:11,000 --> 00:01:13,680
+and you hit Submit Query, and boom,
 
 26
-00:02:34,000 --> 00:02:40,000
- and I'm going to replace this little bit with a simple replace, and then I'm going to send that out.
+00:01:13,680 --> 00:01:15,040
+you get this forbidden message.
 
 27
-00:02:40,000 --> 00:02:50,000
-So this time, when we go to that page, you'll see that now we have an input type equals hidden, name equals csrfmiddlewaretoken,
+00:01:15,040 --> 00:01:16,720
+That's a 403.
 
 28
-00:02:50,000 --> 00:02:54,000
- and then the big, long middleware token, whatever that is.
+00:01:16,720 --> 00:01:19,800
+So among all the HTTP responses,
+we've got 200,
 
 29
-00:02:54,000 --> 00:03:00,000
- Then now when we submit it, it bundles up both the guess and the middleware token,
+00:01:19,800 --> 00:01:22,360
+which is okay, we've got 302,
+which is moved,
 
 30
-00:03:00,000 --> 00:03:06,000
- and it actually bundles up the submit as well, if it's got a name, and sends that in as post data.
+00:01:22,360 --> 00:01:24,400
+and we've got 404,
+which is not found.
 
 31
-00:03:06,000 --> 00:03:12,000
-So now when it dumps out, you see, oh, well, you got guess equals 42 and csrfmiddlewaretoken.
+00:01:24,400 --> 00:01:26,720
+403 is you're not getting this page,
 
 32
-00:03:12,000 --> 00:03:17,000
- Now, by the time it's got to this point, we're not really doing the checking here.
+00:01:26,720 --> 00:01:28,440
+but not because I don't have it,
 
 33
-00:03:17,000 --> 00:03:25,000
- The checking was done before the view started, and so if we go back to the view here, the checking is done before it gets to here.
+00:01:28,440 --> 00:01:30,760
+but because you're not
+authorized to do it.
 
 34
-00:03:25,000 --> 00:03:35,000
- When you're dispatching from urls.py to this, and it says, "Hmm, you didn't tell me not to do CSRF, and it's not done properly, so I'm going to blow you up."
+00:01:30,760 --> 00:01:33,640
+So this is it aborting
+and stopping the post.
 
 35
-00:03:35,000 --> 00:03:37,000
- So if it's going to work, it's already worked.
+00:01:33,640 --> 00:01:36,240
+So it comes in,
+it looked up the session,
 
 36
-00:03:37,000 --> 00:03:42,000
- The fact that we've come in here and we're dumping this stuff out of the post, that's just sort of like we see it,
+00:01:36,240 --> 00:01:39,580
+and everything looked good
+except the CSRF did not match.
 
 37
-00:03:42,000 --> 00:03:49,000
- but it would have blown up before it would have even got to our code at that point, but we do get it and see it as post data.
+00:01:39,580 --> 00:01:44,020
+Now, we are a legit server,
+so what we've gotta do
 
 38
-00:03:49,000 --> 00:03:57,000
- We don't need to because by the very fact that our view is running means that the CSRF processing has been successful.
+00:01:44,020 --> 00:01:46,680
+is we've gotta actually add the CSRF
 
 39
-00:03:57,000 --> 00:04:06,000
- And again, the rogue system has to somehow get its hands on this, the actual number of the CSRF, and that changes every time you log in,
+00:01:46,680 --> 00:01:49,760
+to the post on the way out, okay?
 
 40
-00:04:06,000 --> 00:04:13,000
- and literally it could change every hour or so or whatever, and so it's a hard number to guess and it's a hard number to get your hands on.
+00:01:49,760 --> 00:01:54,060
+So this is the exact same post,
+and I'm doing this
 
 41
-00:04:13,000 --> 00:04:18,000
- Now, that manual thing is not the easiest way to put this in.
+00:01:54,060 --> 00:01:56,320
+kind of at a low level,
+and I'll show you
 
 42
-00:04:18,000 --> 00:04:20,000
- There's an easy way in CSRF.
+00:01:56,320 --> 00:01:58,000
+a much easier way to
+do it in a minute.
 
 43
-00:04:20,000 --> 00:04:29,000
- You simply say, "So here's our form, here's our slash form. I do all the stuff I want to do that I want to do, and then I use the code.
+00:01:58,000 --> 00:02:00,840
+So we have an input hidden,
+I just happen to know
 
 44
-00:04:29,000 --> 00:04:37,000
-It is called template tag. When you have CSRF enabled in your Python, you have a template tag of csrf_token.
+00:02:00,840 --> 00:02:04,840
+that CSRF middleware token
+is the proper name for it,
 
 45
-00:04:37,000 --> 00:04:41,000
- And that emits the input, the type equals hidden, the write name, and all that stuff.
+00:02:04,840 --> 00:02:06,280
+and I'm just gonna
+have a placeholder,
 
 46
-00:04:41,000 --> 00:04:47,000
- So you, as the developer using templates, you don't have to know anything about that.
+00:02:06,280 --> 00:02:08,240
+which is underscore
+underscore token,
 
 47
-00:04:47,000 --> 00:04:51,000
- Okay? And so that's how we do CSRF.
+00:02:08,240 --> 00:02:10,480
+and so then what I'm gonna
+do is I'm gonna clock
 
 48
-00:04:51,000 --> 00:04:58,000
- And the only other thing we got is guessing game, and then we're going to pass a message into that, and we're going to do that in a bit.
+00:02:10,480 --> 00:02:13,200
+to that middleware, CSRF, get token.
 
 49
-00:04:58,000 --> 00:05:04,000
-We're going to use this for a whole bunch of little examples, so kind of remember this particular guess.html template.
+00:02:13,200 --> 00:02:14,920
+Now, that token is
+probably just a number
 
 50
-00:05:04,000 --> 00:05:09,000
-But the key right now that we're talking about is the fact that we've got this csrf_token in.
+00:02:14,920 --> 00:02:17,520
+sitting in the session,
+but I don't need to know that.
 
 51
-00:05:09,000 --> 00:05:15,000
- Now, I'm going to write a bunch of guessing games, and these guessing games I'm actually going to start checking the guesses.
+00:02:17,520 --> 00:02:20,360
+I just say, hey, give me the
+token for the current request.
 
 52
-00:05:15,000 --> 00:05:19,000
- So I'm going to have a function in this view that's called check_guess, and it's pretty simple.
+00:02:20,360 --> 00:02:22,720
+Request is, of course,
+all that data that's coming in,
 
 53
-00:05:19,000 --> 00:05:28,000
- It returns a string or false. If the guess is an actual non-false thing, we check to see if it's too low, too high, or right on time.
+00:02:22,720 --> 00:02:24,780
+it's got the session,
+it's got everything else in it.
 
 54
-00:05:28,000 --> 00:05:37,000
-Or if it doesn't convert, if this guess throws a traceback, well, then we'll say bad_format = guess.
+00:02:24,780 --> 00:02:28,080
+So hey, give me that token,
+this is a big long string,
 
 55
-00:05:37,000 --> 00:05:41,000
- And then just because it probably came from the user, we're going to escape it and then send that back.
+00:02:28,080 --> 00:02:30,120
+which is really just a
+big long random number,
 
 56
-00:05:41,000 --> 00:05:46,000
- So whatever it does, we're going to send back a nice little message going back.
+00:02:30,120 --> 00:02:32,480
+a big long random string,
+and then what I'm gonna do
 
 57
-00:05:46,000 --> 00:05:51,000
- And so here is a simple guessing game that we're going to do.
+00:02:32,480 --> 00:02:34,500
+is take whatever that big
+long random number is,
 
 58
-00:05:51,000 --> 00:06:00,000
-And so we're using a class-based view this time. Of course, we extend the class View.
+00:02:34,500 --> 00:02:36,560
+and I'm gonna replace this
+little bit with a stir,
 
 59
-00:06:00,000 --> 00:06:04,000
- And remember how it works is it's not just a function. We actually have two methods.
+00:02:36,560 --> 00:02:39,780
+a simple replace,
+and then I'm gonna send that out.
 
 60
-00:06:04,000 --> 00:06:12,000
- One is a get request, and the get is called when we're receiving get requests, and the post is called when we're receiving a post request.
+00:02:39,780 --> 00:02:44,760
+So this time,
+when we go to that page,
 
 61
-00:06:12,000 --> 00:06:20,000
- This alone is one of the nice reasons to do this. You don't actually have to say, if it's a get, do one thing, if it's a post, do another thing.
+00:02:44,760 --> 00:02:48,020
+you'll see that now we have
+an input type equals hidden,
 
 62
-00:06:20,000 --> 00:06:26,000
- We just have two methods, and Django properly routes the requests in.
+00:02:48,020 --> 00:02:50,360
+name equals CSRF middleware token,
 
 63
-00:06:26,000 --> 00:06:36,000
- And so this is going to be a form post. So on the get, we just render with no messages. We render with no messages.
+00:02:50,360 --> 00:02:53,900
+and then the big long middleware
+token, whatever that is,
 
 64
-00:06:36,000 --> 00:06:40,000
- And we have a CSRF token that goes out, so we just render it.
+00:02:53,900 --> 00:02:56,080
+and then now when we submit it,
 
 65
-00:06:40,000 --> 00:06:44,000
- Then we'll click the button so that this render right here will produce this page.
+00:02:56,080 --> 00:03:00,220
+it bundles up both the guess
+and the middleware token,
 
 66
-00:06:44,000 --> 00:06:52,000
-Then we type in the guess of 42 and we hit submit, and then that bundles it all up, including CSRF, and goes to the post.
+00:03:00,220 --> 00:03:02,800
+and it actually bundles
+up the submit as well
 
 67
-00:06:52,000 --> 00:07:01,000
- Now the CSRF, as long as we put it in that template, we don't have to care because before that post method gets activated, CSRF has been processed.
+00:03:02,800 --> 00:03:06,160
+if it's got a name,
+and sends that in as post data.
 
 68
-00:07:01,000 --> 00:07:04,000
- And we get a 403 if the CSRF isn't right.
+00:03:06,160 --> 00:03:08,160
+So now when it dumps out, you see,
 
 69
-00:07:04,000 --> 00:07:16,000
- So if we go back up here, and you don't put this in, and you run this code, the CSRF token, you don't put it in, then it's never going to make it to the post.
+00:03:08,160 --> 00:03:11,900
+oh, well, you got guess
+equals 42 and CSRF middleware.
 
 70
-00:07:16,000 --> 00:07:23,000
- I mean, it blows up en route to the post if the CSRF doesn't happen. But we've got CSRF and it's all automatic.
+00:03:11,900 --> 00:03:15,160
+Now, by the time it's
+got to this point,
 
 71
-00:07:23,000 --> 00:07:27,000
- We just throw that one line inside of our form, and that's all we've got to do.
+00:03:15,160 --> 00:03:16,720
+we're not really doing
+the checking here.
 
 72
-00:07:27,000 --> 00:07:37,000
-So we put 42 in, we hit submit, pass the CSRF, it comes in, so we grab the post data, the guess from the post data.
+00:03:16,720 --> 00:03:19,360
+The checking was done
+before the view started,
 
 73
-00:07:37,000 --> 00:07:44,000
-We call my little check message, check_guess, that's going to give me that little message, whether it's too low, too high, or some kind of other mistake.
+00:03:19,360 --> 00:03:21,240
+and so if we go back
+to the view here,
 
 74
-00:07:44,000 --> 00:07:52,000
- And then I'm going to pass in a context, the string message has that string, and if then we go, do I have it down here?
+00:03:21,240 --> 00:03:25,240
+the checking is done
+before it gets to here.
 
 75
-00:07:52,000 --> 00:07:55,000
- No. Have it up here. So then the message comes out.
+00:03:25,240 --> 00:03:29,280
+When you're dispatching
+from urls.py to this,
 
 76
-00:07:55,000 --> 00:08:01,000
- So this, you'll notice I've surrounded this by an if, so if the message is false or not present, then it doesn't put anything out.
+00:03:29,280 --> 00:03:32,360
+and it says, hmm,
+you didn't tell me not to do CSRF,
 
 77
-00:08:01,000 --> 00:08:05,000
- But if it is, it actually puts the message out.
+00:03:32,360 --> 00:03:35,000
+and it's not done properly,
+so I'm gonna blow you up.
 
 78
-00:08:05,000 --> 00:08:17,000
- And so out comes the guess, and so this is what it looks like when we do a get request, right? We see this, then we're going to see all this stuff.
+00:03:35,000 --> 00:03:37,160
+So if it's gonna work,
+it's already worked.
 
 79
-00:08:17,000 --> 00:08:22,000
-We're going to type our number in, we're going to hit submit, and then it's going to fire up a post request.
+00:03:37,160 --> 00:03:38,360
+The fact that we've come in here
 
 80
-00:08:22,000 --> 00:08:31,000
- And so then it's going to come back into the post request, it's going to get the guess from the post data, it's going to check it, and then it's going to pass the message in.
+00:03:38,360 --> 00:03:40,600
+and we're dumping this
+stuff out of the post,
 
 81
-00:08:31,000 --> 00:08:38,000
- And so the message is going to come out here, and then we're going to return that page.
+00:03:40,600 --> 00:03:42,560
+that's just sort of like we see it,
 
 82
-00:08:38,000 --> 00:08:44,000
- And so you're going to see something like, congratulations, 42. So that took, that was part of the post.
+00:03:42,560 --> 00:03:44,760
+but it would've blown up before
 
 83
-00:08:44,000 --> 00:08:49,000
- And so we now have made a successful guessing game.
+00:03:44,760 --> 00:03:47,000
+it would've even got to
+our code at that point,
 
 84
-00:08:49,000 --> 00:08:59,000
- So next we're going to talk about, just when we get something working, there's always something that we have to say, oh, but there's a little detail that we forgot about.
+00:03:47,000 --> 00:03:49,160
+but we do get it and
+see it as post data.
 
 85
-00:08:59,000 --> 00:09:06,000
- So up next we'll talk about post and refresh, which is a little problem that we're just going to have to fix.
+00:03:49,160 --> 00:03:52,320
+We don't need to
+because by the very fact
+
+86
+00:03:52,320 --> 00:03:54,320
+that our view is running means
+
+87
+00:03:54,320 --> 00:03:58,000
+that the CSRF processing
+has been successful, okay?
+
+88
+00:03:58,000 --> 00:04:01,060
+And again, the rogue
+system has to somehow
+
+89
+00:04:01,060 --> 00:04:04,360
+get its hands on this,
+the actual number of the CSRF,
+
+90
+00:04:04,360 --> 00:04:05,960
+and that changes
+every time you log in,
+
+91
+00:04:05,960 --> 00:04:09,320
+and literally it could change
+every hour or so or whatever,
+
+92
+00:04:09,320 --> 00:04:11,200
+and so it's a hard number to guess
+
+93
+00:04:11,200 --> 00:04:13,920
+and it's a hard number
+to get your hands on.
+
+94
+00:04:13,920 --> 00:04:18,440
+Now, that manual thing is not
+the easiest way to put this in.
+
+95
+00:04:18,440 --> 00:04:20,600
+There's an easy way in CSRF.
+
+96
+00:04:20,600 --> 00:04:24,720
+You simply say, so here's our form,
+here's our slash form.
+
+97
+00:04:24,720 --> 00:04:27,520
+I do all the stuff I
+wanna do that I wanna do,
+
+98
+00:04:27,520 --> 00:04:31,140
+and I use the code,
+it is called template tag.
+
+99
+00:04:31,140 --> 00:04:34,100
+When you have CSRF
+enabled in your Python,
+
+100
+00:04:34,100 --> 00:04:37,080
+you have a template
+tag of CSRF_TOKEN,
+
+101
+00:04:37,080 --> 00:04:39,880
+and that emits the input,
+the type equals hidden,
+
+102
+00:04:39,880 --> 00:04:41,700
+the write name, and all that stuff.
+
+103
+00:04:41,700 --> 00:04:44,400
+So you, as the developer
+using templates,
+
+104
+00:04:44,400 --> 00:04:48,400
+you don't have to know
+anything about that, okay?
+
+105
+00:04:48,400 --> 00:04:51,520
+And so this, that's how we do CSRF,
+
+106
+00:04:51,520 --> 00:04:53,400
+and the only other thing
+we got is guessing game,
+
+107
+00:04:53,400 --> 00:04:55,880
+and then we're gonna
+pass a message into that,
+
+108
+00:04:55,880 --> 00:04:58,120
+and we're gonna do that in a bit.
+
+109
+00:04:58,120 --> 00:05:00,780
+We're gonna use this for a
+whole bunch of little examples,
+
+110
+00:05:00,780 --> 00:05:04,560
+so kind of remember this
+particular guest.html template.
+
+111
+00:05:04,560 --> 00:05:06,480
+But the key right now
+that we're talking about
+
+112
+00:05:06,480 --> 00:05:09,260
+is the fact that we've
+got this CSRF_TOKEN in.
+
+113
+00:05:09,260 --> 00:05:11,200
+Now, I'm gonna write a
+bunch of guessing games,
+
+114
+00:05:11,200 --> 00:05:12,080
+and these guessing games,
+
+115
+00:05:12,080 --> 00:05:15,000
+I'm actually going to
+start checking the guesses,
+
+116
+00:05:15,000 --> 00:05:16,500
+so I'm gonna have a
+function in this view
+
+117
+00:05:16,500 --> 00:05:18,280
+that's called check_guess,
+
+118
+00:05:18,280 --> 00:05:19,200
+and it's pretty simple.
+
+119
+00:05:19,200 --> 00:05:21,400
+It returns a string or false.
+
+120
+00:05:21,400 --> 00:05:24,120
+If the guess is an
+actual non-false thing,
+
+121
+00:05:24,120 --> 00:05:26,600
+we check to see if
+it's too low, too high,
+
+122
+00:05:26,600 --> 00:05:28,000
+or right on time.
+
+123
+00:05:28,000 --> 00:05:32,420
+Or if it doesn't compute,
+if it doesn't convert,
+
+124
+00:05:32,420 --> 00:05:34,620
+if this guess throws a trace back,
+
+125
+00:05:34,620 --> 00:05:37,040
+well, then we'll say
+bad_format = guess,
+
+126
+00:05:37,040 --> 00:05:39,400
+and then just because it
+probably came from the user,
+
+127
+00:05:39,400 --> 00:05:41,260
+we're gonna escape it
+and then send that back.
+
+128
+00:05:41,260 --> 00:05:43,360
+So whatever it does,
+we're gonna send back
+
+129
+00:05:43,360 --> 00:05:46,020
+a nice little message going back.
+
+130
+00:05:47,200 --> 00:05:49,880
+And so here is a
+simple guessing game
+
+131
+00:05:49,880 --> 00:05:51,500
+that we're going to do.
+
+132
+00:05:51,500 --> 00:05:56,500
+And so we're using a
+class-based view this time.
+
+133
+00:05:56,500 --> 00:06:00,640
+Of course, we extend the class view,
+
+134
+00:06:00,640 --> 00:06:03,480
+and remember how it works
+is it's not just a function.
+
+135
+00:06:03,480 --> 00:06:04,560
+We actually have two methods.
+
+136
+00:06:04,560 --> 00:06:05,700
+One is a get request,
+
+137
+00:06:05,700 --> 00:06:09,160
+and the get is called when
+we're receiving get requests,
+
+138
+00:06:09,160 --> 00:06:12,280
+and the post is called when
+we're receiving a post request.
+
+139
+00:06:12,280 --> 00:06:15,500
+This alone is one of the
+nice reasons to do this.
+
+140
+00:06:15,500 --> 00:06:17,520
+You don't actually have to say,
+if it's a get,
+
+141
+00:06:17,520 --> 00:06:20,120
+yes, do one thing,
+if it's a post, do another thing.
+
+142
+00:06:20,120 --> 00:06:21,560
+We just have two methods.
+
+143
+00:06:21,560 --> 00:06:26,280
+And Django properly routes
+the requests in, okay?
+
+144
+00:06:26,280 --> 00:06:28,200
+And so this is gonna be a form post.
+
+145
+00:06:28,200 --> 00:06:32,960
+So on the get,
+we just render with no messages.
+
+146
+00:06:32,960 --> 00:06:34,680
+We render with no messages.
+
+147
+00:06:34,680 --> 00:06:38,060
+And we have a CSRF
+token that goes out,
+
+148
+00:06:38,060 --> 00:06:39,800
+so we just render it.
+
+149
+00:06:39,800 --> 00:06:42,600
+Then we'll click the button
+so that this render right here
+
+150
+00:06:42,600 --> 00:06:43,720
+will produce this page.
+
+151
+00:06:43,720 --> 00:06:47,560
+Then we type in the guess of 42,
+and we hit submit query.
+
+152
+00:06:47,560 --> 00:06:49,320
+And then that bundles it all up,
+
+153
+00:06:49,320 --> 00:06:52,220
+including CSRF,
+and goes to the post.
+
+154
+00:06:52,220 --> 00:06:56,380
+Now the CSRF, as long as
+we put it in that template,
+
+155
+00:06:56,380 --> 00:06:57,220
+we don't have to care,
+
+156
+00:06:57,220 --> 00:07:00,080
+because before that post
+method gets activated,
+
+157
+00:07:00,080 --> 00:07:01,520
+CSRF has been processed,
+
+158
+00:07:01,520 --> 00:07:04,320
+and we get a 403 if
+the CSRF isn't right.
+
+159
+00:07:04,320 --> 00:07:05,960
+So if we go back up here,
+
+160
+00:07:05,960 --> 00:07:08,880
+and you don't put this in,
+
+161
+00:07:08,880 --> 00:07:10,920
+and you run this code,
+this CSRF token,
+
+162
+00:07:10,920 --> 00:07:12,240
+you don't put it in,
+
+163
+00:07:12,240 --> 00:07:15,920
+then it's never gonna
+make it to the post.
+
+164
+00:07:15,920 --> 00:07:19,000
+I mean, it blows up
+en route to the post
+
+165
+00:07:19,000 --> 00:07:20,820
+if the CSRF doesn't happen.
+
+166
+00:07:20,820 --> 00:07:23,040
+But we've got CSRF,
+and it's all automatic.
+
+167
+00:07:23,040 --> 00:07:25,420
+We just throw that one
+line inside of our form,
+
+168
+00:07:25,420 --> 00:07:27,040
+and that's all we've gotta do.
+
+169
+00:07:27,040 --> 00:07:31,400
+So we put 42 in,
+we hit submit query,
+
+170
+00:07:31,400 --> 00:07:33,540
+pass the CSRF, it comes in.
+
+171
+00:07:33,540 --> 00:07:36,940
+So we grab the post data,
+the guess from the post data.
+
+172
+00:07:36,940 --> 00:07:38,760
+We call my little check message,
+
+173
+00:07:38,760 --> 00:07:40,920
+check guess that's gonna
+give me that little message,
+
+174
+00:07:40,920 --> 00:07:42,700
+whether it's too low, too high,
+
+175
+00:07:42,700 --> 00:07:44,480
+or some kind of other mistake.
+
+176
+00:07:44,480 --> 00:07:46,600
+And then I'm gonna
+pass in a context,
+
+177
+00:07:46,600 --> 00:07:49,880
+the string message has that string,
+
+178
+00:07:49,880 --> 00:07:52,160
+and if then we go,
+do I have it down here?
+
+179
+00:07:52,160 --> 00:07:53,840
+No, have it up here.
+
+180
+00:07:53,840 --> 00:07:55,160
+So then the message comes out.
+
+181
+00:07:55,160 --> 00:07:57,840
+So this, you'll notice I've
+surrounded this by an if,
+
+182
+00:07:57,840 --> 00:08:00,400
+so the message is
+false or not present,
+
+183
+00:08:00,400 --> 00:08:01,900
+then it doesn't put anything out.
+
+184
+00:08:01,900 --> 00:08:04,200
+But if it is,
+it actually puts the message out.
+
+185
+00:08:04,200 --> 00:08:08,560
+And so out comes the guess,
+
+186
+00:08:08,560 --> 00:08:10,680
+and so this is what it looks like
+
+187
+00:08:10,680 --> 00:08:12,720
+when we do a get request, right?
+
+188
+00:08:12,720 --> 00:08:16,840
+We see this,
+then we're gonna see all this stuff,
+
+189
+00:08:16,840 --> 00:08:19,240
+we're gonna type our number in,
+we're gonna hit submit query,
+
+190
+00:08:19,240 --> 00:08:22,200
+and then it's gonna
+fire up a post request.
+
+191
+00:08:22,200 --> 00:08:24,820
+And so then it's gonna come
+back into the post request,
+
+192
+00:08:24,820 --> 00:08:27,740
+it's gonna get the guess
+from the post data,
+
+193
+00:08:27,740 --> 00:08:29,080
+it's gonna check it,
+
+194
+00:08:29,080 --> 00:08:31,160
+and then it's gonna
+pass the message in,
+
+195
+00:08:31,160 --> 00:08:33,540
+and so the message is
+gonna come out here,
+
+196
+00:08:33,540 --> 00:08:38,280
+and then we're gonna
+return that page.
+
+197
+00:08:38,280 --> 00:08:41,920
+And so you're gonna see something
+like congratulations, 42.
+
+198
+00:08:41,920 --> 00:08:44,360
+So that took,
+that was part of the post.
+
+199
+00:08:44,360 --> 00:08:49,240
+And so we now have made a
+successful guessing game.
+
+200
+00:08:49,240 --> 00:08:51,100
+So next we're gonna talk about,
+
+201
+00:08:51,100 --> 00:08:53,640
+just when we get something working,
+
+202
+00:08:53,640 --> 00:08:56,240
+there's always something
+that we have to say,
+
+203
+00:08:56,240 --> 00:08:59,480
+oh, but there's a little
+detail that we forgot about.
+
+204
+00:08:59,480 --> 00:09:03,320
+So up next, we'll talk
+about post and refresh,
+
+205
+00:09:03,320 --> 00:09:06,400
+which is a little problem that
+we're just gonna have to fix.
+
+206
+00:09:06,400 --> 00:09:08,980
+(upbeat music)

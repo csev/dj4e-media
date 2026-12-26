@@ -1,229 +1,594 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:05.100
- So now we're going to build a very simple browser and server in Python.
+00:00:00.000 --> 00:00:04.720
+So now we're going to build a very
+simple browser and server in Python.
 
-00:00:05.100 --> 00:00:16.220
- Okay, so import a library, import socket, and that just like, you know, import math or import whatever, that pulls in a library into Python.
+00:00:04.720 --> 00:00:10.680
+Okay, so we import a library, import
+socket, and that just like, you
 
-00:00:16.220 --> 00:00:21.520
- Sockets are built into Python, it's very cool, and it's very, very simple.
+00:00:10.680 --> 00:00:13.920
+know, import math or import
 
-00:00:21.520 --> 00:00:28.720
- So, we're, sockets kind of function like files, but they're files that we can send data to and receive data to,
+00:00:13.920 --> 00:00:17.240
+whatever, that pulls in a library
+into Python. Sockets are built into
 
-00:00:28.720 --> 00:00:32.420
- but when you're using a file in Python, you've got to first open it.
+00:00:17.240 --> 00:00:18.480
+Python, it's very cool,
 
-00:00:32.420 --> 00:00:37.500
- And so, the opening of a file, of a socket, is really a two-step process.
+00:00:18.480 --> 00:00:24.740
+and it's very, very simple. So
+we're, sockets kind of function like
 
-00:00:37.500 --> 00:00:44.200
- First, you create the socket, and that socket sort of lives in your computer as an endpoint that's not yet finished.
+00:00:24.740 --> 00:00:26.320
+files, but they're files that we
 
-00:00:44.200 --> 00:00:50.660
- It's the endpoint that you're going to send and receive data to inside your computer, but then we have to actually make the phone call.
+00:00:26.320 --> 00:00:29.550
+can send data to and receive data
+to, but when you're using a file in
 
-00:00:50.660 --> 00:00:56.800
- So, socket.socket, and don't worry too much about the syntax, we don't change it.
+00:00:29.550 --> 00:00:30.800
+Python, you've got to
 
-00:00:56.800 --> 00:01:02.000
- Socket.socket basically says, "Make a phone." That's what we're making.
+00:00:30.800 --> 00:00:35.880
+first open it. And so the opening
+of a file, of a socket, is really a
 
-00:01:02.000 --> 00:01:08.660
- And then, mysock.connect, that second line, is "Dial the phone."
+00:00:35.880 --> 00:00:38.400
+two-step process. First you
 
-00:01:08.660 --> 00:01:16.560
- And we're dialing the phone to a domain name, data.pr4e.org, and a port in that domain name.
+00:00:38.400 --> 00:00:42.370
+create the socket, and that socket
+sort of lives in your computer as an
 
-00:01:16.560 --> 00:01:24.760
- So, that is the call. Now, if we made a mistake, right, if we had, we were dialing and not talking to the right server,
+00:00:42.370 --> 00:00:43.680
+endpoint that's not yet
 
-00:01:24.760 --> 00:01:32.300
- or that server didn't exist, this connect would blow up, meaning we'd make a phone call, a data phone call, to a server that doesn't exist.
+00:00:43.680 --> 00:00:47.010
+finished. It's the endpoint that
+you're going to send and receive data
 
-00:01:32.300 --> 00:01:39.200
- That line is what's going to blow up. But as you continue down to the next line, if you continue down to the next line,
+00:00:47.010 --> 00:00:48.320
+to inside your computer,
 
-00:01:39.200 --> 00:01:46.760
- if it gets that far, now you put try and accepts around this, but I don't want to keep this really short, so I'm not putting in all the stuff.
+00:00:48.320 --> 00:00:54.000
+but then we have to actually make
+the phone call. So socket.socket, and
 
-00:01:46.760 --> 00:01:52.560
- All the error checking. So, connect might blow up. Socket.socket won't blow up, because it's like,
+00:00:54.000 --> 00:00:55.040
+don't worry too much about
 
-00:01:52.560 --> 00:01:57.260
- unless you don't have networking at all on your computer, but it's unlikely these days.
+00:00:55.040 --> 00:00:59.540
+this syntax, we don't change it.
+Socket.socket basically says make a
 
-00:01:57.260 --> 00:02:05.900
- But mysock.connect is like, "Dial the phone, dial the data phone to this endpoint," and it includes the port, the port 80 that we talked about before.
+00:00:59.540 --> 00:01:01.040
+phone, that's what we're
 
-00:02:05.900 --> 00:02:13.760
- And now, we need to send a command. And in this command, it's exactly what we talked about before. It's exactly what we sent via Telnet.
+00:01:01.040 --> 00:01:07.740
+making. And then mysock.connect,
+that second line, is dial the phone.
 
-00:02:13.760 --> 00:02:21.160
- It's a get, followed by a space, followed by our URL, followed by a space, followed by a protocol HTTP/1.0,
+00:01:07.740 --> 00:01:10.000
+And we're dialing the phone
 
-00:02:21.160 --> 00:02:26.760
- and then we hit the enter. Now, it turns out, in network world, you actually hit two things.
+00:01:10.000 --> 00:01:16.260
+to a domain name, data.pr4e.org,
+and a port in that domain name. So
 
-00:02:26.760 --> 00:02:34.960
- It's the /r/n as a return and a new line, and you have to hit it twice, the enter at the beginning of the first line,
+00:01:16.260 --> 00:01:18.160
+that is the call. Now,
 
-00:02:34.960 --> 00:02:41.760
- and then remember, we had to put that blank line in, because to say no headers. Now, we would put, in between here, we'd put all our headers in there,
+00:01:18.720 --> 00:01:23.440
+if we made a mistake, right, if we
+were dialing and not talking to the
 
-00:02:41.760 --> 00:02:46.160
- if we were going to do that, but we're not going to do that. And then you have to use encode.
+00:01:23.440 --> 00:01:25.440
+right server, or that server
 
-00:02:46.160 --> 00:02:55.060
- Encode means that the data sent across the internet is generally sent in what's called UTF-8. Inside of Python, the data is in Unicode,
+00:01:25.440 --> 00:01:29.140
+didn't exist, this connect would
+blow up, meaning we'd make a phone
 
-00:02:55.060 --> 00:03:01.260
- so that you could put literally any character in a Python string, and then preparing it to send it out across the internet,
+00:01:29.140 --> 00:01:30.960
+call, a data phone call, to a
 
-00:03:01.260 --> 00:03:12.060
- we encode it into the more dense UTF, more compressed UTF-8 format, rather than we don't send strings across the internet in Unicode in general.
+00:01:30.960 --> 00:01:34.790
+server that doesn't exist. That line
+is what's going to blow up. But as
 
-00:03:12.060 --> 00:03:21.660
- I mean, it's very rare, but you would have to control both ends. We want to send them in UTF-8, and so the string get blah, blah, blah,
+00:01:34.790 --> 00:01:36.000
+you continue down to
 
-00:03:21.660 --> 00:03:32.860
- that's in the Unicode string in Python, and dot encode says convert this into a UTF-8 string, and so command cmd is a variable that has a UTF-8 string in it.
+00:01:36.000 --> 00:01:39.860
+the next line, if you continue down
+to the next line, if it gets that
 
-00:03:32.860 --> 00:03:37.860
- And then we say send. Now, remember I said that you can simultaneously send and receive on these sockets,
+00:01:39.860 --> 00:01:41.280
+far, now you put try and
 
-00:03:37.860 --> 00:03:46.760
- but the protocol tells us whether the first thing we're supposed to do is listen or talk, and we're the browser in this case, and so we're supposed to talk first.
+00:01:41.280 --> 00:01:44.630
+accept around this, but I want to
+keep this really short, so I'm not
 
-00:03:46.760 --> 00:03:53.960
- So we send the request out, and that's just like you typed it in Telnet, because in effect you're scripting Telnet.
+00:01:44.630 --> 00:01:45.600
+putting in all the
 
-00:03:53.960 --> 00:04:05.660
- Telnet, we liked Telnet in the old days because it was kind of like a socket. I could connect to any host, any port, and type things and see if it's broken or not.
+00:01:45.600 --> 00:01:51.070
+stuff, all the error checking. So
+connect might blow up. Socket.socket
 
-00:04:05.660 --> 00:04:14.860
- And then the protocol says once the server has received the first line, any headers, and then the blank line, then it's to return it.
+00:01:51.070 --> 00:01:52.000
+won't blow up because it's
 
-00:04:14.860 --> 00:04:24.660
- So then the next part of this is we're going to have a little loop. So the protocol tells us we are supposed to receive data until the socket's closed.
+00:01:52.000 --> 00:01:55.540
+like unless you don't have networking
+at all in your computer, but it's
 
-00:04:24.660 --> 00:04:31.260
- And at the bottom of that Telnet, you saw that it sent a bunch of lines, like the four, I think, and then it closed it.
+00:01:55.540 --> 00:01:56.800
+unlikely these days.
 
-00:04:31.260 --> 00:04:37.860
- That's what's going on here. We are retrieving data, and then this receive, this actually waits.
+00:01:56.800 --> 00:02:01.620
+But mysock.connect is like dial the
+phone, dial the data phone to this
 
-00:04:37.860 --> 00:04:47.860
- If the server is coming slower, the network is slow, this piece of Python will be, sit, sit, sit, sit, got a little bit, got a little bit up to 512 characters.
+00:02:01.620 --> 00:02:02.720
+endpoint, and it includes
 
-00:04:47.860 --> 00:04:54.960
- It will wait until it's gotten 512, or it's done and it's got 100 or so.
+00:02:02.720 --> 00:02:07.340
+the port, the port 80 that we talked
+about before. And now we need to
 
-00:04:54.960 --> 00:05:01.260
- But the receive is a blocking, waiting operation in Python, says give me up to the next 512 characters.
+00:02:07.340 --> 00:02:09.040
+send a command. And in this
 
-00:05:01.260 --> 00:05:06.260
- Now, usually the network's so fast that the Python doesn't even wait because the operating system already has it.
+00:02:09.040 --> 00:02:12.270
+command, it's exactly what we talked
+about before. It's exactly what we
 
-00:05:06.260 --> 00:05:19.260
- But we get it, and if we get no data whatsoever, that isn't our indication that the network connection, the socket has been hung up on, closed by the remote server, and away you go.
+00:02:12.270 --> 00:02:14.800
+sent via telnet. It's a get,
 
-00:05:19.260 --> 00:05:28.260
- So that's why we are going to break if the length of the data is less than one. And if not, we're going to simply print out the data, but we're decoding it.
+00:02:14.800 --> 00:02:18.870
+followed by a space, followed by our
+URL, followed by a space, followed
 
-00:05:28.260 --> 00:05:35.660
- And that's because the data that comes in is in UTF-8, but the print statement wants to print Unicode.
+00:02:18.870 --> 00:02:19.440
+by a protocol,
 
-00:05:35.660 --> 00:05:42.960
- And so decode says, here's a variable that has UTF-8 in it, convert it to Unicode for printing inside of Python.
+00:02:19.440 --> 00:02:24.560
+HTTP/1.0, and then we hit the enter.
+Now it turns out in network world,
 
-00:05:42.960 --> 00:05:51.860
- So because this data is externalized to us, we encode it before we send it, and we decode it when we receive it, before we use it.
+00:02:24.560 --> 00:02:25.360
+you actually hit
 
-00:05:51.860 --> 00:06:01.260
- Because Python inside itself doesn't use UTF-8, Python inside itself uses Unicode, which is awesome and a whole separate conversation.
+00:02:25.360 --> 00:02:32.140
+two things. It's the /r/n is a return
+and a new line. And you have to
 
-00:06:01.260 --> 00:06:08.260
- I'm just kind of bringing that up to remind you how important it is, because we're not going to write much of this in Python, really.
+00:02:32.140 --> 00:02:33.840
+hit it twice, the enter at
 
-00:06:08.260 --> 00:06:12.660
- And all this stuff is taken care of for us in web servers when we get to that point.
+00:02:33.840 --> 00:02:36.690
+the beginning of the first line,
+and then remember we had to put that
 
-00:06:12.660 --> 00:06:22.660
- But it's just a good time to review Python's strings and Unicode and encode and decode, because it's really important.
+00:02:36.690 --> 00:02:38.080
+blank line in because to say no
 
-00:06:22.660 --> 00:06:29.460
- So if you run this and you've got it right, it runs pretty simply.
+00:02:38.080 --> 00:02:41.310
+headers. Now we would put in between
+here, we'd put all our headers in
 
-00:06:29.460 --> 00:06:35.760
- Let's get the color back, get it back to yellow here.
+00:02:41.310 --> 00:02:42.400
+there if we were going to
 
-00:06:35.760 --> 00:06:45.760
- So if you run it in your system, Python socket1.py, all the work is done up here before you see your first output.
+00:02:42.400 --> 00:02:46.400
+do that, but we're not going to do
+that. And then you have to use
+encode.
 
-00:06:45.760 --> 00:06:49.560
- And then all this output that you see is just this loop running.
+00:02:46.400 --> 00:02:47.840
+Encode means that the data
 
-00:06:49.560 --> 00:06:53.460
- And what you see is really the exact headers that are coming from this server.
+00:02:47.840 --> 00:02:51.710
+sent across the internet is generally
+sent in what's called UTF-8.
 
-00:06:53.460 --> 00:06:58.160
- And then you see a blank line, and then you see the actual page that's coming out.
+00:02:51.710 --> 00:02:53.280
+Inside of Python, the data
 
-00:06:58.160 --> 00:07:03.960
- And you don't see it, but at the end here, the connection gets closed, and you break out, and you're done.
+00:02:53.280 --> 00:02:57.790
+is in Unicode so that you can put
+literally any character in a Python
 
-00:07:03.960 --> 00:07:08.760
- And then we close our end of the socket.
+00:02:57.790 --> 00:02:59.760
+string, and then preparing
 
-00:07:08.760 --> 00:07:10.160
- The far end was already closed.
+00:02:59.760 --> 00:03:04.840
+it to send it out across the internet,
+we encode it into the more dense
 
-00:07:10.160 --> 00:07:13.160
- That's how we know to stop reading data.
+00:03:04.840 --> 00:03:07.120
+UTF, more compressed UTF-8
 
-00:07:13.160 --> 00:07:20.760
- And then we hang ourselves up so that our local system does not end up with a bunch of half hung up phone calls.
+00:03:07.120 --> 00:03:10.890
+format, rather than we don't send
+strings across the internet in Unicode
 
-00:07:20.760 --> 00:07:26.560
- And so that's basically how we talk to a socket in Python.
+00:03:10.890 --> 00:03:12.320
+in general. I mean, it's
 
-00:07:26.560 --> 00:07:33.560
- Now, that was literally 10 years ago how I would debug applications.
+00:03:12.320 --> 00:03:17.530
+very rare, but you'd have to control
+both ends. We want to send them in
 
-00:07:33.560 --> 00:07:37.660
- I would like Telnet or write a little thing like that and dump all the headers.
+00:03:17.530 --> 00:03:20.560
+UTF-8. And so the string,
 
-00:07:37.660 --> 00:07:40.360
- And that got really tiring, really boring, really tiring.
+00:03:20.560 --> 00:03:23.790
+get blah blah blah,
+that's in the Unicode string in
+Python, and dot encode
 
-00:07:40.360 --> 00:07:44.160
- And so browser developer mode is going to be your friend.
+00:03:23.790 --> 00:03:25.040
+says convert this into a
 
-00:07:44.160 --> 00:07:47.460
- In a way, browser developer mode-- and I'm going to have a separate video on this.
+00:03:25.040 --> 00:03:30.550
+UTF-8 string. And so command, cmd,
+is a variable that has a UTF-8
 
-00:07:47.460 --> 00:07:54.660
- Browser developer mode lets you look at the sent headers, the received headers, the received data, the sent data, what URL it went to.
+00:03:30.550 --> 00:03:31.280
+string in it.
 
-00:07:54.660 --> 00:08:01.160
- And it's super awesome, especially because a lot of web pages have like 40 to 150 request response cycles.
+00:03:31.280 --> 00:03:35.750
+And then we say send. Now remember
+I said that you can simultaneously
 
-00:08:01.160 --> 00:08:03.660
- So you don't want to debug them all by hand.
+00:03:35.750 --> 00:03:36.960
+send and receive on these
 
-00:08:03.660 --> 00:08:08.560
- You just let the browser do its thing and say, what was that second one and what went wrong in the second one?
+00:03:36.960 --> 00:03:40.000
+sockets, but the protocol tells
+us whether the first thing we're
 
-00:08:08.560 --> 00:08:13.760
- I spent a lot of time when I'm debugging web applications using the developer mode.
+00:03:40.000 --> 00:03:42.080
+supposed to do is listen or talk.
 
-00:08:13.760 --> 00:08:17.160
- And that's why I have a special little video that gets you familiar with it.
+00:03:42.080 --> 00:03:46.720
+And we're the browser in this case,
+and so we're supposed to talk first.
 
-00:08:17.160 --> 00:08:23.660
- And I tell you, by the time you've done web stuff for a little while, you're going to know your browser developer mode.
+00:03:46.720 --> 00:03:48.640
+So we send the request out,
 
-00:08:23.660 --> 00:08:31.560
- So next, we're going to talk about writing code in the server to respond to these requests.
+00:03:48.640 --> 00:03:52.640
+and that's just like you typed it
+in Telnet, because in effect you're
+
+00:03:52.640 --> 00:03:54.800
+scripting Telnet. Telnet,
+
+00:03:54.800 --> 00:03:58.280
+we liked Telnet in the old days
+because it was kind of like a socket. I
+
+00:03:58.280 --> 00:03:59.680
+could connect to any host,
+
+00:03:59.680 --> 00:04:06.160
+any port, and type things and see
+if it's broken or not. And the
+
+00:04:06.160 --> 00:04:08.800
+protocol says once the server has
+
+00:04:08.800 --> 00:04:13.880
+received the first line, any headers,
+and then the blank line, then it's
+
+00:04:13.880 --> 00:04:15.760
+to return it. So then the
+
+00:04:15.760 --> 00:04:19.890
+next part of this is we're going to
+have a little loop. So the protocol
+
+00:04:19.890 --> 00:04:21.360
+tells us we are supposed to
+
+00:04:21.360 --> 00:04:25.660
+receive data until the socket's
+closed. And at the bottom of that
+Telnet,
+
+00:04:25.660 --> 00:04:26.880
+you saw that it sent a
+
+00:04:26.880 --> 00:04:31.010
+bunch of lines, like the four I
+think, and then it closed it. That's
+
+00:04:31.010 --> 00:04:33.040
+what's going on here. We are
+
+00:04:33.040 --> 00:04:37.660
+retrieving data, and then this
+receive, this actually waits. If the
+
+00:04:37.660 --> 00:04:39.200
+server's coming slower,
+
+00:04:39.200 --> 00:04:43.910
+the network is slow, this piece of
+Python will be, sit, sit, sit, sit,
+
+00:04:43.910 --> 00:04:45.040
+oh, got a little bit,
+
+00:04:45.040 --> 00:04:49.240
+got a little bit, up to 512 characters,
+it will wait until it's gotten
+
+00:04:49.240 --> 00:04:53.280
+512, or it's done and it's
+
+00:04:53.280 --> 00:04:57.750
+got 100 or so. But the receive is
+a blocking, waiting operation in
+
+00:04:57.750 --> 00:04:59.440
+Python. It says give me up
+
+00:04:59.440 --> 00:05:02.840
+to the next 512 characters. Now,
+usually the network's so fast that the
+
+00:05:02.840 --> 00:05:03.760
+Python doesn't even
+
+00:05:03.760 --> 00:05:09.510
+wait because the operating system
+already has it. But we get it, and if
+
+00:05:09.510 --> 00:05:11.760
+we get no data whatsoever,
+
+00:05:11.760 --> 00:05:14.780
+that isn't our indication that the
+network connection, the socket has
+
+00:05:14.780 --> 00:05:16.160
+been hung up on,
+
+00:05:16.160 --> 00:05:19.880
+closed by the remote server, and
+away you go. So that's why we are
+
+00:05:19.880 --> 00:05:21.280
+going to break if the length
+
+00:05:21.280 --> 00:05:26.360
+of the data is less than one. And
+if not, we're going to simply print
+
+00:05:26.360 --> 00:05:27.200
+out the data,
+
+00:05:27.200 --> 00:05:31.120
+but we're decoding it. And that's
+because the data that comes in is in
+
+00:05:31.120 --> 00:05:32.640
+UTF-8, but the print
+
+00:05:32.640 --> 00:05:37.720
+statement wants to print Unicode.
+And so decode says, here's a variable
+
+00:05:37.720 --> 00:05:39.280
+that has UTF-8 in it,
+
+00:05:39.280 --> 00:05:44.360
+convert it to Unicode for printing
+inside of Python. So the, because
+
+00:05:44.360 --> 00:05:46.640
+this data is externalized to us,
+
+00:05:46.640 --> 00:05:50.760
+we encode it before we send it,
+and we decode it when we receive it
+
+00:05:50.760 --> 00:05:52.240
+before we use it, because
+
+00:05:52.240 --> 00:05:57.920
+Python inside itself doesn't use
+UTF-8. Python inside itself uses
+Unicode,
+
+00:05:57.920 --> 00:05:59.680
+which is awesome and
+
+00:05:59.680 --> 00:06:03.430
+a whole separate conversation.
+I'm just kind of bringing that up to
+
+00:06:03.430 --> 00:06:04.880
+remind you how important it
+
+00:06:04.880 --> 00:06:08.130
+is, because we're not going to write
+much of this in Python, really,
+
+00:06:08.130 --> 00:06:09.360
+and all this stuff is taken
+
+00:06:09.360 --> 00:06:13.170
+care of for us in web servers when
+we get to that point. But it's just
+
+00:06:13.170 --> 00:06:14.960
+a good time to review
+
+00:06:14.960 --> 00:06:19.310
+Python's strings and Unicode and
+encode and decode, because it's really
+
+00:06:19.310 --> 00:06:20.240
+important.
+
+00:06:20.240 --> 00:06:29.350
+So if you run this,
+and you've got it right,
+it runs pretty simply. Let's
+
+00:06:29.350 --> 00:06:31.040
+get the color back.
+
+00:06:31.040 --> 00:06:38.520
+Get it back to yellow here. So if
+you run it in your system, Python
+
+00:06:38.520 --> 00:06:39.680
+socket1.py,
+
+00:06:42.080 --> 00:06:45.690
+it will, all the work is done up here
+before you see your first output,
+
+00:06:45.690 --> 00:06:46.640
+and then this,
+
+00:06:46.640 --> 00:06:49.980
+all this output that you see is
+just this loop running. And what you
+
+00:06:49.980 --> 00:06:51.280
+see is really the exact
+
+00:06:51.280 --> 00:06:54.800
+headers that are coming from this
+server, and then you see a blank line,
+
+00:06:54.800 --> 00:06:56.080
+and then you see the actual
+
+00:06:56.080 --> 00:07:00.590
+page that's coming out. And you don't
+see it, but at the end here, the
+
+00:07:00.590 --> 00:07:02.240
+connection gets closed,
+
+00:07:02.240 --> 00:07:05.880
+and you break out, and you're done.
+And then we close our end of the
+
+00:07:05.880 --> 00:07:08.640
+socket. The socket,
+
+00:07:08.640 --> 00:07:12.080
+the far end was already closed. That's
+how we know to stop reading data.
+
+00:07:12.080 --> 00:07:13.920
+And then we hang
+
+00:07:13.920 --> 00:07:18.590
+ourselves up so that our local system
+does not end up with a bunch of
+
+00:07:18.590 --> 00:07:20.640
+half hung up phone calls.
+
+00:07:20.640 --> 00:07:28.120
+And so that's basically how we talk
+to a socket in Python. Now, that
+
+00:07:28.120 --> 00:07:31.680
+was literally 10 years ago,
+
+00:07:31.680 --> 00:07:34.920
+how I would debug applications. I
+would like Telnet or write a little
+
+00:07:34.920 --> 00:07:36.160
+thing like that and dump all
+
+00:07:36.160 --> 00:07:40.210
+the headers. And that got really
+tiring, really boring, really tiring.
+
+00:07:40.210 --> 00:07:42.400
+And so browser developer
+
+00:07:42.400 --> 00:07:45.490
+mode is going to be your friend. In
+a way, browser developer mode, and
+
+00:07:45.490 --> 00:07:46.240
+I'm going to have a separate
+
+00:07:46.240 --> 00:07:50.290
+video on this, browser developer mode
+lets you look at the sent headers,
+
+00:07:50.290 --> 00:07:51.680
+the received headers,
+
+00:07:51.680 --> 00:07:55.100
+the received data, the sent data,
+what URL it went to. And it's super
+
+00:07:55.100 --> 00:07:56.320
+awesome, especially because a
+
+00:07:56.320 --> 00:08:01.400
+lot of web pages have like 40 to
+150 request response cycles. So you
+
+00:08:01.400 --> 00:08:02.800
+don't want to debug them
+
+00:08:02.800 --> 00:08:05.890
+all by hand. You just let the browser
+do its thing and say, what was
+
+00:08:05.890 --> 00:08:07.360
+that second one and what went
+
+00:08:07.360 --> 00:08:10.790
+wrong in the second one? I spent a
+lot of time when I'm debugging web
+
+00:08:10.790 --> 00:08:12.960
+applications using the
+
+00:08:12.960 --> 00:08:15.960
+developer mode. And that's why I
+have a special little video that gets
+
+00:08:15.960 --> 00:08:17.040
+you familiar with it.
+
+00:08:17.040 --> 00:08:20.270
+And I tell you, by the time you've
+done web stuff for a little while,
+
+00:08:20.270 --> 00:08:21.200
+you're going to know your
+
+00:08:21.200 --> 00:08:25.710
+browser developer mode. So next,
+we're going to talk about writing code
+
+00:08:25.710 --> 00:08:26.880
+in the server to respond
+
+00:08:26.880 --> 00:08:36.720
+to these requests.

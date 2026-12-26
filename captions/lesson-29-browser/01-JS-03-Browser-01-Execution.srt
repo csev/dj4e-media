@@ -1,479 +1,863 @@
 1
-00:00:00,000 --> 00:00:03,480
- Hello, and welcome to our lecture on JavaScript and the browser.
+00:00:00,000 --> 00:00:03,440
+Hello, and welcome to our lecture
+on JavaScript and the browser.
 
 2
-00:00:03,480 --> 00:00:08,560
- So JavaScript is a programming language, but more importantly it typically runs in the browser.
+00:00:03,440 --> 00:00:05,280
+So JavaScript is a
+programming language,
 
 3
-00:00:08,560 --> 00:00:11,480
- In the browser there are some special things.
+00:00:05,280 --> 00:00:08,480
+but more importantly,
+it typically runs in the browser.
 
 4
-00:00:11,480 --> 00:00:16,320
- If you're just writing Python, right, you've got this whole operating system, whether it's
+00:00:08,480 --> 00:00:11,480
+In the browser,
+there are some special things.
 
 5
-00:00:16,320 --> 00:00:21,400
- Windows or Mac or Linux, that threads things, that allows you to write a piece of code that
+00:00:11,480 --> 00:00:13,480
+If you're just
+writing Python, right,
 
 6
-00:00:21,400 --> 00:00:26,960
- says put out a prompt, wait for some input.
+00:00:13,480 --> 00:00:16,100
+you've got this whole
+operating system,
 
 7
-00:00:26,960 --> 00:00:34,000
- When the input comes, write a loop, make a URL lib request, wait for that request.
+00:00:16,100 --> 00:00:17,920
+whether it's Windows
+or Mac or Linux,
 
 8
-00:00:34,000 --> 00:00:38,240
- When that request comes, open up a database connection, put that data in the database
+00:00:17,920 --> 00:00:21,400
+that threads things, that allows
+you to write a piece of code
 
 9
-00:00:38,240 --> 00:00:42,920
- and there's this whole thing where you're like go wait, go wait, go wait.
+00:00:21,400 --> 00:00:26,400
+that says, put out a prompt,
+wait for some input.
 
 10
-00:00:42,920 --> 00:00:47,800
- An operating system is taking care of the fact that your laptop keeps working while
+00:00:26,400 --> 00:00:29,080
+When the input comes, write a loop.
 
 11
-00:00:47,800 --> 00:00:54,400
- this program is waiting, but that's not how it works in JavaScript and the browser.
+00:00:29,080 --> 00:00:33,920
+Make a URL lib request,
+wait for that request.
 
 12
-00:00:54,400 --> 00:00:59,040
- In the JavaScript and the browser, this whole idea of waiting for something isn't anathema
+00:00:33,920 --> 00:00:37,080
+When that request comes,
+open up a database connection,
 
 13
-00:00:59,040 --> 00:01:02,360
- because it does what's called cooperative multitasking.
+00:00:37,080 --> 00:00:38,360
+put that data in the database.
 
 14
-00:01:02,360 --> 00:01:06,240
- And so in some ways JavaScript is not just a programming language, but it's also kind
+00:00:38,360 --> 00:00:40,280
+And there's this whole
+thing where you're like,
 
 15
-00:01:06,240 --> 00:01:10,560
- of part of what we think of typically as the operating system.
+00:00:40,280 --> 00:00:42,800
+go wait, go wait, go wait.
 
 16
-00:01:10,560 --> 00:01:15,400
- We got to help the browser work with things like document object model being updated,
+00:00:42,800 --> 00:00:44,720
+And operating system is
+taking care of the fact
 
 17
-00:01:15,400 --> 00:01:19,700
- the visible window being scrolled and tabs, multiple tabs are going on, events are happening
+00:00:44,720 --> 00:00:49,200
+that your laptop keeps working
+while this program is waiting.
 
 18
-00:01:19,700 --> 00:01:26,560
- and timers are happening and we have much more responsibility in the browser than we
+00:00:49,200 --> 00:00:54,360
+But that's not how it works
+in JavaScript and the browser.
 
 19
-00:01:26,560 --> 00:01:31,180
- do sort of in Python just running on your laptop.
+00:00:54,360 --> 00:00:55,480
+In the JavaScript and the browser,
 
 20
-00:01:31,180 --> 00:01:34,500
- So there's a couple of places that JavaScript can execute.
+00:00:55,480 --> 00:00:59,060
+this whole idea of waiting
+for something isn't anathema,
 
 21
-00:01:34,500 --> 00:01:40,800
- Inline is the documents being parsed, at this point document parsing stops and then JavaScript
+00:00:59,060 --> 00:01:02,280
+because it does what's called
+cooperative multitasking.
 
 22
-00:01:40,800 --> 00:01:41,800
- runs.
+00:01:02,280 --> 00:01:03,240
+And so in some ways,
 
 23
-00:01:41,800 --> 00:01:46,920
- You can take over, you can throw away all the rest of the document if you want.
+00:01:03,240 --> 00:01:05,440
+JavaScript is not just
+a programming language,
 
 24
-00:01:46,920 --> 00:01:51,340
- Or there's some kind of a UI event like a click or something else happening, a resize
+00:01:05,440 --> 00:01:08,600
+but it's also kind of part
+of what we think of typically
 
 25
-00:01:51,340 --> 00:01:57,880
- of a window or a timer can expire or some asynchronous activity like a retrieval of some
+00:01:08,600 --> 00:01:10,500
+as the operating system.
 
 26
-00:01:57,880 --> 00:02:01,360
- data finishing and then activates your code.
+00:01:10,500 --> 00:01:12,900
+We got to help the
+browser work with things
 
 27
-00:02:01,360 --> 00:02:06,520
- Now the key thing we talked about this in JavaScript is that first class functions are
+00:01:12,900 --> 00:01:15,380
+like document object
+model being updated,
 
 28
-00:02:06,520 --> 00:02:12,440
- essential to this execution model because we have to basically say when this happens,
+00:01:15,380 --> 00:01:17,680
+the visible window
+being scrolled and tabs,
 
 29
-00:02:12,440 --> 00:02:15,360
- run this code and the code is data.
+00:01:17,680 --> 00:01:19,800
+multiple tabs are going on,
+events are happening,
 
 30
-00:02:15,360 --> 00:02:21,120
- And so to some degree we say set something up and I'm handing you some code to handle
+00:01:19,800 --> 00:01:21,800
+and timers are happening.
 
 31
-00:02:21,120 --> 00:02:23,120
- this event.
+00:01:21,800 --> 00:01:26,360
+And we have much more
+responsibility in the browser
 
 32
-00:02:23,120 --> 00:02:27,280
- So let's take a look at this 01noscript.htm.
+00:01:26,360 --> 00:01:31,100
+than we do sort of in Python
+just running on your laptop.
 
 33
-00:02:27,280 --> 00:02:31,980
- This has no JavaScript and we've been talking about this all along where something comes
+00:01:31,100 --> 00:01:34,400
+So there's a couple of places
+that JavaScript can execute.
 
 34
-00:02:31,980 --> 00:02:32,980
- from the server.
+00:01:34,400 --> 00:01:36,520
+Inline is the
+documents being parsed.
 
 35
-00:02:32,980 --> 00:02:36,120
- Here we have a header tag, h1 tag and a p tag.
+00:01:36,520 --> 00:01:40,060
+At this point,
+document parsing stops
 
 36
-00:02:36,120 --> 00:02:41,460
- We parse, the browser parses that response and then writes the document object model.
+00:01:40,060 --> 00:01:41,200
+and then JavaScript runs.
 
 37
-00:02:41,460 --> 00:02:46,680
- And so when you do an inspect element you're actually not seeing the exact text that came
+00:01:41,200 --> 00:01:44,560
+You can take over,
+you can throw away
 
 38
-00:02:46,680 --> 00:02:48,500
- from the server.
+00:01:44,560 --> 00:01:46,820
+all the rest of the
+document if you want.
 
 39
-00:02:48,500 --> 00:02:55,620
- You are seeing the document object model that the browser created as it read that document
+00:01:46,820 --> 00:01:48,320
+Or there's some kind of a UI event
 
 40
-00:02:55,620 --> 00:02:57,040
- and so this whole parse response.
+00:01:48,320 --> 00:01:50,760
+like a click or
+something else happening,
 
 41
-00:02:57,040 --> 00:03:01,920
- And in this particular page there is no JavaScript and so the JavaScript is sort of sitting there
+00:01:50,760 --> 00:01:54,120
+a resize of a window,
+or a timer can expire,
 
 42
-00:03:01,920 --> 00:03:05,880
- in your browser but it's not currently active.
+00:01:54,120 --> 00:01:57,680
+or some asynchronous
+activity like a retrieval
 
 43
-00:03:05,880 --> 00:03:10,320
- Here is a completely different page and this is the sum total.
+00:01:57,680 --> 00:02:01,320
+of some data finishing and
+then activates your code.
 
 44
-00:03:10,320 --> 00:03:16,100
- It's a script tag, document.write, document.write and a slash script.
+00:02:01,320 --> 00:02:04,420
+Now the key thing we talked
+about this in JavaScript
 
 45
-00:03:16,100 --> 00:03:23,280
- There is no HTML in this page and that's because as the document is being parsed it sees the
+00:02:04,420 --> 00:02:07,280
+is that first class
+functions are essential
 
 46
-00:03:23,280 --> 00:03:27,440
- script tag and then it runs JavaScript, the code.
+00:02:07,280 --> 00:02:08,600
+to this execution model,
 
 47
-00:03:27,440 --> 00:03:32,300
- Document is a predefined object which is the document object model.
+00:02:08,600 --> 00:02:12,280
+because we have to basically
+say when this happens,
 
 48
-00:03:32,300 --> 00:03:37,920
- Document.write allows you in JavaScript to write HTML into the DOM.
+00:02:12,280 --> 00:02:15,240
+run this code and the code is data.
 
 49
-00:03:37,920 --> 00:03:42,720
- So we write two lines, the exact same two lines that were in the previous example and
+00:02:15,240 --> 00:02:18,100
+And so to some degree,
+we say set something up
 
 50
-00:03:42,720 --> 00:03:45,320
- so when that's all said and done we run the parse response.
+00:02:18,100 --> 00:02:22,140
+and I'm handing you some
+code to handle this event.
 
 51
-00:03:45,320 --> 00:03:50,400
- There's no HTML in this, I've exaggerated this to make the point of course.
+00:02:23,080 --> 00:02:27,040
+So let's take a look
+at this 01noscript.htm.
 
 52
-00:03:50,400 --> 00:03:54,800
- We parse the response, we run the JavaScript and the JavaScript writes the document object
+00:02:27,040 --> 00:02:29,520
+This has no JavaScript
+and we've been talking
 
 53
-00:03:54,800 --> 00:03:55,800
- model.
+00:02:29,520 --> 00:02:32,780
+about this all along where
+something comes from the server.
 
 54
-00:03:55,800 --> 00:03:58,000
- The DOM belongs to JavaScript.
+00:02:32,780 --> 00:02:36,080
+Here we have a header tag,
+h1 tag, and a p tag.
 
 55
-00:03:58,000 --> 00:04:03,260
- You when you're writing JavaScript you own the browser, you are in charge.
+00:02:36,080 --> 00:02:38,620
+We parse, the browser
+parses that response
 
 56
-00:04:03,260 --> 00:04:08,720
- So if you look at the inspector, the source code that came was the script, these four
+00:02:38,620 --> 00:02:41,360
+and then writes the
+document object model.
 
 57
-00:04:08,720 --> 00:04:13,840
- lines of script and document.write, document.write and slash script but the document object model
+00:02:41,360 --> 00:02:43,080
+And so when you do
+an inspect element,
 
 58
-00:04:13,840 --> 00:04:18,840
- when it's all said and done is the same as in the previous example.
+00:02:43,080 --> 00:02:45,960
+you're actually not
+seeing the exact text
 
 59
-00:04:18,840 --> 00:04:21,480
- Now we've been doing this for a while.
+00:02:45,960 --> 00:02:48,420
+that came from the server.
 
 60
-00:04:21,480 --> 00:04:27,880
- We've been like making certain tags like the anchor tag, have an on click event and then
+00:02:48,420 --> 00:02:51,360
+You are seeing the
+document object model
 
 61
-00:04:27,880 --> 00:04:29,880
- we call some JavaScript.
+00:02:51,360 --> 00:02:55,720
+that the browser created
+as it read that document.
 
 62
-00:04:29,880 --> 00:04:35,200
- Now this is my func open, print, close, print, semicolon is some JavaScript except it's inside
+00:02:55,720 --> 00:02:57,000
+And so this whole parse response.
 
 63
-00:04:35,200 --> 00:04:38,140
- of a string which means it's being executed.
+00:02:57,000 --> 00:03:00,160
+And in this particular page,
+there is no JavaScript.
 
 64
-00:04:38,140 --> 00:04:45,920
- It's actually being parsed and executed at the moment that the click happens and then
+00:03:00,160 --> 00:03:02,000
+And so the JavaScript
+sort of is sitting there
 
 65
-00:04:45,920 --> 00:04:50,040
- in the script tag we create a function called my func and just put nice little console dot
+00:03:02,000 --> 00:03:04,760
+in your browser,
+but it's not currently active.
 
 66
-00:04:50,040 --> 00:04:52,440
- log i was clicked in there.
+00:03:04,760 --> 00:03:08,560
+Here is a completely different page.
 
 67
-00:04:52,440 --> 00:04:59,240
- So the way this works is the HTML comes, JavaScript doesn't actually run during the parsing except
+00:03:08,560 --> 00:03:10,240
+And this is the sum total.
 
 68
-00:04:59,240 --> 00:05:00,520
- to create the function.
+00:03:10,240 --> 00:03:14,480
+It's a script tag,
+document.write, document.write
 
 69
-00:05:00,520 --> 00:05:01,520
- There's no other thing.
+00:03:14,480 --> 00:03:16,000
+and a slash script.
 
 70
-00:05:01,520 --> 00:05:06,080
- It doesn't actually, the log doesn't come out but then later when the dom is shown there
+00:03:16,000 --> 00:03:18,940
+There is no HTML in this page.
 
 71
-00:05:06,080 --> 00:05:07,080
- is an event.
+00:03:18,940 --> 00:03:22,840
+And that's because as the
+document is being parsed,
 
 72
-00:05:07,080 --> 00:05:10,800
- You can see that there's an event associated with that anchor tag and if you look at the
+00:03:22,840 --> 00:03:26,840
+it sees the script tag and then
+it runs JavaScript, the code.
 
 73
-00:05:10,800 --> 00:05:14,560
- document object model with inspect you see oh this one has an event.
+00:03:26,840 --> 00:03:29,840
+Document is a predefined object,
 
 74
-00:05:14,560 --> 00:05:19,600
- Well it's kind of obvious this one has an event because the on click is our way of indicating
+00:03:29,840 --> 00:03:31,960
+which is the document object model.
 
 75
-00:05:19,600 --> 00:05:22,320
- that there's an event.
+00:03:31,960 --> 00:03:34,880
+Document.write allows
+you in JavaScript
 
 76
-00:05:22,320 --> 00:05:29,940
- Now after the page shows up then you click on the word click me and then the JavaScript
+00:03:34,880 --> 00:03:37,840
+to write HTML into the DOM.
 
 77
-00:05:29,940 --> 00:05:31,400
- runs.
+00:03:37,840 --> 00:03:40,760
+So we write two lines,
+the exact same two lines
 
 78
-00:05:31,400 --> 00:05:36,320
- The JavaScript is from a string, the string is in a sense compiled or parsed or whatever
+00:03:40,760 --> 00:03:42,360
+that were in the previous example.
 
 79
-00:05:36,320 --> 00:05:43,520
- you want to say and then the code runs and so the on click event is handed a string of
+00:03:42,360 --> 00:03:44,000
+And so when that's
+all said and done,
 
 80
-00:05:43,520 --> 00:05:47,120
- source code and again first class function.
+00:03:44,000 --> 00:03:47,280
+we run the parse response,
+there's no HTML in this.
 
 81
-00:05:47,120 --> 00:05:51,120
- We've been doing this all along and if you go back and think about something we used
+00:03:47,280 --> 00:03:50,320
+I've exaggerated this to
+make the point, of course.
 
 82
-00:05:51,120 --> 00:05:57,100
- to use, we've been using on click for things like the cancel key so that we can do things
+00:03:50,320 --> 00:03:52,620
+We parse the response,
+we run the JavaScript
 
 83
-00:05:57,100 --> 00:05:58,100
- in there.
+00:03:52,620 --> 00:03:55,720
+and the JavaScript writes
+the document object model.
 
 84
-00:05:58,100 --> 00:06:00,880
- We still, it's just a way to indicate JavaScript.
+00:03:55,720 --> 00:03:57,880
+The DOM belongs to JavaScript.
 
 85
-00:06:00,880 --> 00:06:04,060
- You can call a function or you can just put the JavaScript right there.
+00:03:57,880 --> 00:04:01,400
+You, when you're writing JavaScript,
+you own the browser.
 
 86
-00:06:04,060 --> 00:06:07,300
- Sometimes you'll see several lines of JavaScript in an on click method.
+00:04:01,400 --> 00:04:03,160
+You are in charge.
 
 87
-00:06:07,300 --> 00:06:11,460
- Another way to run the code is as the result of a timer.
+00:04:03,160 --> 00:04:06,400
+So if you look at the inspector,
 
 88
-00:06:11,460 --> 00:06:16,120
- So here we have a page, it's got an H1, it's got a P tag and it's got some script and that's
+00:04:06,400 --> 00:04:08,440
+the source code that
+came was the script,
 
 89
-00:06:16,120 --> 00:06:18,060
- all part of the parsing of the response.
+00:04:08,440 --> 00:04:10,320
+these four lines of
+script and document.write,
 
 90
-00:06:18,060 --> 00:06:25,440
- Now the script basically runs and it says define a function called my func that says
+00:04:10,320 --> 00:04:12,680
+document.write and script,
+slash script.
 
 91
-00:06:25,440 --> 00:06:31,000
- console log I was called when it's called later and then set timeout my func 5000.
+00:04:12,680 --> 00:04:15,080
+But the document object model
+when it's all said and done
 
 92
-00:06:31,000 --> 00:06:34,800
- What that basically says, set timeout runs immediately and returns immediately.
+00:04:15,080 --> 00:04:17,920
+is the same as in
+the previous example.
 
 93
-00:06:34,800 --> 00:06:35,880
- It does not wait.
+00:04:17,920 --> 00:04:21,360
+Now, we've been doing
+this for a while.
 
 94
-00:06:35,880 --> 00:06:37,440
- It's not like input in Python.
+00:04:21,360 --> 00:04:26,120
+We've been like making certain tags,
+like the anchor tag,
 
 95
-00:06:37,440 --> 00:06:38,440
- It doesn't wait.
+00:04:26,120 --> 00:04:29,840
+have an on click event and
+then we call some JavaScript.
 
 96
-00:06:38,440 --> 00:06:40,240
- It happens instantly.
+00:04:29,840 --> 00:04:32,600
+Now this is my func,
+open, print, close, print,
 
 97
-00:06:40,240 --> 00:06:46,500
- You are registering a handler that's triggered five seconds afterwards.
+00:04:32,600 --> 00:04:34,240
+semi-column is some JavaScript,
 
 98
-00:06:46,500 --> 00:06:48,320
- And we say console log timer started.
+00:04:34,240 --> 00:04:35,880
+except it's inside of a string,
 
 99
-00:06:48,320 --> 00:06:52,720
- So if you look at the output, you see that the first thing that happened was that the
+00:04:35,880 --> 00:04:38,040
+which means it's being executed.
 
 100
-00:06:52,720 --> 00:06:54,800
- timer was started.
+00:04:38,040 --> 00:04:41,920
+It's actually being
+parsed and executed
 
 101
-00:06:54,800 --> 00:07:01,400
- Now if you ran this and you can, 04 timer.htm, you run it and then you count five seconds
+00:04:41,920 --> 00:04:44,420
+at the moment that
+the click happens.
 
 102
-00:07:01,400 --> 00:07:02,880
- and then it says I was called.
+00:04:45,480 --> 00:04:46,960
+And then in the script tag,
 
 103
-00:07:02,880 --> 00:07:09,480
- So this is code that you defined and you said, I want this code to run after a delay.
+00:04:46,960 --> 00:04:48,520
+we create a function called my func
 
 104
-00:07:09,480 --> 00:07:14,880
- And that's one form of an event, a timer expiration event that causes your code to run.
+00:04:48,520 --> 00:04:52,360
+and just put nice little
+console.log i was clicked in there.
 
 105
-00:07:14,880 --> 00:07:20,640
- Now if you take a look at this, first class functions are essential to this, right?
+00:04:52,360 --> 00:04:56,720
+So the way this works
+is the HTML comes,
 
 106
-00:07:20,640 --> 00:07:24,720
- And so I've changed this, 05 function.htm changes this a little bit.
+00:04:56,720 --> 00:04:58,880
+JavaScript doesn't actually
+run during the parsing
 
 107
-00:07:24,720 --> 00:07:26,640
- Now notice there is no parentheses.
+00:04:58,880 --> 00:05:00,440
+except to create the function.
 
 108
-00:07:26,640 --> 00:07:30,680
- Now if you put a parentheses after my func and the set timeout call, it would actually
+00:05:00,440 --> 00:05:01,320
+There's no other thing.
 
 109
-00:07:30,680 --> 00:07:35,760
- then call my func and the log would happen and then you'd get null back and the set timeout
+00:05:01,320 --> 00:05:03,960
+It doesn't actually,
+the log doesn't come out.
 
 110
-00:07:35,760 --> 00:07:37,480
- would actually fail.
+00:05:03,960 --> 00:05:07,000
+But then later when the DOM
+is shown, there is an event.
 
 111
-00:07:37,480 --> 00:07:42,920
- My func is itself with no parentheses is a function reference and we can see this by
+00:05:07,000 --> 00:05:08,920
+You can see that there's
+an event associated
 
 112
-00:07:42,920 --> 00:07:45,960
- adding console log my func to it.
+00:05:08,920 --> 00:05:09,800
+with that anchor tag.
 
 113
-00:07:45,960 --> 00:07:51,160
- So now if you watch the console, you can see the variable my func being printed out.
+00:05:09,800 --> 00:05:12,980
+And if you look at the document
+object model with inspect,
 
 114
-00:07:51,160 --> 00:07:53,020
- And what does it show?
+00:05:12,980 --> 00:05:14,480
+you see, oh, this one has an event.
 
 115
-00:07:53,020 --> 00:07:54,480
- It shows a function.
+00:05:14,480 --> 00:05:16,640
+Well, it's kind of obvious
+this one has an event
 
 116
-00:07:54,480 --> 00:07:57,980
- Like that's what's in my func with no parentheses.
+00:05:16,640 --> 00:05:19,640
+because the onclick is
+our way of indicating
 
 117
-00:07:57,980 --> 00:08:02,760
- My func with a parentheses calls my func, but my func without a parentheses is the,
+00:05:19,640 --> 00:05:20,780
+that there's an event.
 
 118
-00:08:02,760 --> 00:08:06,720
- in this case, parsed source code of the my func function.
+00:05:20,780 --> 00:05:25,140
+Now, after the page shows up,
 
 119
-00:08:06,720 --> 00:08:10,540
- So first class functions are essential to all this eventing.
+00:05:25,140 --> 00:05:28,720
+then you click on the word click me,
 
 120
-00:08:10,540 --> 00:08:13,640
- So up next, we'll talk a little bit about the document object model.
+00:05:28,720 --> 00:05:31,320
+and then the JavaScript runs.
+
+121
+00:05:31,320 --> 00:05:33,920
+So the JavaScript is from a string,
+
+122
+00:05:33,920 --> 00:05:36,120
+the string is in a
+sense compiled or parsed
+
+123
+00:05:36,120 --> 00:05:39,120
+or whatever you wanna say,
+and then the code runs.
+
+124
+00:05:39,120 --> 00:05:44,120
+And so the onclick event is
+handed a string of source code.
+
+125
+00:05:44,640 --> 00:05:47,040
+And again, first class function.
+
+126
+00:05:47,040 --> 00:05:48,920
+We've been doing this all along.
+
+127
+00:05:48,920 --> 00:05:50,920
+And if you go back and think
+about some of the things
+
+128
+00:05:50,920 --> 00:05:52,840
+we used to use,
+we've been using onclick
+
+129
+00:05:52,840 --> 00:05:55,960
+for things like the cancel P
+
+130
+00:05:55,960 --> 00:05:57,520
+so that we can do things in there.
+
+131
+00:05:57,520 --> 00:06:00,840
+We still, it's just a way
+to indicate JavaScript.
+
+132
+00:06:00,840 --> 00:06:01,760
+You can call a function
+
+133
+00:06:01,760 --> 00:06:03,680
+or you can just put the
+JavaScript right there.
+
+134
+00:06:03,680 --> 00:06:05,720
+Sometimes you'll see
+several lines of JavaScript
+
+135
+00:06:05,720 --> 00:06:07,080
+in an onclick method.
+
+136
+00:06:07,080 --> 00:06:11,360
+Another way to run the code
+is as the result of a timer.
+
+137
+00:06:11,360 --> 00:06:13,880
+So here we have a page,
+it's got an H1,
+
+138
+00:06:13,880 --> 00:06:15,840
+it's got a P tag and
+it's got some script.
+
+139
+00:06:15,840 --> 00:06:18,020
+And that's all part of the
+parsing of the response.
+
+140
+00:06:18,020 --> 00:06:20,400
+Now the script basically runs
+
+141
+00:06:20,400 --> 00:06:24,880
+and it says define a
+function called my func
+
+142
+00:06:24,880 --> 00:06:27,560
+that says console log I was
+called when it's called later
+
+143
+00:06:27,560 --> 00:06:30,840
+and then set timeout my func 5000.
+
+144
+00:06:30,840 --> 00:06:33,600
+What that basically says,
+set timeout runs immediately
+
+145
+00:06:33,600 --> 00:06:34,780
+and returns immediately.
+
+146
+00:06:34,780 --> 00:06:37,400
+It does not wait,
+it's not like input in Python.
+
+147
+00:06:37,400 --> 00:06:40,160
+It doesn't wait,
+it happens instantly.
+
+148
+00:06:40,160 --> 00:06:44,240
+You are registering a
+handler that's triggered
+
+149
+00:06:44,240 --> 00:06:46,420
+five seconds afterwards.
+
+150
+00:06:46,420 --> 00:06:48,260
+Then we say console
+log timer started.
+
+151
+00:06:48,260 --> 00:06:49,520
+So if you look at the output,
+
+152
+00:06:49,520 --> 00:06:52,100
+you see that the first
+thing that happened
+
+153
+00:06:52,100 --> 00:06:54,760
+was that the timer was started.
+
+154
+00:06:54,760 --> 00:06:58,600
+Now, if you ran this and you can,
+04 timer.htm,
+
+155
+00:06:58,600 --> 00:07:01,440
+you run it and then
+you count five seconds
+
+156
+00:07:01,440 --> 00:07:02,820
+and then it says I was called.
+
+157
+00:07:02,820 --> 00:07:05,800
+So this is code that you defined
+
+158
+00:07:05,800 --> 00:07:09,440
+and you said I want this
+code to run after a delay
+
+159
+00:07:09,440 --> 00:07:11,080
+and that's one form of an event,
+
+160
+00:07:11,080 --> 00:07:14,800
+a timer expiration event
+that causes your code to run.
+
+161
+00:07:14,800 --> 00:07:16,760
+Now, if you take a look at this,
+
+162
+00:07:16,760 --> 00:07:20,520
+first class functions are
+essential to this, right?
+
+163
+00:07:20,520 --> 00:07:21,920
+And so I've changed this,
+
+164
+00:07:21,920 --> 00:07:24,680
+05 function.htm changes
+this a little bit.
+
+165
+00:07:24,680 --> 00:07:26,600
+Now notice there is no parentheses.
+
+166
+00:07:26,600 --> 00:07:28,440
+Now if you put a
+parentheses after my func
+
+167
+00:07:28,440 --> 00:07:29,960
+in the set timeout call,
+
+168
+00:07:29,960 --> 00:07:32,520
+it would actually then call my func
+
+169
+00:07:32,520 --> 00:07:35,120
+and the log would happen
+and then you'd get null back
+
+170
+00:07:35,120 --> 00:07:37,320
+and the set timeout
+would actually fail.
+
+171
+00:07:37,320 --> 00:07:40,480
+My func is itself
+with no parentheses
+
+172
+00:07:40,480 --> 00:07:42,880
+is a function reference
+and we can see this
+
+173
+00:07:42,880 --> 00:07:45,840
+by adding console log my func to it.
+
+174
+00:07:45,840 --> 00:07:47,520
+So now if you watch the console,
+
+175
+00:07:47,520 --> 00:07:51,080
+you can see the variable
+my func being printed out
+
+176
+00:07:51,080 --> 00:07:52,960
+and what does it show?
+
+177
+00:07:52,960 --> 00:07:54,360
+It shows a function.
+
+178
+00:07:54,360 --> 00:07:57,920
+Like that's what's in my
+func with no parentheses.
+
+179
+00:07:57,920 --> 00:07:59,840
+My func with a
+parentheses calls my func
+
+180
+00:07:59,840 --> 00:08:02,680
+but my func without
+a parentheses is the,
+
+181
+00:08:02,680 --> 00:08:06,680
+in this case, parsed source
+code of the my func function.
+
+182
+00:08:06,680 --> 00:08:08,960
+So first class
+functions are essential
+
+183
+00:08:08,960 --> 00:08:10,480
+to all this eventing.
+
+184
+00:08:10,480 --> 00:08:12,080
+So up next we'll talk a little bit
+
+185
+00:08:12,080 --> 00:08:13,920
+about the document object model.
+
+186
+00:08:13,920 --> 00:08:16,500
+(upbeat music)

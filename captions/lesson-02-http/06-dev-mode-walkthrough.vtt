@@ -1,319 +1,692 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:06.120
-Hello and welcome to another walkthrough for Django for Everybody. In this walkthrough
+00:00:00.000 --> 00:00:05.280
+Hello, and welcome to another
+walkthrough for Django for Everybody.
 
-00:00:06.120 --> 00:00:11.880
-we're going to talk about the browser debugger console and so this is
+00:00:05.280 --> 00:00:10.190
+In this walkthrough, we are going
+to talk about the browser debugger
 
-00:00:11.880 --> 00:00:16.400
- something that in the old days was only in Firefox but eventually everybody
+00:00:10.190 --> 00:00:11.400
+console.
 
-00:00:16.400 --> 00:00:21.520
- built it in and used to have to build a plug-in and it shows up at different
+00:00:11.400 --> 00:00:15.510
+And so this is something that in the
+old days was only in Firefox, but
 
-00:00:21.520 --> 00:00:27.000
- places and so in Firefox it's here under tools. It turns out that you can kind of
+00:00:15.510 --> 00:00:16.360
+eventually everybody
 
-00:00:27.000 --> 00:00:32.680
- go to any of these things because these are the you know they're just different
+00:00:16.360 --> 00:00:17.360
+built it in.
 
-00:00:32.680 --> 00:00:41.080
- tabs here. In Chrome we do view developer JavaScript console and then you see a
+00:00:17.360 --> 00:00:21.640
+They used to have to build a plugin,
+and it shows up at different
 
-00:00:41.080 --> 00:00:50.360
- similar kind of thing here right so so I'm gonna do it in in in Firefox here
+00:00:21.640 --> 00:00:22.460
+places.
 
-00:00:50.360 --> 00:00:55.440
- and so you can see things like you can see the document object model you can
+00:00:22.460 --> 00:00:25.280
+And so in Firefox,
+it's here under Tools.
 
-00:00:55.440 --> 00:00:59.480
- see the JavaScript console this little error hardly matters it's because it's
+00:00:25.280 --> 00:00:31.040
+It turns out that you can kind of
+go to any of these things because
 
-00:00:59.480 --> 00:01:03.440
- such a simple page you can actually debug JavaScript code you can watch the
+00:00:31.040 --> 00:00:32.080
+these are the-- they're
 
-00:01:03.440 --> 00:01:12.520
- network you can play with CSS etc etc etc performance cookies are in here so
+00:00:32.080 --> 00:00:34.240
+just different tabs here.
 
-00:01:12.520 --> 00:01:19.120
- there's a lot of things that you can do I'm gonna start and show you right now
+00:00:34.240 --> 00:00:40.320
+In Chrome, we do View,
+Developer, JavaScript Console.
 
-00:01:19.120 --> 00:01:21.680
- we're at the very beginning class I'm just gonna show you some of the most
+00:00:40.320 --> 00:00:44.460
+And then you see a similar
+kind of thing here, right?
 
-00:01:21.680 --> 00:01:31.180
- basic things here I'm gonna clear this out and then refresh the page and so
+00:00:44.460 --> 00:00:51.360
+So I'm going to do
+it in Firefox here.
 
-00:01:31.180 --> 00:01:36.680
- what you see here is you see each request response cycle right and so I I
+00:00:51.360 --> 00:00:54.840
+And so you can see things like you
+can see the document object model,
 
-00:01:36.680 --> 00:01:41.120
- came up here as if I typed this let me clear it again so you see I'm gonna type
+00:00:54.840 --> 00:00:55.720
+you can see the
 
-00:01:41.120 --> 00:01:45.560
- this I'm gonna press enter and that tells the browser to go retrieve this
+00:00:55.720 --> 00:00:57.440
+JavaScript console.
 
-00:01:45.560 --> 00:01:50.600
- page so it connects to the server www.drchuck.com and gets the document
+00:00:57.440 --> 00:00:59.080
+This little error hardly matters.
 
-00:01:50.600 --> 00:01:56.120
- page 1.htm this favicon.ico that's basically getting this little favicon
+00:00:59.080 --> 00:01:00.920
+It's because it's
+such a simple page.
 
-00:01:56.120 --> 00:02:01.240
- right here that's the little thing that shows up in the tool in the tab bar and
+00:01:00.920 --> 00:01:02.760
+You can actually
+debug JavaScript code.
 
-00:02:01.240 --> 00:02:06.440
- so websites can have a file and later we will actually make a favicon but what I
+00:01:02.760 --> 00:01:04.440
+You can watch the network.
 
-00:02:06.440 --> 00:02:11.560
- want to show you from a request response cycle is you can see some detail here so
+00:01:04.440 --> 00:01:10.200
+You can play with CSS,
+et cetera, et cetera, et cetera.
 
-00:02:11.560 --> 00:02:18.200
- let's go up here and you can see detail you can see that this was the URL we
+00:01:10.200 --> 00:01:12.460
+Performance cookies are in here.
 
-00:02:18.200 --> 00:02:24.520
- sent a request a get request we got back a status code status is the first thing
+00:01:12.460 --> 00:01:16.320
+So there's a lot of
+things that you can do.
 
-00:02:24.520 --> 00:02:32.160
- 200 isn't okay 404 is not found and we used HTTP version 1.1 the request headers
+00:01:16.320 --> 00:01:20.020
+I'm going to start and show you right
+now-- we're at the very beginning
 
-00:02:32.160 --> 00:02:37.800
- will start they always show you request headers response headers first so these
+00:01:20.020 --> 00:01:20.600
+class-- I'm just
 
-00:02:37.800 --> 00:02:42.680
- request headers are actually part of the HTTP protocol where we are telling
+00:01:20.600 --> 00:01:23.480
+going to show you some of
+the most basic things here.
 
-00:02:42.680 --> 00:02:48.040
- things like what my preferred language is whether what kind of documents we can
+00:01:23.480 --> 00:01:30.880
+I'm going to clear this out
+and then refresh the page.
 
-00:02:48.040 --> 00:02:54.440
- handle you know and and and cookies that we're sending back in we'll learn more
+00:01:30.880 --> 00:01:35.880
+And so what you see here is you see
+each request response cycle, right?
 
-00:02:54.440 --> 00:02:58.240
- about all of this stuff and so this is actually when the browser makes the
+00:01:35.880 --> 00:01:40.140
+And so I came up here as if I typed
+this-- let me clear it again so you
 
-00:02:58.240 --> 00:03:02.800
- connection to port 80 sends the get request to the URL it's interested in
+00:01:40.140 --> 00:01:40.600
+see it.
 
-00:03:02.800 --> 00:03:11.520
- get HTTP www.drchuck.com/page1.htm space HTTP 1.1 and then after it sends these
+00:01:40.600 --> 00:01:41.600
+I'm going to type this.
 
-00:03:11.520 --> 00:03:16.120
- and this is pretty much the format except colon blah blah blah and so that
+00:01:41.600 --> 00:01:43.400
+I'm going to press Enter.
 
-00:03:16.120 --> 00:03:20.760
- is the and then it sends a empty line and and then it's done and then the
+00:01:43.400 --> 00:01:46.120
+And that tells the browser
+to go retrieve this page.
 
-00:03:20.760 --> 00:03:26.320
- browser sends back first a set of headers you know what the content type
+00:01:46.120 --> 00:01:50.980
+So it connects to the server,
+www.drchuck.com, and gets the document
 
-00:03:26.320 --> 00:03:32.640
- is very important the size is sometimes in here G zip means that it it
+00:01:50.980 --> 00:01:52.280
+page 1.htm.
 
-00:03:32.640 --> 00:03:37.960
- compressed it on the way and so these are the response headers and so if I go
+00:01:52.280 --> 00:01:56.230
+This favicon.ico, that's basically
+getting this little favicon right
 
-00:03:37.960 --> 00:03:53.480
- to an error page not not a page dot htm it's not gonna clear this and what's
+00:01:56.230 --> 00:01:56.720
+here.
 
-00:03:53.480 --> 00:04:00.880
- happening here is it's putting up a page from my hosting system but the most
+00:01:56.720 --> 00:02:01.640
+That's the little thing that shows
+up in the tool in the tab bar.
 
-00:04:00.880 --> 00:04:06.080
- important one here is this and that is the 404 error and so it was going and
+00:02:01.640 --> 00:02:03.200
+And so websites can have a file.
 
-00:04:06.080 --> 00:04:11.800
- send a get request to HTTP doctor Chuck comm not a page dot htm and it got back
+00:02:03.200 --> 00:02:06.160
+And later, we will
+actually make a favicon.
 
-00:04:11.800 --> 00:04:17.520
- a 404 not found so that was the that 404 not found is a different status code
+00:02:06.160 --> 00:02:09.610
+But what I want to show you from a
+request response cycle is you can
 
-00:04:17.520 --> 00:04:21.240
- that said this is a thing that's not there 500 means the server had an error
+00:02:09.610 --> 00:02:11.540
+see some detail here.
 
-00:04:21.240 --> 00:04:25.480
- and we'll talk about all these codes but the point is as you can be you can
+00:02:11.540 --> 00:02:13.600
+So let's go up here.
 
-00:04:25.480 --> 00:04:35.520
- debug all this stuff quite nicely so let me go back to page one dot htm let's
+00:02:13.600 --> 00:02:15.700
+And you can see detail.
 
-00:04:35.520 --> 00:04:39.280
- clear this and refresh it to make sure we got it all right okay so we grabbed
+00:02:15.700 --> 00:02:18.160
+You can see that this was the URL.
 
-00:04:39.280 --> 00:04:44.280
- the page and now I can another thing that you probably by now have figured
+00:02:18.160 --> 00:02:20.480
+We sent a request, a get request.
 
-00:04:44.280 --> 00:04:48.200
- out to be able to do is inspect element so now you're actually looking at this
+00:02:20.480 --> 00:02:23.640
+We got back a status code.
 
-00:04:48.200 --> 00:04:53.160
- document object model right and so this document object model is not necessarily
+00:02:23.640 --> 00:02:24.800
+Status is the first thing.
 
-00:04:53.160 --> 00:04:57.960
- the code that came back from the server if I go here to network and I click on
+00:02:24.800 --> 00:02:26.120
+200 isn't OK.
 
-00:04:57.960 --> 00:05:03.800
- get and I look at the response this is the response down here this is what
+00:02:26.120 --> 00:02:28.440
+404 is not found.
 
-00:05:03.800 --> 00:05:07.840
- actually came back from the server and then this and then the browser parses
+00:02:28.440 --> 00:02:31.360
+And we used HTTP version 1.1.
 
-00:05:07.840 --> 00:05:12.200
- this and turns it into what's called the document object model so this is the
+00:02:31.360 --> 00:02:36.040
+The request headers-- they always
+show you the request headers,
 
-00:05:12.200 --> 00:05:17.280
- source now just just as for fun here you'll notice that I can change the
+00:02:36.040 --> 00:02:37.680
+response headers first.
 
-00:05:17.280 --> 00:05:26.880
- document object model here right if you are cool you can switch to the second
+00:02:37.680 --> 00:02:41.750
+So these request headers are actually
+part of the HTTP protocol, where
 
-00:05:26.880 --> 00:05:30.600
- page so you'll notice the document object model changed and what I saw up
+00:02:41.750 --> 00:02:42.640
+we are telling
 
-00:05:30.600 --> 00:05:35.040
- here changed as well and so this is like inspect element I can do something like
+00:02:42.640 --> 00:02:50.290
+things like what my preferred
+language is, what kind of documents we
 
-00:05:35.040 --> 00:05:42.440
- I can even add here I can add some CSS style equals color colon red semicolon
+00:02:50.290 --> 00:02:52.440
+can handle, and
 
-00:05:42.440 --> 00:05:47.460
- and if all goes well there you go you see I switched the color this is the
+00:02:52.440 --> 00:02:53.880
+cookies that we're sending back in.
 
-00:05:47.460 --> 00:05:51.320
- document object model now the server was completely uninvolved in that and later
+00:02:53.880 --> 00:02:55.680
+We'll learn more about
+all of this stuff.
 
-00:05:51.320 --> 00:05:55.540
- we're gonna write a lot of code to mess with the document object model so the
+00:02:55.680 --> 00:02:59.500
+And so this is actually when the
+browser makes the connection to port
 
-00:05:55.540 --> 00:06:00.340
- server is still it doesn't have the red in here it didn't change this to cool so
+00:02:59.500 --> 00:03:01.280
+80, sends the get request
 
-00:06:00.340 --> 00:06:04.800
- this is what we originally got from the server and this is what we've got in the
+00:03:01.280 --> 00:03:07.850
+to the URL it's interested in,
+get HTTP www.drchuck.com/page1.htm,
 
-00:06:04.800 --> 00:06:09.920
- browser and so once that page comes from the server you or JavaScript can mess
+00:03:07.850 --> 00:03:10.120
+space HTTP 1.1.
 
-00:06:09.920 --> 00:06:16.400
- with that page so it's it's pretty dang cool okay so I'm gonna clear it and I'm
+00:03:10.120 --> 00:03:11.600
+And then after it, it sends these.
 
-00:06:16.400 --> 00:06:20.360
- just gonna click on eight this second page which is an anchor let's inspect it
+00:03:11.600 --> 00:03:16.600
+And this is pretty much the format,
+except colon, blah, blah, blah.
 
-00:06:20.360 --> 00:06:24.000
- well it's an anchor tag and so it's going to do another get request and so
+00:03:16.600 --> 00:03:20.400
+And then it sends an empty line,
+and then it's done.
 
-00:06:24.000 --> 00:06:28.680
- this time it went and grab page two and there's the second page and you can go
+00:03:20.400 --> 00:03:25.440
+And then the browser sends back,
+first, a set of headers.
 
-00:06:28.680 --> 00:06:34.800
- back to the first page and so there's a lot of things that you can see this
+00:03:25.440 --> 00:03:27.440
+What the content type
+is very important.
 
-00:06:34.800 --> 00:06:39.280
- persist logs is an important feature that means that it keeps them crossed
+00:03:27.440 --> 00:03:30.480
+The size is sometimes in here.
 
-00:06:39.280 --> 00:06:43.560
- more than one request and disable cache means that sometimes the browser wants
+00:03:30.480 --> 00:03:34.720
+gzip means that it
+compressed it on the way.
 
-00:06:43.560 --> 00:06:47.080
- to keep a copy of something and you while you're debugging you want to say
+00:03:34.720 --> 00:03:37.080
+And so these are the
+response headers.
 
-00:06:47.080 --> 00:06:54.000
- hey go we'll get the original every time and so this right now I'm giving you
+00:03:37.080 --> 00:03:52.360
+And so if I go to an error page,
+not a page.htm, I'm going to clear
 
-00:06:54.000 --> 00:07:00.880
- starting one very simple pages but if you take a more complex page and I can
+00:03:52.360 --> 00:03:53.120
+this.
 
-00:07:00.880 --> 00:07:05.520
- never remember where it is view developer network let's go here if you
+00:03:53.120 --> 00:03:58.990
+And what's happening here is it's
+putting up a page from my hosting
 
-00:07:05.520 --> 00:07:09.680
- take a more complex page with a bunch of things in it and you hit refresh on this
+00:03:58.990 --> 00:04:00.080
+system.
 
-00:07:09.680 --> 00:07:13.600
- page you will see that it does a get request but then as it parses that get
+00:04:00.080 --> 00:04:04.640
+But the most important one here is
+this, and that is the 404 error.
 
-00:07:13.600 --> 00:07:20.200
- request it finds things like all kinds of stuff right so here this took 44
+00:04:04.640 --> 00:04:08.770
+And so it was going, and it sent a
+get request to HTTP www.drchuck.com,
 
-00:07:20.200 --> 00:07:27.440
- request response cycles 1.6 megabytes and it took almost at one second to
+00:04:08.770 --> 00:04:10.720
+not a page.htm.
 
-00:07:27.440 --> 00:07:33.040
- download all that stuff right it took a second to download it and so I and so if
+00:04:10.720 --> 00:04:13.280
+And it got back a 404 not found.
 
-00:07:33.040 --> 00:07:37.560
- you go you scroll all the way up to the top the original get request was to this
+00:04:13.280 --> 00:04:18.530
+So that 404 not found is a different
+status code that said this is a
 
-00:07:37.560 --> 00:07:43.160
- URL which is slash lessons slash RRC which is the URL but then if you were to
+00:04:18.530 --> 00:04:19.560
+thing that's not there.
 
-00:07:43.160 --> 00:07:47.400
- look at the response and I don't want to see that I want to see the actual each
+00:04:19.560 --> 00:04:23.040
+500 means the server had an error,
+and we'll talk about all these codes.
 
-00:07:47.400 --> 00:07:54.200
- so if you look at the response you see all these all these URLs for more stuff
+00:04:23.040 --> 00:04:28.920
+But the point is, is you can
+debug all this stuff quite nicely.
 
-00:07:54.200 --> 00:07:58.880
- some CSS or from JavaScript some who knows what and so then what you see is
+00:04:28.920 --> 00:04:35.320
+So let me go back to page 1.htm.
 
-00:07:58.880 --> 00:08:02.560
- you see it then retrieving all these other things that it needs to actually
+00:04:35.320 --> 00:04:38.200
+Let's clear this and refresh it
+to make sure we got it all right.
 
-00:08:02.560 --> 00:08:11.040
- construct the page some CSS grabbed a font it grabbed jQuery grab time ago
+00:04:38.200 --> 00:04:40.320
+OK, so we grabbed the page.
 
-00:08:11.040 --> 00:08:15.480
- that's a little thing like and then grabbed a bunch of JavaScript and fonts
+00:04:40.320 --> 00:04:43.800
+And now I can-- another thing
+that you probably, by now,
 
-00:08:15.480 --> 00:08:19.560
- and this and then the translates you see this little translate thing it's doing
+00:04:43.800 --> 00:04:46.560
+have figured out to be able
+to do is inspect element.
 
-00:08:19.560 --> 00:08:25.440
- that and so you'll see that's how it quickly builds up to about for 44
+00:04:46.560 --> 00:04:50.000
+So now you're actually looking
+at this document object model.
 
-00:08:25.440 --> 00:08:31.720
- request response cycles to produce a page now so that's just my quick
+00:04:50.000 --> 00:04:54.000
+And so this document object
+model is not necessarily
 
-00:08:31.720 --> 00:08:37.980
- introduction to this you may not see these little drop-downs like this you
+00:04:54.000 --> 00:04:56.480
+the code that came
+back from the server.
 
-00:08:37.980 --> 00:08:41.040
- might have to turn them on in preferences so you go into preferences
+00:04:56.480 --> 00:05:00.680
+I go here to Network, and I click
+on Get, and I look at the response.
 
-00:08:41.040 --> 00:08:44.200
- somewhere I turned them on a long time ago I probably couldn't even find it but
+00:05:00.680 --> 00:05:03.360
+This is the response down here.
 
-00:08:44.200 --> 00:08:50.640
- you might see it the other thing that I would suggest is don't use Safari
+00:05:03.360 --> 00:05:06.440
+This is what actually
+came back from the server.
 
-00:08:50.640 --> 00:08:59.720
- because Safari just Safari's trying to hide too much too much stuff like it
+00:05:06.440 --> 00:05:08.960
+And then the browser
+parses this and turns it
 
-00:08:59.720 --> 00:09:04.120
- doesn't even show you the URL unless you click on it so Safari's kind of a pain
+00:05:08.960 --> 00:05:11.640
+into what's called the
+document object model.
 
-00:09:04.120 --> 00:09:10.280
- in the neck and so I would suggest that for this class you either use Firefox or
+00:05:11.640 --> 00:05:13.080
+So this is the source.
 
-00:09:10.280 --> 00:09:15.080
- you use Chrome in addition to using Safari so far it's fine for daily use
+00:05:13.080 --> 00:05:17.760
+Now, just as for fun here, you'll
+notice that I can change the document
 
-00:09:15.080 --> 00:09:20.040
- but I just find it as a debugger it's bad which is really sad for Safari they
+00:05:17.760 --> 00:05:19.600
+object model here,
 
-00:09:20.040 --> 00:09:26.000
- they made Safari unfriendly to software developers which means we're not going
+00:05:19.600 --> 00:05:22.280
+right?
 
-00:09:26.000 --> 00:09:32.200
- to test our stuff on Safari which means if it breaks too bad so okay well enough
+00:05:22.280 --> 00:05:27.600
+If you are cool,
+you can switch to the second page.
 
-00:09:32.200 --> 00:09:38.200
- of that little Safari diatribe again I hope that you found this walkthrough for
+00:05:27.600 --> 00:05:29.680
+So you'll notice the document
+object model changed.
 
-00:09:38.200 --> 00:09:40.760
- more on Django for everybody as usual, helpful.
+00:05:29.680 --> 00:05:31.880
+And what I saw up
+here changed as well.
 
-00:09:40.760 --> 00:09:41.600
- Cheers.
+00:05:31.880 --> 00:05:34.040
+And so this is like inspect element.
+
+00:05:34.040 --> 00:05:36.920
+I can do something like
+I can even add here.
+
+00:05:36.920 --> 00:05:43.160
+I can add some CSS style equals
+color colon red semicolon.
+
+00:05:43.160 --> 00:05:45.320
+And if all goes well, there you go.
+
+00:05:45.320 --> 00:05:46.880
+You see I switched the color.
+
+00:05:46.880 --> 00:05:48.720
+This is the document object model.
+
+00:05:48.720 --> 00:05:50.920
+Now, the server was
+completely uninvolved in that.
+
+00:05:50.920 --> 00:05:53.200
+And later, we're going
+to write a lot of code
+
+00:05:53.200 --> 00:05:55.200
+to mess with the
+document object model.
+
+00:05:55.200 --> 00:05:58.360
+So the server is still-- it
+doesn't have the red in here.
+
+00:05:58.360 --> 00:06:00.200
+It didn't change this to cool.
+
+00:06:00.200 --> 00:06:02.720
+So this is what we originally
+got from the server.
+
+00:06:02.720 --> 00:06:05.280
+And this is what we've
+got in the browser.
+
+00:06:05.280 --> 00:06:07.920
+And so once that page
+comes from the server,
+
+00:06:07.920 --> 00:06:11.240
+you or JavaScript can
+mess with that page.
+
+00:06:11.240 --> 00:06:14.640
+So it's pretty dang cool.
+
+00:06:14.640 --> 00:06:15.960
+OK, so I'm going to clear it.
+
+00:06:15.960 --> 00:06:19.480
+And I'm just going to click on the
+second page, which is an anchor.
+
+00:06:19.480 --> 00:06:20.720
+Let's inspect it.
+
+00:06:20.720 --> 00:06:21.920
+Well, it's an anchor tag.
+
+00:06:21.920 --> 00:06:23.800
+And so it's going to
+do another get request.
+
+00:06:23.800 --> 00:06:25.840
+And so this time,
+it went and grabbed page two.
+
+00:06:25.840 --> 00:06:27.760
+And there's the second page.
+
+00:06:27.760 --> 00:06:30.520
+And you can go back
+to the first page.
+
+00:06:30.520 --> 00:06:34.640
+And so there's a lot of
+things that you can see.
+
+00:06:34.640 --> 00:06:37.360
+This persist logs is
+an important feature.
+
+00:06:37.360 --> 00:06:40.360
+That means that it keeps them
+across more than one request.
+
+00:06:40.360 --> 00:06:43.560
+And disable cache means that
+sometimes the browser wants
+
+00:06:43.560 --> 00:06:45.320
+to keep a copy of something.
+
+00:06:45.320 --> 00:06:47.560
+And you, while you're debugging,
+you want to say, hey,
+
+00:06:47.560 --> 00:06:51.480
+we'll get the original every time.
+
+00:06:51.480 --> 00:06:55.400
+And so right now, I'm starting
+it on very simple pages.
+
+00:06:55.400 --> 00:06:58.480
+But if you take a
+more complex page--
+
+00:06:58.480 --> 00:07:02.280
+and I can never
+remember where it is.
+
+00:07:02.280 --> 00:07:03.880
+View, developer, network.
+
+00:07:03.880 --> 00:07:05.320
+Let's go here.
+
+00:07:05.320 --> 00:07:08.600
+If you take a more complex page
+with a bunch of things in it,
+
+00:07:08.600 --> 00:07:10.120
+and you hit refresh on this page,
+
+00:07:10.120 --> 00:07:12.200
+you will see that it
+does a get request.
+
+00:07:12.200 --> 00:07:14.480
+But then as it parses
+that get request,
+
+00:07:14.480 --> 00:07:17.640
+it finds things like all
+kinds of stuff, right?
+
+00:07:17.640 --> 00:07:25.120
+So here, this took 44 request
+response cycles, 1.6 megabytes.
+
+00:07:25.120 --> 00:07:29.440
+And it took almost one second
+to download all that stuff.
+
+00:07:29.440 --> 00:07:32.720
+It took a second to download it.
+
+00:07:32.720 --> 00:07:34.960
+And so if you go, you scroll
+all the way up to the top.
+
+00:07:34.960 --> 00:07:38.640
+The original get
+request was to this URL,
+
+00:07:38.640 --> 00:07:42.360
+which is /lessons/rrc,
+which is the URL.
+
+00:07:42.360 --> 00:07:45.200
+But then if you were to
+look at the response--
+
+00:07:45.200 --> 00:07:46.400
+and I don't want to see that.
+
+00:07:46.400 --> 00:07:47.760
+I want to see the actual HTML.
+
+00:07:47.760 --> 00:07:53.360
+So if you look at the response,
+you see all these URLs
+
+00:07:53.360 --> 00:07:57.800
+for more stuff, some CSS from
+JavaScript, some who knows what.
+
+00:07:57.800 --> 00:08:00.200
+And so then what you see is
+you see it then retrieving
+
+00:08:00.200 --> 00:08:03.680
+all these other things that
+it needs to actually construct
+
+00:08:03.680 --> 00:08:06.760
+the page, some CSS.
+
+00:08:06.760 --> 00:08:07.880
+I grabbed a font.
+
+00:08:07.880 --> 00:08:09.160
+It grabbed jQuery.
+
+00:08:09.160 --> 00:08:11.560
+It grabbed time ago.
+
+00:08:11.560 --> 00:08:13.240
+That's a little thing.
+
+00:08:13.240 --> 00:08:15.560
+And then grabbed a bunch
+of JavaScript, and fonts,
+
+00:08:15.560 --> 00:08:17.160
+and this, and then the translates.
+
+00:08:17.160 --> 00:08:19.080
+You see this little translate thing?
+
+00:08:19.080 --> 00:08:19.960
+It's doing that.
+
+00:08:19.960 --> 00:08:22.840
+And so you'll see that's
+how it quickly builds up
+
+00:08:22.840 --> 00:08:30.480
+to about 44 request response
+cycles to produce a page.
+
+00:08:30.480 --> 00:08:33.680
+So that's just my quick
+introduction to this.
+
+00:08:33.680 --> 00:08:37.880
+You may not see these
+little drop-downs like this.
+
+00:08:37.880 --> 00:08:40.000
+You might have to turn
+them on in Preferences.
+
+00:08:40.000 --> 00:08:41.680
+So you go into
+Preferences somewhere.
+
+00:08:41.680 --> 00:08:43.040
+I turned them on a long time ago.
+
+00:08:43.040 --> 00:08:45.760
+I probably couldn't even find it,
+but you might see it.
+
+00:08:45.760 --> 00:08:51.320
+The other thing that I would
+suggest is don't use Safari,
+
+00:08:51.320 --> 00:08:59.560
+because Safari is trying
+to hide too much stuff.
+
+00:08:59.560 --> 00:09:02.280
+It doesn't even show you the
+URL unless you click on it.
+
+00:09:02.280 --> 00:09:05.880
+So Safari is kind of
+a pain in the neck.
+
+00:09:05.880 --> 00:09:08.800
+And so I would suggest
+that for this class,
+
+00:09:08.800 --> 00:09:12.720
+you either use Firefox or
+you use Chrome in addition
+
+00:09:12.720 --> 00:09:13.560
+to using Safari.
+
+00:09:13.560 --> 00:09:17.240
+Safari is fine for daily use,
+but I just find it as a debugger.
+
+00:09:17.240 --> 00:09:20.400
+It's bad, which is
+really sad for Safari.
+
+00:09:20.400 --> 00:09:25.120
+They made Safari unfriendly
+to software developers,
+
+00:09:25.120 --> 00:09:28.000
+which means we're not going to
+test our stuff on Safari, which
+
+00:09:28.000 --> 00:09:30.800
+means if it breaks, too bad.
+
+00:09:30.800 --> 00:09:35.160
+So OK, well, enough of that
+little Safari diatribe.
+
+00:09:35.160 --> 00:09:37.960
+Again, I hope that you
+found this walkthrough
+
+00:09:37.960 --> 00:09:40.720
+for Django for everybody
+as usual, helpful.
+
+00:09:40.720 --> 00:09:41.560
+Cheers.

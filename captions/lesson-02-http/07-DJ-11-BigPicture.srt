@@ -1,883 +1,1332 @@
 1
 00:00:00,000 --> 00:00:05,000
- >> Hello, and welcome to another walkthrough for Django for Everybody.
+>> Hello, and welcome to another
+walkthrough for Django for Everybody.
 
 2
-00:00:05,000 --> 00:00:10,880
- A big part of the first half of this class is what I call the big picture.
+00:00:05,000 --> 00:00:09,930
+A big part of the first half of
+this class is what I call the big
 
 3
-00:00:10,880 --> 00:00:15,280
- So in the big picture, we're trying to basically learn
+00:00:09,930 --> 00:00:10,880
+picture.
 
 4
-00:00:15,280 --> 00:00:19,000
- the ways of a Python Django application.
+00:00:10,880 --> 00:00:15,280
+So in the big picture,
+we're trying to basically learn
 
 5
-00:00:19,000 --> 00:00:22,960
- A Django application, Django is an application
+00:00:15,280 --> 00:00:19,000
+the ways of a Python
+Django application.
 
 6
-00:00:22,960 --> 00:00:27,760
- that then you create objects and load those objects in.
+00:00:19,000 --> 00:00:22,960
+A Django application,
+Django is an application
 
 7
-00:00:27,760 --> 00:00:33,280
- And in those objects, you achieve your web application.
+00:00:22,960 --> 00:00:27,760
+that then you create objects
+and load those objects in.
 
 8
-00:00:33,280 --> 00:00:37,000
- And so this is the flow where the request-response cycle.
+00:00:27,760 --> 00:00:33,280
+And in those objects,
+you achieve your web application.
 
 9
-00:00:37,000 --> 00:00:38,960
- So we've got a browser on the left-hand side.
+00:00:33,280 --> 00:00:37,000
+And so this is the flow where
+the request-response cycle.
 
 10
-00:00:38,960 --> 00:00:42,120
- We've got the internet, very tiny in the middle.
+00:00:37,000 --> 00:00:38,960
+So we've got a browser
+on the left-hand side.
 
 11
-00:00:42,120 --> 00:00:46,120
- And then we've got Django, which is running in a Linux server, and
+00:00:38,960 --> 00:00:42,120
+We've got the internet,
+very tiny in the middle.
 
 12
-00:00:46,120 --> 00:00:51,920
- a whole bunch of files that you either have or will be editing.
+00:00:42,120 --> 00:00:46,120
+And then we've got Django, which
+is running in a Linux server, and
 
 13
-00:00:51,920 --> 00:00:56,320
- And the big flow is that the user requests a page in the browser,
+00:00:46,120 --> 00:00:51,920
+a whole bunch of files that you
+either have or will be editing.
 
 14
-00:00:56,320 --> 00:00:59,280
- which gets routed into your application.
+00:00:51,920 --> 00:00:56,320
+And the big flow is that the user
+requests a page in the browser,
 
 15
-00:00:59,280 --> 00:01:05,280
- And your application may read database data or whatever, produce some output,
+00:00:56,320 --> 00:00:59,280
+which gets routed
+into your application.
 
 16
-00:01:05,280 --> 00:01:09,800
- and then send it back to the browser, where the browser looks at the response and
+00:00:59,280 --> 00:01:04,210
+And your application may read database
+data or whatever, produce some
 
 17
-00:01:09,800 --> 00:01:10,720
- shows it to the user.
+00:01:04,210 --> 00:01:05,280
+output,
 
 18
-00:01:10,720 --> 00:01:13,240
- The request-response cycle,
+00:01:05,280 --> 00:01:08,440
+and then send it back to the browser,
+where the browser looks at the
 
 19
-00:01:13,240 --> 00:01:18,320
- that is the essential engine of browsers and the internet.
+00:01:08,440 --> 00:01:09,800
+response and
 
 20
-00:01:18,320 --> 00:01:22,720
- Now, this picture may be the best way for you to think about it.
+00:01:09,800 --> 00:01:10,720
+shows it to the user.
 
 21
-00:01:22,720 --> 00:01:27,280
- Or you may also just think about it as a set of folders and files.
+00:01:10,720 --> 00:01:13,240
+The request-response cycle,
 
 22
-00:01:27,280 --> 00:01:31,080
- Cuz really, when you're developing your application,
+00:01:13,240 --> 00:01:18,320
+that is the essential engine
+of browsers and the internet.
 
 23
-00:01:31,080 --> 00:01:33,160
- you're working with folders and files.
+00:01:18,320 --> 00:01:22,720
+Now, this picture may be the best
+way for you to think about it.
 
 24
-00:01:33,160 --> 00:01:37,120
- Now the screenshot I'm showing you that has a folder autos, hello, home, my site,
+00:01:22,720 --> 00:01:27,280
+Or you may also just think about
+it as a set of folders and files.
 
 25
-00:01:37,120 --> 00:01:40,920
- polls, site, is not like at the very beginning.
+00:01:27,280 --> 00:01:31,080
+Cuz really, when you're
+developing your application,
 
 26
-00:01:40,920 --> 00:01:45,120
- At this point, it has several applications and several folders.
+00:01:31,080 --> 00:01:33,160
+you're working with
+folders and files.
 
 27
-00:01:45,120 --> 00:01:48,720
- And it might be a little bit easier to understand the big picture when we think
+00:01:33,160 --> 00:01:36,560
+Now the screenshot I'm showing you
+that has a folder autos, hello, home,
 
 28
-00:01:48,720 --> 00:01:52,200
- about it from a point of view of multiple applications.
+00:01:36,560 --> 00:01:37,120
+my site,
 
 29
-00:01:52,200 --> 00:01:57,160
- So in this particular one, their site has files in it, home has files in it.
+00:01:37,120 --> 00:01:40,920
+polls, site,
+is not like at the very beginning.
 
 30
-00:01:57,160 --> 00:02:02,280
- Hello is an application, autos is an application, and polls is an application.
+00:01:40,920 --> 00:01:45,120
+At this point, it has several
+applications and several folders.
 
 31
-00:02:02,280 --> 00:02:06,160
- You may have already done them, or they may be in the future.
+00:01:45,120 --> 00:01:48,460
+And it might be a little bit easier
+to understand the big picture when
 
 32
-00:02:06,160 --> 00:02:08,640
- Ultimately, in comes a request.
+00:01:48,460 --> 00:01:48,720
+we think
 
 33
-00:02:08,640 --> 00:02:15,640
- And there are parts of your application that participate in that request.
+00:01:48,720 --> 00:01:52,200
+about it from a point of view
+of multiple applications.
 
 34
-00:02:15,640 --> 00:02:18,680
- So when your application is starting, so
+00:01:52,200 --> 00:01:56,530
+So in this particular one, their
+site has files in it, home has files
 
 35
-00:02:18,680 --> 00:02:22,880
- if your application doesn't start up very well, or it blows up, or it shows the,
+00:01:56,530 --> 00:01:57,160
+in it.
 
 36
-00:02:22,880 --> 00:02:24,720
- the something went wrong message.
+00:01:57,160 --> 00:02:01,720
+Hello is an application, autos is
+an application, and polls is an
 
 37
-00:02:24,720 --> 00:02:28,440
- That probably means as it was reading settings.py and then the rest of these
+00:02:01,720 --> 00:02:02,280
+application.
 
 38
-00:02:28,440 --> 00:02:32,040
- files, there was something wrong with the file, then you gotta go fix the files.
+00:02:02,280 --> 00:02:06,160
+You may have already done them,
+or they may be in the future.
 
 39
-00:02:32,040 --> 00:02:37,640
- But let's assume that things in settings.py and the rest of the files at least are
+00:02:06,160 --> 00:02:08,640
+Ultimately, in comes a request.
 
 40
-00:02:37,640 --> 00:02:40,920
- syntactically correct enough so that the application loads.
+00:02:08,640 --> 00:02:14,430
+And there are parts of your
+application that participate in that
 
 41
-00:02:40,920 --> 00:02:45,720
- Well, Django is a Python application that in a sense is
+00:02:14,430 --> 00:02:15,640
+request.
 
 42
-00:02:45,720 --> 00:02:51,400
- listening for incoming requests, and those requests come to Django.
+00:02:15,640 --> 00:02:18,680
+So when your application
+is starting, so
 
 43
-00:02:51,400 --> 00:02:56,640
- But then once it gets a request like a URL like /polls or
+00:02:18,680 --> 00:02:22,460
+if your application doesn't start
+up very well or it blows up or it
 
 44
-00:02:56,640 --> 00:03:02,200
- /polls/2 for a detail page, it looks at urls.py and
+00:02:22,460 --> 00:02:23,760
+shows the something
 
 45
-00:03:02,200 --> 00:03:04,760
- that's the one that's in my site urls.py.
+00:02:23,760 --> 00:02:27,520
+went wrong message, that probably
+means as it was reading settings.py
 
 46
-00:03:04,760 --> 00:03:09,960
- So there's two urls.py, there's the polls urls.py, and
+00:02:27,520 --> 00:02:27,760
+and
 
 47
-00:03:09,960 --> 00:03:12,560
- that's the second one, and then there's my site urls.py.
+00:02:27,760 --> 00:02:30,800
+then the rest of these files, there
+was something wrong with the file.
 
 48
-00:03:14,240 --> 00:03:18,520
- In the my site folder, you can see that there is settings.py,
+00:02:30,800 --> 00:02:32,040
+Then you gotta go fix the files.
 
 49
-00:03:18,520 --> 00:03:22,200
- which says here is how I'm going to set up my Django environment and
+00:02:32,040 --> 00:02:36,560
+But let's assume that things in
+settings.py and the rest of the files
 
 50
-00:03:22,200 --> 00:03:25,320
- also all the applications that I want to load.
+00:02:36,560 --> 00:02:37,640
+at least are
 
 51
-00:03:25,320 --> 00:03:29,920
- And then for each of the applications, you're going to see a urls.py and
+00:02:37,640 --> 00:02:40,920
+syntactically correct enough
+so that the application loads.
 
 52
-00:03:29,920 --> 00:03:35,440
- a views.py and perhaps as we get more advanced, the forms, models, and
+00:02:40,920 --> 00:02:46,980
+Well, Django is a Python application
+that in a sense is listening for
 
 53
-00:03:35,440 --> 00:03:38,920
- then even admin.py for each application.
+00:02:46,980 --> 00:02:48,720
+incoming requests.
 
 54
-00:03:38,920 --> 00:03:44,960
- So other than the my site urls.py, the rest of it is kind of replicated
+00:02:48,720 --> 00:02:51,360
+And those requests come to Django.
 
 55
-00:03:44,960 --> 00:03:47,520
- as often as you want.
+00:02:51,360 --> 00:02:56,560
+But then once it gets a request
+like a URL like slash polls or
 
 56
-00:03:47,520 --> 00:03:55,280
- So let's take a look at some sample code in Python Anywhere.
+00:02:56,560 --> 00:03:00,320
+slash polls slash two
+for a detail page.
 
 57
-00:03:55,280 --> 00:04:00,160
- So here we go, I've got my home directory Django projects, mysite.
+00:03:00,320 --> 00:03:04,720
+It looks at urls.py and that's
+the one that's in my site urls.py.
 
 58
-00:04:00,160 --> 00:04:04,640
- Now, one of the things that's a little bit tricky to figure out is my site
+00:03:04,720 --> 00:03:10,300
+So there's two urls.py, there's
+the polls urls.py, and that's the
 
 59
-00:04:05,640 --> 00:04:10,160
- is the overall configuration for the entire Django project.
+00:03:10,300 --> 00:03:10,840
+second one.
 
 60
-00:04:10,160 --> 00:04:15,120
- autos is an application, hello is an application, and polls is an application.
+00:03:10,840 --> 00:03:12,440
+And then there's my site urls.py.
 
 61
-00:04:15,120 --> 00:04:19,480
- But my site is the configuration for the project.
+00:03:12,440 --> 00:03:19,080
+In the my site folder, you can see
+that there is settings.py which says
 
 62
-00:04:19,480 --> 00:04:25,040
- But really, this actually starts, the first thing to start your application
+00:03:19,080 --> 00:03:19,440
+here
 
 63
-00:04:25,040 --> 00:04:30,440
- is the settings.py, and this is all of your configuration.
+00:03:19,440 --> 00:03:22,160
+is how I'm going to set up
+my Django environment and
 
 64
-00:04:30,440 --> 00:04:36,040
- What applications, polls, home, and autos are the three applications that I'm going
+00:03:22,160 --> 00:03:25,320
+also all the applications
+that I want to load.
 
 65
-00:04:36,040 --> 00:04:40,080
- to be loading here, but it really starts before this.
+00:03:25,320 --> 00:03:29,760
+And then for each of the applications,
+you're going to see a urls.py
 
 66
-00:04:40,080 --> 00:04:50,080
- [MUSIC]
+00:03:29,760 --> 00:03:29,920
+and
 
 67
-00:04:50,080 --> 00:04:56,040
- So if I go to the web setup, this is the configuration for
+00:03:29,920 --> 00:03:34,520
+a views.py and perhaps as we
+get more advanced, the forms,
 
 68
-00:04:56,040 --> 00:05:02,800
- dj4e.pythonanywhere.com, so if I go to dj4e.pythonanywhere.com,
+00:03:34,520 --> 00:03:38,920
+models and then even admin.py
+for each application.
 
 69
-00:05:02,800 --> 00:05:08,760
- that routes to my application running in Python Anywhere,
+00:03:38,920 --> 00:03:42,300
+So other than the my site urls.py,
 
 70
-00:05:08,760 --> 00:05:11,360
- so dj4e.pythonanywhere.com.
+00:03:42,300 --> 00:03:47,520
+the rest of it is kind of
+replicated as often as you want.
 
 71
-00:05:11,360 --> 00:05:19,520
- And so this somehow has got a domain name, and it routes into a Linux system,
+00:03:47,520 --> 00:03:55,280
+So let's take a look at some
+sample code in PythonAnywhere.
 
 72
-00:05:19,520 --> 00:05:24,040
- but then it eventually starts your application and routes to your application.
+00:03:55,280 --> 00:03:59,400
+So here we go, I got my home
+directory Django projects my site.
 
 73
-00:05:24,040 --> 00:05:29,200
- So from here on down, if you put something on there,
+00:03:59,400 --> 00:04:04,640
+One of the things that's a little
+bit tricky to figure out is my site
 
 74
-00:05:29,200 --> 00:05:34,720
- you don't really have to worry too much about the first part, dj4e.pythonanywhere.com.
+00:04:04,640 --> 00:04:06,320
+is
 
 75
-00:05:34,720 --> 00:05:38,000
- But you do have to worry about how you're going to handle and
+00:04:06,320 --> 00:04:10,160
+the overall configuration for
+the entire Django project.
 
 76
-00:05:38,000 --> 00:05:40,920
- how you're going to write the rest of this URL, right?
+00:04:10,160 --> 00:04:14,720
+Autos is an application, hello
+is an application and polls is an
 
 77
-00:05:40,920 --> 00:05:44,480
- So I just put in a bad one, and we get page not found.
+00:04:14,720 --> 00:04:15,120
+application.
 
 78
-00:05:44,480 --> 00:05:47,440
- And that's not like your application is running,
+00:04:15,120 --> 00:04:19,480
+But my site is the
+configuration for the project.
 
 79
-00:05:47,440 --> 00:05:52,120
- you requested a page that your application does not know how to respond to, okay?
+00:04:19,480 --> 00:04:24,040
+But really this actually starts,
+the first thing to start your
 
 80
-00:05:53,880 --> 00:05:59,400
- Now, if you have problems, you got to make sure that your source code and
+00:04:24,040 --> 00:04:25,040
+application
 
 81
-00:05:59,400 --> 00:06:02,480
- your working directory are your home directory.
+00:04:25,040 --> 00:04:30,440
+is the settings.py and this
+is all of your configuration.
 
 82
-00:06:02,480 --> 00:06:07,760
-And then you want to make sure that this wsgi.py is properly set up.
+00:04:30,440 --> 00:04:35,520
+What applications, polls, home and
+autos are the three applications
 
 83
-00:06:07,760 --> 00:06:10,520
- But that was set up in the very first assignment, and
+00:04:35,520 --> 00:04:40,080
+that I'm going to be loading here,
+but it really starts before this.
 
 84
-00:06:10,520 --> 00:06:11,720
- you shouldn't need to change that.
+00:04:40,080 --> 00:04:50,080
+[MUSIC]
 
 85
-00:06:11,720 --> 00:06:15,440
- You got to have your virtual environment correctly set.
+00:04:50,080 --> 00:04:53,760
+So if I go to the web setup,
 
 86
-00:06:15,440 --> 00:06:18,160
- You got to have your Python version correctly set.
+00:04:53,760 --> 00:04:59,040
+this is the configuration
+for dj4e.pythonanywhere.com.
 
 87
-00:06:18,160 --> 00:06:22,440
- And if you have problems, you can look at the server log and the error log.
+00:04:59,040 --> 00:05:02,760
+So if I go to
+dj4e.pythonanywhere.com,
 
 88
-00:06:22,440 --> 00:06:25,000
- If you're really having terrible problems debugging things.
+00:05:02,760 --> 00:05:08,720
+that routes to my application
+running in PythonAnywhere.
 
 89
-00:06:25,000 --> 00:06:27,360
- But we're not going to talk so much about debugging.
+00:05:08,720 --> 00:05:11,320
+So dj4e.pythonanywhere.com.
 
 90
-00:06:27,360 --> 00:06:30,360
- We're going to talk today about routing.
+00:05:11,320 --> 00:05:16,480
+And so this somehow has
+got a domain name and
 
 91
-00:06:30,360 --> 00:06:36,280
- Python Anywhere starts when you hit the reload button, it reads settings.py.
+00:05:16,480 --> 00:05:21,410
+it routes into a Linux system,
+but then it eventually starts your
 
 92
-00:06:36,280 --> 00:06:39,600
-The wsgi config tells it to read settings.py.
+00:05:21,410 --> 00:05:22,320
+application and
 
 93
-00:06:39,600 --> 00:06:43,680
- And then all the rest of setup of your particular Django instance
+00:05:22,320 --> 00:05:24,000
+routes to your application.
 
 94
-00:06:43,680 --> 00:06:47,560
- depends on what you tell it in settings.py.
+00:05:24,000 --> 00:05:28,040
+So from here on down,
+if you put something on there,
 
 95
-00:06:47,560 --> 00:06:53,120
- So let's take a look at the settings.py cuz it's the beginning of your application.
+00:05:28,040 --> 00:05:32,600
+you don't really have to worry
+too much about the first part.
 
 96
-00:06:53,120 --> 00:06:54,720
- So there's a few things.
+00:05:32,600 --> 00:05:36,110
+dj4e.pythonanywhere.com, but you
+do have to worry about what you're
 
 97
-00:06:54,720 --> 00:06:58,760
- Now one of the things is this allowed host, which in an early assignment,
+00:05:36,110 --> 00:05:36,480
+going to,
 
 98
-00:06:58,760 --> 00:07:01,760
- I set it up so that told you to say anywhere.
+00:05:36,480 --> 00:05:39,320
+how you're going to handle, and how
+you're going to write the rest of
 
 99
-00:07:01,760 --> 00:07:05,760
- And that has to do with the fact that there is some filtering going on about
+00:05:39,320 --> 00:05:40,920
+this URL, right?
 
 100
-00:07:05,760 --> 00:07:10,040
- whether or not it actually is going to accept any requests
+00:05:40,920 --> 00:05:44,480
+So I just put in a bad one,
+and we get page not found.
 
 101
-00:07:10,040 --> 00:07:11,800
- from the internet to your application.
+00:05:44,480 --> 00:05:47,440
+And that's not like your
+application is running.
 
 102
-00:07:11,800 --> 00:07:14,560
- So you can put a filter in a sense.
+00:05:47,440 --> 00:05:50,640
+You requested a page that your
+application does not know how to respond
 
 103
-00:07:14,560 --> 00:07:19,520
- So we're saying that the settings allowed host equals star,
+00:05:50,640 --> 00:05:52,120
+to, okay?
 
 104
-00:07:19,520 --> 00:07:22,160
- we're saying don't put a filter in.
+00:05:52,120 --> 00:05:59,280
+Now, if you have problems, you got
+to make sure that your source code
 
 105
-00:07:22,160 --> 00:07:27,240
- The next thing it needs to do is where to start in terms of what applications need
+00:05:59,280 --> 00:05:59,400
+and
 
 106
-00:07:27,240 --> 00:07:27,760
- to start.
+00:05:59,400 --> 00:06:02,520
+your working directory
+are your home directory.
 
 107
-00:07:27,760 --> 00:07:30,720
- Now some of the applications are built in applications and
+00:06:02,520 --> 00:06:07,760
+And then you want to make sure that
+this wisgi.py is properly set up.
 
 108
-00:07:30,720 --> 00:07:33,840
- other applications are applications that you've added.
+00:06:07,760 --> 00:06:10,520
+But that was set up in the
+very first assignment and
 
 109
-00:07:33,840 --> 00:07:37,360
- So you'll add an application and it'll tell you to add a line to this.
+00:06:10,520 --> 00:06:12,200
+you shouldn't need to change that.
 
 110
-00:07:37,360 --> 00:07:41,520
- Then there is some configuration about middleware.
+00:06:12,200 --> 00:06:15,480
+You got to have your virtual
+environment correctly set.
 
 111
-00:07:41,520 --> 00:07:44,080
- We'll change this later.
+00:06:15,480 --> 00:06:18,200
+You got to have your Python
+version correctly set.
 
 112
-00:07:44,080 --> 00:07:51,120
- But then it says, load up the URLs for the overall application, okay?
+00:06:18,200 --> 00:06:21,950
+And if you have problems, you can
+look at the server log and the error
 
 113
-00:07:51,120 --> 00:07:53,520
- And we'll see where this is in a second.
+00:06:21,950 --> 00:06:22,520
+log.
 
 114
-00:07:53,520 --> 00:07:56,880
- So it's like load up all the URLs for the whole app.
+00:06:22,520 --> 00:06:24,960
+If you're really having terrible
+problems debugging things.
 
 115
-00:07:56,880 --> 00:08:05,320
- When it says root, what it means is anything after dj4e.pythonanywhere.com/.
+00:06:24,960 --> 00:06:27,320
+But we're not going to talk
+so much about debugging.
 
 116
-00:08:05,320 --> 00:08:10,280
- That top part is the root of your application's URL hierarchy.
+00:06:27,320 --> 00:06:30,320
+We're going to talk
+today about routing.
 
 117
-00:08:12,200 --> 00:08:16,280
- And then we set the database up and then some other things, but that's about it.
+00:06:30,320 --> 00:06:35,250
+PythonAnywhere starts when you
+hit the reload button, it reads
 
 118
-00:08:16,280 --> 00:08:22,040
- So this line here that says, my site URLs, well,
+00:06:35,250 --> 00:06:36,240
+settings.py.
 
 119
-00:08:22,040 --> 00:08:27,920
- that is in effect importing another Python object and then running it.
+00:06:36,240 --> 00:06:39,600
+The wisgi config tells
+it to read settings.py.
 
 120
-00:08:27,920 --> 00:08:29,960
- Doing a Python import of this.
+00:06:39,600 --> 00:06:43,640
+And then all the rest of setup of
+your particular Django instance
 
 121
-00:08:29,960 --> 00:08:33,640
- Now my site, my site urls.py.
+00:06:43,640 --> 00:06:47,520
+depends on what you
+tell it in settings.py.
 
 122
-00:08:33,640 --> 00:08:39,240
- This is what basically sets up the global URL routing or
+00:06:47,520 --> 00:06:51,560
+So let's take a look at the settings.py
+because it's the beginning of
 
 123
-00:08:39,240 --> 00:08:47,200
- it doesn't have to be, but for all intents and purposes, the part right after the slash.
+00:06:51,560 --> 00:06:51,760
+your
 
 124
-00:08:47,200 --> 00:08:56,040
- So if I say right after the slash here, it is consulting this urls.py.
+00:06:51,760 --> 00:06:53,120
+application.
 
 125
-00:08:56,040 --> 00:08:58,800
- And it's got a list of URL patterns.
+00:06:53,120 --> 00:06:54,720
+So there's a few things.
 
 126
-00:08:58,800 --> 00:09:01,440
- If it starts with admin, if it starts with polls, if it starts with hello,
+00:06:54,720 --> 00:06:58,720
+One of the things is this allowed
+host, which in an early assignment,
 
 127
-00:09:01,440 --> 00:09:04,880
- if it starts with autos or starts with sites, I know what to do with that.
+00:06:58,720 --> 00:07:01,680
+I set it up so that I
+told you to say anywhere.
 
 128
-00:09:04,880 --> 00:09:09,120
- And the second, these other parameters are what to do with those things.
+00:07:01,680 --> 00:07:05,320
+And that has to do with the fact
+that there is some filtering going on
 
 129
-00:09:09,120 --> 00:09:14,720
- What do you do if the URL, the root URL starts with slash polls, right?
+00:07:05,320 --> 00:07:05,720
+about
 
 130
-00:09:14,720 --> 00:09:18,080
- So right after the slash, well, it says, I don't know what to do with that.
+00:07:05,720 --> 00:07:10,650
+whether or not it actually is going
+to accept any requests from the
 
 131
-00:09:18,080 --> 00:09:22,520
- But if I say slash polls, it does know what to do with that.
+00:07:10,650 --> 00:07:11,000
+internet to
 
 132
-00:09:22,520 --> 00:09:27,080
- And so it knew how to do that based on this urls.py.
+00:07:11,000 --> 00:07:11,760
+your application.
 
 133
-00:09:27,080 --> 00:09:31,520
-So it says, if it's polls, and so now I can say,
+00:07:11,760 --> 00:07:14,520
+So you can put a filter in a sense.
 
 134
-00:09:31,520 --> 00:09:39,600
- I want to do polls slash this slash whatever, it will route it to the polls application.
+00:07:14,520 --> 00:07:19,480
+So we're saying that the settings
+allowed host equals star,
 
 135
-00:09:39,600 --> 00:09:45,040
- But then the rest of this stuff has got to be properly handled by the polls application.
+00:07:19,480 --> 00:07:22,120
+we're saying don't put a filter in.
 
 136
-00:09:45,040 --> 00:09:48,840
- And that's what it shows, it says, the polls application reports back
+00:07:22,120 --> 00:07:24,600
+The next thing it needs
+to do is where to start.
 
 137
-00:09:48,840 --> 00:09:53,520
- that it doesn't know anything about LDJFJ, it just can't.
+00:07:24,600 --> 00:07:27,760
+In terms of what
+applications need to start.
 
 138
-00:09:53,520 --> 00:09:57,360
- And so it's telling us the kinds of things it was looking for.
+00:07:27,760 --> 00:07:30,720
+Now some of the applications
+are built in applications and
 
 139
-00:09:57,360 --> 00:10:00,960
- There was a bunch of things you can do to polls, like polls slash owner.
+00:07:30,720 --> 00:07:33,840
+other applications are
+applications that you've added.
 
 140
-00:10:00,960 --> 00:10:06,440
- Well, let's put that in there and see what it says, polls slash owner.
+00:07:33,840 --> 00:07:37,360
+So you'll add an application and
+it'll tell you to add a line to this.
 
 141
-00:10:06,440 --> 00:10:09,680
- And I like keeping this debug message here.
+00:07:37,360 --> 00:07:43,410
+Then there is some configuration
+about middleware, we'll change this
 
 142
-00:10:09,680 --> 00:10:15,480
- It's the 404 not found message, but now polls owner is routable inside a poll.
+00:07:43,410 --> 00:07:44,080
+later.
 
 143
-00:10:15,480 --> 00:10:18,080
- So let's take a look at that.
+00:07:44,080 --> 00:07:51,120
+But then it says, load up the URLs
+for the overall application, okay?
 
 144
-00:10:18,080 --> 00:10:23,320
- So polls.url, this is basically a defined import.
+00:07:51,120 --> 00:07:53,520
+And we'll see where
+this is in a second.
 
 145
-00:10:23,320 --> 00:10:32,720
- It's been imported because of the settings.py that loaded up polls config.
+00:07:53,520 --> 00:07:56,840
+So it's like load up all
+the URLs for the whole app.
 
 146
-00:10:32,720 --> 00:10:40,360
- So if we go into my site polls, so now if we take a look at our picture,
+00:07:56,840 --> 00:08:05,280
+When it says root,
+what it means is anything after
+dj4e.pythonanywhere.com/.
 
 147
-00:10:40,360 --> 00:10:45,040
- we just got done talking about the settings.py and the urls.py.
+00:08:05,280 --> 00:08:10,280
+That top part is the root of
+your application's URL hierarchy.
 
 148
-00:10:45,040 --> 00:10:48,960
- And now we're going to decompose one or more of the apps.
+00:08:10,280 --> 00:08:15,520
+And then we set the database up and
+then some other things, but that's
 
 149
-00:10:48,960 --> 00:10:50,840
- So we have three apps here.
+00:08:15,520 --> 00:08:16,240
+about it.
 
 150
-00:10:50,840 --> 00:10:52,480
- Each one's going to have urls.py.
+00:08:16,240 --> 00:08:21,360
+So this line here that says,
+my site URLs.
 
 151
-00:10:52,480 --> 00:10:54,800
- Each one's going to have a views.py.
+00:08:21,360 --> 00:08:26,320
+Well, that is in effect importing
+another Python object and
 
 152
-00:10:54,800 --> 00:10:58,960
- The rest of the things they may or may not have, but urls is not the root URL
+00:08:26,320 --> 00:08:29,920
+then running it,
+doing a Python import of this.
 
 153
-00:10:58,960 --> 00:11:03,640
- because the my site, my site urls.py is the root URL.
+00:08:29,920 --> 00:08:33,600
+Now my site, my site urls.py.
 
 154
-00:11:03,640 --> 00:11:09,800
- So we're looking inside this application to route within the application.
+00:08:33,600 --> 00:08:38,040
+This is what basically sets
+up the global URL routing.
 
 155
-00:11:09,800 --> 00:11:16,080
- The part that's inside the application is after DJ4E, pythonanywhere.com/poll/.
+00:08:38,040 --> 00:08:41,160
+Or it doesn't have to be,
+but for all intents and
 
 156
-00:11:16,080 --> 00:11:22,240
- And then whatever you put in there, it looks up in the urls.py in polls.
+00:08:41,160 --> 00:08:47,160
+purposes, the part
+right after the slash.
 
 157
-00:11:22,240 --> 00:11:26,400
- So let's go to polls, and let's take a look at the urls.py.
+00:08:48,480 --> 00:08:56,000
+So if I say right after the slash
+here, it is consulting this urls.py.
 
 158
-00:11:26,400 --> 00:11:32,000
- And so what this is, this is really saying the path within the application.
+00:08:56,000 --> 00:08:58,760
+And it's got a list of URL patterns.
 
 159
-00:11:32,000 --> 00:11:44,640
- So this path right here is really /polls with nothing.
+00:08:58,760 --> 00:09:01,150
+If it starts with admin, if it
+starts with polls, if it starts with
 
 160
-00:11:44,640 --> 00:11:51,720
- This is like /polls2.
+00:09:01,150 --> 00:09:01,400
+hello,
 
 161
-00:11:51,720 --> 00:11:54,040
- So that's a primary key.
+00:09:01,400 --> 00:09:04,740
+if it starts with autos or starts
+with sites, I know what to do with
 
 162
-00:11:54,040 --> 00:12:00,320
- And let me push these out a little bit, make them easier to see.
+00:09:04,740 --> 00:09:04,840
+that.
 
 163
-00:12:00,320 --> 00:12:05,160
- These are just comments that I'm adding to make it a little easier to see.
+00:09:04,840 --> 00:09:09,080
+And the second, these other parameters
+are what to do with those things.
 
 164
-00:12:05,160 --> 00:12:16,960
- So this one here is urls that look like /polls/2/results.
+00:09:09,080 --> 00:09:14,680
+What do you do if the URL, the root
+URL starts with slash polls, right?
 
 165
-00:12:16,960 --> 00:12:23,080
- And so what we're doing is the global my site, my site urls.py defined polls.
+00:09:14,680 --> 00:09:17,770
+So right after the slash, well, it
+says, I don't know what to do with
 
 166
-00:12:23,080 --> 00:12:28,320
- But then within it, we've got a primary key, we've got a primary key /results.
+00:09:17,770 --> 00:09:18,040
+that.
 
 167
-00:12:28,320 --> 00:12:30,600
- And we can do, oops, not that one.
+00:09:18,040 --> 00:09:22,520
+But if I say slash polls,
+it does know what to do with that.
 
 168
-00:12:30,600 --> 00:12:40,560
- I'll just add these as samples so you can see them, pound/polls/owner, which we just
+00:09:22,520 --> 00:09:27,040
+And so it knew how to do
+that based on this urls.py.
 
 169
-00:12:40,560 --> 00:12:52,600
- did, and then /polls/2/vote.
+00:09:27,040 --> 00:09:31,480
+So it says, if it's polls,
+and so now I can say,
 
 170
-00:12:52,600 --> 00:12:57,360
- So and these are little slugs that are going to be passed into our view.
+00:09:31,480 --> 00:09:37,400
+I want to do polls slash
+this slash you whatever.
 
 171
-00:12:57,360 --> 00:13:04,840
- Okay, so this is, so int pk says, followed by a number, and then pass that number in.
+00:09:37,400 --> 00:09:41,000
+It will route it to the polls
+application, but then the rest of this
 
 172
-00:13:04,840 --> 00:13:09,800
- And then the view, the detail view, is the view that we're going to use.
+00:09:41,000 --> 00:09:41,920
+stuff
 
 173
-00:13:09,800 --> 00:13:14,560
- And that's coming from views.py, from.importviews.
+00:09:41,920 --> 00:09:45,000
+has got to be properly handled
+by the polls application.
 
 174
-00:13:14,560 --> 00:13:15,560
- So I'll just say this.
+00:09:45,000 --> 00:09:48,800
+And that's what it shows, it says,
+the polls application reports back
 
 175
-00:13:15,560 --> 00:13:19,920
- I just added some comments to make it a little easier to understand.
+00:09:48,800 --> 00:09:53,480
+that it doesn't know anything
+about LDJFJ, it just can't.
 
 176
-00:13:19,920 --> 00:13:26,840
- So if we go back to our picture, if we have a URL that matches an application, then within
+00:09:53,480 --> 00:09:57,320
+And so it's telling us the kinds
+of things it was looking for.
 
 177
-00:13:26,840 --> 00:13:32,760
- the application, we look at the urls.py to figure out the within application to route
+00:09:57,320 --> 00:10:00,960
+There was a bunch of things you can
+do to polls like polls slash owner.
 
 178
-00:13:32,760 --> 00:13:36,440
- to one of the views, okay?
+00:10:00,960 --> 00:10:06,480
+Well, let's put that in there and
+see what it says, polls slash owner.
 
 179
-00:13:36,440 --> 00:13:40,080
- And so let's take a look at the views.py.
+00:10:06,480 --> 00:10:09,680
+And I like keeping this
+debug message here.
 
 180
-00:13:40,080 --> 00:13:43,800
- And oh, let's go back to urls.py.
+00:10:09,680 --> 00:10:11,320
+It's the 404 not found message.
 
 181
-00:13:43,800 --> 00:13:50,580
- So each of these names, views, this is sort of an imported file, index view.
+00:10:11,320 --> 00:10:15,520
+But now polls owner is
+routable inside of polls.
 
 182
-00:13:50,580 --> 00:13:53,320
- So we're looking, these things have to match.
+00:10:15,520 --> 00:10:18,080
+So let's take a look at that.
 
 183
-00:13:53,320 --> 00:13:55,720
- Index view, detail view, results view.
+00:10:18,080 --> 00:10:23,320
+So polls.url,
+this is basically a defined import.
 
 184
-00:13:55,720 --> 00:13:56,720
- It doesn't know what these mean.
+00:10:23,320 --> 00:10:30,530
+It's been imported because of the
+settings.py that loaded up polls
 
 185
-00:13:56,720 --> 00:13:58,400
- It could be whatever.
+00:10:30,530 --> 00:10:32,720
+config.
 
 186
-00:13:58,400 --> 00:13:59,760
- And there are two kinds of views.
+00:10:32,720 --> 00:10:40,360
+So if we go into my site polls, so
+now if we take a look at our picture,
 
 187
-00:13:59,760 --> 00:14:02,000
- There is a class-based view.
+00:10:40,360 --> 00:10:45,080
+we just got done talking about
+the settings.py and the urls.py.
 
 188
-00:14:02,000 --> 00:14:07,720
- Index view is an example of a class-based view, and views.owners and views.vote are
+00:10:45,080 --> 00:10:49,000
+And now we're going to decompose
+one or more of the apps.
 
 189
-00:14:07,720 --> 00:14:11,360
- an example in this particular case of function-based views.
+00:10:49,000 --> 00:10:50,880
+So we have three apps here.
 
 190
-00:14:11,360 --> 00:14:20,800
- So let's go find index view, polls, index view, views.py, index view.
+00:10:50,880 --> 00:10:54,520
+Each one's going to have urls.py,
+each one's going to have urs.py.
 
 191
-00:14:20,800 --> 00:14:22,400
- So see index view?
+00:10:54,520 --> 00:10:56,400
+The rest of the things
+they may or may not have.
 
 192
-00:14:22,400 --> 00:14:30,320
- This is the code now that runs if you just type /polls.
+00:10:56,400 --> 00:11:01,840
+But urls is not the root URL because
+the my site, my site urls.py is
 
 193
-00:14:30,320 --> 00:14:41,040
- So all that configuration conspires to get a URL running on a server to line 14 of your
+00:11:01,840 --> 00:11:03,680
+the root URL.
 
 194
-00:14:41,040 --> 00:14:43,760
- views.py.
+00:11:03,680 --> 00:11:08,240
+So we're looking inside this
+application to route within the
 
 195
-00:14:43,760 --> 00:14:48,120
- And we're using a generic list view, which means we don't have to write very much code.
+00:11:08,240 --> 00:11:09,800
+application.
 
 196
-00:14:48,120 --> 00:14:52,080
- I won't cover that in too much detail, but the reason we use class-based views is so
+00:11:09,800 --> 00:11:16,040
+The part that's inside the
+application is after
+djfreepythonanywhere.com/polls/.
 
 197
-00:14:52,080 --> 00:14:59,000
- that we can extend views that are provided from Django.
+00:11:16,040 --> 00:11:22,240
+And then whatever you put in there,
+it looks up in the urls.py in polls.
 
 198
-00:14:59,000 --> 00:15:04,120
- And so from the generic views, we're getting the generic list view.
+00:11:22,240 --> 00:11:26,400
+So let's go to polls and let's
+take a look at the urls.py.
 
 199
-00:15:04,120 --> 00:15:10,720
- And it turns out that all we really have to do is tell it what template to use and what
+00:11:26,400 --> 00:11:30,960
+And so what this is, this is
+really saying the path within the
 
 200
-00:15:10,720 --> 00:15:14,280
- is the context object name that we're going to put in here.
+00:11:30,960 --> 00:11:32,000
+application.
 
 201
-00:15:14,280 --> 00:15:21,360
- And then away we go.
+00:11:32,000 --> 00:11:44,640
+So this path right here is
+really /polls with nothing.
 
 202
-00:15:21,360 --> 00:15:25,600
- And this query set is retrieving what we're going to show in that view.
+00:11:44,640 --> 00:11:54,000
+This is like /polls to,
+so that's a primary key.
 
 203
-00:15:25,600 --> 00:15:30,700
- So if you go back, this is a list, we only got one question, so it's not very exciting.
+00:11:54,000 --> 00:12:00,280
+And let me push these out a little
+bit, make them easier to see.
 
 204
-00:15:30,700 --> 00:15:36,880
- And then the only thing kind of left in this picture is templates.
+00:12:00,280 --> 00:12:04,520
+These are just comments that I'm
+adding to make it a little easier to
 
 205
-00:15:36,880 --> 00:15:42,180
- And templates are like helpers to the view, a view can use a template.
+00:12:04,520 --> 00:12:05,080
+see.
 
 206
-00:15:42,180 --> 00:15:47,800
- It comes up with data to paste into that template.
+00:12:05,080 --> 00:12:16,880
+So this one here is urls that
+look like /polls/to/results.
 
 207
-00:15:47,800 --> 00:15:53,140
- And so if we take a look at the templates, polls, now the name of this is kind of weird,
+00:12:16,880 --> 00:12:21,920
+And so what we're doing is the global
+my site, my site urls.py defined
 
 208
-00:15:53,140 --> 00:15:58,680
- it's like my site, my site, the name of this is kind of weird, polls, templates, polls.
+00:12:21,920 --> 00:12:22,960
+polls.
 
 209
-00:15:58,680 --> 00:16:05,400
- And then the index.html, this is in Django template language, and this merges latest
+00:12:22,960 --> 00:12:28,000
+But then within it,
+we've got a primary key,
+we've got a primary key /results.
 
 210
-00:16:05,400 --> 00:16:09,760
- question list, latest question list, et cetera, et cetera, and it loops through all those
+00:12:28,000 --> 00:12:31,440
+And we can do, oops, not that one.
 
 211
-00:16:09,760 --> 00:16:10,760
- things.
+00:12:31,440 --> 00:12:40,050
+I'll just add these as samples so
+you can see them, #/polls/voter,
 
 212
-00:16:10,760 --> 00:16:12,560
- So I'm not going to kind of cover all that.
+00:12:40,050 --> 00:12:41,960
+which we just did.
 
 213
-00:16:12,560 --> 00:16:17,920
- I'm just looking at the big picture about how this all works together.
+00:12:41,960 --> 00:12:52,960
+And then /polls to/vote.
 
 214
-00:16:17,920 --> 00:16:26,560
- And this, when this part is all done, it returns in, you don't see explicitly because it's
+00:12:52,960 --> 00:12:57,960
+And these are little slugs that are
+going to be passed into our view.
 
 215
-00:16:26,560 --> 00:16:33,360
- just all part of the generic list view, eventually it returns a response object, a response object
+00:12:57,960 --> 00:13:03,660
+So this is, so int pk says followed
+by a number and then pass that
 
 216
-00:16:33,360 --> 00:16:40,160
- is passed back into Django, which is then passed down to the end user.
+00:13:03,660 --> 00:13:04,880
+number in.
 
 217
-00:16:40,160 --> 00:16:46,660
- And so that is a quick overview of kind of the flow of things going in and out.
+00:13:04,880 --> 00:13:09,720
+And then the view, the detail view
+is the view that we're going to use.
 
 218
-00:16:46,660 --> 00:16:54,320
- You may or may not have covered every single thing that is in this sample code, but basically
+00:13:09,720 --> 00:13:14,480
+And that's coming from views.py,
+from.import views.
 
 219
-00:16:54,320 --> 00:17:00,560
- I just wanted you to get us, just go over one more time, all of the stuff that's in
+00:13:14,480 --> 00:13:17,840
+So I'll just say this, I just added
+some comments to make it a little
 
 220
-00:17:00,560 --> 00:17:02,200
- the big picture.
+00:13:17,840 --> 00:13:19,800
+easier to understand.
 
 221
-00:17:02,200 --> 00:17:02,440
- Cheers.
+00:13:19,800 --> 00:13:25,810
+So if we go back to our picture,
+if we have a url that matches an
+
+222
+00:13:25,810 --> 00:13:26,480
+application,
+
+223
+00:13:26,480 --> 00:13:30,720
+then within the application we look
+at the urls.py to figure out the
+
+224
+00:13:30,720 --> 00:13:31,800
+within application
+
+225
+00:13:31,800 --> 00:13:36,440
+to route to one of the views, okay?
+
+226
+00:13:36,440 --> 00:13:40,080
+And so let's take a
+look at the views.py.
+
+227
+00:13:40,080 --> 00:13:43,800
+And oh, let's go back to urls.py.
+
+228
+00:13:43,800 --> 00:13:49,800
+So each of these names, views, this
+is sort of an imported file, index
+
+229
+00:13:49,800 --> 00:13:50,580
+view.
+
+230
+00:13:50,580 --> 00:13:54,670
+So we're looking, these things have
+to match, index view, detail view,
+
+231
+00:13:54,670 --> 00:13:55,720
+results view.
+
+232
+00:13:55,720 --> 00:13:56,720
+It doesn't know what these mean.
+
+233
+00:13:56,720 --> 00:13:58,400
+It could be whatever.
+
+234
+00:13:58,400 --> 00:13:59,760
+And there are two kinds of views.
+
+235
+00:13:59,760 --> 00:14:02,000
+There is a class based view.
+
+236
+00:14:02,000 --> 00:14:06,560
+Index view is an example of a cat
+class based view and views.owners and
+
+237
+00:14:06,560 --> 00:14:08,160
+views.vote are example
+
+238
+00:14:08,160 --> 00:14:11,360
+in this particular case
+of function based views.
+
+239
+00:14:11,360 --> 00:14:20,800
+So let's go find index view, polls,
+index view, views.py, index view.
+
+240
+00:14:20,800 --> 00:14:30,320
+So see index view,
+this is the code now that runs if
+you just type /polls.
+
+241
+00:14:30,320 --> 00:14:38,790
+So all that configuration conspires
+to get a url running on a server to
+
+242
+00:14:38,790 --> 00:14:41,240
+line 14 of your
+
+243
+00:14:41,240 --> 00:14:42,240
+views.py.
+
+244
+00:14:42,240 --> 00:14:46,800
+And we're using a generic list view,
+which means we don't have to write
+
+245
+00:14:46,800 --> 00:14:48,120
+very much code.
+
+246
+00:14:48,120 --> 00:14:51,180
+I won't cover that in too much
+detail, but the reason we use class
+
+247
+00:14:51,180 --> 00:14:52,080
+based views is so
+
+248
+00:14:52,080 --> 00:14:59,000
+that we can extend views that
+are provided from Django.
+
+249
+00:14:59,000 --> 00:15:04,640
+And so from the generic views,
+we're getting the generic list view.
+
+250
+00:15:04,640 --> 00:15:09,570
+And it turns out that all we really
+have to do is tell it what template
+
+251
+00:15:09,570 --> 00:15:10,720
+to use and what
+
+252
+00:15:10,720 --> 00:15:19,900
+is the context object name that
+we're going to put in here and then
+
+253
+00:15:19,900 --> 00:15:21,360
+away we go.
+
+254
+00:15:21,360 --> 00:15:25,600
+And this query set is retrieving what
+we're going to show in that view.
+
+255
+00:15:25,600 --> 00:15:27,480
+So if you go back, this is a list.
+
+256
+00:15:27,480 --> 00:15:30,720
+We only got one question,
+so it's not very exciting.
+
+257
+00:15:30,720 --> 00:15:36,180
+And then the only thing kind of left
+in this picture is templates and
+
+258
+00:15:36,180 --> 00:15:37,880
+templates are like
+
+259
+00:15:37,880 --> 00:15:42,200
+helpers to the view,
+a view can use a template.
+
+260
+00:15:42,200 --> 00:15:47,800
+It comes up with data to
+paste into that template.
+
+261
+00:15:47,800 --> 00:15:51,910
+And so if we take a look at the
+templates, polls, now the name of this
+
+262
+00:15:51,910 --> 00:15:52,960
+is kind of weird
+
+263
+00:15:52,960 --> 00:15:57,520
+just like my site, my site, the name
+of this is kind of weird, polls,
+
+264
+00:15:57,520 --> 00:15:58,680
+templates, polls.
+
+265
+00:15:58,680 --> 00:16:04,170
+And then the index.html, this is in
+Django template language, and this
+
+266
+00:16:04,170 --> 00:16:05,400
+merges latest
+
+267
+00:16:05,400 --> 00:16:08,910
+question list, latest question list,
+et cetera, et cetera, and it loops
+
+268
+00:16:08,910 --> 00:16:09,760
+through all those
+
+269
+00:16:09,760 --> 00:16:10,760
+things.
+
+270
+00:16:10,760 --> 00:16:14,530
+So I'm not going to kind of cover
+all that, I'm just looking at the big
+
+271
+00:16:14,530 --> 00:16:15,440
+picture about
+
+272
+00:16:15,440 --> 00:16:17,920
+how this all works together.
+
+273
+00:16:17,920 --> 00:16:24,440
+Then this, when this part is all
+done, it returns in, we don't see
+
+274
+00:16:24,440 --> 00:16:26,360
+explicitly because
+
+275
+00:16:26,360 --> 00:16:30,920
+it's just all part of the generic
+list view, eventually it returns a
+
+276
+00:16:30,920 --> 00:16:32,280
+response object.
+
+277
+00:16:32,280 --> 00:16:38,540
+A response object is passed back into
+Django, which is then passed down
+
+278
+00:16:38,540 --> 00:16:40,160
+to the end user.
+
+279
+00:16:40,160 --> 00:16:45,670
+And so that is a quick overview of
+kind of the flow of things going in
+
+280
+00:16:45,670 --> 00:16:46,660
+and out.
+
+281
+00:16:46,660 --> 00:16:51,820
+You may or may not have covered
+every single thing that is in this
+
+282
+00:16:51,820 --> 00:16:54,320
+sample code, but basically
+
+283
+00:16:54,320 --> 00:16:59,250
+I just wanted you to get us, just
+go over one more time all of the
+
+284
+00:16:59,250 --> 00:17:00,840
+stuff that's in the
+
+285
+00:17:00,840 --> 00:17:01,840
+big picture.
+
+286
+00:17:01,840 --> 00:17:02,440
+Cheers.

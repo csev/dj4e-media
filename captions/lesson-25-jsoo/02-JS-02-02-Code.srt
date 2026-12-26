@@ -1,815 +1,1323 @@
 1
-00:00:00,000 --> 00:00:04,840
-So now I want to show you a little bit about how we build classes in Python.
+00:00:00,000 --> 00:00:02,420
+So now I wanna show
+you a little bit about
 
 2
-00:00:04,840 --> 00:00:07,840
- How we build our own classes and how classes work internally.
+00:00:02,420 --> 00:00:04,780
+how we build classes in JavaScript,
 
 3
-00:00:07,840 --> 00:00:12,660
-You may have noticed that the coffee cup that I'm using during this Python lecture has
+00:00:04,780 --> 00:00:06,080
+so how we build our own classes
 
 4
-00:00:12,660 --> 00:00:17,560
-code on it and the code is somewhat Python-y.
+00:00:06,080 --> 00:00:07,800
+and how classes work internally.
 
 5
-00:00:17,560 --> 00:00:25,360
-I think it's Python, it's C, Java, I think this would be C or Python or Java, because
+00:00:07,800 --> 00:00:09,640
+You may have noticed
+that the coffee cup
 
 6
-00:00:25,360 --> 00:00:28,000
- again these are all related languages.
+00:00:09,640 --> 00:00:12,520
+that I'm using during
+this JavaScript lecture
 
 7
-00:00:28,000 --> 00:00:30,980
- So let's take a look at a sample class here.
+00:00:12,520 --> 00:00:17,520
+has code on it, and the code
+is somewhat JavaScript-y.
 
 8
-00:00:30,980 --> 00:00:37,240
-And so the first thing to notice is that it uses class as the keyword to define a class.
+00:00:17,520 --> 00:00:19,820
+I think it's JavaScript.
 
 9
-00:00:37,240 --> 00:00:43,700
- Now you might see what's called ES6 classes and it's a like syntactic sugar that layers
+00:00:19,820 --> 00:00:22,600
+It's C, Java,
+I think this would be C,
 
 10
-00:00:43,700 --> 00:00:47,400
- on top of this that makes the syntax look more like the other languages.
+00:00:22,600 --> 00:00:25,680
+or JavaScript,
+or Java, 'cause again,
 
 11
-00:00:47,400 --> 00:00:52,240
- And so this is kind of like vanilla, the underlying actually how they work.
+00:00:25,680 --> 00:00:27,880
+these are all related languages.
 
 12
-00:00:52,240 --> 00:00:57,800
- And so I guess I'm glad that they've made syntax that looks like everything else.
+00:00:27,880 --> 00:00:30,840
+So let's take a look
+at a sample class here.
 
 13
-00:00:57,800 --> 00:01:02,260
- But it really belies the elegance of the original way it works.
+00:00:30,840 --> 00:00:33,300
+And so the first thing to notice
 
 14
-00:01:02,260 --> 00:01:05,040
- The syntax doesn't change how it works.
+00:00:33,300 --> 00:00:37,140
+is that it uses function as
+the keyword to define a class.
 
 15
-00:01:05,040 --> 00:01:07,320
- This is how it really works.
+00:00:37,140 --> 00:00:40,760
+Now, you might see what's
+called ES6 classes,
 
 16
-00:01:07,320 --> 00:01:11,860
-And the things that's super excellent about this is that it uses the class keyword.
+00:00:40,760 --> 00:00:44,520
+and it's a like syntactic sugar
+that layers on top of this
 
 17
-00:01:11,860 --> 00:01:15,200
- There's not a different keyword.
+00:00:44,520 --> 00:00:48,360
+that makes the syntax look
+more like the other languages.
 
 18
-00:01:15,200 --> 00:01:18,940
- Every other programming language, pretty much when they go into an object, they use a different
+00:00:48,360 --> 00:00:50,000
+And so this is kind of like vanilla,
 
 19
-00:01:18,940 --> 00:01:20,560
- than they're in their procedural.
+00:00:50,000 --> 00:00:52,180
+the underlying
+actually how they work.
 
 20
-00:01:20,560 --> 00:01:28,380
- So a class is a specialized function that as a side effect of its execution returns
+00:00:52,180 --> 00:00:55,800
+And so I guess I'm glad
+that they've made syntax
 
 21
-00:01:28,380 --> 00:01:30,760
- coded data.
+00:00:55,800 --> 00:00:57,680
+that looks like everything else,
 
 22
-00:01:30,760 --> 00:01:33,620
- Now we'll see that we invoke it a little bit differently.
+00:00:57,680 --> 00:01:00,360
+but it really belies the elegance
 
 23
-00:01:33,620 --> 00:01:35,840
- So let's start and take a look at what we got here.
+00:01:00,360 --> 00:01:02,200
+of the original way it works.
 
 24
-00:01:35,840 --> 00:01:38,360
-We got this class party_animal, right?
+00:01:02,200 --> 00:01:04,780
+The syntax doesn't
+change how it works.
 
 25
-00:01:38,360 --> 00:01:42,080
-So party_animal is the name of the class, but it's code.
+00:01:04,780 --> 00:01:07,240
+This is how it really works.
 
 26
-00:01:42,080 --> 00:01:44,800
- And again, we have a curly brace to start it.
+00:01:07,240 --> 00:01:09,660
+And the things that's
+super excellent about this
 
 27
-00:01:44,800 --> 00:01:47,960
-And the thing that's different is there's this notion of self.
+00:01:09,660 --> 00:01:11,720
+is that it uses the
+function keyword.
 
 28
-00:01:47,960 --> 00:01:53,280
- So we make sort of an empty vessel that is going to be the object that we're gonna use
+00:01:11,720 --> 00:01:14,960
+There's not a different
+keyword, okay?
 
 29
-00:01:53,280 --> 00:01:54,920
- this class to populate.
+00:01:14,960 --> 00:01:16,400
+Every other programming language,
 
 30
-00:01:54,920 --> 00:01:58,680
- And then by running the code, we're actually populating that empty vessel.
+00:01:16,400 --> 00:01:17,920
+pretty much when they
+go into an object,
 
 31
-00:01:58,680 --> 00:02:07,440
-So self.x is going to create a member variable called x inside this, which is the
+00:01:17,920 --> 00:01:20,400
+they use a different than
+they're in their procedural.
 
 32
-00:02:07,440 --> 00:02:11,680
- empty vessel object that we're creating and then we're gonna fill up, okay?
+00:01:20,400 --> 00:01:25,400
+So a class is a specialized function
 
 33
-00:02:11,680 --> 00:02:14,600
-And then we have self.party.
+00:01:25,480 --> 00:01:29,680
+that as a side effect of its
+execution returns code and data.
 
 34
-00:02:14,600 --> 00:02:21,920
-This self.party is also a piece of data in the self object that we're about to create.
+00:01:29,680 --> 00:01:32,040
+Okay, now we'll see
+that we invoke it
 
 35
-00:02:21,920 --> 00:02:25,400
- And you'll notice that we're saying equals and then function.
+00:01:32,040 --> 00:01:33,480
+a little bit differently.
 
 36
-00:02:25,400 --> 00:02:27,440
- But this one is a little different.
+00:01:33,480 --> 00:01:35,760
+So let's start and take a
+look at what we got here.
 
 37
-00:02:27,440 --> 00:02:29,480
- You notice the function is unnamed.
+00:01:35,760 --> 00:01:38,200
+We got this function
+partyAnimal, right?
 
 38
-00:02:29,480 --> 00:02:34,760
- It is what we call an anonymous function, cuz it doesn't have a name.
+00:01:38,200 --> 00:01:41,940
+So partyAnimal is the name
+of the class, but it's code.
 
 39
-00:02:34,760 --> 00:02:38,820
- So the function's name is actually called party, but it just happens to be called party
+00:01:41,940 --> 00:01:44,640
+And again, we have a
+curly brace to start it.
 
 40
-00:02:38,820 --> 00:02:44,300
- because we're storing the function's code in a instance variable called party.
+00:01:44,640 --> 00:01:45,720
+And the thing that's different
 
 41
-00:02:44,300 --> 00:02:46,200
- But that's how we're gonna call it.
+00:01:45,720 --> 00:01:47,780
+is there's this notion of this.
 
 42
-00:02:46,200 --> 00:02:51,560
- So in the party variable, we have the code that is those two lines.
+00:01:47,780 --> 00:01:51,000
+So we make sort of an empty vessel
 
 43
-00:02:51,560 --> 00:02:57,520
- And then within that method, now I'd call party a method to use the terminology.
+00:01:51,000 --> 00:01:52,600
+that is going to be the object
 
 44
-00:02:57,520 --> 00:03:02,240
-Within the party method, self is the instance that we're talking about.
+00:01:52,600 --> 00:01:54,640
+that we're gonna use
+this class to populate.
 
 45
-00:03:02,240 --> 00:03:05,680
- In Python, we use self for this, right?
+00:01:54,640 --> 00:01:56,720
+And then by running the code,
 
 46
-00:03:05,680 --> 00:03:10,940
- And different languages have this concept of the current object that we're part of.
+00:01:56,720 --> 00:01:58,600
+we're actually populating
+that empty vessel.
 
 47
-00:03:10,940 --> 00:03:14,920
-self.x is referencing, remember how we talked about global and
+00:01:58,600 --> 00:02:03,600
+So this.x is going to
+create a member variable
 
 48
-00:03:14,920 --> 00:03:17,280
- local inside of functions.
+00:02:03,600 --> 00:02:06,600
+called x inside this,
 
 49
-00:03:17,280 --> 00:03:20,840
-Well, self.x is actually outside of the function.
+00:02:06,600 --> 00:02:09,240
+which is the empty vessel
+object that we're creating.
 
 50
-00:03:20,840 --> 00:03:25,080
-So this is an advantage that self.x is defined inside the function.
+00:02:09,240 --> 00:02:11,360
+And then we're gonna fill up, okay?
 
 51
-00:03:25,080 --> 00:03:30,900
- And because this is defined before the function definition, it sees that, right?
+00:02:11,360 --> 00:02:13,440
+And then we have this.party.
 
 52
-00:03:30,900 --> 00:03:33,080
- And so we're gonna add one to that member variable.
+00:02:13,440 --> 00:02:19,480
+This.party is also a piece
+of data in the this object
 
 53
-00:03:33,080 --> 00:03:35,280
-And then we're gonna put out a print message.
+00:02:19,480 --> 00:02:21,720
+that we're about to create.
 
 54
-00:03:35,280 --> 00:03:37,600
- And that's our entire object.
+00:02:21,720 --> 00:02:24,080
+And you'll notice that
+we're saying equals
 
 55
-00:03:37,600 --> 00:03:42,960
- It's got one attribute called x and one method called party, okay?
+00:02:24,080 --> 00:02:25,320
+and then function.
 
 56
-00:03:42,960 --> 00:03:47,800
- So we could just call this function partyAnimal, but that's not what we do.
+00:02:25,320 --> 00:02:27,360
+But this one is a little different.
 
 57
-00:03:47,800 --> 00:03:50,720
- We have a new keyword called new.
+00:02:27,360 --> 00:02:29,380
+You'll notice the
+function is unnamed.
 
 58
-00:03:50,720 --> 00:03:56,360
- And it says, look, don't just run this code, create an empty object, and
+00:02:29,380 --> 00:02:32,040
+It is what we call
+an anonymous function
 
 59
-00:03:56,360 --> 00:04:01,080
- then use the partyAnimal code to sort of fill out that object with a bit of code and
+00:02:32,040 --> 00:02:33,800
+'cause it doesn't have a name.
 
 60
-00:04:01,080 --> 00:04:02,160
- a bit of data.
+00:02:33,800 --> 00:02:37,640
+So the function's name
+is actually called party,
 
 61
-00:04:02,160 --> 00:04:06,000
- And so that says, run all this, but instead of just running it,
+00:02:37,640 --> 00:02:38,920
+but it just happens
+to be called party
 
 62
-00:04:06,000 --> 00:04:09,000
- give me back the thing that eventually it produces.
+00:02:38,920 --> 00:02:40,840
+because we're storing
+the function's code
 
 63
-00:04:09,000 --> 00:04:12,920
- It's as if there's like a return statement at the bottom of this thing,
+00:02:40,840 --> 00:02:44,260
+in a instance variable called party.
 
 64
-00:04:12,920 --> 00:04:15,400
- at the bottom of partyAnimal function.
+00:02:44,260 --> 00:02:46,080
+But that's how we're gonna call it.
 
 65
-00:04:15,400 --> 00:04:17,040
- And then give me back the object.
+00:02:46,080 --> 00:02:48,160
+So in the party variable,
 
 66
-00:04:17,040 --> 00:04:19,200
- And now I have an object.
+00:02:48,160 --> 00:02:51,400
+we have the code that
+is those two lines.
 
 67
-00:04:19,200 --> 00:04:22,440
- And it's got an x in it, and it's got a party in it.
+00:02:51,400 --> 00:02:53,760
+And then within that method,
 
 68
-00:04:22,440 --> 00:04:25,040
- Then an is where I store that object.
+00:02:53,760 --> 00:02:57,280
+now I'd call party a method
+to use the terminology.
 
 69
-00:04:25,040 --> 00:04:30,480
- So an is my first instance of a partyAnimal object.
+00:02:57,280 --> 00:02:59,040
+Within the party method,
 
 70
-00:04:30,480 --> 00:04:34,920
- But now I can talk to an.party and call it again.
+00:02:59,040 --> 00:03:02,080
+this is the instance
+that we're talking about.
 
 71
-00:04:34,920 --> 00:04:36,960
- And again, so I call an.party three times.
+00:03:02,080 --> 00:03:05,600
+In Python, we use
+self for this, right?
 
 72
-00:04:36,960 --> 00:04:40,960
- So I call the method party, okay?
+00:03:05,600 --> 00:03:07,500
+And different languages
+have this concept
 
 73
-00:04:40,960 --> 00:04:43,720
- So that is the basic mechanism.
+00:03:07,500 --> 00:03:09,640
+of the current object
+that we're part of.
 
 74
-00:04:43,720 --> 00:04:49,280
- And so if we were to somewhat trace through this, this part here,
+00:03:09,640 --> 00:03:13,000
+This.x is referencing,
 
 75
-00:04:49,280 --> 00:04:52,480
- the function just is a template that it's remembering the template and
+00:03:13,000 --> 00:03:15,680
+remember how we talked
+about global and local
 
 76
-00:04:52,480 --> 00:04:54,080
- naming it partyAnimal.
+00:03:15,680 --> 00:03:17,200
+inside of functions?
 
 77
-00:04:54,080 --> 00:04:56,880
- And at the point where we have an equals new partyAnimal,
+00:03:17,200 --> 00:03:20,760
+Well, this x is actually
+outside of the function.
 
 78
-00:04:56,880 --> 00:05:01,480
- JavaScript constructs this object, and it's got two things in it.
+00:03:20,760 --> 00:03:23,640
+So this is an advantage
+that this.x is defined
 
 79
-00:05:01,480 --> 00:05:03,920
- It's got an x in it, and it's got a party in it.
+00:03:23,640 --> 00:03:25,000
+inside the function,
 
 80
-00:05:03,920 --> 00:05:06,400
- X is data and party is code.
+00:03:25,000 --> 00:03:28,680
+and because this is defined
+before the function definition,
 
 81
-00:05:06,400 --> 00:05:10,000
- And then that's what it looks like, but it's got, well actually no.
+00:03:28,680 --> 00:03:30,880
+it sees that, right?
 
 82
-00:05:10,000 --> 00:05:12,480
- The construction, let me change here.
+00:03:30,880 --> 00:03:33,040
+And so we're gonna add one
+to that member variable,
 
 83
-00:05:12,480 --> 00:05:16,320
- The construction also put a 0 into this.x.
+00:03:33,040 --> 00:03:35,240
+and then we're gonna put
+out a console log message,
 
 84
-00:05:16,320 --> 00:05:19,040
- And so as a part of the creation,
+00:03:35,240 --> 00:03:37,580
+and that's our entire object.
 
 85
-00:05:19,040 --> 00:05:24,000
- you ran all this code to construct partyAnimal, and this got set to 0.
+00:03:37,580 --> 00:03:40,240
+It's got one attribute called x
 
 86
-00:05:24,000 --> 00:05:27,600
- So when we're at this next line of code before we call an.party for
+00:03:40,240 --> 00:03:43,140
+and one method called party, okay?
 
 87
-00:05:27,600 --> 00:05:31,480
- the first time, an.x has got a 0 in it.
+00:03:43,140 --> 00:03:46,900
+So we could just call this
+function party animal,
 
 88
-00:05:31,480 --> 00:05:36,120
- Then we call an.party and it runs the code an.party.
+00:03:46,900 --> 00:03:47,800
+but that's not what we do.
 
 89
-00:05:36,120 --> 00:05:39,200
-This an is an alias for self.
+00:03:47,800 --> 00:03:50,640
+We have a new keyword called new.
 
 90
-00:05:39,200 --> 00:05:44,640
-And so in a sense when it says self.x, it really is an.x.
+00:03:50,640 --> 00:03:54,360
+And it says, look,
+don't just run this code.
 
 91
-00:05:44,640 --> 00:05:48,560
- Now we'll see in a second how when we do multiple instances how that works.
+00:03:54,360 --> 00:03:56,200
+Create an empty object,
 
 92
-00:05:48,560 --> 00:05:51,960
- So it runs the code, and then it adds this to be 1, and
+00:03:56,200 --> 00:03:58,540
+and then use the party animal code
 
 93
-00:05:51,960 --> 00:05:53,720
- then it prints out the first line.
+00:03:58,540 --> 00:04:00,140
+to sort of fill out that object
 
 94
-00:05:53,720 --> 00:05:56,120
- And then it does it again, and then it becomes 2, and
+00:04:00,140 --> 00:04:02,080
+with a bit of code
+and a bit of data.
 
 95
-00:05:56,120 --> 00:05:58,440
- it prints out the second line, and it does it again.
+00:04:02,080 --> 00:04:04,260
+And so that says, run all this,
 
 96
-00:05:58,440 --> 00:06:03,640
- It prints out 3, makes a 3, and prints out the third line.
+00:04:04,260 --> 00:04:05,940
+but instead of just running it,
 
 97
-00:06:03,640 --> 00:06:05,720
- So that's how this code works.
+00:04:05,940 --> 00:04:09,000
+give me back the thing that
+eventually it produces.
 
 98
-00:06:05,720 --> 00:06:11,640
- This is the constructing or creation or
+00:04:09,000 --> 00:04:10,880
+It's as if there's
+like a return statement
 
 99
-00:06:11,640 --> 00:06:15,920
- taking the little cookie cutter and poof, making a cookie out of cookie dough.
+00:04:10,880 --> 00:04:12,880
+at the bottom of this thing,
 
 100
-00:06:15,920 --> 00:06:19,360
- You got a bunch of cookie dough, that's like a little object that doesn't exist.
+00:04:12,880 --> 00:04:15,360
+at the bottom of
+party animal function.
 
 101
-00:06:19,360 --> 00:06:24,800
- It's got no form, and then we take the template and we make the thing.
+00:04:15,360 --> 00:04:17,000
+And then give me back the object,
 
 102
-00:06:24,800 --> 00:06:31,160
- So I mentioned the word constructor cuz there is this
+00:04:17,000 --> 00:04:19,120
+and now I have an object,
 
 103
-00:06:31,160 --> 00:06:34,360
- moment where it's actually building the object and
+00:04:19,120 --> 00:04:22,320
+and it's got an x in it,
+and it's got a party in it.
 
 104
-00:06:34,360 --> 00:06:36,480
- filling it up with all the little pieces.
+00:04:22,320 --> 00:04:25,000
+Then an is where I
+store that object,
 
 105
-00:06:36,480 --> 00:06:41,920
- So objects are created, used by us, and then discarded.
+00:04:25,000 --> 00:04:30,000
+so an is my first instance
+of a party animal object.
 
 106
-00:06:41,920 --> 00:06:46,240
- And there is this concept of a bit of code called the constructor in object-oriented
+00:04:30,000 --> 00:04:33,480
+But now I can talk to an.party
 
 107
-00:06:46,240 --> 00:06:51,160
- theory that says, look, I'm gonna start an empty object and then I'll fill it with stuff.
+00:04:33,480 --> 00:04:34,920
+and call it again.
 
 108
-00:06:51,160 --> 00:06:55,240
- And the constructor is the sort of filling it up so it's ready to do its job
+00:04:34,920 --> 00:04:37,000
+And again, so I call
+an.party three times.
 
 109
-00:06:55,240 --> 00:06:56,960
- once you're done constructing it.
+00:04:37,000 --> 00:04:40,960
+So I call the method party, okay?
 
 110
-00:06:56,960 --> 00:06:58,720
- Destructors are a common concept, and
+00:04:40,960 --> 00:04:43,680
+So that is the basic mechanism.
 
 111
-00:06:58,720 --> 00:07:02,240
- we talked about those when we talked about object-oriented Python.
+00:04:43,680 --> 00:04:47,760
+And so if we were to
+somewhat trace through this,
 
 112
-00:07:02,240 --> 00:07:05,600
- You don't get to get a hold of the destructor inside of JavaScript.
+00:04:47,760 --> 00:04:51,120
+this part here,
+the function just is a template
 
 113
-00:07:05,600 --> 00:07:08,760
- That's something that they just don't let you do.
+00:04:51,120 --> 00:04:52,420
+that it's remembering the template
 
 114
-00:07:08,760 --> 00:07:13,000
- And I think it philosophically has to do with the idea that you're in a web page,
+00:04:52,420 --> 00:04:54,040
+and naming it party animal.
 
 115
-00:07:13,000 --> 00:07:14,480
- you're not gonna be there for very long.
+00:04:54,040 --> 00:04:57,100
+And at the point where we have
+an equals new party animal,
 
 116
-00:07:14,480 --> 00:07:17,160
- And that's really the earliest of days, right?
+00:04:57,100 --> 00:05:00,360
+JavaScript constructs this object,
 
 117
-00:07:17,160 --> 00:07:19,560
- These days with things like Vue and React,
+00:05:00,360 --> 00:05:01,480
+and it's got two things in it.
 
 118
-00:07:19,560 --> 00:07:22,360
- some of these JavaScript pages last a very long time.
+00:05:01,480 --> 00:05:03,880
+It's got an x in it,
+and it's got a party in it.
 
 119
-00:07:22,360 --> 00:07:25,320
- And maybe it'd be useful to have destructors in there, but
+00:05:03,880 --> 00:05:06,320
+X is data, and party is code.
 
 120
-00:07:25,320 --> 00:07:27,240
- JavaScript didn't have them in the beginning.
+00:05:06,320 --> 00:05:07,800
+And then that's what it looks like,
 
 121
-00:07:27,240 --> 00:07:31,760
- Okay, so the constructor is, in a sense,
+00:05:07,800 --> 00:05:11,240
+but it's got, well,
+I actually know the construction.
 
 122
-00:07:31,760 --> 00:07:36,800
- the moment where we are this new is triggering the constructor.
+00:05:11,240 --> 00:05:12,460
+Let me change here.
 
 123
-00:07:36,800 --> 00:07:41,520
- And what it basically does is creates basically a blank object that has nothing
+00:05:12,460 --> 00:05:16,320
+The construction also
+put a zero into this.x.
 
 124
-00:07:41,520 --> 00:07:46,680
- in it, and then runs the code inside a function party animal to give
+00:05:16,320 --> 00:05:19,000
+And so as a part of the creation,
 
 125
-00:07:46,680 --> 00:07:50,520
- some form to that object, right?
+00:05:19,000 --> 00:05:22,520
+you ran all this code to
+construct party animal,
 
 126
-00:07:50,520 --> 00:07:54,280
- And so this right here is the constructor, right?
+00:05:22,520 --> 00:05:24,000
+and this got set to zero.
 
 127
-00:07:54,280 --> 00:07:58,320
-And so I just put a print statement so you can kind of see where that happens.
+00:05:24,000 --> 00:05:26,120
+So when we're at this
+next line of code
 
 128
-00:07:58,320 --> 00:08:02,120
- It says I'm in the constructor, and then this thing works the exact same way.
+00:05:26,120 --> 00:05:29,040
+before we call an.party
+for the first time,
 
 129
-00:08:02,120 --> 00:08:08,000
- It's just a kind of instrumented the moment that we're in the constructor, okay?
+00:05:29,040 --> 00:05:31,480
+an.x has got a zero in it.
 
 130
-00:08:08,000 --> 00:08:11,640
- And the purpose of the constructor in object orientation is to set the initial
+00:05:31,480 --> 00:05:36,120
+Then we call an.party,
+and it runs the code an.party.
 
 131
-00:08:11,640 --> 00:08:17,160
- conditions of the object so that the object is ready to be used.
+00:05:36,120 --> 00:05:40,120
+This an is an alias for this.
 
 132
-00:08:17,160 --> 00:08:21,600
- And like setting x to 0, setting x to 0 is apparently for
+00:05:40,120 --> 00:05:42,640
+And so in a sense,
+when it says this.x,
 
 133
-00:08:21,600 --> 00:08:23,240
- this object a necessary condition.
+00:05:42,640 --> 00:05:44,600
+it really is an.x.
 
 134
-00:08:23,240 --> 00:08:30,320
- So once we have a template, cookie cutter, we have a class.
+00:05:44,600 --> 00:05:47,440
+Now we'll see in a second how
+when we do multiple instances
 
 135
-00:08:30,320 --> 00:08:31,400
- Party animals are class.
+00:05:47,440 --> 00:05:48,540
+how that works.
 
 136
-00:08:31,400 --> 00:08:34,320
- Then we can make many different objects.
+00:05:48,540 --> 00:05:51,840
+So it runs the code,
+and then it adds this to be one,
 
 137
-00:08:34,320 --> 00:08:36,840
- And then those objects have each independent data.
+00:05:51,840 --> 00:05:53,600
+and then it prints
+out the first line,
 
 138
-00:08:36,840 --> 00:08:38,680
- That's the key to this, right?
+00:05:53,600 --> 00:05:56,040
+and then it does it again,
+and then it becomes two,
 
 139
-00:08:38,680 --> 00:08:41,720
- And we call this having multiple instances or
+00:05:56,040 --> 00:05:58,400
+and it prints out the second line,
+and it does it again,
 
 140
-00:08:41,720 --> 00:08:45,160
- multiple objects that implement a particular class.
+00:05:58,400 --> 00:06:01,040
+prints out three, makes it three,
 
 141
-00:08:45,160 --> 00:08:48,000
- So here we go.
+00:06:01,040 --> 00:06:03,560
+and prints out the third line.
 
 142
-00:08:48,000 --> 00:08:52,000
- Here's our same old party animal that we've been talking about all along.
+00:06:03,560 --> 00:06:05,640
+So that's how this code works.
 
 143
-00:08:52,000 --> 00:08:55,320
- The only difference now is we actually give a parameter here.
+00:06:05,640 --> 00:06:10,640
+This is the constructing
+or creation,
 
 144
-00:08:55,320 --> 00:08:59,200
- And so one of the things that this is going to do is as part of its
+00:06:10,640 --> 00:06:14,320
+or taking the little
+cookie cutter and poof,
 
 145
-00:08:59,200 --> 00:09:04,800
- construction, it is gonna copy that first parameter into one of the instance variables.
+00:06:14,320 --> 00:06:15,880
+making a cookie out of cookie dough.
 
 146
-00:09:04,800 --> 00:09:08,960
-So we're gonna have two instance variables, self.x and self.name.
+00:06:15,880 --> 00:06:17,240
+You got a bunch of cookie dough,
 
 147
-00:09:08,960 --> 00:09:11,040
- And we're gonna copy whatever that is.
+00:06:17,240 --> 00:06:19,320
+that's like a little
+object that doesn't exist.
 
 148
-00:09:11,040 --> 00:09:12,640
- Now, where does that come from?
+00:06:19,320 --> 00:06:23,720
+It's got no form,
+and then we take the template, poof,
 
 149
-00:09:12,640 --> 00:09:15,040
- Well, it comes from the moment of construction when we're saying,
+00:06:23,720 --> 00:06:24,840
+and we make the thing.
 
 150
-00:09:15,040 --> 00:09:18,400
- make me a new party animal, and here's a constructor parameter.
+00:06:24,840 --> 00:06:29,840
+So I mentioned the word constructor,
 
 151
-00:09:18,400 --> 00:09:20,600
-So that's sally goes in as name.
+00:06:29,840 --> 00:06:33,320
+'cause there is this moment
+where it's actually building
 
 152
-00:09:20,600 --> 00:09:22,200
-So self.name equals salary.
+00:06:33,320 --> 00:06:36,400
+the object and filling it up
+with all the little pieces.
 
 153
-00:09:22,200 --> 00:09:27,760
-self.x equals 0, and then self.party is exactly the same way.
+00:06:36,400 --> 00:06:41,400
+So objects are created,
+used by us, and then discarded.
 
 154
-00:09:27,760 --> 00:09:32,560
- And so when we run this, when we run this,
+00:06:41,400 --> 00:06:44,240
+And there is this
+concept of a bit of code
 
 155
-00:09:32,560 --> 00:09:38,040
- it comes in, it constructs sally, setting that, and
+00:06:44,240 --> 00:06:47,160
+called the constructor
+in object-oriented theory
 
 156
-00:09:38,040 --> 00:09:43,360
-it says build sally, that's that name, and then we call sally.s.party.
+00:06:47,160 --> 00:06:49,640
+that says, look,
+I'm gonna start an empty object,
 
 157
-00:09:43,360 --> 00:09:47,920
- So this is the actual object, is in the variable s, we call s.party.
+00:06:49,640 --> 00:06:51,100
+and then I'll fill it with stuff.
 
 158
-00:09:47,920 --> 00:09:54,400
-And self.name is sally, and it's equal to one.
+00:06:51,100 --> 00:06:53,160
+And the constructor is
+the sort of filling it up
 
 159
-00:09:54,400 --> 00:09:57,160
- And then we make a new one.
+00:06:53,160 --> 00:06:55,200
+so it's ready to do its job
 
 160
-00:09:57,160 --> 00:10:00,120
- We make a new one.
+00:06:55,200 --> 00:06:56,940
+once you're done constructing it.
 
 161
-00:10:00,120 --> 00:10:02,480
- Gonna make a new one, but this one's gonna be called Jim.
+00:06:56,940 --> 00:06:58,640
+Destructors are a common concept,
 
 162
-00:10:02,480 --> 00:10:06,400
- So we make a second variable, a second instance variable.
+00:06:58,640 --> 00:07:00,560
+and we talked about those
+when we talked about
 
 163
-00:10:06,400 --> 00:10:11,560
-It's gonna be a second copy of x, and a name, and actually a copy of party, right?
+00:07:00,560 --> 00:07:02,240
+object-oriented Python.
 
 164
-00:10:11,560 --> 00:10:16,000
- And so then it'll say, built Jim, and then we say j.party, and
+00:07:02,240 --> 00:07:04,440
+You don't get to get
+ahold of the destructor
 
 165
-00:10:16,000 --> 00:10:19,880
- then we set Jim to one, and then s.party, and that sets sally to two.
+00:07:04,440 --> 00:07:05,600
+inside of JavaScript.
 
 166
-00:10:19,880 --> 00:10:24,160
- And so now the j variable and the s variable are completely independent
+00:07:05,600 --> 00:07:08,720
+That's something that they
+just don't let you do.
 
 167
-00:10:24,160 --> 00:10:24,800
- variables.
+00:07:08,720 --> 00:07:11,680
+And I think it philosophically
+has to do with the idea
 
 168
-00:10:28,440 --> 00:10:33,600
- And so halfway through, so when we're down to here,
+00:07:11,680 --> 00:07:13,720
+that you're in a webpage,
+you're not gonna be there
 
 169
-00:10:33,600 --> 00:10:37,880
- we've got this object, s.party, well, x starts out at zero.
+00:07:13,720 --> 00:07:17,120
+for very long, and that's really
+the earliest of days, right?
 
 170
-00:10:37,880 --> 00:10:41,440
- And the name here is sally, right?
+00:07:17,120 --> 00:07:19,560
+These days, with things
+like Vue and React,
 
 171
-00:10:41,440 --> 00:10:47,880
- And then s.party comes and runs in here and prints out sally equals one, right?
+00:07:19,560 --> 00:07:22,320
+some of these JavaScript
+pages last a very long time,
 
 172
-00:10:47,880 --> 00:10:52,840
- And then comes back, and then we're going to create a second one.
+00:07:22,320 --> 00:07:25,160
+and maybe it'd be useful to
+have destructors in there,
 
 173
-00:10:55,760 --> 00:10:58,760
- So we've created a second one, and that'll be in the name j,
+00:07:25,160 --> 00:07:27,560
+but JavaScript didn't have
+them in the beginning.
 
 174
-00:10:58,760 --> 00:11:00,720
- in the variable j, right?
+00:07:27,560 --> 00:07:31,760
+Okay, so the constructor
+is, in a sense,
 
 175
-00:11:00,720 --> 00:11:07,320
- So we've created one, oops, we've created one.
+00:07:31,760 --> 00:07:34,880
+the moment where we are this new
 
 176
-00:11:07,320 --> 00:11:12,080
- Create Jim, out comes built Jim, and then we call, and then this is zero,
+00:07:34,880 --> 00:07:36,720
+is triggering the constructor.
 
 177
-00:11:12,080 --> 00:11:18,240
- this is sally, this is one, this is zero, this is Jim, right?
+00:07:36,720 --> 00:07:39,600
+And what it basically
+does is creates basically
 
 178
-00:11:18,240 --> 00:11:23,960
- And it says Jim equals one, and then we're gonna call s.party here at the very end.
+00:07:39,600 --> 00:07:42,280
+a blank object that
+has nothing in it,
 
 179
-00:11:23,960 --> 00:11:29,420
- And so it's gonna run this party code again, except now this,
+00:07:42,280 --> 00:07:46,040
+and then runs the code inside
+of function party animal
 
 180
-00:11:29,420 --> 00:11:31,720
- well, this is an alias of s.
+00:07:46,040 --> 00:07:50,520
+to give some form to
+that object, right?
 
 181
-00:11:31,720 --> 00:11:36,120
- So you can see how when we call j.party, this is an alias of j.
+00:07:50,520 --> 00:07:54,240
+And so this right here is
+the constructor, right?
 
 182
-00:11:36,120 --> 00:11:39,280
- And we call s.party, this is an alias of s.
+00:07:54,240 --> 00:07:55,960
+And so I just put a console.log
 
 183
-00:11:39,280 --> 00:11:41,160
- These are instance, instance.
+00:07:55,960 --> 00:07:58,280
+so you can kind of see
+where that happens.
 
 184
-00:11:41,160 --> 00:11:46,200
- So s is one instance, and j is another instance of it.
+00:07:58,280 --> 00:07:59,680
+It says I'm in the constructor,
 
 185
-00:11:46,200 --> 00:11:51,360
- And so that's how we take one class and make multiple instances.
+00:07:59,680 --> 00:08:02,120
+and then this thing
+works the exact same way.
 
 186
-00:11:51,360 --> 00:11:57,300
- And each instance has their own independent copy of the variables.
+00:08:02,120 --> 00:08:04,680
+It's just a kind of
+instrumented the moment
 
 187
-00:11:57,300 --> 00:12:02,440
- So that's a real quick introduction, mostly to get syntax.
+00:08:04,680 --> 00:08:07,960
+that we're in the constructor, okay?
 
 188
-00:12:02,440 --> 00:12:05,040
- I'm not gonna ask you to write a bunch of objects, but
+00:08:07,960 --> 00:08:10,400
+And the purpose of the
+constructor in object orientation
 
 189
-00:12:05,040 --> 00:12:06,440
- we're gonna use a ton of them.
+00:08:10,400 --> 00:08:14,360
+is to set the initial
+conditions of the object
 
 190
-00:12:06,440 --> 00:12:10,120
- And when you start learning about jQuery and document object model and
+00:08:14,360 --> 00:08:17,080
+so that the object
+is ready to be used.
 
 191
-00:12:10,120 --> 00:12:15,360
- all that stuff, this dot syntax and the methods and the member variables,
+00:08:17,080 --> 00:08:19,040
+And like setting X to zero,
 
 192
-00:12:15,360 --> 00:12:17,400
- the attributes, away you go.
+00:08:19,040 --> 00:08:22,200
+setting X to zero is
+apparently for this object
 
 193
-00:12:17,400 --> 00:12:18,720
- So you gotta know all this stuff.
+00:08:22,200 --> 00:08:23,460
+a necessary condition.
 
 194
-00:12:18,720 --> 00:12:21,520
- So class is a template.
+00:08:23,460 --> 00:08:29,040
+So once we have a template,
+cookie cutter,
 
 195
-00:12:21,520 --> 00:12:25,520
- Method or message is the code that's inside of objects and classes.
+00:08:29,040 --> 00:08:31,400
+we have a class,
+party animals are class,
 
 196
-00:12:25,520 --> 00:12:29,080
- And then attributes is the data inside objects and classes.
+00:08:31,400 --> 00:08:34,200
+then we can make many
+different objects.
 
 197
-00:12:29,080 --> 00:12:35,360
- And then constructor is the code that runs as one of these things is created.
+00:08:34,200 --> 00:08:36,840
+And then those objects
+have each independent data.
 
 198
-00:12:35,360 --> 00:12:39,160
-So that's a real quick romp through object-oriented Python.
+00:08:36,840 --> 00:08:38,600
+That's the key to this, right?
 
 199
-00:12:39,160 --> 00:12:43,640
- It's actually, in some ways, one of the, I debate with myself,
+00:08:38,600 --> 00:08:41,560
+And we call this having
+multiple instances
 
 200
-00:12:43,640 --> 00:12:48,840
- whether I think the Python or the JavaScript object-oriented pattern is more prettier.
+00:08:41,560 --> 00:08:45,360
+or multiple objects that
+implement a particular class.
 
 201
-00:12:48,840 --> 00:12:51,920
- I mean, there's other ones that aren't as pretty as these two.
+00:08:45,360 --> 00:08:47,920
+So here we go.
 
 202
-00:12:51,920 --> 00:12:57,280
- So in Python and JavaScript, I think we're fortunate to have two very mature and
+00:08:47,920 --> 00:08:49,320
+Here's our same old party animal
 
 203
-00:12:57,280 --> 00:13:02,200
- very advanced thinking in how to really build beautiful object-oriented systems.
+00:08:49,320 --> 00:08:51,880
+that we've been talking
+about all along.
 
 204
-00:13:02,200 --> 00:13:12,200
- [MUSIC]
+00:08:51,880 --> 00:08:55,240
+The only difference now is we
+actually give a parameter here.
+
+205
+00:08:55,240 --> 00:08:57,280
+And so one of the things
+that this is going to do
+
+206
+00:08:57,280 --> 00:08:59,940
+is as part of its construction,
+
+207
+00:08:59,940 --> 00:09:03,080
+it is gonna copy
+that first parameter
+
+208
+00:09:03,080 --> 00:09:04,820
+into one of the instance variables.
+
+209
+00:09:04,820 --> 00:09:06,600
+So we're gonna have
+two instance variables,
+
+210
+00:09:06,600 --> 00:09:08,920
+this.x and this.name.
+
+211
+00:09:08,920 --> 00:09:11,000
+And we're gonna copy
+whatever that is.
+
+212
+00:09:11,000 --> 00:09:12,640
+Now, where does that come from?
+
+213
+00:09:12,640 --> 00:09:14,440
+Well, it comes from the
+moment of construction
+
+214
+00:09:14,440 --> 00:09:16,540
+when we're saying,
+make me a new party animal.
+
+215
+00:09:16,540 --> 00:09:18,360
+Oh, and here's a
+constructor parameter.
+
+216
+00:09:18,360 --> 00:09:20,580
+So that's Sally goes in as nam.
+
+217
+00:09:20,580 --> 00:09:22,440
+So this.name equals Sally.
+
+218
+00:09:22,440 --> 00:09:24,880
+This.x equals zero.
+
+219
+00:09:24,880 --> 00:09:27,560
+And then this.party is
+exactly the same way.
+
+220
+00:09:27,560 --> 00:09:29,640
+And so when we run this,
+
+221
+00:09:29,640 --> 00:09:33,440
+when we run this, it comes in,
+
+222
+00:09:34,640 --> 00:09:37,920
+it constructs Sally, setting that,
+
+223
+00:09:37,920 --> 00:09:40,520
+and it says, build Sally,
+that's that nam.
+
+224
+00:09:40,520 --> 00:09:43,320
+And then we call Sally, s.party.
+
+225
+00:09:43,320 --> 00:09:46,320
+So this is the actual
+object is in the variable s.
+
+226
+00:09:46,320 --> 00:09:47,840
+We call s.party.
+
+227
+00:09:47,840 --> 00:09:52,840
+And this.name is Sally,
+and it's equal to one.
+
+228
+00:09:52,840 --> 00:09:57,400
+And then we make a new one.
+
+229
+00:09:57,400 --> 00:10:00,120
+We make a new one.
+
+230
+00:10:00,120 --> 00:10:02,400
+Gonna make a new one,
+but this one's gonna be called Jim.
+
+231
+00:10:02,400 --> 00:10:04,880
+So we make a second variable.
+
+232
+00:10:04,880 --> 00:10:06,400
+A second instance variable.
+
+233
+00:10:06,400 --> 00:10:08,720
+It's gonna be a second
+copy of x, and a nam,
+
+234
+00:10:08,720 --> 00:10:11,480
+and actually a copy of party, right?
+
+235
+00:10:11,480 --> 00:10:14,400
+And so then it'll say, built Jim.
+
+236
+00:10:14,400 --> 00:10:17,480
+And then we say, j.party,
+and then we set Jim to one.
+
+237
+00:10:17,480 --> 00:10:19,840
+And then s.party,
+and that sets Sally to two.
+
+238
+00:10:19,840 --> 00:10:22,680
+And so now, the j.variable
+and the s.variable
+
+239
+00:10:22,680 --> 00:10:25,000
+are completely
+independent variables.
+
+240
+00:10:25,000 --> 00:10:30,180
+And so halfway through,
+
+241
+00:10:31,720 --> 00:10:35,280
+so when we're down to here,
+we've got this object,
+
+242
+00:10:35,280 --> 00:10:37,840
+s.party, well, x starts out at zero,
+
+243
+00:10:37,840 --> 00:10:41,360
+and the name here is Sally, right?
+
+244
+00:10:41,360 --> 00:10:44,240
+And then s.party comes
+and runs in here,
+
+245
+00:10:44,240 --> 00:10:48,160
+and prints out Sally
+equals one, right?
+
+246
+00:10:48,160 --> 00:10:51,840
+And then comes back,
+and then we're going to create
+
+247
+00:10:51,840 --> 00:10:53,080
+a second one.
+
+248
+00:10:53,080 --> 00:10:57,000
+So we've created a second one,
+
+249
+00:10:57,000 --> 00:11:00,720
+and that'll be in the name j,
+in the variable j, right?
+
+250
+00:11:00,720 --> 00:11:03,960
+So we've created one, oops.
+
+251
+00:11:03,960 --> 00:11:10,040
+We've created one, create Jim,
+out comes built Jim,
+
+252
+00:11:10,040 --> 00:11:13,920
+and then we call, and then
+this is zero, this is Sally,
+
+253
+00:11:13,920 --> 00:11:18,180
+this is one, this is zero,
+this is Jim, right?
+
+254
+00:11:18,180 --> 00:11:21,080
+And it says Jim equals one.
+
+255
+00:11:21,080 --> 00:11:23,920
+And then we're gonna call
+s.party here at the very end,
+
+256
+00:11:23,920 --> 00:11:26,440
+and so it's gonna run
+this party code again,
+
+257
+00:11:26,440 --> 00:11:31,440
+except now this, well,
+this is an alias of s.
+
+258
+00:11:31,440 --> 00:11:34,360
+So you can see how
+when we call j.party,
+
+259
+00:11:34,360 --> 00:11:37,440
+this is an alias of j,
+and we call s.party,
+
+260
+00:11:37,440 --> 00:11:39,200
+this is an alias of s.
+
+261
+00:11:39,200 --> 00:11:43,200
+These are instance, instance,
+so s is one instance,
+
+262
+00:11:43,200 --> 00:11:46,140
+and j is another instance of it.
+
+263
+00:11:46,140 --> 00:11:49,520
+And so that's how we take one class
+
+264
+00:11:49,520 --> 00:11:52,720
+and make multiple instances,
+and each instance
+
+265
+00:11:52,720 --> 00:11:57,260
+has their own independent
+copy of the variables.
+
+266
+00:11:57,260 --> 00:12:02,260
+So that's a real quick introduction,
+mostly to get syntax.
+
+267
+00:12:02,260 --> 00:12:04,840
+I'm not gonna ask you to
+write a bunch of objects,
+
+268
+00:12:04,840 --> 00:12:06,440
+but we're gonna use a ton of 'em,
+
+269
+00:12:06,440 --> 00:12:08,840
+and when you start
+learning about jQuery
+
+270
+00:12:08,840 --> 00:12:11,280
+and document object
+model and all that stuff,
+
+271
+00:12:11,280 --> 00:12:15,360
+this dot syntax and the methods
+and the member variables,
+
+272
+00:12:15,360 --> 00:12:17,420
+the attributes, away you go.
+
+273
+00:12:17,420 --> 00:12:18,760
+So you gotta know all this stuff.
+
+274
+00:12:18,760 --> 00:12:22,400
+So class is a template,
+method or message
+
+275
+00:12:22,400 --> 00:12:25,480
+is the code that's inside
+of objects and classes,
+
+276
+00:12:25,480 --> 00:12:29,060
+and then attributes is the data
+inside objects and classes,
+
+277
+00:12:29,060 --> 00:12:32,640
+and then constructor
+is the code that runs
+
+278
+00:12:32,640 --> 00:12:35,320
+as one of these things is created.
+
+279
+00:12:35,320 --> 00:12:37,320
+So that's a real quick romp
+
+280
+00:12:37,320 --> 00:12:39,160
+through object-oriented JavaScript.
+
+281
+00:12:39,160 --> 00:12:42,320
+It's actually in
+some ways one of the,
+
+282
+00:12:42,320 --> 00:12:44,360
+I debate with myself whether I think
+
+283
+00:12:44,360 --> 00:12:47,480
+that the Python or the JavaScript
+object-oriented pattern
+
+284
+00:12:47,480 --> 00:12:48,800
+is more prettier.
+
+285
+00:12:48,800 --> 00:12:51,320
+I mean, there's other
+ones that aren't as pretty
+
+286
+00:12:51,320 --> 00:12:54,280
+as these two, so we've,
+in Python and JavaScript,
+
+287
+00:12:54,280 --> 00:12:57,140
+I think we're fortunate
+to have two very mature
+
+288
+00:12:57,140 --> 00:13:00,800
+and very advanced thinking
+in how to really build
+
+289
+00:13:00,800 --> 00:13:02,620
+beautiful object-oriented systems.
+
+290
+00:13:02,620 --> 00:13:05,200
+(upbeat music)

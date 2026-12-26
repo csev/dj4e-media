@@ -1,607 +1,884 @@
 1
-00:00:00,000 --> 00:00:02,340
- Hello and welcome to our lecture on AJAX and JSON.
+00:00:00,000 --> 00:00:02,400
+- Hello, and welcome to our
+lecture on AJAX and JSON.
 
 2
-00:00:02,340 --> 00:00:04,160
- I'm Dr. Charles Severance and I'm your professor
+00:00:02,400 --> 00:00:04,240
+I'm Dr. Charles Severance,
+and I'm your professor,
 
 3
-00:00:04,160 --> 00:00:08,000
- and I just got a nice Father's Day gift from my daughter.
+00:00:04,240 --> 00:00:07,000
+and I just wanna,
+I got a nice Father's Day gift
 
 4
-00:00:08,000 --> 00:00:13,200
- And so to thank her, I'm wearing it for this particular lecture.
+00:00:07,000 --> 00:00:10,900
+from my daughter,
+and so I'm, to thank her,
 
 5
-00:00:13,200 --> 00:00:17,100
- So we have been doing a whole bunch of stuff
+00:00:10,900 --> 00:00:13,280
+I'm wearing it for this
+particular lecture.
 
 6
-00:00:17,100 --> 00:00:19,040
- with the request-response cycle, right?
+00:00:13,280 --> 00:00:17,140
+So, we have been doing
+a whole bunch of stuff
 
 7
-00:00:19,040 --> 00:00:24,300
- We go in the server, we run through URLs, we enter views,
+00:00:17,140 --> 00:00:19,100
+with the request-response
+cycle, right?
 
 8
-00:00:24,300 --> 00:00:27,240
- we write templates, we send HTML back
+00:00:19,100 --> 00:00:23,120
+We go in the server,
+we run through URLs,
 
 9
-00:00:27,300 --> 00:00:30,000
- and the browser parses that response
+00:00:23,120 --> 00:00:27,320
+we enter views, we write templates,
+we send HTML back,
 
 10
-00:00:30,000 --> 00:00:33,160
- and puts it in the document object model.
+00:00:27,320 --> 00:00:30,160
+and the browser parses that response
 
 11
-00:00:33,160 --> 00:00:35,760
- And then most of what we've done has been just sort of fiddling
+00:00:30,160 --> 00:00:33,320
+and puts it in the
+document-object model,
 
 12
-00:00:35,760 --> 00:00:37,940
- with the document object model with JavaScript.
+00:00:33,320 --> 00:00:35,480
+and then most of what we've
+done has been just sort of
 
 13
-00:00:37,940 --> 00:00:41,800
- But now we're going to take another important step.
+00:00:35,480 --> 00:00:38,140
+fiddling with the document-object
+model with JavaScript,
 
 14
-00:00:41,800 --> 00:00:45,560
- And that is we're going to do things in the document object model
+00:00:38,140 --> 00:00:41,960
+but now we're going to take
+another important step,
 
 15
-00:00:45,560 --> 00:00:47,560
- and to the document object model
+00:00:41,960 --> 00:00:44,300
+and that is,
+we're going to do things
 
 16
-00:00:47,560 --> 00:00:53,460
- where the JavaScript itself is going to make requests to our server code,
+00:00:44,300 --> 00:00:47,720
+in the document-object model
+and to the document-object model
 
 17
-00:00:53,540 --> 00:00:57,260
- going to run through the views, run through the URLs and send data back.
+00:00:47,720 --> 00:00:51,760
+where the JavaScript itself
+is going to make requests
 
 18
-00:00:57,260 --> 00:00:59,940
- So the difference is we're not just sending markup back,
+00:00:51,760 --> 00:00:54,640
+to our server code,
+gonna run through the views,
 
 19
-00:00:59,940 --> 00:01:06,200
- HTML is our markup format and JSON is our data format.
+00:00:54,640 --> 00:00:57,600
+run through the URLs,
+and send data back.
 
 20
-00:01:06,200 --> 00:01:09,500
- So the web is pretty old now.
+00:00:57,600 --> 00:01:00,180
+So, the difference is,
+we're not just sending markup back,
 
 21
-00:01:09,500 --> 00:01:15,860
- We started on 2003 and the request-response cycle was pretty cool
+00:01:00,180 --> 00:01:02,600
+HTML is our markup format,
 
 22
-00:01:15,860 --> 00:01:18,100
- and lots of software, lots of libraries,
+00:01:02,600 --> 00:01:05,020
+and JSON is our data format.
 
 23
-00:01:18,100 --> 00:01:23,100
- lots of languages knew how to talk back and forth across the internet
+00:01:05,020 --> 00:01:09,840
+So, the web is pretty old now.
 
 24
-00:01:23,160 --> 00:01:24,100
- and get data.
+00:01:09,840 --> 00:01:14,800
+We started on 2003,
+and the request-response cycle
 
 25
-00:01:24,100 --> 00:01:28,800
- And the question was, is why don't we get something other than HTML?
+00:01:14,800 --> 00:01:18,280
+was pretty cool, and lots of
+software, lots of libraries,
 
 26
-00:01:28,800 --> 00:01:33,640
- And then the argument became what was the syntax that we should use?
+00:01:18,280 --> 00:01:21,840
+lots of languages knew
+how to talk back and forth
 
 27
-00:01:33,640 --> 00:01:37,500
- And you can look at my shirt here, somewhere here, right there is my shirt.
+00:01:21,840 --> 00:01:24,320
+across the internet and get data,
 
 28
-00:01:37,500 --> 00:01:40,440
- You got some curly braces and then you got some slashes
+00:01:24,320 --> 00:01:27,740
+and the question was, is,
+why don't we get something
 
 29
-00:01:40,440 --> 00:01:43,160
- and that actually turned out to be the argument.
+00:01:27,740 --> 00:01:31,300
+other than HTML,
+and then the argument became,
 
 30
-00:01:43,160 --> 00:01:47,260
- The argument was whether or not you would use XML, right?
+00:01:31,300 --> 00:01:33,900
+what was the syntax
+that we should use?
 
 31
-00:01:47,260 --> 00:01:49,240
- Whether you use XML or curly braces.
+00:01:33,900 --> 00:01:36,400
+And you can look at my shirt here,
+somewhere here,
 
 32
-00:01:49,300 --> 00:01:54,300
- Now, XML was the first thing and if we hear the word AJAX,
+00:01:36,400 --> 00:01:38,960
+right there's my shirt,
+you got some curly braces,
 
 33
-00:01:54,300 --> 00:01:59,860
- that X stands for XML but most of the time we are not sending XML back and forth,
+00:01:38,960 --> 00:01:40,640
+and then you got some slashes,
 
 34
-00:01:59,860 --> 00:02:02,500
- we're sending JSON back and forth.
+00:01:40,640 --> 00:01:43,360
+and that actually turned
+out to be the argument.
 
 35
-00:02:02,500 --> 00:02:06,340
- So the idea of moving data across the network,
+00:01:43,360 --> 00:01:47,520
+The argument was, whether or
+not you would use XML, right?
 
 36
-00:02:06,340 --> 00:02:09,600
- we had to agree on what's called a wire format
+00:01:47,520 --> 00:01:49,440
+Whether you would use
+XML or curly braces.
 
 37
-00:02:09,600 --> 00:02:11,840
- or you could think of it as the network
+00:01:49,440 --> 00:01:52,080
+Now, XML was the first thing,
 
 38
-00:02:11,840 --> 00:02:14,500
- as if we're watching it on a wire and it's going by,
+00:01:52,080 --> 00:01:56,080
+and if we hear the word AJAX,
+that X stands for XML,
 
 39
-00:02:14,500 --> 00:02:17,160
- what would we actually send?
+00:01:56,080 --> 00:02:00,040
+but most of the time, we are
+not sending XML back and forth,
 
 40
-00:02:17,240 --> 00:02:19,900
- Because in PHP we have arrays, in Python we have dictionaries,
+00:02:00,040 --> 00:02:02,680
+we're sending JSON back and forth.
 
 41
-00:02:19,900 --> 00:02:24,800
- in JavaScript we have objects and Java has things like hash maps and array lists.
+00:02:02,680 --> 00:02:06,520
+So, the idea of moving
+data across the network,
 
 42
-00:02:24,800 --> 00:02:26,960
- And the question is, what are we going to send back and forth?
+00:02:06,520 --> 00:02:09,800
+we had to agree on what's
+called a wire format,
 
 43
-00:02:26,960 --> 00:02:30,360
- We got to agree on it so that we can write something in Python
+00:02:09,800 --> 00:02:12,040
+or you could think
+of it as the network,
 
 44
-00:02:30,360 --> 00:02:33,400
- and read it in JavaScript and similarly write it in PHP
+00:02:12,040 --> 00:02:14,680
+as if we're watching it on
+a wire and it's going by,
 
 45
-00:02:33,400 --> 00:02:37,600
- and then read it in JavaScript. So we have to agree on a wire format.
+00:02:14,680 --> 00:02:16,120
+what would we actually send?
 
 46
-00:02:37,600 --> 00:02:40,660
- And XML is one of the wire formats.
+00:02:16,120 --> 00:02:18,880
+'Cause in PHP, we have arrays,
 
 47
-00:02:40,660 --> 00:02:43,960
- We're not going to talk about it because that argument is kind of over.
+00:02:18,880 --> 00:02:21,320
+in Python we have dictionaries,
+in JavaScript we have objects,
 
 48
-00:02:44,960 --> 00:02:51,300
- XML is not bad for documents at rest but it's not a real good wire format.
+00:02:21,320 --> 00:02:24,760
+and Java has things like
+hash maps and array lists.
 
 49
-00:02:51,300 --> 00:02:54,140
- So we'll just pretend that JSON is the wire format
+00:02:24,760 --> 00:02:27,120
+And the question is, what are
+we gonna send back and forth?
 
 50
-00:02:54,140 --> 00:02:56,040
- even though it is a wire format.
+00:02:27,120 --> 00:02:28,800
+We gotta agree on it,
 
 51
-00:02:56,040 --> 00:03:02,500
- The idea is that we have to take a structure that's inside a server
+00:02:28,800 --> 00:02:30,520
+so that we can write
+something in Python
 
 52
-00:03:02,500 --> 00:03:05,700
- and we have to serialize it which means convert it to a string.
+00:02:30,520 --> 00:02:31,560
+and read it in JavaScript,
 
 53
-00:03:05,700 --> 00:03:10,060
- So it's a Python dictionary which is object-oriented mechanisms
+00:02:31,560 --> 00:02:33,520
+and similarly, write it in PHP,
 
 54
-00:03:10,060 --> 00:03:11,800
- that make all this stuff work.
+00:02:33,520 --> 00:02:34,640
+and then read it in JavaScript.
 
 55
-00:03:11,860 --> 00:03:15,100
- And then we have to say, "Oh, let's turn this into a string"
+00:02:34,640 --> 00:02:37,860
+So, we have to agree
+on a wire format.
 
 56
-00:03:15,100 --> 00:03:17,500
- because we have to send characters across the internet.
+00:02:37,860 --> 00:02:40,800
+And XML is one of the wire formats,
 
 57
-00:03:17,500 --> 00:03:19,240
- And then when we receive it on the far end,
+00:02:40,800 --> 00:02:41,720
+we're not gonna talk about it,
 
 58
-00:03:19,240 --> 00:03:20,700
- we do what's called deserialize.
+00:02:41,720 --> 00:02:45,040
+'cause that argument is kinda over.
 
 59
-00:03:20,700 --> 00:03:24,360
- And the word serial means that we're sending it kind of one character at a time
+00:02:45,040 --> 00:02:48,460
+XML is not bad for
+documents at rest,
 
 60
-00:03:24,360 --> 00:03:28,840
- back in the old days when we used modems and leased lines and things like that.
+00:02:48,460 --> 00:02:51,440
+but it's not a real
+good wire format.
 
 61
-00:03:28,840 --> 00:03:31,360
- You'll see my internet history for some of that.
+00:02:51,440 --> 00:02:54,280
+So, we'll just pretend that
+JSON is the wire format,
 
 62
-00:03:31,360 --> 00:03:35,340
- So we deserialize it and it becomes sort of an object in JavaScript
+00:02:54,280 --> 00:02:57,040
+even though it is a wire format.
 
 63
-00:03:35,340 --> 00:03:37,500
- in this case if we're going from Python to JavaScript.
+00:02:57,040 --> 00:03:00,580
+The idea is,
+is that we have to take a structure
 
 64
-00:03:37,560 --> 00:03:41,960
- But the idea is that the wire format is something we agree on
+00:03:00,580 --> 00:03:02,480
+that's inside a server,
 
 65
-00:03:41,960 --> 00:03:44,440
- and so it doesn't matter what language we're dealing with.
+00:03:02,480 --> 00:03:04,060
+and we have to serialize it,
 
 66
-00:03:44,440 --> 00:03:48,200
- The wire format is something each language has to be able to serialize to send
+00:03:04,060 --> 00:03:05,840
+which means convert it to a string.
 
 67
-00:03:48,200 --> 00:03:51,260
- and deserialize to receive.
+00:03:05,840 --> 00:03:07,120
+So, it's a Python dictionary,
 
 68
-00:03:51,260 --> 00:03:53,740
- So I have a video, an interview that I did a long time ago
+00:03:07,120 --> 00:03:10,220
+which is object-oriented mechanisms
 
 69
-00:03:53,740 --> 00:03:56,100
- with a fellow named Douglas Cockford.
+00:03:10,220 --> 00:03:11,640
+that make all this stuff work.
 
 70
-00:03:56,100 --> 00:03:58,560
- He does not claim he's the inventor of JSON.
+00:03:11,640 --> 00:03:15,260
+And then we have to say, oh,
+let's turn this into a string,
 
 71
-00:03:58,560 --> 00:04:02,460
- He's just the person who said, "Wow, this is a really cool format
+00:03:15,260 --> 00:03:17,480
+'cause we have to send
+characters across the internet,
 
 72
-00:04:02,460 --> 00:04:03,960
- and let's write it down."
+00:03:17,480 --> 00:03:19,340
+and then when we receive
+it on the far end,
 
 73
-00:04:04,040 --> 00:04:07,840
- And it's really nothing more than a slight adjustment
+00:03:19,340 --> 00:03:20,800
+we do what's called deserialize.
 
 74
-00:04:07,840 --> 00:04:11,140
- to the object literal notation, meaning the constant,
+00:03:20,800 --> 00:03:22,560
+And the word serial means
 
 75
-00:04:11,140 --> 00:04:15,800
- what a constant is in JavaScript when you want to just assign a constant.
+00:03:22,560 --> 00:03:24,480
+that we're sending it kinda
+one character at a time,
 
 76
-00:04:15,800 --> 00:04:18,340
- So we say x equals 2, 2 is that constant.
+00:03:24,480 --> 00:03:26,840
+back in the old days
+when we used modems,
 
 77
-00:04:18,340 --> 00:04:21,800
- But you can also say x equals curly brace something.
+00:03:26,840 --> 00:03:28,960
+and leased lines,
+and things like that.
 
 78
-00:04:21,800 --> 00:04:26,000
- And so he's like, "Well, why don't we just use this?"
+00:03:28,960 --> 00:03:31,980
+Though, see my internet
+history for some of that.
 
 79
-00:04:26,000 --> 00:04:30,240
- And he called it JSON and he registered JSON.org.
+00:03:31,980 --> 00:03:32,960
+So, we deserialize it,
 
 80
-00:04:30,300 --> 00:04:34,400
- And it just turns out, I really wish I knew the extent
+00:03:32,960 --> 00:03:35,480
+and it becomes sort of
+an object in JavaScript,
 
 81
-00:04:34,400 --> 00:04:40,460
- to which imitating the Python dictionary syntax was part of the goal.
+00:03:35,480 --> 00:03:37,640
+in this case, if we're going
+from Python to JavaScript.
 
 82
-00:04:40,460 --> 00:04:44,340
- In some ways, it's almost more similar to Python dictionary syntax
+00:03:37,640 --> 00:03:40,000
+But the idea is that the wire format
 
 83
-00:04:44,340 --> 00:04:47,000
- when you're doing a key value pairs,
+00:03:40,000 --> 00:03:42,100
+is something we agree on,
 
 84
-00:04:47,000 --> 00:04:49,340
- when the keys are strings in Python dictionary.
+00:03:42,100 --> 00:03:44,560
+and so it doesn't matter what
+language we're dealing with.
 
 85
-00:04:49,340 --> 00:04:54,840
- So this is some legitimate JavaScript code.
+00:03:44,560 --> 00:03:46,400
+The wire format is
+something each language
 
 86
-00:04:54,840 --> 00:04:57,500
- This is a constant, I could say who equals x
+00:03:46,400 --> 00:03:48,280
+has to be able to serialize to send,
 
 87
-00:04:57,560 --> 00:05:01,160
- or I could see who equals open curly brace, name, colon, chuck,
+00:03:48,280 --> 00:03:51,360
+and deserialize to receive.
 
 88
-00:05:01,160 --> 00:05:05,200
- age, colon, 29, college, colon, true, strings, integers, booleans,
+00:03:51,360 --> 00:03:53,880
+So, I have a video, an interview
+that I did a long time ago,
 
 89
-00:05:05,200 --> 00:05:08,200
- you can have lists and you can have objects within objects
+00:03:53,880 --> 00:03:55,520
+with a fellow named
+Douglas Cockford.
 
 90
-00:05:08,200 --> 00:05:10,800
- and lists within objects and blah, blah, blah, blah, blah, blah.
+00:03:55,520 --> 00:03:58,680
+He does not claim he's
+the inventor of JSON,
 
 91
-00:05:10,800 --> 00:05:12,960
- So it's a pretty simple syntax.
+00:03:58,680 --> 00:04:00,480
+he's just the person who said,
 
 92
-00:05:12,960 --> 00:05:16,700
- I mean, part of the thing that Crockford argues
+00:04:00,480 --> 00:04:04,080
+wow, this is a really cool format,
+and let's write it down.
 
 93
-00:05:16,700 --> 00:05:20,040
- is that it's just a syntax that any developer,
+00:04:04,080 --> 00:04:07,960
+And it's really nothing more
+than a slight adjustment
 
 94
-00:05:20,040 --> 00:05:22,760
- if left alone long enough, would just invent it.
+00:04:07,960 --> 00:04:11,240
+to the object literal notation,
+meaning the constant,
 
 95
-00:05:22,760 --> 00:05:23,900
- And I have to agree with that.
+00:04:11,240 --> 00:04:13,680
+what a constant is in JavaScript
 
 96
-00:05:23,960 --> 00:05:27,800
- I have to say that this syntax, I can't say,
+00:04:13,680 --> 00:04:15,880
+when you wanna just
+assign a constant.
 
 97
-00:05:27,800 --> 00:05:31,500
- "Whoa, I don't like this, I wish I could improve on it somehow."
+00:04:15,880 --> 00:04:18,440
+So, we say x equals two,
+two's that constant,
 
 98
-00:05:31,500 --> 00:05:37,340
- So the JSON syntax is not exactly the same as the JavaScript syntax.
+00:04:18,440 --> 00:04:21,920
+but you can also say x
+equals curly brace something.
 
 99
-00:05:37,340 --> 00:05:39,140
- It's kind of like, let's keep it simple
+00:04:21,920 --> 00:04:26,120
+And so, he's like, well,
+why don't we just use this?
 
 100
-00:05:39,140 --> 00:05:43,660
- and have a subset of the JavaScript object literal syntax.
+00:04:26,120 --> 00:04:30,160
+And he called it JSON,
+and he registered JSON.org,
 
 101
-00:05:43,660 --> 00:05:47,540
- And so I've got some sample code that you can go play with.
+00:04:30,160 --> 00:04:33,840
+and it just turns out,
+I really wish I knew
 
 102
-00:05:47,540 --> 00:05:50,740
- And all it does is it says who equals open curly brace, blah, blah, blah,
+00:04:33,840 --> 00:04:38,840
+the extent to which imitating
+the Python dictionary syntax
 
 103
-00:05:50,740 --> 00:05:53,740
- blah, blah, exactly the code I showed you before in console.logit.
+00:04:38,840 --> 00:04:40,560
+was part of the goal.
 
 104
-00:05:53,800 --> 00:05:55,640
- That's all it does. It doesn't print it.
+00:04:40,560 --> 00:04:42,380
+In some ways,
+it's almost more similar
 
 105
-00:05:55,640 --> 00:05:57,940
- It doesn't send it across the network. It doesn't do anything.
+00:04:42,380 --> 00:04:47,790
+to Python dictionary syntax when
+you're doing key value pairs, when the
 
 106
-00:05:57,940 --> 00:05:59,660
- It just console.logs it.
+00:04:47,790 --> 00:04:48,500
+keys are strings
 
 107
-00:05:59,660 --> 00:06:04,500
- And you see that that is the way we define a constant object.
+00:04:48,500 --> 00:04:49,500
+in Python dictionary.
 
 108
-00:06:04,500 --> 00:06:05,860
- An object is a constant.
+00:04:49,500 --> 00:04:55,060
+So this is some legitimate
+JavaScript code.
 
 109
-00:06:05,860 --> 00:06:09,800
- And so, but that's not so interesting.
+00:04:55,060 --> 00:04:56,060
+This is a constant.
 
 110
-00:06:09,800 --> 00:06:13,640
- What is more interesting is when we can produce code
+00:04:56,060 --> 00:05:00,020
+I could say who equals X or I could
+see who equals open curly brace,
 
 111
-00:06:13,640 --> 00:06:18,500
- inside of the server in, say, Python, and then send it to a browser.
+00:05:00,020 --> 00:05:01,260
+name colon Chuck,
 
 112
-00:06:18,500 --> 00:06:20,740
- So here we have a very simple view.
+00:05:01,260 --> 00:05:05,220
+age colon 29, college colon true, you
+know, strings, integers, Booleans,
 
 113
-00:06:20,800 --> 00:06:25,360
- And the sample code is up there on DJ4E.com for you to look at.
+00:05:05,220 --> 00:05:06,340
+you can have lists
 
 114
-00:06:25,360 --> 00:06:30,860
- And we are going to have a JSON fun path.
+00:05:06,340 --> 00:05:09,580
+and you can have objects within
+objects and lists within objects and
 
 115
-00:06:30,860 --> 00:06:34,400
- This is going to be a function style view.
+00:05:09,580 --> 00:05:10,540
+blah blah blah blah
 
 116
-00:06:34,400 --> 00:06:36,740
- Time sleep is just so that when you play with a sample,
+00:05:10,540 --> 00:05:11,540
+blah blah.
 
 117
-00:06:36,740 --> 00:06:40,000
- you can kind of pause this for just a moment.
+00:05:11,540 --> 00:05:13,100
+It's a pretty simple syntax.
 
 118
-00:06:40,000 --> 00:06:43,340
- Normally you wouldn't pause. So we just construct a dictionary.
+00:05:13,100 --> 00:05:17,600
+I mean, part of the part of the thing
+that Crockford argues is that it's
 
 119
-00:06:43,340 --> 00:06:44,800
- That's a Python dictionary.
+00:05:17,600 --> 00:05:18,460
+just a syntax
 
 120
-00:06:44,800 --> 00:06:48,260
- And again, wow, it looks a lot like a JavaScript object.
+00:05:18,460 --> 00:05:22,580
+that any developer, if left alone
+long enough, would would just invent
 
 121
-00:06:48,260 --> 00:06:50,200
- But if you do it in PHP, it looks quite different.
+00:05:22,580 --> 00:05:23,000
+it.
 
 122
-00:06:50,260 --> 00:06:52,100
- If you do it in Java, it looks quite different.
+00:05:23,000 --> 00:05:24,040
+And I have to agree with that.
 
 123
-00:06:52,100 --> 00:06:55,300
- But it turns out in Python and JavaScript, they're very similar.
+00:05:24,040 --> 00:05:28,540
+I have to say that this syntax, I
+can't I can't say, well, I don't like
 
 124
-00:06:55,300 --> 00:06:59,800
- And then we're returning JSON response and then handing that dictionary.
+00:05:28,540 --> 00:05:29,260
+this.
 
 125
-00:06:59,800 --> 00:07:05,160
- Now, normally when we have a normal HTML page,
+00:05:29,260 --> 00:05:31,700
+I wish I could
+improve on it somehow.
 
 126
-00:07:05,160 --> 00:07:09,460
- we're sending back an HTTP response and we're sending a string back.
+00:05:31,700 --> 00:05:36,620
+So the JSON syntax is a it's not
+exactly the same as a JavaScript
 
 127
-00:07:09,460 --> 00:07:11,360
- But this time we're sending a JSON response
+00:05:36,620 --> 00:05:37,580
+syntax.
 
 128
-00:07:11,360 --> 00:07:12,960
- and we're sending an object back.
+00:05:37,580 --> 00:05:40,760
+It's kind of like, let's keep it
+simple and have a subset of the
 
 129
-00:07:12,960 --> 00:07:16,000
- Django sees JSON response and says,
+00:05:40,760 --> 00:05:42,320
+JavaScript object literal
 
 130
-00:07:16,000 --> 00:07:17,560
- I'm going to set the headers the right way.
+00:05:42,320 --> 00:05:43,880
+syntax.
 
 131
-00:07:17,560 --> 00:07:18,700
- I'm going to serialize this
+00:05:43,880 --> 00:05:47,800
+And so I've got a sample, some sample
+code that you can go play with.
 
 132
-00:07:18,760 --> 00:07:20,800
- and I'm going to send this thing out as a string.
+00:05:47,800 --> 00:05:50,340
+And all it does is it says who
+equals open curly brace, blah, blah,
 
 133
-00:07:20,800 --> 00:07:25,600
- And so if you go to this endpoint, JSON fun,
+00:05:50,340 --> 00:05:51,300
+blah, blah, blah,
 
 134
-00:07:25,600 --> 00:07:27,900
- and you look at it in raw data,
+00:05:51,300 --> 00:05:53,980
+exactly the code I showed you
+before and console dot log it.
 
 135
-00:07:27,900 --> 00:07:30,540
- you see that it's been compressed into a string.
+00:05:53,980 --> 00:05:55,100
+That's all it does.
 
 136
-00:07:30,540 --> 00:07:34,160
- That's really curly brace and double quote, yada, yada.
+00:05:55,100 --> 00:05:56,100
+It doesn't print it.
 
 137
-00:07:34,160 --> 00:07:38,460
- Now you also see your browser sometimes shows it parsed,
+00:05:56,100 --> 00:05:57,100
+It doesn't send it
+across the network.
 
 138
-00:07:38,460 --> 00:07:40,900
- meaning it's showing it after parsing.
+00:05:57,100 --> 00:05:58,100
+It doesn't do anything.
 
 139
-00:07:40,900 --> 00:07:43,360
- So you can see the raw data before parsing
+00:05:58,100 --> 00:05:59,860
+It just console dot logs it.
 
 140
-00:07:43,360 --> 00:07:46,400
- and then you can actually see the JSON data after parsing.
+00:05:59,860 --> 00:06:04,910
+And you see that that is the way we
+define a constant object, an object
 
 141
-00:07:46,400 --> 00:07:48,500
- It's kind of the same thing.
+00:06:04,910 --> 00:06:06,140
+as a constant.
 
 142
-00:07:48,560 --> 00:07:51,860
- It's just one's a string and one is an object.
+00:06:06,140 --> 00:06:10,040
+And so that's not so interesting.
 
 143
-00:07:51,860 --> 00:07:56,700
- And part and parcel of moving JSON back and forth to the browser
+00:06:10,040 --> 00:06:14,910
+What is more interesting is when
+we can produce code inside of the
 
 144
-00:07:56,700 --> 00:07:58,300
- is you got things like the content type,
+00:06:14,910 --> 00:06:16,780
+server in say Python and
 
 145
-00:07:58,300 --> 00:08:02,960
- which is application slash JSON rather than text slash HTML.
+00:06:16,780 --> 00:06:18,740
+then send it to a browser.
 
 146
-00:08:02,960 --> 00:08:06,260
- And then there's other things like content size,
+00:06:18,740 --> 00:06:23,060
+So here we have a very simple view
+on the sample code is up there on
+DJ4E
 
 147
-00:08:06,260 --> 00:08:07,840
- et cetera, et cetera, et cetera.
+00:06:23,060 --> 00:06:23,940
+dot com
 
 148
-00:08:07,840 --> 00:08:12,100
- So that's about all there is to JSON.
+00:06:23,940 --> 00:06:25,700
+for you to look at.
 
 149
-00:08:12,100 --> 00:08:13,940
- It's so simple, it's so elegant.
+00:06:25,700 --> 00:06:31,060
+And we are going to
+have a JSON fun path.
 
 150
-00:08:13,940 --> 00:08:17,340
- So up next, we're going to talk about doing a chat app,
+00:06:31,060 --> 00:06:34,620
+This is going to be a
+function style view.
 
 151
-00:08:17,400 --> 00:08:19,860
- which really brings together a lot of this JavaScript,
+00:06:34,620 --> 00:06:37,560
+Time sleep is just so that when you
+play with a sample, you can kind of
 
 152
-00:08:19,860 --> 00:08:23,060
- JavaScript objects, JavaScript in the browser and JSON.
+00:06:37,560 --> 00:06:38,420
+it pauses for just
+
+153
+00:06:38,420 --> 00:06:39,420
+a moment.
+
+154
+00:06:39,420 --> 00:06:41,280
+Normally, you wouldn't pause.
+
+155
+00:06:41,280 --> 00:06:43,460
+So we just construct a dictionary.
+
+156
+00:06:43,460 --> 00:06:44,900
+That's a Python dictionary.
+
+157
+00:06:44,900 --> 00:06:48,420
+And again, wow, it looks a
+lot like a JavaScript object.
+
+158
+00:06:48,420 --> 00:06:50,260
+But if you do it in PHP,
+it looks quite different.
+
+159
+00:06:50,260 --> 00:06:52,220
+If you do it in Java,
+it looks quite different.
+
+160
+00:06:52,220 --> 00:06:55,460
+But it turns out in Python and
+JavaScript, they're very similar.
+
+161
+00:06:55,460 --> 00:07:00,060
+And then we're returning JSON response
+and then handing that dictionary.
+
+162
+00:07:00,060 --> 00:07:06,810
+Now, normally, when we have a normal
+HTML page, we're sending back an
+
+163
+00:07:06,810 --> 00:07:08,300
+HTTP response
+
+164
+00:07:08,300 --> 00:07:09,620
+and we're sending a string back.
+
+165
+00:07:09,620 --> 00:07:13,600
+But this time we're sending a JSON
+response and we're sending an object
+
+166
+00:07:13,600 --> 00:07:14,180
+back.
+
+167
+00:07:14,180 --> 00:07:16,870
+Django sees JSON response and says,
+I'm going to set the headers the
+
+168
+00:07:16,870 --> 00:07:17,500
+right way.
+
+169
+00:07:17,500 --> 00:07:21,900
+I'm going to serialize this and I'm
+going to send this thing out as a
+
+170
+00:07:21,900 --> 00:07:22,660
+string.
+
+171
+00:07:22,660 --> 00:07:27,190
+And so if you go to this endpoint,
+JSON fun, and you look at it in raw
+
+172
+00:07:27,190 --> 00:07:28,620
+data, you see that
+
+173
+00:07:28,620 --> 00:07:31,820
+it's been compressed into a string.
+
+174
+00:07:31,820 --> 00:07:34,140
+That's really curly brace
+and double quote, yada, yada.
+
+175
+00:07:34,140 --> 00:07:39,060
+Now, you also see your browser
+sometimes shows it parsed, meaning it's
+
+176
+00:07:39,060 --> 00:07:41,060
+showing it after parsing.
+
+177
+00:07:41,060 --> 00:07:43,540
+So you can see the raw
+data before parsing.
+
+178
+00:07:43,540 --> 00:07:47,240
+And then you can actually see
+the JSON data after parsing.
+
+179
+00:07:47,240 --> 00:07:48,660
+It's kind of the same thing.
+
+180
+00:07:48,660 --> 00:07:52,980
+It's just one's a string
+and one is an object.
+
+181
+00:07:52,980 --> 00:07:56,570
+And part and parcel of moving JSON
+back and forth to the browser is you
+
+182
+00:07:56,570 --> 00:07:57,500
+got things like
+
+183
+00:07:57,500 --> 00:08:02,070
+the content type, which is application
+slash JSON rather than text
+
+184
+00:08:02,070 --> 00:08:03,100
+slash HTML.
+
+185
+00:08:03,100 --> 00:08:08,680
+And then there's other things like
+content size, et cetera, et cetera,
+
+186
+00:08:08,680 --> 00:08:09,700
+et cetera.
+
+187
+00:08:09,700 --> 00:08:12,260
+So that's about all
+there is to JSON.
+
+188
+00:08:12,260 --> 00:08:13,260
+It's so simple.
+
+189
+00:08:13,260 --> 00:08:14,260
+It's so elegant.
+
+190
+00:08:14,260 --> 00:08:17,500
+So up next, we're going to talk
+about doing a chat app, which really
+
+191
+00:08:17,500 --> 00:08:18,460
+brings together a
+
+192
+00:08:18,460 --> 00:08:29,700
+lot of this JavaScript, JavaScript
+objects, JavaScript in the browser
+
+193
+00:08:29,700 --> 00:08:31,580
+and JSON.
