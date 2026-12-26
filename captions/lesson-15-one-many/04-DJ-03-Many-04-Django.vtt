@@ -10,7 +10,7 @@ sort of one table
 
 00:00:05.320 --> 00:00:07.560
 with too many columns
-into multiple tables,
+into multiple tables
 
 00:00:07.560 --> 00:00:11.160
 and then make links with
@@ -21,7 +21,7 @@ But we're really not gonna
 operate at that level
 
 00:00:13.040 --> 00:00:14.400
-'cause this is a Django class,
+'cause this is a Django class
 
 00:00:14.400 --> 00:00:16.320
 and we're gonna do this in Django.
@@ -32,14 +32,14 @@ in models.py to do this.
 
 00:00:20.400 --> 00:00:24.140
 And so a lot of the model
-field types are characters,
+field types are characters
 
 00:00:24.140 --> 00:00:28.240
-or numbers, or dates,
-or long text fields, et cetera.
+or numbers or dates or long
+text fields, et cetera.
 
 00:00:28.240 --> 00:00:30.040
-But some of them are special,
+But some of them are special
 
 00:00:30.040 --> 00:00:33.080
 and used in this one-to-many,
@@ -48,22 +48,20 @@ foreign key,
 00:00:33.080 --> 00:00:34.400
 many-to-many fields.
 
-00:00:34.400 --> 00:00:35.760
-These are the fields that we use
+00:00:34.400 --> 00:00:37.240
+These are the fields that
+we use to do the linking
 
-00:00:35.760 --> 00:00:38.680
-to do the linking in
-our Django data model.
+00:00:37.240 --> 00:00:38.680
+in our Django data model.
 
 00:00:38.680 --> 00:00:41.440
 And so we'll take a look
 at how these all work.
 
-00:00:41.440 --> 00:00:43.640
+00:00:41.440 --> 00:00:45.160
 So if we have our book instance
-
-00:00:43.640 --> 00:00:45.160
-that links to our book table,
+that links to our book table
 
 00:00:45.160 --> 00:00:47.880
 and then our book table that
@@ -73,10 +71,10 @@ links to the language table,
 we end up with special
 little lines in our models.
 
-00:00:52.200 --> 00:00:54.500
+00:00:52.200 --> 00:00:54.480
 So most of this is pretty familiar.
 
-00:00:54.500 --> 00:00:56.680
+00:00:54.480 --> 00:00:56.680
 We got a language, it's got a name.
 
 00:00:56.680 --> 00:00:59.520
@@ -115,11 +113,11 @@ a destination for a link
 00:01:23.240 --> 00:01:24.560
 'cause it has an ID column,
 
-00:01:24.560 --> 00:01:27.140
+00:01:24.560 --> 00:01:27.160
 automatically added
 by Django every time.
 
-00:01:27.140 --> 00:01:29.040
+00:01:27.160 --> 00:01:29.040
 The book table has an ID column,
 
 00:01:29.040 --> 00:01:31.280
@@ -137,22 +135,22 @@ and that's the first one.
 And so this is where
 we're actually modeling
 
-00:01:37.920 --> 00:01:40.720
-the need to have links
-between the book table
+00:01:37.920 --> 00:01:41.660
+the need to have links between the
+book table and the language table.
 
-00:01:40.720 --> 00:01:41.660
-and the language table.
+00:01:41.660 --> 00:01:44.280
+So we're putting,
+starting at the from
 
-00:01:41.660 --> 00:01:46.440
-So we're starting at the from,
+00:01:44.280 --> 00:01:47.760
 or the start of the arrow,
-
-00:01:46.440 --> 00:01:49.980
 and we're saying there is,
+
+00:01:47.760 --> 00:01:50.000
 we need to have a language.
 
-00:01:49.980 --> 00:01:53.500
+00:01:50.000 --> 00:01:53.500
 But the language is not a string,
 it's not a number,
 
@@ -193,22 +191,22 @@ possible to have a record
 in the book table that
 doesn't have a language.
 
-00:02:20.720 --> 00:02:24.320
+00:02:20.720 --> 00:02:24.360
 And so that's what we're saying
 when we're saying null equals true.
 
-00:02:24.320 --> 00:02:28.400
+00:02:24.360 --> 00:02:28.440
 The instance table points to a book.
 
-00:02:28.400 --> 00:02:32.960
+00:02:28.440 --> 00:02:33.000
 It's a foreign key to the book
 model, and it has a do back.
 
-00:02:32.960 --> 00:02:37.400
+00:02:33.000 --> 00:02:37.440
 Now the status was in there, and so
 I sort of shortened it a little bit.
 
-00:02:37.400 --> 00:02:40.160
+00:02:37.440 --> 00:02:40.160
 But we have a foreign
 key that points into it.
 
@@ -228,16 +226,13 @@ keys for each row in these models
 automatically without
 us having to say it.
 
-00:02:54.840 --> 00:02:58.240
+00:02:54.840 --> 00:02:58.290
 But you can put it in a Django model
-if you want to override the name
+if you wanna override the name of
 
-00:02:58.240 --> 00:02:58.720
-of it.
-
-00:02:58.720 --> 00:03:02.130
-But if you just want a column called
-id, which everybody pretty much
+00:02:58.290 --> 00:03:02.130
+it. But if you just want a column
+called ID, which everybody pretty much
 
 00:03:02.130 --> 00:03:02.480
 does,
@@ -256,17 +251,17 @@ and language, that's a many to one.
 
 00:03:16.440 --> 00:03:20.240
 And then a book instance to the
-book is a many to one as well.
+book is a many to one, as well.
 
-00:03:20.240 --> 00:03:25.560
+00:03:20.240 --> 00:03:25.600
 And so those foreign key links
 represent the arrows in this data model.
 
-00:03:25.560 --> 00:03:31.420
+00:03:25.600 --> 00:03:31.460
 Now, just to sort of review, you
 might have done already some of these
 
-00:03:31.420 --> 00:03:32.560
+00:03:31.460 --> 00:03:32.560
 migrations.
 
 00:03:32.560 --> 00:03:36.120
@@ -285,11 +280,11 @@ reflects these models.
 The first one is you
 have to make migrations.
 
-00:03:45.280 --> 00:03:48.960
-And so the way the make migrations
+00:03:45.280 --> 00:03:49.000
+And so the way the makemigrations
 works is it looks through all of
 
-00:03:48.960 --> 00:03:52.360
+00:03:49.000 --> 00:03:52.360
 the applications that are
 registered in your settings.py.
 
@@ -301,7 +296,7 @@ if the data model has changed since
 the last run of make migrations.
 
 00:03:58.920 --> 00:04:04.200
-So make migrations actually
+So makemigrations actually
 creates files in your application
 
 00:04:04.200 --> 00:04:06.400
@@ -311,29 +306,26 @@ based on the models.py.
 And it's a series of files,
 like 001 here, that's the first one.
 
-00:04:10.600 --> 00:04:13.240
-There might, if we changed it and
-then run make migrations again,
+00:04:10.600 --> 00:04:14.200
+If we changed it and then run
+makemigrations again, there'd be an 002.
 
-00:04:13.240 --> 00:04:17.790
-there'd be an 002 and what it would
-do is the 002 is evolution beyond
+00:04:14.200 --> 00:04:18.980
+And what it would do is the 002
+is evolution beyond the 001.
 
-00:04:17.790 --> 00:04:18.960
-the 001.
-
-00:04:18.960 --> 00:04:22.480
+00:04:18.980 --> 00:04:22.480
 Now, the migrations
 are portable, okay?
 
-00:04:22.480 --> 00:04:27.200
-In that they're not specific to the
-MySQL database, the SQLite database,
+00:04:22.480 --> 00:04:26.080
+In that they don't, they're not
+specific to the MySQL database,
 
-00:04:27.200 --> 00:04:28.320
-etc.
+00:04:26.080 --> 00:04:28.360
+the SQLite database, etc.
 
-00:04:28.320 --> 00:04:31.960
+00:04:28.360 --> 00:04:31.960
 Now, the migrate reads
 those migrations and
 
@@ -341,98 +333,85 @@ those migrations and
 then updates the actual
 tables in the database.
 
-00:04:34.760 --> 00:04:38.800
+00:04:34.760 --> 00:04:38.840
 And so the migrate is mapping the
 portable representation of what's
 
-00:04:38.800 --> 00:04:39.080
+00:04:38.840 --> 00:04:39.080
 supposed
 
 00:04:39.080 --> 00:04:42.770
 to be in the database into the
 actual physical representation in the
 
-00:04:42.770 --> 00:04:43.520
-database.
+00:04:42.770 --> 00:04:46.880
+database. Now, you'll notice if you
+run these both twice once they work,
 
-00:04:43.520 --> 00:04:46.920
-Now, you'll notice if you run
-these both twice, once they work,
-
-00:04:46.920 --> 00:04:48.400
+00:04:46.880 --> 00:04:48.400
 they'll say no changes detected.
 
-00:04:48.400 --> 00:04:54.040
+00:04:48.400 --> 00:04:54.020
 Because in the case of the make
 migrations, it looks at your models and
 
-00:04:54.040 --> 00:04:57.660
+00:04:54.020 --> 00:04:57.640
 then looks at what's in the migrations
 already and says, it's a perfect
 
-00:04:57.660 --> 00:04:58.240
-match.
+00:04:57.640 --> 00:05:01.060
+match. And then in the migrate, it
+looks at what's in the migrations and
 
-00:04:58.240 --> 00:05:01.080
-And then in the migrate, it looks
-at what's in the migrations and
+00:05:01.060 --> 00:05:04.600
+what's in the database table
+and says, everything's there,
 
-00:05:01.080 --> 00:05:05.100
-what's in the database table and says,
-everything's there, everything's
+00:05:04.600 --> 00:05:05.480
+everything's been done.
 
-00:05:05.100 --> 00:05:05.520
-been done.
-
-00:05:05.520 --> 00:05:10.120
-So, this can be confusing
+00:05:05.480 --> 00:05:10.120
+So this can be confusing
 because in my documentation,
 
 00:05:10.120 --> 00:05:13.240
 I'll say run a make migrations
 and you say no changes detected.
 
-00:05:13.240 --> 00:05:16.880
-Now, there's another reason why
+00:05:13.240 --> 00:05:16.920
+Now there's another reason why
 you might get no changes detected.
 
-00:05:16.880 --> 00:05:22.840
+00:05:16.920 --> 00:05:22.880
 And that is that you have to add it
 to the settings.py file before you
 
-00:05:22.840 --> 00:05:23.220
-can,
+00:05:22.880 --> 00:05:24.480
+can. It's gonna be detected.
 
-00:05:23.220 --> 00:05:24.440
-it's gonna be detected.
-
-00:05:24.440 --> 00:05:27.800
+00:05:24.480 --> 00:05:27.840
 So you might have edited a
 model.py file and changed it.
 
-00:05:27.800 --> 00:05:32.760
+00:05:27.840 --> 00:05:32.760
 But if the application is not in
 the settings.py, then it won't be
 
 00:05:32.760 --> 00:05:33.320
 detected.
 
-00:05:33.320 --> 00:05:37.560
-So the make migrations is reading
-through all the applications listed
+00:05:33.320 --> 00:05:37.800
+So the makemigrations is reading
+through all the applications listed in
 
-00:05:37.560 --> 00:05:37.800
-in
+00:05:37.800 --> 00:05:43.040
+the settings.py, checking for
+differences, deviations between models.py
 
-00:05:37.800 --> 00:05:41.240
-the settings.py,
-checking for differences,
-
-00:05:41.240 --> 00:05:44.560
-deviations between models.py
+00:05:43.040 --> 00:05:44.520
 and the migrations.
 
-00:05:44.560 --> 00:05:47.760
+00:05:44.520 --> 00:05:47.760
 It might be a little easier
 just to show you these things.
 
@@ -444,11 +423,8 @@ I'll show you those in a second.
 If we look at what the migrate does,
 the migrate creates the SQLite
 
-00:05:56.460 --> 00:05:57.160
-file.
-
-00:05:57.160 --> 00:06:01.200
-And so we can take a look at
+00:05:56.460 --> 00:06:01.200
+file. And so we can take a look at
 this file, you don't have to, but
 
 00:06:01.200 --> 00:06:04.920
@@ -456,8 +432,8 @@ you can take a look at this file
 after you've run the migrate.
 
 00:06:04.920 --> 00:06:10.080
-And you see, so I have a tables,
-book one percent.
+And you see,
+so I have a tables book one percent.
 
 00:06:10.080 --> 00:06:12.760
 That's actually a wild card
@@ -494,7 +470,7 @@ And book one is the
 application that we're doing.
 
 00:06:31.960 --> 00:06:36.040
-And then instance, book, and lang
+And then instance book and lang
 are the three models that we've
 
 00:06:36.040 --> 00:06:37.200
@@ -507,99 +483,86 @@ in our database, in our models.py.
 So if we take a look using the
 schema command of book one,
 
-00:06:43.400 --> 00:06:48.180
+00:06:43.400 --> 00:06:48.160
 we can see how the migrate
 statement produced the table.
 
-00:06:48.180 --> 00:06:51.040
+00:06:48.160 --> 00:06:51.040
 And so we created a book
 one dot underscore book.
 
-00:06:51.040 --> 00:06:54.920
+00:06:51.040 --> 00:06:54.880
 It has ID, auto increment,
 all that stuff from the SQL stuff.
 
-00:06:54.920 --> 00:07:00.280
+00:06:54.880 --> 00:07:00.240
 It's got a title, it's got ISPN,
 and then it's got this lang ID.
 
-00:07:00.280 --> 00:07:01.360
+00:07:00.240 --> 00:07:01.320
 That's the foreign key.
 
-00:07:01.360 --> 00:07:04.480
+00:07:01.320 --> 00:07:04.440
 So it's actually building the
 foreign key the right way.
 
-00:07:04.480 --> 00:07:07.080
-Now in SQLite, there's one
+00:07:04.440 --> 00:07:07.040
+Now, in SQLite, there's one
 way of building foreign keys.
 
-00:07:07.080 --> 00:07:09.960
+00:07:07.040 --> 00:07:09.920
 In MySQL, there's a different
 way of building foreign keys.
 
-00:07:09.960 --> 00:07:14.520
+00:07:09.920 --> 00:07:14.480
 And so that's all something that the
 migrate operation understands how
 
-00:07:14.520 --> 00:07:15.840
+00:07:14.480 --> 00:07:15.800
 to build.
 
-00:07:15.840 --> 00:07:17.080
-And if you look at the language,
+00:07:15.800 --> 00:07:18.560
+And if you look at the language, you
+just see that there's an ID column
 
-00:07:17.080 --> 00:07:19.780
-you just see that there's an ID
-column that's automatically produced,
+00:07:18.560 --> 00:07:20.440
+that's automatically produced,
+and then a name.
 
-00:07:19.780 --> 00:07:19.880
-and
-
-00:07:19.880 --> 00:07:20.480
-then a name.
-
-00:07:20.480 --> 00:07:23.680
+00:07:20.440 --> 00:07:23.640
 And then if you look at the instance,
 you see an ID and a dude back,
 
-00:07:23.680 --> 00:07:25.120
+00:07:23.640 --> 00:07:25.080
 which is date.
 
-00:07:25.120 --> 00:07:30.040
+00:07:25.080 --> 00:07:30.000
 And then you see the book ID, which
 is the foreign key into the book
 
-00:07:30.040 --> 00:07:30.600
-table.
+00:07:30.000 --> 00:07:33.520
+table. And so you can kind of
+see how these tables implement
 
-00:07:30.600 --> 00:07:34.760
-And so you can kind of see how
-these tables implement the links as
-
-00:07:34.760 --> 00:07:35.560
-described
-
-00:07:35.560 --> 00:07:36.280
+00:07:33.520 --> 00:07:36.280
+the links as described
 in the picture.
 
-00:07:36.280 --> 00:07:41.440
+00:07:36.280 --> 00:07:41.400
 Now, I was telling you
 about this on delete.
 
-00:07:41.440 --> 00:07:47.520
+00:07:41.400 --> 00:07:47.520
 So the problem is, is what happens
 when you have a row in one table,
 
 00:07:47.520 --> 00:07:50.960
 like in the book table, that's
-pointing to a row in a language table,
+pointing to a row in a language table.
 
-00:07:50.960 --> 00:07:51.160
-and
-
-00:07:51.160 --> 00:07:52.600
-you got records that
-are pointing there.
+00:07:50.960 --> 00:07:52.600
+And you got records
+that are pointing there.
 
 00:07:52.600 --> 00:07:56.000
 So you've got two books that are
@@ -617,22 +580,22 @@ things that you can do, but
 
 00:08:02.880 --> 00:08:05.720
 the two common things
-are is cascade.
+are, is cascade.
 
 00:08:05.720 --> 00:08:09.960
 And what cascade says is that
 you're going to delete all the rows.
 
-00:08:09.960 --> 00:08:11.040
-If you delete those rows,
+00:08:09.960 --> 00:08:12.960
+If you delete those rows, you're
+gonna delete all the rows that have
 
-00:08:11.040 --> 00:08:14.800
-you're gonna delete all the rows
-that have the matching language ID.
+00:08:12.960 --> 00:08:13.400
+the matching
 
-00:08:14.800 --> 00:08:19.360
-And set null basically instead says,
-that's okay.
+00:08:13.400 --> 00:08:19.360
+language ID, and set null basically
+instead says, that's okay.
 
 00:08:19.360 --> 00:08:21.880
 We're just gonna wipe out
@@ -646,63 +609,65 @@ a language from the language table,
 we probably just wanna
 set it to be null.
 
-00:08:30.000 --> 00:08:34.240
-Okay, and so if you look, you'll
-see that the relationship between
+00:08:30.000 --> 00:08:31.560
+Okay, and so if you look,
 
-00:08:34.240 --> 00:08:39.400
-the book and the language,
-which is right here.
+00:08:31.560 --> 00:08:37.480
+you'll see that the relationship
+between the book and
 
-00:08:39.400 --> 00:08:42.240
-If we delete one of these things,
+00:08:37.480 --> 00:08:40.880
+the language, which is right here,
+if we delete one of these things,
+
+00:08:40.880 --> 00:08:42.240
 we set it to null.
 
 00:08:42.240 --> 00:08:44.120
 We set the corresponding
 language to null.
 
-00:08:44.120 --> 00:08:46.360
-We just throw away
-these links in a sense.
+00:08:44.120 --> 00:08:47.040
+We just throw away these links
+in a sense, and that's okay,
 
-00:08:46.360 --> 00:08:50.040
-And that's okay, cuz books are
-allowed to not have languages, okay?
+00:08:47.040 --> 00:08:50.040
+cuz books are allowed to
+not have languages, okay?
 
-00:08:50.040 --> 00:08:53.160
+00:08:50.040 --> 00:08:53.120
 And so languages are allowed
 to be null, null equals true.
 
-00:08:53.160 --> 00:08:54.960
+00:08:53.120 --> 00:08:54.960
 Languages are allowed to be null.
 
 00:08:54.960 --> 00:08:59.400
-But if, on the other hand, we get
+But if on the other hand we get
 rid of a book from our books table,
 
 00:08:59.400 --> 00:09:03.000
 then we probably wanna wipe out all
 of the instances that are related
 
-00:09:03.000 --> 00:09:03.960
+00:09:03.000 --> 00:09:03.940
 to that book.
 
-00:09:03.960 --> 00:09:08.360
+00:09:03.940 --> 00:09:08.320
 And so that's why we in here say on
 delete cascade in the book foreign
 
-00:09:08.360 --> 00:09:09.480
+00:09:08.320 --> 00:09:09.480
 key entry.
 
-00:09:09.480 --> 00:09:11.240
+00:09:09.480 --> 00:09:11.200
 And we don't say null equals true.
 
-00:09:11.240 --> 00:09:14.960
+00:09:11.200 --> 00:09:14.920
 And so set null requires you to
 be able to say null equals true.
 
-00:09:14.960 --> 00:09:19.480
+00:09:14.920 --> 00:09:19.480
 So you have to say, I am willing
 to allow nulls in this column.
 
@@ -714,34 +679,28 @@ this column points to is deleted,
 then set it to null,
 which means don't delete the row.
 
-00:09:26.600 --> 00:09:30.520
-Cascade means, if the thing
-we're pointing to is deleted,
+00:09:26.600 --> 00:09:30.990
+Cascade means if the thing we're
+pointing to is deleted, then delete
 
-00:09:30.520 --> 00:09:33.520
-then delete this row,
-cuz we don't want inconsistent data.
+00:09:30.990 --> 00:09:33.520
+this row, cuz we don't
+want inconsistent data.
 
-00:09:33.520 --> 00:09:37.130
+00:09:33.520 --> 00:09:37.220
 We don't want those little things
-pointing off to absolutely nowhere
+pointing off to absolutely nowhere and
 
-00:09:37.130 --> 00:09:37.240
-and
-
-00:09:37.240 --> 00:09:38.880
+00:09:37.220 --> 00:09:38.920
 making absolutely no sense.
 
-00:09:38.880 --> 00:09:43.480
-So next, I wanna go into a little
-more detail on models, migrations,
+00:09:38.920 --> 00:09:43.600
+So next I wanna go into a little more
+detail on models, migrations, and
 
-00:09:43.480 --> 00:09:43.600
-and
-
-00:09:43.600 --> 00:09:45.880
+00:09:43.600 --> 00:09:45.920
 databases, and how they work
 at a bit of a low level.
 
-00:09:45.880 --> 00:09:55.880
+00:09:45.920 --> 00:09:55.920
 [MUSIC]

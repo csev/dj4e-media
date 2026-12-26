@@ -1,10 +1,9 @@
 So up to now, we've mostly just talked about how forms work.
 We've been talking about how forms work across
-whatever programming language you're using
-or framework you're using.
+whatever programming language you're using or framework you're using.
 We've mostly talked about how the browsers treat forms,
 how we generate HTML to make forms, how posts work,
-how refresh works, how post redirect works, how CSRF works.
+how refresh works, how post redirect works, how csrf works.
 That's, other than subtle details,
 those are topics that are true no matter what you do,
 no matter what language you're writing in
@@ -19,8 +18,8 @@ That's the final piece we're filling in.
 And forms are connected a lot of ways.
 Forms can be connected to models.
 They're used in the view and they're used in templates.
-And so they're a very powerful part in all the things
-that we've been doing as abstractions
+And so they're a very powerful part and all the things
+that we've been doing as abstractions,
 where we write a little bit of code
 and find lots of ways to reuse that code.
 Or we write some code that extends an object
@@ -28,24 +27,22 @@ and then we add a little bit to it
 and then we've got some very powerful object
 when we're all said and done.
 And so, that's what we're doing here in forms.
-And forms can be used in views,
-they can be used in templates,
-and they can interact even with models.
+And forms can be used in views, they can be used
+in templates and they can interact even with models.
 And so it's, we're gonna talk a lot about forms.
-There's a lot of like just menial labor
+There's a lot of like, just menial labor
 that just work in in forms.
-And if you really had to build all the HTML by from scratch,
+And if you really had to build all the HTML from scratch,
 like I did in some of those earlier examples,
 it's just really painful.
 And there's other problems too.
-And that is that, you know,
-there's just a lot of repeating yourself.
+And that is that, there's just a lot of repeating yourself.
 We kind of want to use like object oriented techniques
 and other techniques to not repeat ourselves.
-And it's really easy to put a HTML for a crappy form,
-but why wouldn't you want a beautiful form?
+And it's really easy to put a HTML for a crappy form.
+Why wouldn't you want a beautiful form?
 And so if you write the HTML and you write some CSS
-and you do kind of crappy version of it,
+and you do kind of a crappy version of it,
 then you have to fix it or hand it to a designer
 and then they have to go fix 100 pages.
 There are things in Django,
@@ -59,9 +56,8 @@ And then you change them all at the same time.
 And so not repeating yourself,
 being able to like lean on utility code,
 seems like why would we do this?
-But in complex applications,
-you just fall in love with this idea
-that you don't have to repeat yourself.
+But in complex applications, you just fall in love
+with this idea that you don't have to repeat yourself.
 And even though I've showed you some of the things
 like post, redirect, refresh, CSRF, all that stuff,
 it's even more complex than that,
@@ -92,7 +88,7 @@ The user can almost cancel out of that and get out.
 The user might enter some data and hit post.
 Now the problem is, what if you have some rules
 about the data, such as this is required,
-that has to be at least five characters, et cetera,
+that it has to be at least five characters, et cetera,
 you have to then send a form back with that data
 to let them fix it and resubmit it again.
 Or if it's good, you go ahead
@@ -101,13 +97,12 @@ but then we have to put some kind of a success message,
 like in a session or something,
 and then send a redirect out,
 and then the browser immediately comes back
-and gets the redirect URL,
-which pulls the message out, sends the page,
-and sends the success.
+and gets the redirect URL, which pulls the message out,
+sends the page, and sends the success.
 And so we've done parts of this already, right?
 We've done parts of this already.
 The big part we haven't done is kind of like
-this middle part here where we're validating the data
+this middle part here where we're like validating the data
 and have this error retry loop
 that we put the user back in the loop
 and give them another chance.
@@ -120,19 +115,16 @@ but you might have an error page
 they're looking for a cat that didn't exist in our database.
 You send out the form with the old data.
 They might leave.
-They might edit it.
-They might come back.
+They might edit it. They might come back.
 They might validate the data and get an error.
-Then they have to fix the data,
-and they gotta go around here until,
+Then they have to fix the data.
+They gotta go around here until,
 okay, we got some valid data,
 and then you store the data in the database,
-send out a, put a message in a session,
+send out a, put a message in the session,
 send out a redirect to a success URL,
-and that success URL,
-you put out the message and say yay.
-So that's complex, too,
-and we're gonna figure that out.
+and that success URL, you put out the message and say yay.
+So that's complex too, and we're gonna figure that out.
 Delete is not as simple as you might see,
 and the problem with deleting things
 is that you can't delete with a get request.
@@ -142,12 +134,11 @@ You click on it and you go to a delete page.
 It's gonna load the data that you wanna delete
 so you can build a confirmation page.
 Confirmation pages turn out to be really important
-'cause they're also a tricky way
-to convert a get to a post,
-but if they're asking for the wrong data,
+'cause they're also a tricky way to convert a get to a post.
+But if they're asking for the wrong data,
 we have to send an error message.
-Otherwise we send a confirmation form
-that says are you sure you wanna delete this?
+Otherwise we send a confirmation form that says,
+are you sure you wanna delete this?
 That's both nice for the user to give a confirmation,
 but it also then turns this into a form,
 and of course they can leave with a cancel,
@@ -155,22 +146,21 @@ but if they click on yes, that turns into a post,
 and it has the key.
 So the first thing it does is it has to load the data again
 from the model, and then if that data's not there,
-they got the wrong key, then you send an error page out,
-and if you got the right key
+they got the wrong key, then you send an error page out.
+And if you got the right key
 and the user has permission to delete the data,
-then you go talk to the model
-and you delete the thing, right?
-Then you put a congratulations on your deletion
-in a session or something,
-then go with a redirect 'cause you can't respond with a 200.
-You gotta respond with a 302,
+then you go talk to the model and you delete the thing,
+right, then you put a congratulations on your deletion
+in a session or something, then go with a redirect
+'cause you can't respond with a 200,
+get it to respond with a 302,
 and then the browser immediately does a get a success URL,
 pulls the message out of session,
 makes a success page with the message.
 Now we're gonna cover this a bunch of times.
 So you don't have to get this the first time,
-but I just am telling you that forms are complex,
-and what's cool is Django form objects
+but I just am telling you that forms are complex.
+And what's cool is Django form objects
 that we're gonna create act like glue.
 They can generate the HTML,
 they allow for a consistent look and feel,
@@ -180,25 +170,22 @@ in a form that it created,
 then it puts it all in the right spot.
 It validates the data based on a set of rules
 that you say like this has to be this kind of a thing
-and that kind of a thing,
-or a date or a character or an integer or a floating point.
-Whatever it is the rules are,
+and that kind of a thing or a date or a character
+or an integer or a floating point,
+whatever it is the rules are,
 that's all done for you in Django.
 And if something goes wrong,
 then it hands you an error form
 that you can send right back to the user.
 And really greatly, and then of course,
-once it's validated, it moves it into a model,
-and then actually can even
-to the database store automatically.
+once it's validated, it moves it into a model
+and then actually can even to the database store automatically.
 So the form is like this glue thing
-that sort of talks to templates,
-it talks to browsers, it reads data from browsers,
-it's like stuff.
+that sort of talks to templates, it talks to browsers,
+it reads data from browsers, it's like stuff in.
 And so in a way, the form is like the controller,
-it's like the view,
-it just makes your views really succinct.
-And you're gonna love it once you understand it.
+it's like the view, it just makes your views really succinct
+and you're gonna love it once you understand it.
 So here is a simple form.
 And so forms live in a file called forms.py,
 not surprisingly.
@@ -207,56 +194,56 @@ it looks a lot like the models file.
 And so you're gonna see the one thing
 that forms do differently
 is they can have these things called validators.
-Models have rules about max length, et cetera.
-But there are even more complex validators,
+Models have rules about max length, et cetera,
+but there are even more complex validators
 and you can even write code
-that you have your own functions
-that when the form is coming in,
-you're gonna look at this one field,
+that you have your own functions that be,
+when the form is coming in,
+you're gonna look at this one field
 and you're gonna say like,
 oh, I wanted two uppercase characters
-followed by three lowercase characters,
-sorry, you didn't do what I said.
+followed by three lowercase characters.
+Sorry, you didn't do what I said.
 That's what's called a validator.
 And that's when that error page goes back
 and it says, hey, you're missing this stuff.
 And we'll show you how the validator stuff works.
-But basically, you put in little lines
-just like you did for the model,
+But basically you put in little lines
+just like you did for the model
 and you're effectively defining a user interface
 plus a bunch of logic behind it.
-Now the one thing I'm not doing
-in this particular section, we'll do soon,
+Now, the one thing I'm not doing
+in this particular section we'll do soon
 is connecting this to a model.
-So you could say, wait a sec, I'd like to make a form,
+So you could say, wait a sec, I'd like to make a form
 and I will really mostly wanna inherit from a model.
-You could do that, but that's not this one.
+You can do that, but that's not this one.
 That's coming up in the whole next section,
 but it won't be long.
-So the form object, right,
-we're gonna, so here's this form we just made.
+So the form object, right?
+We're gonna, so here's this form we just made.
 It's got three fields in it.
 And this is a real simple view.
 It's not useful.
 It just kinda shows you one of the things you can do.
 So make a basic form.
-When the basic form is defined as having these three fields,
-and then you say form, and then call the method as table.
+When the basic form is defined as having these three fields
+and then you say form and then call the method as table.
 And so what this produces, it's just a dump.
-There's nothing, the UI of this looks really ugly.
-But basically it generates all this HTML for you,
+There's nothing, the UI of this looks really ugly,
+but basically it generates all this HTML for you,
 all this HTML, input tags.
 And it's, we told it to do it as table.
 That's necessarily not necessarily the prettiest way
 to do it, but all that HTML is generated
 from the form utility.
-So it can send it out as a list,
-you can send it out as paragraphs,
+So it can send it out as a list.
+You can send it out as paragraphs,
 et cetera, et cetera, et cetera.
 And so this is just to show you kinda the dump.
-If you go to this URL, do a view source on it,
+If you go to this URL, do a view source on it
 so you see this stuff in here.
-So that you define a form object,
+So that you define a form object
 and one of the things you can do is make me HTML.
 And this is not a good example.
 We'll come up in a bit with a better example.
@@ -265,9 +252,10 @@ And so here is a template with a simple form in it.
 We got a form, it's a post.
 We got some submit stuff.
 We got ourselves a cancel, you know, button that we put in.
-And we got a CSRF token, and we're gonna use
-that form as table, and we're gonna surround it
-by a table tag so that it looks a lot prettier.
+And we got a CSRF token.
+And we're gonna use that form as table.
+And we're gonna surround it by a table tag
+so that it looks a lot prettier.
 And so this is a far more typical way of doing it.
 That first one was just to dump it.
 And so this, when you do this and you give it,
@@ -276,16 +264,17 @@ You make the form and you pass it into the context.
 If you remember, form.as table, that's a very, come back.
 Too far, too far.
 Form.as table came from the context,
-came from the passed in variable,
-and that is right here and right here.
+came from the passed in variable.
+And that is right here and right here.
 And so we make the form object,
-which has all the fields in it,
-and then we pass it into our view, our template,
+which has all the fields in it.
+And then we pass it into our view, our template,
 and it renders that.
 And so then this is what it looks like much prettier.
 And if you do a view source of that,
-if you go to this form create and you do a view source
-on that, you'll see it's all that same table stuff.
+if you go to this form create,
+and you do a view source on that,
+you'll see it's all that same table stuff.
 You know, it's the same table stuff that we had before.
 It's just now wrapped in some stuff
 to make it look a little prettier.
@@ -297,8 +286,8 @@ of using the form in a template.
 So I talked about the create form,
 the update form, and the delete form.
 This is kind of an example of how forms can be used.
-Now, I'm not actually talking on the model yet.
-We'll do that in a bit.
+Now, I'm not actually talking on the model yet,
+we'll do that in a bit.
 So I'm just gonna pretend that we have some old data.
 And so this normally would come from the model,
 this old data, title, mileage, purchase date,
@@ -315,31 +304,28 @@ Now you'll notice I'm using the exact same template,
 the one I showed you before,
 because that form as table understands
 that sometimes there's data in these fields,
-and it properly puts the data in.
-It properly escapes the data.
-It understands that this is a number.
-It understands that this is a date.
-It's got all that stuff all figured out, right?
-And so this is how it works,
-is you just somehow get your hands on
-key value pairs of the old data,
+and it properly puts the data in,
+it properly escapes the data,
+it understands that this is a number,
+it understands that this is a date,
+it's got all that stuff all figured out, right?
+And so this is how it works as you just somehow
+get your hands on key value pairs of the old data,
 you pass it into the constructor,
 and now you render the form,
-and the forms library takes care
-of putting in all that old data.
+and the forms library takes care of
+putting in all that old data.
 Believe you me, you're probably glad
 I'm not showing you how to do HTML and code
 and all these things, and when you do encode,
 but this is a little different
-'cause it's inside of an attribute.
-You don't wanna know that
+'cause it's inside of an attribute. You don't wanna know that
 because you just are gonna use form as table,
 and it's got all the rules figured out.
 And this is hundreds of lines of code
 that you're not writing.
-So up next, we're gonna talk about the validation part.
+So up next we're gonna talk about the validation part.
 So that's actually what happens
 when we receive data back from the browser.
-(upbeat music)
 (upbeat music)
 (upbeat music)

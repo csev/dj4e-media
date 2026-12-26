@@ -1,537 +1,537 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.020
+00:00:00.000 --> 00:00:04.000
 Hello, and welcome to another
 walkthrough for Django for Everybody.
 
-00:00:04.020 --> 00:00:08.540
-In this walkthrough, we're going
-to look at social login, and we're
+00:00:04.000 --> 00:00:08.000
+In this walkthrough,
+we're going to look at social login.
 
-00:00:08.540 --> 00:00:09.180
-going to use GitHub
+00:00:08.000 --> 00:00:12.000
+And we're going to use
+GitHub to do our login.
 
-00:00:09.180 --> 00:00:14.220
-to do our login, and we're going to
-use a piece of code called social
+00:00:12.000 --> 00:00:16.000
+And we're going to use a piece of
+code called social login framework.
 
-00:00:14.220 --> 00:00:15.860
-login framework,
+00:00:16.000 --> 00:00:20.000
+And you can read this. This is the
+link documentation to social login.
 
-00:00:15.860 --> 00:00:16.860
-and you can read this.
+00:00:20.000 --> 00:00:23.428
+You can read through all this stuff.
+But I've actually, in my home, I've
 
-00:00:16.860 --> 00:00:20.020
-This is the link
-documentation to social login.
+00:00:23.428 --> 00:00:24.000
+already done
 
-00:00:20.020 --> 00:00:23.200
-You can read through all this stuff,
-but I've actually, in my home, I've
+00:00:24.000 --> 00:00:28.000
+most of this. And if you've based
+some of your stuff on the settings,
 
-00:00:23.200 --> 00:00:24.220
-already done most
+00:00:28.000 --> 00:00:32.000
+so if you've been using
+my code for a while,
 
-00:00:24.220 --> 00:00:29.620
-of this, and if you've based some
-of your stuff on the settings.
+00:00:32.000 --> 00:00:36.000
+every time you say manage.py,
+it says if you want to use
 
-00:00:29.620 --> 00:00:34.460
-So if you've been using my code for
-a while, every time you say
-manage.py,
+00:00:36.000 --> 00:00:40.000
+social login, please see
+this file and then, and which
 
-00:00:34.460 --> 00:00:35.180
-it says, if
+00:00:40.000 --> 00:00:44.000
+registration it's doing. And so
+we're actually going to, not really,
 
-00:00:35.180 --> 00:00:39.570
-you want to use social login,
-please see this file, and which
+00:00:44.000 --> 00:00:47.340
+it's not really broken, but you'll
+notice now I'm going to show you
 
-00:00:39.570 --> 00:00:41.660
-registration it's doing, and
+00:00:47.340 --> 00:00:48.000
+where these messages are coming
 
-00:00:41.660 --> 00:00:45.590
-so we're actually going to, it's
-not really broken, but you'll notice
+00:00:48.000 --> 00:00:52.000
+from and what we are
+about to change. So,
 
-00:00:45.590 --> 00:00:46.460
-now, I'm going to
+00:00:52.000 --> 00:00:56.000
+this one over here.
 
-00:00:46.460 --> 00:00:50.740
-show you where these messages are
-coming from, and what we are about to
+00:00:56.000 --> 00:01:00.000
+So first off, where those
+messages are coming from is down
 
-00:00:50.740 --> 00:00:51.480
-change.
+00:01:00.000 --> 00:01:04.000
+here deep in the
+settings.py byline 176.
 
-00:00:51.480 --> 00:00:56.680
-So this one over here.
+00:01:04.000 --> 00:01:08.000
+It's going to import
+from github_settings.py.
 
-00:00:56.680 --> 00:01:01.120
-So first off, where those messages
-are coming from is down here deep in
+00:01:08.000 --> 00:01:12.000
+And github_settings.py is a file,
+but this file doesn't
 
-00:01:01.120 --> 00:01:02.420
-the settings.py
+00:01:12.000 --> 00:01:16.000
+yet exist. So if you go into
 
-00:01:02.420 --> 00:01:04.420
-by line 176.
+00:01:16.000 --> 00:01:20.000
+dj4e-samples,
+you will see that there is a
 
-00:01:04.420 --> 00:01:09.910
-It's going to import from
-github_settings.py,
-and github_settings.py is a
+00:01:20.000 --> 00:01:24.000
+githubsettings dist, but there
+is not a github_settings.py.
 
-00:01:09.910 --> 00:01:11.100
-file, but this
+00:01:24.000 --> 00:01:28.000
+So this blows up, and otherwise,
 
-00:01:11.100 --> 00:01:18.180
-file doesn't yet exist, so if you
-go into dj4e-samples, you will see
+00:01:28.000 --> 00:01:31.888
+and it prints that message. So there's
+where that message happens. And
 
-00:01:18.180 --> 00:01:19.620
-that there is
+00:01:31.888 --> 00:01:32.000
+so
 
-00:01:19.620 --> 00:01:25.060
-a github_settings-dist.py,
-but there is not a
-github_settings.py, so this
+00:01:32.000 --> 00:01:36.000
+if you look at the documentation,
+we're going to put the github, oauth2,
 
-00:01:25.060 --> 00:01:26.100
-blows up.
+00:01:36.000 --> 00:01:40.000
+backend, etc., etc.
 
-00:01:26.100 --> 00:01:30.120
-And otherwise, and it prints that
-message, so there's where that
+00:01:40.000 --> 00:01:44.000
+So what we need to do basically
+is we need to take this file,
 
-00:01:30.120 --> 00:01:31.380
-message happens.
+00:01:44.000 --> 00:01:48.000
+there is a file called
+githubsettings dist.py,
 
-00:01:31.380 --> 00:01:35.630
-And so if you look at the documentation,
-we're going to put the github,
+00:01:48.000 --> 00:01:52.000
+and we have to make a
+new empty file called
 
-00:01:35.630 --> 00:01:37.160
-oauth2, backend,
+00:01:52.000 --> 00:01:56.000
+github
 
-00:01:37.160 --> 00:01:39.620
-et cetera, et cetera.
+00:01:56.000 --> 00:02:00.000
+settings
 
-00:01:39.620 --> 00:01:44.680
-So what we need to do, basically,
-is we need to take this file, there
+00:02:00.000 --> 00:02:04.000
+py. So create that new empty file.
 
-00:01:44.680 --> 00:01:45.980
-is a file called
-
-00:01:45.980 --> 00:02:02.260
-github_settings-dist.py,
-and we have to make a new empty file
-called github_settings.py.
-
-00:02:02.260 --> 00:02:05.600
-So create that new empty file.
-
-00:02:05.600 --> 00:02:07.690
+00:02:04.000 --> 00:02:07.456
 And then the first thing we're going
 to do is we're going to just take
 
-00:02:07.690 --> 00:02:08.980
-all of this, and
+00:02:07.456 --> 00:02:08.000
+all of this
 
-00:02:08.980 --> 00:02:11.700
-we're going to paste it into it,
-so from the dist.
+00:02:08.000 --> 00:02:12.000
+and we're going to paste it into it.
+So from the dist. So this idea
 
-00:02:11.700 --> 00:02:14.510
-So this idea of a file with a dist
-name, that means it's kind of the
+00:02:12.000 --> 00:02:15.162
+of a file with a dist name, that
+means it's kind of the distribution
 
-00:02:14.510 --> 00:02:15.580
-distribution file,
+00:02:15.162 --> 00:02:16.000
+file, it's not the
 
-00:02:15.580 --> 00:02:21.300
-it's not the real file, and so I'm
-just going to save this file for now.
+00:02:16.000 --> 00:02:20.000
+real file. And so I'm just
+going to save this file for now.
 
-00:02:21.300 --> 00:02:25.810
-Now the problem, and so if I go here,
-back here, I believe that at this
+00:02:20.000 --> 00:02:24.000
+Now the problem,
+and so if I go here, back here,
 
-00:02:25.810 --> 00:02:26.980
-point, it won't
+00:02:24.000 --> 00:02:28.000
+I believe that at this point, it
+won't say anything, because we have
 
-00:02:26.980 --> 00:02:29.580
-say anything,
-because we have a file, right?
+00:02:28.000 --> 00:02:32.000
+a file. And it says
+we've switched to using,
 
-00:02:29.580 --> 00:02:34.800
-And it says we've switched to using,
-it was using login, and now it's
+00:02:32.000 --> 00:02:36.000
+it was using login,
+and now it's using login social.
 
-00:02:34.800 --> 00:02:36.600
-using login social.
+00:02:36.000 --> 00:02:40.000
+And so the login is a
+registration template,
 
-00:02:36.600 --> 00:02:41.310
-And so the login is a registration
-template, so this was the login that
+00:02:40.000 --> 00:02:43.835
+so this was the login that you've
+been using until you turn the social
 
-00:02:41.310 --> 00:02:42.500
-you've been using
+00:02:43.835 --> 00:02:44.000
+on.
 
-00:02:42.500 --> 00:02:46.520
-until you turn the social on, and it
-has some rules that says, you know,
+00:02:44.000 --> 00:02:48.000
+And it has some rules that says, you
+know, here's where you do the URL,
 
-00:02:46.520 --> 00:02:47.380
-here's where you
+00:02:48.000 --> 00:02:52.000
+you get a form, etc.
+So you get to set this login,
 
-00:02:47.380 --> 00:02:52.090
-do the URL, you get a form,
-et cetera, so you get to set this
-login, it's
+00:02:52.000 --> 00:02:56.000
+it's a long time ago that we set
+this thing. But social login,
 
-00:02:52.090 --> 00:02:52.900
-a long time
+00:02:56.000 --> 00:03:00.000
+if you read all the documentation,
+read all this documentation,
 
-00:02:52.900 --> 00:02:55.260
-ago that we set this thing.
+00:03:00.000 --> 00:03:04.000
+social login, you have a
+different way of doing it.
 
-00:02:55.260 --> 00:02:59.970
-But social login, if you read all
-the documentation, read all this
+00:03:04.000 --> 00:03:08.000
+So this is asking if
+that social auth github
 
-00:02:59.970 --> 00:03:02.060
-documentation, social login,
+00:03:08.000 --> 00:03:12.000
+key has been set properly,
+and that's this key right
 
-00:03:02.060 --> 00:03:04.520
-you have a different
-way of doing it.
+00:03:12.000 --> 00:03:16.000
+here, and otherwise it's not set.
+So if it gets set,
 
-00:03:04.520 --> 00:03:09.990
-So this is asking if that social auth
-GitHub key has been set properly,
+00:03:16.000 --> 00:03:20.000
+then it's going to do a link to
 
-00:03:09.990 --> 00:03:11.340
-and that's this
-
-00:03:11.340 --> 00:03:15.460
-key right here,
-and otherwise it's not set.
-
-00:03:15.460 --> 00:03:21.210
-So if it gets set, then it's going
-to do a link to this social begin
-
-00:03:21.210 --> 00:03:22.200
-GitHub.
-
-00:03:22.200 --> 00:03:27.220
+00:03:20.000 --> 00:03:24.000
+this social begin github.
 And this is something that's
-documented in this Django framework, so
 
-00:03:27.220 --> 00:03:28.540
-somewhere in here
+00:03:24.000 --> 00:03:28.000
+documented in this
+Django framework, so
 
-00:03:28.540 --> 00:03:35.060
-is the begin, yeah, so this is an
-example of how you call Google, so
+00:03:28.000 --> 00:03:32.000
+somewhere in here is
+the begin. Yeah, so
 
-00:03:35.060 --> 00:03:36.820
-you do this social
+00:03:32.000 --> 00:03:36.000
+this is an example of
+how you call Google.
 
-00:03:36.820 --> 00:03:37.820
-colon begin.
+00:03:36.000 --> 00:03:40.000
+So you just do this social
+colon begin. And this social,
 
-00:03:37.820 --> 00:03:45.540
-And this social, going back to
-settings.py, oh, we got to go into the
+00:03:40.000 --> 00:03:44.000
+going back to settings.py,
 
-00:03:45.540 --> 00:03:47.660
-urls.py, so let
+00:03:44.000 --> 00:03:48.000
+oh, we gotta go into the urls.py,
+so let me go
 
-00:03:47.660 --> 00:03:52.940
-me go here, and then
-go into urls.py.
+00:03:48.000 --> 00:03:52.000
+here, and then go into urls.py.
 
-00:03:52.940 --> 00:03:58.710
-So we do add something here, and
-that is that we find, we switch to
+00:03:52.000 --> 00:03:56.000
+So we do add something here,
 
-00:03:58.710 --> 00:04:00.660
-social login, we try
+00:03:56.000 --> 00:04:00.000
+and that is that we find,
+we switch to social login,
 
-00:04:00.660 --> 00:04:05.600
-to import that same GitHub settings,
-and if we do get GitHub settings,
+00:04:00.000 --> 00:04:04.000
+we try to import that same
+github settings, and if we do
 
-00:04:05.600 --> 00:04:06.940
-we switch to using
+00:04:04.000 --> 00:04:08.000
+get github settings, we switch
+to using the different template,
 
-00:04:06.940 --> 00:04:13.930
-the different template, and we use,
-you say, template name, and then
+00:04:08.000 --> 00:04:12.000
+and you say,
 
-00:04:13.930 --> 00:04:15.860
-use that as social,
+00:04:12.000 --> 00:04:16.000
+template name,
+and then use that as social, for our
 
-00:04:15.860 --> 00:04:20.320
-for our social login, okay, and
-then it prints out this little error
+00:04:16.000 --> 00:04:20.000
+social login. And then it
+prints out this little error
 
-00:04:20.320 --> 00:04:22.040
-message, okay, so that
+00:04:20.000 --> 00:04:24.000
+message. So that redirects to
 
-00:04:22.040 --> 00:04:30.670
-redirects to social login, and we
-also have oauth, the social, namespace
+00:04:24.000 --> 00:04:28.000
+social login, and we also have
 
-00:04:30.670 --> 00:04:32.380
-social for the
+00:04:28.000 --> 00:04:32.000
+oauth, the namespace social for the
 
-00:04:32.380 --> 00:04:33.940
-social Django urls.
+00:04:32.000 --> 00:04:36.000
+social Django urls. Now that
+social Django urls is configured
 
-00:04:33.940 --> 00:04:40.540
-Now that social Django urls is
-configured by some of those settings,
+00:04:36.000 --> 00:04:40.000
+by some of those settings.
 
-00:04:40.540 --> 00:04:41.380
-okay.
+00:04:40.000 --> 00:04:44.000
+Okay, so we have this file
+called github_settings.py,
 
-00:04:41.380 --> 00:04:46.780
-Okay so we have this file called
-github_settings.py, but we can't use
+00:04:44.000 --> 00:04:48.000
+but we can't use github yet because
 
-00:04:46.780 --> 00:04:48.780
-GitHub yet because we have
+00:04:48.000 --> 00:04:52.000
+we have to get a key and a secret.
+And so the instructions
 
-00:04:48.780 --> 00:04:53.880
-to get a key and a secret, and so
-the instructions are right here.
+00:04:52.000 --> 00:04:56.000
+are right here. So we go to github
 
-00:04:53.880 --> 00:05:01.100
-So we go to GitHub,
+00:04:56.000 --> 00:05:00.000
 developer settings.
 
-00:05:01.100 --> 00:05:03.910
+00:05:00.000 --> 00:05:03.584
 Now I'm not gonna show you the ones
 I'm using for the projects or the
 
-00:05:03.910 --> 00:05:04.860
-samples, but what
+00:05:03.584 --> 00:05:04.000
+samples,
 
-00:05:04.860 --> 00:05:17.240
-you do is you just add a new oauth
-app, mycoolappsamples, and I give
+00:05:04.000 --> 00:05:08.000
+but what you do is you
+just add a new oauth app.
 
-00:05:17.240 --> 00:05:19.260
-you some example things to put
+00:05:08.000 --> 00:05:12.000
+My cool
 
-00:05:19.260 --> 00:05:31.620
-in here, so this actually, this
-homepage is really samples.dj4e.com,
+00:05:12.000 --> 00:05:16.000
+app samples.
 
-00:05:31.620 --> 00:05:34.700
-samples, and then
+00:05:16.000 --> 00:05:20.000
+And I give you some example
+things to put in here.
 
-00:05:34.700 --> 00:05:38.720
-you've got to set the login,
-and this is what you're gonna need,
+00:05:20.000 --> 00:05:24.000
+So
 
-00:05:38.720 --> 00:05:40.300
-although I gotta update
+00:05:24.000 --> 00:05:28.000
+actually this homepage
+is really samples
 
-00:05:40.300 --> 00:05:51.780
-the application, I gotta change this
-to be samples.dj4e.com, okay, and
+00:05:28.000 --> 00:05:32.000
+dj4e.com samples.
 
-00:05:51.780 --> 00:05:54.100
-then I register
+00:05:32.000 --> 00:05:36.000
+And then you've got to set the
 
-00:05:54.100 --> 00:05:59.700
-the application,
-and now I have an ID and a secret.
+00:05:36.000 --> 00:05:40.000
+login. And this is what you're
+gonna need. I'm only gonna update
 
-00:05:59.700 --> 00:06:02.340
+00:05:40.000 --> 00:05:44.000
+it.
+
+00:05:44.000 --> 00:05:48.000
+The application,
+I'm gonna change this to be
+
+00:05:48.000 --> 00:05:52.000
+samples.dj4e.com.
+
+00:05:52.000 --> 00:05:56.000
+And then I register the application.
+
+00:05:56.000 --> 00:06:00.000
+And now I have an ID and a secret.
 Don't worry,
+
+00:06:00.000 --> 00:06:03.500
 I'm gonna delete this later.
-
-00:06:02.340 --> 00:06:05.400
 So then what you do is you go into
-settings, not settings-dist, and
 
-00:06:05.400 --> 00:06:06.220
-then you go in and
+00:06:03.500 --> 00:06:04.000
+settings,
 
-00:06:06.220 --> 00:06:11.280
-then you paste that in, and then you
-paste this secret in, I hope I got
+00:06:04.000 --> 00:06:08.000
+not settings dist. And then you
+go in and you paste that in.
 
-00:06:11.280 --> 00:06:12.860
-the secret right,
+00:06:08.000 --> 00:06:12.000
+And then you paste this secret in.
+I hope I got the secret right.
 
-00:06:12.860 --> 00:06:15.420
-yeah, this secret.
+00:06:12.000 --> 00:06:16.000
+Yeah, this secret. So now I
 
-00:06:15.420 --> 00:06:22.720
-So now I save it, right, so I save
-it, and you go into my web tab,
+00:06:16.000 --> 00:06:20.000
+save it. So I save it.
 
-00:06:22.720 --> 00:06:24.900
-because this is my
+00:06:20.000 --> 00:06:24.000
+And you go into my web tab
 
-00:06:24.900 --> 00:06:31.940
-pay account, and I'm gonna go
-samples and reload samples.
+00:06:24.000 --> 00:06:28.000
+because this is my pay account.
 
-00:06:31.940 --> 00:06:35.960
-I'll just go over here and I'll
-do a manage.py check, and I hope
+00:06:28.000 --> 00:06:32.000
+And I'm gonna go samples
+and reload samples.
 
-00:06:35.960 --> 00:06:37.460
-everything is right still,
+00:06:32.000 --> 00:06:36.000
+I'll just go over here and
+I'll do a manage.py check.
 
-00:06:37.460 --> 00:06:43.770
-but it's a good test, and it is
-using the social login, and it looks
+00:06:36.000 --> 00:06:39.538
+And I hope everything is right still.
+But it's a good test. And it is
 
-00:06:43.770 --> 00:06:45.460
-fine, okay, so
+00:06:39.538 --> 00:06:40.000
+using the
 
-00:06:45.460 --> 00:06:47.040
-I've got that.
+00:06:40.000 --> 00:06:44.000
+social login and it looks fine.
 
-00:06:47.040 --> 00:06:55.250
-Now let's just see what happens
-when I say log out, and now if I say
+00:06:44.000 --> 00:06:48.000
+Okay, so I've got that. Now let's
 
-00:06:55.250 --> 00:06:57.220
-log in, I get this
+00:06:48.000 --> 00:06:52.000
+just see what happens
+when I say log out.
 
-00:06:57.220 --> 00:07:01.710
-login with GitHub, because I set that,
-so if all goes well, I should be
+00:06:52.000 --> 00:06:56.000
+And now if I say login,
 
-00:07:01.710 --> 00:07:02.500
-able to log
+00:06:56.000 --> 00:07:00.000
+I get this login with
+github because I set that.
 
-00:07:02.500 --> 00:07:03.500
-into GitHub.
+00:07:00.000 --> 00:07:03.532
+So if all goes well, I should be
+able to log into github. Now what's
 
-00:07:03.500 --> 00:07:07.860
-Now what's happening is GitHub is
-asking Charles Severance, me, the
+00:07:03.532 --> 00:07:04.000
+happening
 
-00:07:07.860 --> 00:07:09.100
-logged in user, whether
+00:07:04.000 --> 00:07:08.000
+is github is asking
+Charles Severance, me
 
-00:07:09.100 --> 00:07:13.530
-or not to share the data to my
-CoolApp samples, okay, so I'm gonna
+00:07:08.000 --> 00:07:11.567
+the logged in user, whether or not
+to share the data to my CoolApp
 
-00:07:13.530 --> 00:07:15.260
-authorize it, and then
+00:07:11.567 --> 00:07:12.000
+samples.
 
-00:07:15.260 --> 00:07:19.970
-it's gonna send back, and then I'm
-logged in, and interestingly now it
+00:07:12.000 --> 00:07:16.000
+Okay, so I'm gonna authorize it
+and then it's gonna send back.
 
-00:07:19.970 --> 00:07:20.940
-knows who I am,
+00:07:16.000 --> 00:07:20.000
+And then I'm logged in.
+And interestingly now it
 
-00:07:20.940 --> 00:07:27.460
-it's a GitHub account, and like if
-I go into, where are we at, where's
+00:07:20.000 --> 00:07:24.000
+knows who I am. It's a github
+account. And like if I go into
 
-00:07:27.460 --> 00:07:29.940
-the menus at, menu,
+00:07:24.000 --> 00:07:28.000
+where are we at?
+Where's the menus at?
 
-00:07:29.940 --> 00:07:34.470
-because that is based on that email
-account, that's a Gravatar that's
+00:07:28.000 --> 00:07:32.000
+Menu. Because that is based
 
-00:07:34.470 --> 00:07:35.740
-based on the email
+00:07:32.000 --> 00:07:35.567
+on that email account. That's a
+gravatar that's based on the email
 
-00:07:35.740 --> 00:07:42.050
-account, so now I'm logged in, and
-away it works, so that's the basic
+00:07:35.567 --> 00:07:36.000
+account.
 
-00:07:42.050 --> 00:07:43.420
-idea, it really
+00:07:36.000 --> 00:07:40.000
+So now I'm logged in.
+And away it works.
 
-00:07:43.420 --> 00:07:50.090
-comes down to read this, create
-this GitHub settings, use the GitHub
+00:07:40.000 --> 00:07:44.000
+So that's the basic idea.
+It really comes down to
 
-00:07:50.090 --> 00:07:52.140
-settings dist, and
+00:07:44.000 --> 00:07:48.000
+read this, create this github
+settings, use the github settings
 
-00:07:52.140 --> 00:07:57.050
-away you go, yeah, the GitHub
-settings dist, and you copy that into
+00:07:48.000 --> 00:07:52.000
+dist.
 
-00:07:57.050 --> 00:07:58.740
-GitHub settings, and
+00:07:52.000 --> 00:07:56.000
+And away you go. Yeah,
+the github settings dist.
 
-00:07:58.740 --> 00:08:02.540
-then you put your
+00:07:56.000 --> 00:08:00.000
+And you copy that into github
+settings and then you put your
+
+00:08:00.000 --> 00:08:04.000
 real account in there.
-
-00:08:02.540 --> 00:08:07.260
 Now I'm going to go ahead and go
-back and delete this application, so
 
-00:08:07.260 --> 00:08:08.300
-you can't use
+00:08:04.000 --> 00:08:08.000
+back and delete this
+application so you can't
 
-00:08:08.300 --> 00:08:15.310
-my keys, now it's not gonna work
-anymore, okay, so there I go, so I
+00:08:08.000 --> 00:08:12.000
+use my keys.
+Now it's not gonna work anymore.
 
-00:08:15.310 --> 00:08:17.660
-hope this was helpful
+00:08:12.000 --> 00:08:16.000
+Okay, so there I go.
 
-00:08:17.660 --> 00:08:20.910
-to you, that it walked you through
-a little bit of what it takes to get
+00:08:16.000 --> 00:08:19.684
+So I hope this was helpful to you,
+that it walked you through a little
 
-00:08:20.910 --> 00:08:22.180
-GitHub authentication
+00:08:19.684 --> 00:08:20.000
+bit of
 
-00:08:22.180 --> 00:08:26.190
-working, I would observe that, the
-reason I chose GitHub is that you
+00:08:20.000 --> 00:08:24.000
+what it takes to get github authentication
+working. I would observe that
 
-00:08:26.190 --> 00:08:26.860
-can do the same
+00:08:24.000 --> 00:08:27.146
+the reason I chose github is that
+you can do the same with twitter and
 
-00:08:26.860 --> 00:08:30.050
-with Twitter, and you can do the
-same with Google, but they're a lot,
+00:08:27.146 --> 00:08:28.000
+you can do the same
 
-00:08:30.050 --> 00:08:30.900
-they don't trust
+00:08:28.000 --> 00:08:31.783
+with google but they're a lot, they
+don't trust you as much and so you
 
-00:08:30.900 --> 00:08:33.610
-you as much, and so you have to do
-a lot more work to prove to them
+00:08:31.783 --> 00:08:32.000
+have
 
-00:08:33.610 --> 00:08:34.700
-that you're worthy of
+00:08:32.000 --> 00:08:36.000
+to do a lot more work to prove to
+them that you're worthy of using
 
-00:08:34.700 --> 00:08:40.330
-using Google and Twitter instead
-of just, or Facebook, those are all
+00:08:36.000 --> 00:08:40.000
+google and twitter instead
+of just or facebook.
 
-00:08:40.330 --> 00:08:41.740
-much higher bars
+00:08:40.000 --> 00:08:44.000
+Those are all much higher bars
+to get permission to use it.
 
-00:08:41.740 --> 00:08:45.870
-to get permission to use it, GitHub
-is really easy, so, hope this was
-
-00:08:45.870 --> 00:08:46.940
-helpful, cheers.
+00:08:44.000 --> 00:08:48.000
+GitHub is really easy.
+So hope this was helpful. Cheers.

@@ -28,7 +28,7 @@ This is also going to demonstrate
 the owner pattern again.
 
 00:00:29.000 --> 00:00:39.000
-So let's add a forum, forum1, hello.
+Let's add a forum, forum1, hello.
 
 00:00:39.000 --> 00:00:44.000
 So this is just crud at this point.
@@ -38,7 +38,7 @@ And so this looks like most of
 the crud things that we've built.
 
 00:00:50.000 --> 00:00:56.000
-I won't go through and delete because
+I won't go through the delete because
 the interesting part is here in
 
 00:00:56.000 --> 00:00:58.000
@@ -108,12 +108,9 @@ many to many relationship.
 And then if I go back to all forums,
 this guy sees the edit and the
 
-00:02:27.580 --> 00:02:28.000
-delete.
-
-00:02:28.000 --> 00:02:31.000
-And then this one does not
-see the edit and the delete.
+00:02:27.580 --> 00:02:31.000
+delete. And then this one does
+not see the edit and the delete.
 
 00:02:31.000 --> 00:02:35.000
 So you get the idea that that's
@@ -135,12 +132,9 @@ all crud things we've built.
 But the comment is yet another table,
 because there's really two tables
 
-00:02:51.820 --> 00:02:52.000
-here.
-
-00:02:52.000 --> 00:02:54.000
-There's the forum table
-and the comment table.
+00:02:51.820 --> 00:02:54.000
+here. There's the forum
+table and the comment table.
 
 00:02:54.000 --> 00:02:58.000
 And so we've done stuff like this
@@ -260,12 +254,15 @@ relationship between users and forums
 with a little bit of comment data
 sitting right there in the middle.
 
-00:05:30.000 --> 00:05:34.500
-We have to model it as -- that
-has to be modeled as a completely
+00:05:30.000 --> 00:05:33.630
+We have to model it as, you know,
+that has to be modeled as a
 
-00:05:34.500 --> 00:05:36.000
-separate table.
+00:05:33.630 --> 00:05:35.000
+completely separate table.
+
+00:05:35.000 --> 00:05:36.000
+Right?
 
 00:05:36.000 --> 00:05:39.000
 So there's only two tables here,
@@ -301,8 +298,14 @@ I guess I should change that, right?
 00:06:06.000 --> 00:06:10.000
 So come on, give me -- can I draw?
 
-00:06:10.000 --> 00:06:14.000
+00:06:10.000 --> 00:06:12.000
 Yeah.
+
+00:06:12.000 --> 00:06:13.000
+Boop.
+
+00:06:13.000 --> 00:06:14.000
+Right.
 
 00:06:14.000 --> 00:06:16.000
 So we got the user table.
@@ -416,12 +419,12 @@ The user has many comments.
 And so in a sense, what we're seeing
 here is this basically says that
 
-00:08:18.580 --> 00:08:27.530
-there is a relationship dot dot dot
-dot dot dot dot dot between forums
+00:08:18.580 --> 00:08:26.070
+there is a relationship dot, dot,
+dot, dot, dot, dot, dot between
 
-00:08:27.530 --> 00:08:31.000
-and users.
+00:08:26.070 --> 00:08:31.000
+forums and users.
 
 00:08:31.000 --> 00:08:33.000
 And it is in the comments table.
@@ -437,11 +440,11 @@ That's what the through means.
 And then the related name equals
 forum comments is actually you're
 
-00:08:44.050 --> 00:08:49.100
+00:08:44.050 --> 00:08:49.230
 installing in the user object a method,
 an attribute, something in this
 
-00:08:49.100 --> 00:08:52.000
+00:08:49.230 --> 00:08:52.000
 user model that says forum comments.
 
 00:08:52.000 --> 00:08:54.000
@@ -490,15 +493,15 @@ even though we might not use it.
 00:09:32.000 --> 00:09:35.000
 So I hope that-- hope that helps.
 
-00:09:35.000 --> 00:09:39.640
+00:09:35.000 --> 00:09:40.080
 So this is a pretty straightforward
 thing other than the fact that the
 
-00:09:39.640 --> 00:09:44.000
+00:09:40.080 --> 00:09:45.000
 user model is our third table and
 we're using it in both places.
 
-00:09:44.000 --> 00:09:52.000
+00:09:45.000 --> 00:09:52.000
 So there is that.
 
 00:09:52.000 --> 00:09:56.620
@@ -551,8 +554,8 @@ Probably the trickiest thing going
 on in here is the forum detail view.
 
 00:10:38.000 --> 00:10:43.610
-And we're extending owner detail
-view and the template name and the
+And we're extending OwnerDetailView
+and the template name and the
 
 00:10:43.610 --> 00:10:46.000
 model and all that stuff.
@@ -561,11 +564,8 @@ model and all that stuff.
 And we're not-- we're not over--
 there's no-- we're not going to post,
 
-00:10:49.630 --> 00:10:50.000
-actually.
-
-00:10:50.000 --> 00:10:51.000
-You'll see in a second.
+00:10:49.630 --> 00:10:51.000
+actually. You'll see in a second.
 
 00:10:51.000 --> 00:10:53.000
 We're not going to
@@ -575,18 +575,18 @@ post back to this.
 So we only need to get.
 
 00:10:55.000 --> 00:11:00.750
-And so if you look at owner detail
-view-- I guess I should open up
+And so if you look at OwnerDetailView--
+I guess I should open up
 
 00:11:00.750 --> 00:11:02.000
 another tab.
 
 00:11:02.000 --> 00:11:07.000
-This is dot dot my hearts owner.
+This is dot dot my heart's owner.
 
 00:11:07.000 --> 00:11:11.810
-Owner detail view extends detail
-view, which basically demands a
+OwnerDetailView extends detail view,
+which basically demands a
 
 00:11:11.810 --> 00:11:13.000
 primary key.
@@ -644,12 +644,9 @@ forum itself.
 But then what I'm going to do is I'm
 going to say, go get me all of the
 
-00:11:54.400 --> 00:11:55.000
-comment
-
-00:11:55.000 --> 00:12:00.750
-objects filtered so that the forum
-value in the model equals the
+00:11:54.400 --> 00:12:00.750
+comment objects filtered so that the
+forum value in the model equals the
 
 00:12:00.750 --> 00:12:02.000
 current forum.
@@ -665,10 +662,10 @@ That's the forum key in the model.
 The first one is
 this forum in models.
 
-00:12:14.000 --> 00:12:17.000
+00:12:14.000 --> 00:12:18.000
 And the second one is this variable.
 
-00:12:17.000 --> 00:12:21.000
+00:12:18.000 --> 00:12:21.000
 I could have changed this to
 be-- I'm not going to change it.
 
@@ -710,11 +707,11 @@ variable in this view.
 OK, so this is going to
 give us a list of comments.
 
-00:12:58.000 --> 00:13:01.000
+00:12:58.000 --> 00:13:00.000
 In a sense, this is kind
 of like a list view.
 
-00:13:01.000 --> 00:13:03.000
+00:13:00.000 --> 00:13:03.000
 If you're dealing with a list view,
 you've got to write a for loop
 
@@ -725,10 +722,10 @@ to go through it in the thing.
 So we've got all the comments for
 this thing, and we're passing in
 
-00:13:08.000 --> 00:13:10.000
+00:13:08.000 --> 00:13:09.000
 the comment forum.
 
-00:13:10.000 --> 00:13:12.000
+00:13:09.000 --> 00:13:12.000
 That's simply constructing it.
 
 00:13:12.000 --> 00:13:14.000
@@ -739,14 +736,14 @@ this comment forum.
 And then we're going to
 basically render the request.
 
-00:13:20.000 --> 00:13:24.000
+00:13:20.000 --> 00:13:23.000
 So we'll close that one.
 
-00:13:24.000 --> 00:13:26.000
+00:13:23.000 --> 00:13:25.000
 And so let's take a look
 at this detail page.
 
-00:13:26.000 --> 00:13:29.000
+00:13:25.000 --> 00:13:29.000
 This detail page is what
 generates this forum.
 
@@ -758,20 +755,18 @@ Check to see if you're the owner
 before you put up the little button,
 
 00:13:35.000 --> 00:13:36.000
-little pencils.
+the little pencils.
 
 00:13:36.000 --> 00:13:37.000
 That's quite nice.
 
-00:13:37.000 --> 00:13:39.000
-Print out the forum title.
+00:13:37.000 --> 00:13:43.000
+Print out the forum title, print
+out the forum text, print out--
 
-00:13:39.000 --> 00:13:40.000
-Print out the forum text.
-
-00:13:40.000 --> 00:13:47.000
-Print out this stuff is all the
-forum title, text, and how long go it
+00:13:43.000 --> 00:13:47.000
+this stuff is all the forum title,
+text, and how long go it
 
 00:13:47.000 --> 00:13:48.000
 with the natural time.
@@ -791,15 +786,12 @@ here is if the user is logged in.
 And so it turns out that
 this does not require login.
 
-00:14:01.000 --> 00:14:05.730
+00:14:01.000 --> 00:14:05.000
 And so the only time we're going
 to show this comment, this comment
 
-00:14:05.730 --> 00:14:06.000
-forum,
-
-00:14:06.000 --> 00:14:07.000
-is if the user is logged in.
+00:14:05.000 --> 00:14:07.000
+forum, is if the user is logged in.
 
 00:14:07.000 --> 00:14:11.000
 So this part right here is
@@ -809,92 +801,80 @@ if the user is logged in.
 BrClearEqualsAll is what stops,
 brings this stuff back to the left
 
-00:14:15.990 --> 00:14:16.000
-margin
-
-00:14:16.000 --> 00:14:19.000
-even though I floated these
-things over using CSS.
+00:14:15.990 --> 00:14:19.000
+margin even though I floated
+these things over using CSS.
 
 00:14:19.000 --> 00:14:21.000
-Load the Crispy form tags.
+Load the crispy_forms_tags.
 
 00:14:21.000 --> 00:14:23.000
 And then I'm going
 to build the forum.
 
-00:14:23.000 --> 00:14:28.000
+00:14:23.000 --> 00:14:27.990
 That's this comment forum that goes
 from the word comment, the word
 
-00:14:28.000 --> 00:14:29.000
-text,
+00:14:27.990 --> 00:14:32.430
+text, the submit button, and the all
+forums, which is just an on-click
 
-00:14:29.000 --> 00:14:32.630
-the submit button, and the all
-forms, which is just an on-click
+00:14:32.430 --> 00:14:36.000
+JavaScript that sends us
+back to the all forums page.
 
-00:14:32.630 --> 00:14:33.000
-JavaScript
-
-00:14:33.000 --> 00:14:37.000
-that sends us back to
-the all forms page.
-
-00:14:37.000 --> 00:14:41.000
+00:14:36.000 --> 00:14:41.000
 And that is the end of the user
-authenticated because it turns out that
+authenticated because it turns out
 
 00:14:41.000 --> 00:14:47.000
-seeing all this stuff, seeing
+that seeing all this stuff, seeing
 the actual comments, that's OK.
 
 00:14:47.000 --> 00:14:49.000
 Non-login users can see it.
 
-00:14:49.000 --> 00:14:53.140
+00:14:49.000 --> 00:14:53.990
 And then if you recall, going
 back to the views, we sent in the
 
-00:14:53.140 --> 00:14:55.000
+00:14:53.990 --> 00:14:54.000
 comments.
 
-00:14:55.000 --> 00:15:00.000
-The comments is a list of comments
+00:14:54.000 --> 00:14:59.000
+And the comments is a list of comments
 ordered by, in descending order,
 
-00:15:00.000 --> 00:15:02.000
+00:14:59.000 --> 00:15:01.000
 most recent first.
 
-00:15:02.000 --> 00:15:06.000
+00:15:01.000 --> 00:15:05.000
 And I guess you don't see it there,
 but they are most recent first.
 
-00:15:06.000 --> 00:15:09.000
+00:15:05.000 --> 00:15:08.000
 But at that point, we are
 just going to write a for loop
 
-00:15:09.000 --> 00:15:13.000
+00:15:08.000 --> 00:15:12.000
 to loop through all the comments,
 print out the comment text,
 
-00:15:13.000 --> 00:15:16.000
-print out the comment updated data.
+00:15:12.000 --> 00:15:15.000
+print out the comment updated at.
 
-00:15:16.000 --> 00:15:21.000
+00:15:15.000 --> 00:15:20.000
 And if the owner of the comment
 is the current logged in user,
 
-00:15:21.000 --> 00:15:25.000
-put up a little trash icon, OK?
+00:15:20.000 --> 00:15:24.000
+put out a little trash icon.
 
-00:15:25.000 --> 00:15:27.000
-Put up a little trash icon.
+00:15:24.000 --> 00:15:28.000
+Put out a little trash icon.
 
-00:15:27.000 --> 00:15:29.000
-Got it?
-
-00:15:29.000 --> 00:15:33.000
+00:15:28.000 --> 00:15:33.000
 So that generates the output.
 
 00:15:33.000 --> 00:15:35.000
@@ -908,30 +888,27 @@ of things that we're going to do.
 So you see this first
 two things, right?
 
-00:15:45.000 --> 00:15:49.000
-We are actually going to
-post with action equals
+00:15:45.000 --> 00:15:51.000
+We are actually going to post with
+action equals this form right here,
 
-00:15:49.000 --> 00:15:53.000
-this form right here,
-the comment form, blah,
-
-00:15:53.000 --> 00:15:56.000
-does not post back to
-forum's detail page.
+00:15:51.000 --> 00:15:56.000
+the comment form, blah, does not
+post back to forum's detail page.
 
 00:15:56.000 --> 00:15:58.000
 This is the forum's detail page.
 
 00:15:58.000 --> 00:16:02.000
-If you look at it, it says
-post to forum comment create.
+If you look at it, it points us to
+posts to forum, comment, create.
 
 00:16:02.000 --> 00:16:04.000
 So let's go back to that.
 
 00:16:04.000 --> 00:16:07.000
-Forum comment create is right here.
+Forum, comment,
+create is right here.
 
 00:16:07.000 --> 00:16:11.000
 And so it's just going to
@@ -939,21 +916,18 @@ run this comment create view,
 
 00:16:11.000 --> 00:16:16.000
 passing in the primary
-key of the forum, OK?
+key of the forum.
 
-00:16:16.000 --> 00:16:21.000
-So then if I go into my views,
-forum create--
+00:16:16.000 --> 00:16:24.000
+So then if I go into my views, forum
+create, no, comment create view.
 
-00:16:21.000 --> 00:16:24.000
-no, comment create view.
+00:16:24.000 --> 00:16:28.000
+So comment create view is what's
+going to happen when I get this post,
 
-00:16:24.000 --> 00:16:27.000
-So comment create view
-is what's going to happen
-
-00:16:27.000 --> 00:16:29.000
-when I get this post, right?
+00:16:28.000 --> 00:16:29.000
+right?
 
 00:16:29.000 --> 00:16:32.000
 So the post is going to come in.
@@ -966,70 +940,57 @@ which is this text field.
 And there is the primary key
 of the forum, not the comment.
 
-00:16:40.000 --> 00:16:42.000
+00:16:40.000 --> 00:16:43.000
 So now we are going to
 make the connection.
 
-00:16:42.000 --> 00:16:44.000
+00:16:43.000 --> 00:16:45.000
 This is where we're actually
 making the connection.
 
-00:16:44.000 --> 00:16:47.000
-And you'll notice that I'm
-just saying login required view
+00:16:45.000 --> 00:16:48.000
+And you'll notice that I'm just
+saying login required view in view
 
-00:16:47.000 --> 00:16:50.000
-in view because I don't have
-an automated way to do this.
+00:16:48.000 --> 00:16:51.000
+because I don't have an
+automated way to do this.
 
-00:16:50.000 --> 00:16:54.000
+00:16:51.000 --> 00:16:55.000
 And so I'm going to do it by hand.
 
-00:16:54.000 --> 00:16:57.000
+00:16:55.000 --> 00:16:57.000
 So we're in the post.
 
-00:16:57.000 --> 00:17:01.000
+00:16:57.000 --> 00:17:02.000
 We're going to go grab the forum
 object by applying primary key.
 
-00:17:01.000 --> 00:17:03.000
-There I am using a getter 404.
+00:17:02.000 --> 00:17:07.000
+There I am using a getter 404, so
+at least I blow up in the right way.
 
-00:17:03.000 --> 00:17:06.000
-So at least I blow
-up in the right way.
+00:17:07.000 --> 00:17:11.000
+So what I'm going to do is I am
+going to, let's go back to models,
 
-00:17:06.000 --> 00:17:09.000
-Then what I'm going to
-do is I am going to--
-
-00:17:09.000 --> 00:17:10.000
-let's go back to models.
-
-00:17:10.000 --> 00:17:14.000
+00:17:11.000 --> 00:17:16.360
 I've got to fill out the text field,
-the forum field,
+the forum field, and the owner
 
-00:17:14.000 --> 00:17:16.000
-and the owner field.
+00:17:16.360 --> 00:17:19.000
+field. And the owner field
+are the two foreign keys.
 
-00:17:16.000 --> 00:17:18.000
-And the owner field are
-the two foreign keys.
-
-00:17:18.000 --> 00:17:21.000
-And-- come back,
-come back, come back.
-
-00:17:21.000 --> 00:17:26.000
-In the many-to-many, we have to
+00:17:19.000 --> 00:17:27.000
+And in the many to many, we have to
 have those objects available to us.
 
-00:17:26.000 --> 00:17:28.000
+00:17:27.000 --> 00:17:29.000
 So we are going to
 build a new comment.
 
-00:17:28.000 --> 00:17:31.000
+00:17:29.000 --> 00:17:31.000
 This doesn't store
 it in the database.
 
@@ -1041,19 +1002,19 @@ from the request post.
 The owner field is
 current request user.
 
-00:17:37.000 --> 00:17:41.000
+00:17:37.000 --> 00:17:42.000
 And the forum field, the foreign
-key in this middle connector
+key in this middle connector table,
 
-00:17:41.000 --> 00:17:45.000
-table, is this forum
-object that we just loaded.
+00:17:42.000 --> 00:17:46.000
+is this forum object
+that we just loaded.
 
-00:17:45.000 --> 00:17:49.000
+00:17:46.000 --> 00:17:50.000
 And so that fully
 populates a comment object.
 
-00:17:49.000 --> 00:17:54.000
+00:17:50.000 --> 00:17:54.000
 It fully populates a comment
 object in that post method.
 
@@ -1061,32 +1022,28 @@ object in that post method.
 And then all we have to do
 is we have to say save it.
 
-00:17:59.000 --> 00:18:02.000
-So the comment.save takes
-that in-memory comment
+00:17:59.000 --> 00:18:02.876
+So the comment.save takes that
+in-memory comment that we created with
 
-00:18:02.000 --> 00:18:05.000
-that we created with the two
-foreign keys in the comment
+00:18:02.876 --> 00:18:04.000
+the two foreign keys
 
-00:18:05.000 --> 00:18:08.000
-and sticks it in the database.
+00:18:04.000 --> 00:18:08.000
+in the comment and sticks
+it in the database.
 
 00:18:08.000 --> 00:18:10.000
 And then all we have
 to do is redirect.
 
-00:18:10.000 --> 00:18:12.000
-Now, what we want to
-redirect back to is
+00:18:10.000 --> 00:18:13.620
+Now what we want to redirect back
+to is we want to redirect back to
 
-00:18:12.000 --> 00:18:14.000
-we want to redirect
-back to this detail page
-
-00:18:14.000 --> 00:18:16.000
-because we don't want to
-redirect back to ourselves.
+00:18:13.620 --> 00:18:16.000
+this detail page. Because we don't
+want to redirect back to ourselves.
 
 00:18:16.000 --> 00:18:19.000
 And we don't want to
@@ -1100,12 +1057,11 @@ we want to come back here.
 So it just looks like
 that thing showed up.
 
-00:18:25.000 --> 00:18:27.000
-But really, it was a full
-request response cycle
+00:18:25.000 --> 00:18:28.630
+But really, it was a full request
+response cycle where it posted to
 
-00:18:27.000 --> 00:18:30.000
-where it posted to
+00:18:28.630 --> 00:18:30.000
 comment create view.
 
 00:18:30.000 --> 00:18:32.000
@@ -1113,14 +1069,14 @@ But after the post was done,
 it did a redirect.
 
 00:18:32.000 --> 00:18:35.000
-And we're doing a post redirect,
+And we're doing post redirect,
 so it's cool anyways.
 
-00:18:35.000 --> 00:18:38.000
+00:18:35.000 --> 00:18:40.000
 And so this is a slightly
 different version of the reverse.
 
-00:18:38.000 --> 00:18:46.000
+00:18:40.000 --> 00:18:46.000
 It is the same concept as
 what we've seen all along,
 
@@ -1128,15 +1084,14 @@ what we've seen all along,
 where we have a forum ID inside
 a second parameter to the URL.
 
-00:18:52.000 --> 00:18:54.000
-Because the reverse
-in this URL thing--
+00:18:52.000 --> 00:18:56.000
+Because the reverse in this URL thing,
+I wish they'd call this reverse.
 
-00:18:54.000 --> 00:18:57.000
-I wish they'd call this reverse
-because that's what it's doing.
+00:18:56.000 --> 00:18:58.000
+Because that's what it's doing.
 
-00:18:57.000 --> 00:19:01.000
+00:18:58.000 --> 00:19:01.000
 The URL is just kind of
 a wrapper for reverse.
 
@@ -1144,27 +1099,27 @@ a wrapper for reverse.
 Well, this is the
 two parameter form.
 
-00:19:03.000 --> 00:19:06.000
-So we have a one parameter
-form of URL, which is this one,
+00:19:03.000 --> 00:19:07.990
+So we have a one parameter form of
+URL, which is this one, which says
 
-00:19:06.000 --> 00:19:09.000
-which says go url forums colon all.
+00:19:07.990 --> 00:19:09.000
+go URL forums colon all.
 
 00:19:09.000 --> 00:19:14.000
 It says give me the URL to the view
 that is named all within forums.
 
 00:19:14.000 --> 00:19:19.000
-Here, I'm saying url forums
+Here I'm saying URL forums
 forum create forum ID.
 
-00:19:19.000 --> 00:19:23.000
-This is saying this
-one needs a primary key
+00:19:19.000 --> 00:19:26.450
+This is saying this one needs a
+primary key, because if you go into
 
-00:19:23.000 --> 00:19:28.000
-because if you go into urls.py,
+00:19:26.450 --> 00:19:28.000
+urls.py,
 
 00:19:28.000 --> 00:19:31.000
 the forum create
@@ -1181,55 +1136,43 @@ that in in a reverse.
 And you do it with
 this funky format.
 
-00:19:38.000 --> 00:19:41.000
+00:19:38.000 --> 00:19:42.000
 I wish that was by position,
 but no, it's not.
 
-00:19:41.000 --> 00:19:46.000
+00:19:42.000 --> 00:19:47.000
 You have this args keyword, and
 it's sending in a list of variables.
 
-00:19:46.000 --> 00:19:51.150
+00:19:47.000 --> 00:19:52.210
 And the variable is the primary key,
 which is the number, which is this
 
-00:19:51.150 --> 00:19:52.000
-three.
+00:19:52.210 --> 00:19:58.000
+three. So redirecting to
+forum slash forum slash three.
 
-00:19:52.000 --> 00:19:58.000
-So redirecting to forum
-slash forum slash three.
-
-00:19:58.000 --> 00:20:00.000
+00:19:58.000 --> 00:20:03.000
 And that's where the
 three comes from.
 
-00:20:00.000 --> 00:20:03.000
-OK.
-
-00:20:03.000 --> 00:20:09.730
+00:20:03.000 --> 00:20:09.190
 OK, so the only thing to look at
 next is what happens when I hit the
 
-00:20:09.730 --> 00:20:11.000
+00:20:09.190 --> 00:20:11.000
 delete button.
 
 00:20:11.000 --> 00:20:14.000
 So let's take a look
 at the detail page.
 
-00:20:14.000 --> 00:20:20.200
+00:20:14.000 --> 00:20:21.220
 So remember that we cannot delete
 in a get, but we have to delete in a
 
-00:20:20.200 --> 00:20:21.000
-post.
-
-00:20:21.000 --> 00:20:22.000
-OK.
-
-00:20:22.000 --> 00:20:27.000
-So in here, I am not--
+00:20:21.220 --> 00:20:27.000
+post. So in here,
 this is the trash can.
 
 00:20:27.000 --> 00:20:29.000
@@ -1240,17 +1183,14 @@ going to do the deleting.
 The trash can is going to link to
 forums comment delete with comment ID.
 
-00:20:36.000 --> 00:20:40.560
+00:20:36.000 --> 00:20:40.540
 So there's this number three, but
 each of these comments has a comment
 
-00:20:40.560 --> 00:20:41.000
-ID.
+00:20:40.540 --> 00:20:43.000
+ID. So let's just inspect.
 
-00:20:41.000 --> 00:20:42.000
-So let's just inspect.
-
-00:20:42.000 --> 00:20:46.000
+00:20:43.000 --> 00:20:46.000
 You can see in the bottom,
 it's comment seven.
 
@@ -1258,7 +1198,7 @@ it's comment seven.
 This one is comment four.
 
 00:20:48.000 --> 00:20:52.000
-And so that is the comment ID,
+And so that is the comment ID
 because we're looping in this code.
 
 00:20:52.000 --> 00:20:55.000
@@ -1268,86 +1208,91 @@ for comment and comments.
 00:20:55.000 --> 00:20:59.000
 So each comment has the primary key.
 
-00:20:59.000 --> 00:21:04.000
+00:20:59.000 --> 00:21:05.000
 So with all that,
 I am just going to click on it.
 
-00:21:04.000 --> 00:21:12.070
+00:21:05.000 --> 00:21:12.580
 And of course, we're going to have
 a verification page that turns the
 
-00:21:12.070 --> 00:21:13.000
+00:21:12.580 --> 00:21:14.000
 get into a post, in a sense.
 
-00:21:13.000 --> 00:21:15.000
+00:21:14.000 --> 00:21:16.000
 I mean, it's just a page.
 
-00:21:15.000 --> 00:21:17.000
+00:21:16.000 --> 00:21:18.000
 And so we've gone to
 comment delete view.
 
-00:21:17.000 --> 00:21:20.000
-So forums comment seven delete.
+00:21:18.000 --> 00:21:21.000
+So forums comment seven, delete.
 
-00:21:20.000 --> 00:21:27.000
+00:21:21.000 --> 00:21:28.000
 And if you look at the urls.py,
-forums comment seven delete.
+forums comment seven, delete.
 
-00:21:27.000 --> 00:21:33.190
+00:21:28.000 --> 00:21:33.560
 And we give it a name, and we're
 going to rope through to comment
 
-00:21:33.190 --> 00:21:34.000
+00:21:33.560 --> 00:21:35.000
 delete view.
 
-00:21:34.000 --> 00:21:37.810
+00:21:35.000 --> 00:21:38.630
 So if we take a look at our comment
 delete view, well, what's pretty
 
-00:21:37.810 --> 00:21:41.000
-cool is that we can mostly
-use owner delete view,
+00:21:38.630 --> 00:21:40.000
+cool is that we can
 
-00:21:41.000 --> 00:21:47.000
-because by now we know that
-we're in the comment model.
+00:21:40.000 --> 00:21:44.400
+mostly use OwnerDeleteView because
+by now, we know that we're in the
 
-00:21:47.000 --> 00:21:57.150
+00:21:44.400 --> 00:21:46.000
+comment model.
+
+00:21:46.000 --> 00:21:54.670
 The template we're going to work
 with is comment delete, which is
 
-00:21:57.150 --> 00:22:08.000
+00:21:54.670 --> 00:21:57.000
 pretty straightforward.
 
-00:22:08.000 --> 00:22:11.630
-So it's going to go find, and so
-you'll notice we don't have a get in
+00:21:57.000 --> 00:22:08.000
+Okay.
 
-00:22:11.630 --> 00:22:12.000
-here.
+00:22:08.000 --> 00:22:10.000
+So it's going to go find.
+
+00:22:10.000 --> 00:22:12.000
+And so you'll notice we
+don't have a get in here.
 
 00:22:12.000 --> 00:22:13.000
 We don't have a post in here.
 
 00:22:13.000 --> 00:22:17.000
 And that's because we're inheriting
-all that from owner delete view.
+all that from OwnerDeleteView.
 
 00:22:17.000 --> 00:22:19.000
-The owner delete view.
+The OwnerDeleteView.
 
 00:22:19.000 --> 00:22:25.000
 Now, the only thing we're overriding
-is the get of the success URL.
+is the get of the success url.
 
-00:22:25.000 --> 00:22:30.880
-Because the success URL, when we're
+00:22:25.000 --> 00:22:30.120
+Because the success url, when we're
 all done, we want to go back to the
 
-00:22:30.880 --> 00:22:35.000
-forum, not seven, but three.
+00:22:30.120 --> 00:22:34.000
+forum. Not seven, but three.
 
-00:22:35.000 --> 00:22:37.000
+00:22:34.000 --> 00:22:37.000
 See how we're going to
 go back to forum three?
 
@@ -1355,40 +1300,47 @@ go back to forum three?
 And it looks like
 that just went away.
 
-00:22:40.000 --> 00:22:45.380
-And so the success URL actually
+00:22:40.000 --> 00:22:45.200
+And so the success url actually
 needs to be computed based on the
 
-00:22:45.380 --> 00:22:47.000
+00:22:45.200 --> 00:22:47.000
 current forum.
 
-00:22:47.000 --> 00:22:50.630
+00:22:47.000 --> 00:22:51.000
 And so we are overriding the get
-success URL, which is part not exactly
+success url, which is part not exactly
 
-00:22:50.630 --> 00:22:59.000
-of owner delete view, but the
-models, the generic delete view.
+00:22:51.000 --> 00:22:52.000
+of OwnerDeleteView
 
-00:22:59.000 --> 00:23:08.020
-We are returning a string, and if you
-go and you read self.object.forum,
+00:22:52.000 --> 00:22:59.000
+, but the models,
+the generic delete view.
 
-00:23:08.020 --> 00:23:12.000
-self.object points to
-the current comment.
+00:22:59.000 --> 00:23:01.000
+We are returning a string.
 
-00:23:12.000 --> 00:23:16.280
-So if we're in the middle of comment
-for delete, while we're running in
+00:23:01.000 --> 00:23:10.600
+And if you go and you read
+self.object.forum, self.object points to the
 
-00:23:16.280 --> 00:23:21.000
-this view, self.object
-is the comment, right?
+00:23:10.600 --> 00:23:12.000
+current comment.
 
-00:23:21.000 --> 00:23:24.000
-That's number four,
-comment number four.
+00:23:12.000 --> 00:23:15.000
+So we're in the middle
+of comment for delete.
+
+00:23:15.000 --> 00:23:20.000
+While we're running in this view,
+self.object is the comment.
+
+00:23:20.000 --> 00:23:22.000
+Right? That's number four.
+
+00:23:22.000 --> 00:23:24.000
+Comment number four.
 
 00:23:24.000 --> 00:23:31.220
 But comment number four.forum is the
@@ -1399,30 +1351,22 @@ object belonged to.
 
 00:23:33.000 --> 00:23:37.190
 By the time we're here getting the
-success URL, it's actually been
+success url, it's actually been
 
-00:23:37.190 --> 00:23:38.000
-deleted.
+00:23:37.190 --> 00:23:41.000
+deleted. But we still have
+an in-memory copy of it.
 
-00:23:38.000 --> 00:23:41.940
-But we still have an in-memory copy
-of it, so we're going to go to the
+00:23:41.000 --> 00:23:43.000
+So we're going to go
+to the forums deep.
 
-00:23:41.940 --> 00:23:43.000
-forums deep.
+00:23:43.000 --> 00:23:51.000
+Oh, no, no, no. I do not intend.
 
-00:23:43.000 --> 00:23:45.000
-Oh, no, no, no.
-
-00:23:45.000 --> 00:23:48.000
-I do not intend.
-
-00:23:48.000 --> 00:23:50.000
-Where was I?
-
-00:23:50.000 --> 00:23:56.000
+00:23:51.000 --> 00:23:56.000
 I was dragging it by mistake,
-trying to highlight it, right?
+trying to highlight it.
 
 00:23:56.000 --> 00:23:59.000
 So it's been deleted, but we have
@@ -1453,32 +1397,30 @@ And so that's how we get back.
 Let's see what
 happens in the cancel.
 
-00:24:21.000 --> 00:24:22.000
-Cancel, cancel.
-
-00:24:22.000 --> 00:24:24.000
-Oh, so it's the cancel, right.
+00:24:21.000 --> 00:24:24.000
+Cancel, cancel. Oh,
+so it's the cancel. Right.
 
 00:24:24.000 --> 00:24:26.000
 So the cancel does this.
 
 00:24:26.000 --> 00:24:30.990
-The cancel generates the URL forum
+The cancel generates the url forum
 detail with a comment, which is the
 
 00:24:30.990 --> 00:24:32.000
-current object,
+current object.
 
 00:24:32.000 --> 00:24:36.000
-and then a foreign key into forum
+And then a foreign key into forum
 and the primary key of the forum.
 
 00:24:36.000 --> 00:24:42.000
 So comment forum ID is
-what generates this URL.
+what generates this url.
 
 00:24:42.000 --> 00:24:44.000
-And there is that URL.
+And there is that url.
 
 00:24:44.000 --> 00:24:46.000
 It goes back to the
@@ -1488,16 +1430,17 @@ forum detail page.
 So if I go cancel,
 it goes back to the right page.
 
-00:24:49.000 --> 00:24:54.000
-And that's because comment, you're
-walking the foreign key in this
+00:24:49.000 --> 00:24:52.000
+And that's because comment,
+you can walk.
 
-00:24:54.000 --> 00:24:56.000
-particular situation.
+00:24:52.000 --> 00:24:55.000
+You're walking the foreign key
+in this particular situation.
 
-00:24:56.000 --> 00:25:01.000
-I think that we pretty much
-have covered everything.
+00:24:55.000 --> 00:25:01.000
+So I think that we pretty
+much have covered everything.
 
 00:25:01.000 --> 00:25:02.000
 Just check the views.

@@ -1,24 +1,24 @@
-So now we're going to take a look inside of a generic edit view,
+So now we're gonna take a look inside of a generic edit view,
 and we want to look at how it functions internally
-so that we can override and extend some of those functions,
-so we can take the generic edit view
-and turn it into an edit view that supports an owned row.
+so that we can override and extend some of those functions.
+So we can take the generic edit view
+and turn it into a edit view that supports an owned row.
 So this is a review, we've gone back a couple of lectures.
 This is the edit form flow, right?
 And I went through this in great and gory detail,
 so I'll just review it really quickly, right?
 So you're going, you've hit the edit button, right?
 So you do a get request to like /1 or /15.
-You're going to grab that data, oops.
-You're going to, you're going to, you're going to go in,
-you're going to load the primary key one or two or 15.
-If you didn't find it, you're going to send in 404 error,
-and then you're going to fill the form with old data.
-The user's going to edit that data,
-they're going to post the good data,
-then the form is going to be validated,
+You're gonna grab that data, whoops.
+You're gonna go in, you're gonna load the primary key
+one or two or 15.
+If you didn't find it, you're gonna send in 404 error.
+And then you're gonna fill the form with old data.
+The user's gonna edit that data,
+they're gonna post the good data.
+Then the form is gonna be validated,
 of course, according to the form rules.
-Remember, the model kind of deals with the back end,
+Remember, the model kind of deals with the back end
 and the form kind of deals with the front end.
 So the validation is a form aspect,
 and then if there's an error,
@@ -26,45 +26,45 @@ it goes back and allows you to redo it.
 And then if there's no error in the submitted data,
 then we load a new model up, we reload the model,
 check to see if that model is accessible,
-and accessible's going to matter to a lot to us in a second.
-If you can, if it's there and you can read it,
-and you're legally allowed to read it, great,
-otherwise we're going to give you a 404.
+and accessible's gonna matter a lot to us in a second.
+If it's there and you can read it,
+and you're legally allowed to read it, great.
+Otherwise, we're gonna give you a 404.
 As you're submitting the data, and that has to do with
-if they messed with the form or something,
+if they messed with the form or something
 or they're submitting it to the wrong URL.
 But if we can get the data, we change the data,
 and we store the updated data,
-and then we do the success URL, right?
+and then we do the success URL.
 So that's the basic form flow.
 We did that before, we did that with every one of our CRUDs.
 And we also looked at this documentation
 in the generic list view.
 It could be in some of the edit views.
-At some point you will see in the Django documentation,
+At some point, you will see in the Django documentation,
 it's telling you how this class is functioning internally,
 how it's working its own magic inside itself.
 And this is method flowchart.
-First it's going to call setup, then it's called dispatch.
+First, it's gonna call setup, then it's called dispatch.
 Check to see if the method's allowed.
 Get its template name, get a query set,
 load the data from the database,
 get the context object name, get the context data,
 and then render to response.
-And so you might say, why are they showing us all this?
+And so, you might say, why are they showing us all this?
 And the answer is because we can get our hands in
 and mess with these things.
 And these are like our access points
 into this generic list view class
 that allow us to dig in and make changes.
-And so if we were to look at that same picture
-and think of it from the point of view
-of which methods are being called
+And so, if we were to look at that same picture,
+and think of it from the point of view of
+which methods are being called
 at the moment where this generic edit,
-in this case it's going to be an edit view,
+in this case, it's gonna be an edit view,
 this generic edit view is happening.
-So here we go.
-So the get request comes in, it's got some primary key,
+So, here we go.
+So, the get request comes in, it's got some primary key,
 so it does a get_queryset, and it reads this thing,
 and then it reads it using get_queryset.
 It's still reading it, but it happens to be doing it
@@ -76,12 +76,12 @@ it's going to get the context data
 by calling a method called get context data.
 That's another place that we're going to play with,
 and we're gonna inject ourselves into get context data.
-Then we'll do the edit, the post will come in,
+Then, we'll do the edit, the post will come in,
 and then it's gonna do validation,
 but it does it in a method called form valid.
-So the first thing that happens upon the receipt of post
+So, the first thing that happens upon the receipt of post
 is it checks to see if the form is valid.
-We are going to add our own little code
+We're going to add our own little code
 into form valid as well.
 If it goes back, it does a render,
 so it's gonna use get context data.
@@ -101,11 +101,11 @@ I did this crazy, crazy override
 where I made this weird equine view,
 and I have a model of car and a template name,
 and then I'm overriding get_queryset.
-So this is extending generic list view,
+So, this is extending generic list view,
 but instead of using the get_queryset
 that's in generic list view,
 we're going to call our own get_queryset.
-So instead of reading car objects,
+So, instead of reading car objects,
 we're gonna read horse objects,
 and then we're gonna return a list of them,
 and that's what the get_queryset has to do.
@@ -113,16 +113,15 @@ The rule of get_queryset is you get called,
 you have to return a list.
 If we didn't write this code,
 it would do this except with car,
-but we did write this code.
-Why?
+but we did write this code. Why?
 Because we wanted to override it.
 Was there any logic to it?
-No, just because I wanted to show you crazy things, right?
-And so because I've overridden in the generic list view,
+No, just because I wanted to show you crazy things.
+And so, because I've overridden in the generic list view,
 it's not calling the generic list views query set at all,
 which would look at the model car,
 but instead it's calling mine that's in wacky equine view,
-and so when it prints out,
+and so, when it prints out,
 you see a list of horses, not a list of cars,
 because I overrode what behavior
 was inside the list view class,
@@ -131,18 +130,17 @@ but my code in here ignored it.
 Again, I have no purpose for this
 other than showing you that I can change the behavior
 of the parent class while creating a derived class.
-Now sometimes, in this case,
+Now, sometimes, in this case,
 I'm just completely overriding it,
-and it's like I don't care what you were going to do before,
+and it's like, I don't care what you were going to do before,
 I'm gonna do something completely different,
 and you have to know what the rules are,
 I had to know what the return,
 it took me a while to write this,
 and I might've even looked at some Django source code
 to figure this out,
-but eventually through Stack Overflow,
-I figured this out,
-so this is not trivial to write,
+but eventually, through Stack Overflow, I figured this out.
+So, this is not trivial to write,
 and I'm not expecting you to write this,
 I just want to show you the technique,
 like this keyword args, that's something,
@@ -156,12 +154,12 @@ That's one way of overriding a method.
 Another way of overriding a method
 is this get context data.
 So, what is get context data going to do?
-Well, at some level, get context data is what puts in
-this crazy, this list,
+Well, at some level, get context data
+is what puts in this crazy, this list,
 ends up going into horse list, right?
 So, that's somehow this variable that I return here
 in query set ends up being put into my context,
-is horse list, so then I can write this loop
+this horse list, so then I can write this loop
 that prints that stuff out, and that's by convention, right?
 It actually looks at the type of this thing and says,
 oh, that's a list of horses,
@@ -180,49 +178,50 @@ and then I want to add something to it,
 and then return sort of like this composite context, okay?
 And it's not, the syntax is a little scary, but it's okay.
 So, let's take a look at get context data.
-Just like anything, self is the instance,
-self is always the instance.
+Just like anything, self is the instance.
+Self is always the instance.
 KW args is just a way of taking all the parameters
 so I can pass them in.
 So, what I'm gonna say is I'm going to say, hey, super.
 Super is like calling get context data in generic list view.
-So, go into my super class,
-wacky equines view is a subclass,
-list view is my super class.
-Super, get context data,
-and pass whatever arguments we're going in there,
-we're all good, so just call that, do it,
-and pass in all the arguments, and do whatever.
+So, go into my super class.
+Wacky equines view is a subclass.
+List view is my super class.
+Super, get context data and pass whatever arguments
+we're going in there, we're all good.
+So, just call that, do it.
+And pass in all the arguments.
+And do whatever.
 And that's what ends up putting in horse list.
-And so, at that point, context is gonna be
-a dictionary that has horse list in it.
-But then I want to put some more stuff in,
-so then that goes into generic list view,
-and then comes back out of generic list view,
-and gives me, and if all I did is return to context,
+And so, at that point, context is gonna be a dictionary
+that has horse list in it.
+But then I want to put some more stuff in.
+So, then that goes into generic list view
+and then comes back out of generic list view and gives me,
+and if all I did is return to context,
 then I really wouldn't have changed anything.
 But what I'm gonna do is I'm gonna throw in
-this little extra key called crazy thing,
-and put the string crazy thing in it.
-And then I return all that,
-and then eventually it goes into the template,
-and this context finds its way into the template.
-And again, that's all inside of generic list view,
-and eventually, horse list is there
-because of the call to the super,
-and crazy thing is there
+this little extra key called crazy thing.
+And put the string crazy thing in it.
+And then I return all that.
+And then eventually, it goes into the template.
+And this context finds its way into the template.
+And again, that's all inside of generic list view.
+And eventually, horse list is there
+because of the call to the super.
+And crazy thing is there
 just because I explicitly put it in.
 And so, I have augmented without replacing.
-The first one I completely replaced get_queryset,
-and the second one, I called the parent,
-and then I augmented the return value,
+The first one I completely replaced get_queryset.
+In the second one, I called the parent.
+And then I augmented the return value
 and then returned kind of the combination
-of what the list view did,
+of what the list view did
 and what I want to add to the list view.
-So we're gonna use both of these techniques coming up
+So, we're gonna use both of these techniques coming up
 when we start talking about the owner list,
-the owner.py code,
-and how we can then jack in to this generic code,
+the owner.py code.
+And how we can then jack in to this generic code
 and implement our owner field.
-So that's the next thing that we're gonna do.
+So, that's the next thing that we're gonna do.
 (upbeat music)

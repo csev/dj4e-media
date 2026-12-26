@@ -1,227 +1,227 @@
 1
-00:00:00,000 --> 00:00:02,300
+00:00:00,000 --> 00:00:02,360
 We're on to our last
 mini lecture about views,
 
 2
-00:00:02,300 --> 00:00:04,220
+00:00:02,360 --> 00:00:04,260
 and it's a big one,
 it's about generic views.
 
 3
-00:00:04,220 --> 00:00:07,040
+00:00:04,260 --> 00:00:07,060
 It's a really big
 lecture so that we end up
 
 4
-00:00:07,040 --> 00:00:09,760
+00:00:07,060 --> 00:00:09,800
 with little tiny views
 with one line of code.
 
 5
-00:00:09,760 --> 00:00:11,620
+00:00:09,800 --> 00:00:11,640
 So I've been building up views,
 
 6
-00:00:11,620 --> 00:00:15,240
+00:00:11,640 --> 00:00:15,280
 and we've talked about
 inheritance with the templates,
 
 7
-00:00:15,240 --> 00:00:17,540
+00:00:15,280 --> 00:00:17,560
 and now we're gonna talk
 about inheritance and views.
 
 8
-00:00:17,540 --> 00:00:20,860
+00:00:17,560 --> 00:00:20,880
 And we've been inheriting
 all along with views.
 
 9
-00:00:20,860 --> 00:00:23,460
+00:00:20,880 --> 00:00:23,480
 So here we are in the views.py.
 
 10
-00:00:23,460 --> 00:00:28,160
+00:00:23,480 --> 00:00:28,220
 This whole thing,
 these particular kinds of views,
 
 11
-00:00:28,160 --> 00:00:32,080
+00:00:28,220 --> 00:00:32,100
 we define them in views.py,
 but they're very informed
 
 12
-00:00:32,080 --> 00:00:34,600
-by the content of model.py.
+00:00:32,100 --> 00:00:35,920
+by the content of model.py,
+which means that
 
 13
-00:00:34,600 --> 00:00:39,560
-Which means that views are
-constructed automatically
+00:00:35,920 --> 00:00:39,600
+views are constructed automatically
 
 14
-00:00:39,560 --> 00:00:41,800
+00:00:39,600 --> 00:00:41,860
 just looking at the
 data in the models.py.
 
 15
-00:00:41,800 --> 00:00:45,520
+00:00:41,860 --> 00:00:45,580
 So it's again sort of the
 logic of don't repeat yourself.
 
 16
-00:00:45,520 --> 00:00:48,200
+00:00:45,580 --> 00:00:48,260
 If you have a thing in models.py,
 
 17
-00:00:48,200 --> 00:00:50,520
+00:00:48,260 --> 00:00:50,580
 you've defined exactly
 what the fields are,
 
 18
-00:00:50,520 --> 00:00:53,480
+00:00:50,580 --> 00:00:53,500
 and things like what the
 help text is for this field,
 
 19
-00:00:53,480 --> 00:00:55,520
+00:00:53,500 --> 00:00:55,580
 and what the description
 for the field is,
 
 20
-00:00:55,520 --> 00:00:57,440
+00:00:55,580 --> 00:00:57,480
 that has nothing to
 do with the database,
 
 21
-00:00:57,440 --> 00:00:59,200
+00:00:57,480 --> 00:00:59,320
 but it can inform the views.
 
 22
-00:00:59,200 --> 00:01:01,600
+00:00:59,320 --> 00:01:01,640
 And so it's just a way for,
 
 23
-00:01:01,600 --> 00:01:04,140
+00:01:01,640 --> 00:01:04,160
 you'll see how it all
 fits together nicely,
 
 24
-00:01:04,140 --> 00:01:07,900
+00:01:04,160 --> 00:01:07,920
 but sometimes when we use
 these super awesome techniques,
 
 25
-00:01:07,900 --> 00:01:09,200
+00:01:07,920 --> 00:01:09,220
 we end up with a little
 tiny bit of code,
 
 26
-00:01:09,200 --> 00:01:11,440
+00:01:09,220 --> 00:01:11,480
 and it's really important
 to deeply understand
 
 27
-00:01:11,440 --> 00:01:14,680
+00:01:11,480 --> 00:01:14,400
 that tiny bit of code,
-because you can sort of just
+because you can sort of
 
 28
-00:01:14,680 --> 00:01:17,360
-fade away and not
+00:01:14,400 --> 00:01:17,400
+just fade away and not
 realize what's going on,
 
 29
-00:01:17,360 --> 00:01:21,440
+00:01:17,400 --> 00:01:21,480
 because this code is so cleverly
 reusing a ton of other code
 
 30
-00:01:21,440 --> 00:01:24,700
+00:01:21,480 --> 00:01:24,120
 and pulling stuff in
 from other places.
 
 31
-00:01:25,720 --> 00:01:29,160
-So if you go all the way back
-to when we talked about SQL,
+00:01:25,700 --> 00:01:29,160
+So if you go all the way back to,
+we talked about SQL,
 
 32
-00:01:29,160 --> 00:01:32,360
+00:01:29,160 --> 00:01:32,340
 the four basic operations
 are put data in a database,
 
 33
-00:01:32,360 --> 00:01:34,800
+00:01:32,340 --> 00:01:34,000
 get data out of a database,
-delete that data,
 
 34
-00:01:34,800 --> 00:01:35,840
+00:01:34,000 --> 00:01:35,860
+delete that data,
 or update that data.
 
 35
-00:01:35,840 --> 00:01:39,800
+00:01:35,860 --> 00:01:39,820
 Crud, create, read,
 update, and delete.
 
 36
-00:01:39,800 --> 00:01:42,600
+00:01:39,820 --> 00:01:42,600
 And we're gonna build
 a bunch of things,
 
 37
 00:01:42,600 --> 00:01:45,780
-whether they're ads,
-add things, or auto things,
+whether they're add things,
+they're auto things,
 
 38
-00:01:45,780 --> 00:01:48,280
+00:01:45,780 --> 00:01:48,260
 where we gotta insert an auto,
 update an auto,
 
 39
-00:01:48,280 --> 00:01:51,120
+00:01:48,260 --> 00:01:51,140
 delete an auto,
 list all the autos, insert a cat,
 
 40
-00:01:51,120 --> 00:01:54,760
+00:01:51,140 --> 00:01:54,780
 delete a cat, list all the cats,
 update a cat, right?
 
 41
-00:01:54,760 --> 00:01:57,440
+00:01:54,780 --> 00:01:57,440
 And so we have a bunch
 of user interfaces
 
 42
-00:01:57,440 --> 00:01:59,920
+00:01:57,440 --> 00:01:59,940
 that we're gonna build over
 and over and over again,
 
 43
-00:01:59,920 --> 00:02:01,840
+00:01:59,940 --> 00:02:01,820
 and as you build your own projects,
 
 44
-00:02:01,840 --> 00:02:04,320
+00:02:01,820 --> 00:02:04,340
 you'll probably have
 four or five tables,
 
 45
-00:02:04,320 --> 00:02:07,520
+00:02:04,340 --> 00:02:07,540
 and then little crud user
 interfaces for each of the tables.
 
 46
-00:02:07,520 --> 00:02:09,280
+00:02:07,540 --> 00:02:09,260
 And sometimes you make
 them a little different,
 
 47
-00:02:09,280 --> 00:02:11,760
+00:02:09,260 --> 00:02:11,760
 and there's pretty stuff on them,
 and they're customized,
 
@@ -231,266 +231,265 @@ but surprisingly often,
 these things just look the same,
 
 49
-00:02:16,760 --> 00:02:19,080
+00:02:16,760 --> 00:02:19,100
 and we end up repeating ourselves,
 
 50
-00:02:19,080 --> 00:02:23,560
+00:02:19,100 --> 00:02:23,560
 which is something we don't
 wanna do as software developers.
 
 51
-00:02:23,560 --> 00:02:27,720
-So here is a simple
+00:02:23,560 --> 00:02:26,820
+So, here is a simple
 crud application.
 
 52
-00:02:27,720 --> 00:02:32,040
+00:02:26,820 --> 00:02:30,440
 It's the cur, create, and read.
 
 53
-00:02:32,040 --> 00:02:37,960
+00:02:30,440 --> 00:02:37,960
 Or no, actually, this one
 here is only read and detail.
 
 54
-00:02:37,960 --> 00:02:39,760
+00:02:37,960 --> 00:02:40,640
 So we have a list of cats,
-and then you click
+and then you click on the cat list,
 
 55
-00:02:39,760 --> 00:02:42,000
-on the cat list,
+00:02:40,640 --> 00:02:43,220
 and then you see the data
+for a particular cat,
 
 56
-00:02:42,000 --> 00:02:45,420
-for a particular cat,
+00:02:43,220 --> 00:02:45,440
 and then a link back to the list.
 
 57
-00:02:45,420 --> 00:02:47,340
+00:02:45,440 --> 00:02:48,740
 So this is like a detail page.
 
 58
-00:02:47,340 --> 00:02:50,160
+00:02:48,740 --> 00:02:50,180
 But we're gonna do a
 lot more than that,
 
 59
-00:02:50,160 --> 00:02:52,800
+00:02:50,180 --> 00:02:52,780
 but I just wanna show you
 how these generic views,
 
 60
-00:02:52,800 --> 00:02:56,480
+00:02:52,780 --> 00:02:56,560
 work by keeping things very,
 very simple.
 
 61
-00:02:56,480 --> 00:03:00,040
+00:02:56,560 --> 00:03:00,060
 So we're gonna talk
 about a generic view
 
 62
-00:03:00,040 --> 00:03:01,220
+00:03:00,060 --> 00:03:01,240
 in the list in the detail,
 
 63
-00:03:01,220 --> 00:03:03,880
+00:03:01,240 --> 00:03:03,900
 which are two of
 several generic views.
 
 64
-00:03:03,880 --> 00:03:08,180
-So this is our gview application,
+00:03:03,900 --> 00:03:06,740
+So, this is our gview application,
 
 65
-00:03:08,180 --> 00:03:09,920
+00:03:06,740 --> 00:03:09,960
 and here's the urls.py.
 
 66
-00:03:09,920 --> 00:03:14,640
+00:03:09,960 --> 00:03:14,640
 In this gview, it has a list
 of cats, an individual cat,
 
 67
-00:03:14,640 --> 00:03:15,980
-a list of dogs, an individual dog,
+00:03:14,640 --> 00:03:16,000
+a list of dogs, an individual dog.
 
 68
-00:03:15,980 --> 00:03:18,400
-and so you see this
-sort of repetition,
+00:03:16,000 --> 00:03:18,580
+And so you see this
+sort of repetition.
 
 69
-00:03:18,400 --> 00:03:20,320
-and I'm putting so
-many of these in here
+00:03:18,580 --> 00:03:20,300
+And I'm putting so
+many of these in here,
 
 70
-00:03:20,320 --> 00:03:22,120
+00:03:20,300 --> 00:03:22,100
 because I'm gonna show you
 sort of different approaches
 
 71
-00:03:22,120 --> 00:03:25,280
+00:03:22,100 --> 00:03:25,280
 to implement them using
-less and more detail
+less and more detail,
 
 72
-00:03:25,280 --> 00:03:26,720
+00:03:25,280 --> 00:03:26,760
 and less and more inheritance.
 
 73
-00:03:26,720 --> 00:03:28,840
-So they're all kind of the same.
+00:03:26,760 --> 00:03:28,820
+So, they're all kind of the same.
 
 74
-00:03:28,840 --> 00:03:33,520
-I give them a name,
-some have integer primary keys,
+00:03:28,820 --> 00:03:31,080
+I give them a name.
 
 75
-00:03:33,520 --> 00:03:35,240
+00:03:31,080 --> 00:03:35,500
+Some have integer primary keys,
 and away you go.
 
 76
-00:03:35,240 --> 00:03:37,380
-And so here is the cat list.
+00:03:35,500 --> 00:03:37,340
+And so, here is the cat list.
 
 77
-00:03:37,380 --> 00:03:39,360
+00:03:37,340 --> 00:03:39,420
 I'm gonna start with a template.
 
 78
-00:03:39,360 --> 00:03:42,120
-So we're going to expect
+00:03:39,420 --> 00:03:42,100
+So, we're going to expect
 in the cat list template
 
 79
-00:03:42,120 --> 00:03:46,440
+00:03:42,100 --> 00:03:46,500
 that there is a context
 variable called cat_list,
 
 80
-00:03:46,440 --> 00:03:49,520
+00:03:46,500 --> 00:03:49,580
 and that is a list of cat objects.
 
 81
-00:03:49,520 --> 00:03:52,540
+00:03:49,580 --> 00:03:52,620
 And then we are going to
 iterate through the cat list,
 
 82
-00:03:52,540 --> 00:03:54,200
+00:03:52,620 --> 00:03:54,300
 however many cats there are,
 
 83
-00:03:54,200 --> 00:03:57,480
+00:03:54,300 --> 00:03:57,600
 with the inside of a list
 and generate an li tag,
 
 84
-00:03:57,480 --> 00:04:00,480
+00:03:57,600 --> 00:04:00,560
 and then create a link url,
 
 85
-00:04:00,480 --> 00:04:02,560
+00:04:00,560 --> 00:04:02,700
 and then pull out
 the name of the cat.
 
 86
-00:04:02,560 --> 00:04:06,280
-So the cat has a name,
-and the cat has a primary key,
+00:04:02,700 --> 00:04:06,480
+So, the cat has a name,
+and the cat has a primary key.
 
 87
-00:04:06,280 --> 00:04:10,800
-and so we are going to generate
+00:04:06,480 --> 00:04:10,880
+And so, we are going to generate
 a link to the cat Sophie,
 
 88
-00:04:10,800 --> 00:04:15,160
+00:04:10,880 --> 00:04:15,280
 and underneath that link
 is the link to /cat/12,
 
 89
-00:04:15,160 --> 00:04:16,720
+00:04:15,280 --> 00:04:16,800
 whatever that number is.
 
 90
-00:04:16,720 --> 00:04:18,960
+00:04:16,800 --> 00:04:19,020
 And if the cat list is empty,
 
 91
-00:04:18,960 --> 00:04:20,720
-we're going to say there
-are no cats in the database.
+00:04:19,020 --> 00:04:20,780
+we're gonna say there are
+no cats in the database.
 
 92
-00:04:20,720 --> 00:04:22,340
-Now we've actually got a script
+00:04:20,780 --> 00:04:22,400
+Now, we've actually got a script
 
 93
-00:04:22,340 --> 00:04:25,000
+00:04:22,400 --> 00:04:25,060
 that you use to preload
-all of this data,
+all of this data.
 
 94
-00:04:25,000 --> 00:04:28,560
-so there's instructions
+00:04:25,060 --> 00:04:28,520
+So, there's instructions
 in the sample code
 
 95
-00:04:28,560 --> 00:04:29,860
+00:04:28,520 --> 00:04:29,900
 as to how to preload that data.
 
 96
-00:04:29,860 --> 00:04:32,100
+00:04:29,900 --> 00:04:32,660
 Take a look at the readme for it.
 
 97
-00:04:32,100 --> 00:04:36,340
-And so if we're in the detail page,
+00:04:32,660 --> 00:04:36,420
+And so, if we're in the detail page,
 
 98
-00:04:36,340 --> 00:04:38,800
+00:04:36,420 --> 00:04:38,840
 we're going to pass a cat object in,
 
 99
-00:04:38,800 --> 00:04:40,860
+00:04:38,840 --> 00:04:40,920
 and that has a name,
 
 100
-00:04:40,860 --> 00:04:44,200
+00:04:40,920 --> 00:04:44,240
 and then we want a link to
 go back to the cat list.
 
 101
-00:04:44,200 --> 00:04:45,620
-And so again, we're using something
+00:04:44,240 --> 00:04:45,620
+And so, again, we're using something
 
 102
-00:04:45,620 --> 00:04:47,480
+00:04:45,620 --> 00:04:47,540
 from the immediate previous lecture,
 
 103
-00:04:47,480 --> 00:04:50,760
+00:04:47,540 --> 00:04:50,780
 where we're using the url macro,
 
 104
-00:04:50,760 --> 00:04:55,400
+00:04:50,780 --> 00:04:55,440
 passing in the name of a
 view within an application.
 
 105
-00:04:55,400 --> 00:04:58,040
-So this is the gviewApplications,
+00:04:55,440 --> 00:04:58,120
+So, this is the gviewApplications,
 the cat view,
 
 106
-00:04:58,040 --> 00:05:00,520
+00:04:58,120 --> 00:05:00,520
 and then that makes a, for an href,
 
 107
@@ -499,146 +498,147 @@ that makes a valid link
 with the string goBackToList
 
 108
-00:05:04,120 --> 00:05:07,280
+00:05:04,120 --> 00:05:07,320
 to be the thing that that does.
 
 109
-00:05:07,280 --> 00:05:10,720
-So we're going to
+00:05:07,320 --> 00:05:10,740
+So, we're going to
 build all this stuff,
 
 110
-00:05:10,720 --> 00:05:15,560
+00:05:10,740 --> 00:05:15,260
 and that's the basic idea
 that template and the HTML,
 
 111
-00:05:15,560 --> 00:05:16,960
-that's how we're going to do it,
+00:05:15,260 --> 00:05:17,000
+that's how we're going to do it.
 
 112
-00:05:16,960 --> 00:05:19,080
-but we're going to look
+00:05:17,000 --> 00:05:19,120
+But we're going to look
 at how the views work.
 
 113
-00:05:19,080 --> 00:05:22,720
+00:05:19,120 --> 00:05:22,740
 And again, this is a reminder
 of the dry principle,
 
 114
-00:05:22,720 --> 00:05:25,200
+00:05:22,740 --> 00:05:25,260
 the don't-repeat-yourself principle.
 
 115
-00:05:25,200 --> 00:05:27,780
+00:05:25,260 --> 00:05:27,820
 Again, sometimes this dry
 principle gets us in trouble
 
 116
-00:05:27,780 --> 00:05:31,240
-because the idea is
+00:05:27,820 --> 00:05:31,280
+because we, the idea is
 that some bit of logic
 
 117
-00:05:31,240 --> 00:05:34,680
+00:05:31,280 --> 00:05:34,700
 is placed one place and reused
 as many places as possible,
 
 118
-00:05:34,680 --> 00:05:37,760
+00:05:34,700 --> 00:05:37,780
 'cause don't-repeat-yourself
 would probably,
 
 119
-00:05:37,760 --> 00:05:41,720
+00:05:37,780 --> 00:05:41,760
 as well described by Colin,
 reuse, reuse, reuse, reuse.
 
 120
-00:05:41,720 --> 00:05:44,480
+00:05:41,760 --> 00:05:44,500
 Do it once and then reuse it
 as many times as possible,
 
 121
-00:05:44,480 --> 00:05:46,460
+00:05:44,500 --> 00:05:46,500
 so that if you have to fix
 it and you got a bug in it,
 
 122
-00:05:46,460 --> 00:05:48,360
+00:05:46,500 --> 00:05:48,340
 you don't have to find the 49 places
 
 123
-00:05:48,360 --> 00:05:49,840
+00:05:48,340 --> 00:05:50,580
 that you put all this code.
 
 124
-00:05:49,840 --> 00:05:55,640
+00:05:50,580 --> 00:05:55,660
 And because we do the same thing
 over and over and over again,
 
 125
-00:05:55,640 --> 00:05:58,440
+00:05:55,660 --> 00:05:58,460
 cats, dogs, horses, we do it
 over and over and over again,
 
 126
-00:05:58,440 --> 00:06:02,160
+00:05:58,460 --> 00:06:02,140
 cars, the idea that
 you have a list view,
 
 127
-00:06:02,160 --> 00:06:04,720
-a detail of view,
+00:06:02,140 --> 00:06:04,760
+a detail view,
 an edit view, et cetera,
 
 128
-00:06:04,720 --> 00:06:06,480
+00:06:04,760 --> 00:06:06,460
 it's a common thing, and really,
 
 129
-00:06:06,480 --> 00:06:07,700
+00:06:06,460 --> 00:06:07,700
 if you're going to do this stuff,
 
 130
-00:06:07,700 --> 00:06:10,840
+00:06:07,700 --> 00:06:10,860
 why not make it look consistent
 and function consistently?
 
 131
-00:06:10,840 --> 00:06:14,320
+00:06:10,860 --> 00:06:14,300
 If you have one developer build
-the cat's editing interface
+the cats editing interface,
 
 132
-00:06:14,320 --> 00:06:17,000
+00:06:14,300 --> 00:06:16,980
 and another person develop
-the dog's editing interface
+the dogs editing interface,
 
 133
-00:06:17,000 --> 00:06:20,040
-and they go off in their own way
+00:06:16,980 --> 00:06:20,040
+and they go off the same,
+go off in their own way,
 
 134
-00:06:20,040 --> 00:06:22,480
+00:06:20,040 --> 00:06:22,500
 and they got some groovy design,
 
 135
-00:06:22,480 --> 00:06:26,000
+00:06:22,500 --> 00:06:26,020
 but it's different,
 who cares, right?
 
 136
-00:06:26,000 --> 00:06:28,120
-It's inconsistent, so consistent.
+00:06:26,020 --> 00:06:28,140
+It's inconsistent, so consistent,
 
 137
-00:06:28,120 --> 00:06:29,400
-You still want a beautiful design,
+00:06:28,140 --> 00:06:29,380
+you still want a beautiful design,
 
 138
-00:06:29,400 --> 00:06:32,980
+00:06:29,380 --> 00:06:32,980
 but you want the cat's
 data and the dog's data
 
@@ -653,948 +653,947 @@ So both of them can
 have a nice design.
 
 141
-00:06:41,640 --> 00:06:46,640
-So we got templates,
+00:06:41,640 --> 00:06:45,800
+So, we got templates,
 the templates expect variables,
 
 142
-00:06:46,640 --> 00:06:50,440
+00:06:45,800 --> 00:06:50,460
 like the list expects
 a thing called cat_list
 
 143
-00:06:50,440 --> 00:06:55,280
-or dog_list or whatever,
+00:06:50,460 --> 00:06:55,280
+or dog_list, or whatever,
 and then the cat detail
 
 144
-00:06:55,280 --> 00:06:58,440
+00:06:55,280 --> 00:06:58,480
 just has a cat variable in it,
 and then we call it.
 
 145
-00:06:58,440 --> 00:07:02,960
-So if we just forgot
+00:06:58,480 --> 00:07:01,980
+So, if we just forgot
 about all the stuff
 
 146
-00:07:02,960 --> 00:07:06,120
-that we're about to learn
+00:07:01,980 --> 00:07:06,160
+that we're about to learn,
 and we just wrote a view,
 
 147
-00:07:06,120 --> 00:07:09,440
+00:07:06,160 --> 00:07:09,500
 it would look like this first one,
 this cat list view here.
 
 148
-00:07:09,440 --> 00:07:11,680
-And so we would inherit from view,
+00:07:09,500 --> 00:07:11,720
+And so, we would inherit from view,
 
 149
-00:07:11,680 --> 00:07:13,720
+00:07:11,720 --> 00:07:13,780
 we're going to go to the database,
 
 150
-00:07:13,720 --> 00:07:17,280
+00:07:13,780 --> 00:07:17,340
 we've imported the cat model,
 cat.objects,
 
 151
-00:07:17,280 --> 00:07:20,280
+00:07:17,340 --> 00:07:20,320
 this is the way to query
 all the cat objects
 
 152
-00:07:20,280 --> 00:07:21,960
-and get a list of cat objects
+00:07:20,320 --> 00:07:22,020
+and get a list of cat objects,
 
 153
-00:07:21,960 --> 00:07:23,280
+00:07:22,020 --> 00:07:23,340
 and put it in the variable stuff.
 
 154
-00:07:23,280 --> 00:07:25,940
+00:07:23,340 --> 00:07:26,000
 That's what cat.objects.all does.
 
 155
-00:07:25,940 --> 00:07:27,740
-Now we've done this
-before like in the shell,
+00:07:26,000 --> 00:07:27,800
+Now, we've done this before,
+like in the shell,
 
 156
-00:07:27,740 --> 00:07:30,600
+00:07:27,800 --> 00:07:30,660
 but now we're doing it in
 actual Python code in the views.
 
 157
-00:07:30,600 --> 00:07:32,960
+00:07:30,660 --> 00:07:33,040
 Like I said, views are
 where all the stuff happens.
 
 158
-00:07:32,960 --> 00:07:36,920
-So that says make a database call,
+00:07:33,040 --> 00:07:36,980
+So that says, make a database call,
 load all the cat records,
 
 159
-00:07:36,920 --> 00:07:40,160
-turn them into objects and give
-me a list of those objects,
+00:07:36,980 --> 00:07:40,280
+turn 'em into objects,
+and give me a list of those objects,
 
 160
-00:07:40,160 --> 00:07:44,960
-and then I'm gonna pass in
-the context into the template,
+00:07:40,280 --> 00:07:45,000
+and then I'm gonna pass,
+in the context, into the template,
 
 161
-00:07:44,960 --> 00:07:49,480
+00:07:45,000 --> 00:07:49,500
 the gview/catlist.html,
 I'm gonna pass an entire list.
 
 162
-00:07:49,480 --> 00:07:51,420
+00:07:49,500 --> 00:07:51,420
 And if you go back and look,
 there was a little loop
 
 163
-00:07:51,420 --> 00:07:53,240
+00:07:51,420 --> 00:07:53,260
 in the template that
 printed out, you know,
 
 164
-00:07:53,240 --> 00:07:55,080
-Sophie Franke and made
-links underneath them
+00:07:53,260 --> 00:07:55,100
+Sophie, Frankie,
+and made links underneath them
 
 165
-00:07:55,080 --> 00:07:57,800
-into the detail page, okay?
+00:07:55,100 --> 00:07:57,260
+into the detail page.
 
 166
-00:07:57,800 --> 00:08:00,720
-So this is how we would do it
+00:07:57,260 --> 00:07:58,700
+Okay?
 
 167
-00:08:00,720 --> 00:08:04,840
-if we were going to not
-repeat ourselves, okay?
+00:07:58,700 --> 00:08:00,740
+So, this is how we would do it
 
 168
-00:08:04,840 --> 00:08:08,680
-Now, this next way of
-doing it for the dogs,
+00:08:00,740 --> 00:08:02,860
+if we were going to
+not repeat ourselves.
 
 169
-00:08:08,680 --> 00:08:13,440
-yeah, for the dogs we're
-gonna do it another way.
+00:08:03,900 --> 00:08:08,740
+Okay, now, this next way
+of doing it for the dogs,
 
 170
-00:08:13,440 --> 00:08:18,080
-And so what we're going
-to do is it looks like
+00:08:08,740 --> 00:08:13,480
+yeah, for the dogs,
+we're gonna do it another way.
 
 171
-00:08:18,080 --> 00:08:21,400
-it's more work,
-but it's more reusable.
+00:08:13,480 --> 00:08:15,860
+And so what we're going to do
 
 172
-00:08:21,400 --> 00:08:23,260
-So the stuff that we're doing here.
+00:08:15,860 --> 00:08:21,420
+is it looks like it's more work,
+but it's more reusable.
 
 173
-00:08:23,260 --> 00:08:25,840
+00:08:21,420 --> 00:08:23,300
+So the stuff that we're doing here.
+
+174
+00:08:23,300 --> 00:08:25,880
 So what we're doing is now
 we have a dog list view,
 
-174
-00:08:25,840 --> 00:08:30,040
+175
+00:08:25,880 --> 00:08:30,080
 which is just a class,
 and we're going to create
 
-175
-00:08:30,040 --> 00:08:33,640
+176
+00:08:30,080 --> 00:08:33,700
 an attribute variable in
 this object called model.
 
-176
-00:08:33,640 --> 00:08:35,800
+177
+00:08:33,700 --> 00:08:35,900
 And we're just gonna
 say that this model
 
-177
-00:08:35,800 --> 00:08:38,320
+178
+00:08:35,900 --> 00:08:38,380
 for this particular one is dog.
 
-178
-00:08:38,320 --> 00:08:41,620
+179
+00:08:38,380 --> 00:08:41,680
 So the idea now is
 in this get method,
 
-179
-00:08:41,620 --> 00:08:46,280
+180
+00:08:41,680 --> 00:08:46,340
 we take this code right here,
 and every set we said cat,
 
-180
-00:08:46,280 --> 00:08:48,400
+181
+00:08:46,340 --> 00:08:48,460
 make that be generic
 and have it be driven
 
-181
-00:08:48,400 --> 00:08:51,320
-by this one variable, okay?
-
 182
-00:08:51,320 --> 00:08:54,040
+00:08:48,460 --> 00:08:51,380
+by this one variable. Okay?
+
+183
+00:08:51,380 --> 00:08:54,100
 Now the tricky part that
 makes this a little tricky
 
-183
-00:08:54,040 --> 00:08:57,680
+184
+00:08:54,100 --> 00:08:56,900
 is sometimes we're
 just using the model,
 
-184
-00:08:57,680 --> 00:09:00,600
+185
+00:08:56,900 --> 00:09:00,660
 and then other times we
 are going to actually
 
-185
-00:09:00,600 --> 00:09:02,720
+186
+00:09:00,660 --> 00:09:02,800
 turn it into a text string.
 
-186
-00:09:02,720 --> 00:09:06,220
+187
+00:09:02,800 --> 00:09:07,220
 So if we take a look
 at this, boop, boop.
 
-187
-00:09:06,220 --> 00:09:10,960
+188
+00:09:07,220 --> 00:09:10,940
 We have this variable model,
 and in the get request,
 
-188
-00:09:10,960 --> 00:09:14,760
+189
+00:09:10,940 --> 00:09:14,900
 self.model is the way refer
 to the particular instance
 
-189
-00:09:14,760 --> 00:09:17,840
+190
+00:09:14,900 --> 00:09:16,840
 that we're in, that model variable.
 
-190
-00:09:17,840 --> 00:09:21,380
+191
+00:09:16,840 --> 00:09:21,380
 And this little meta verbose
 underscore name title
 
-191
-00:09:21,380 --> 00:09:25,180
+192
+00:09:21,380 --> 00:09:25,260
 to lowercase, you could
 figure that out by yourself
 
-192
-00:09:25,180 --> 00:09:27,160
+193
+00:09:25,260 --> 00:09:27,180
 by going to Stack
 Overflow eventually.
 
-193
-00:09:27,160 --> 00:09:28,680
+194
+00:09:27,180 --> 00:09:28,720
 That's how I figured it out.
 
-194
-00:09:28,680 --> 00:09:31,980
+195
+00:09:28,720 --> 00:09:32,020
 I wanted to get a lowercase
 version of the model name.
 
-195
-00:09:31,980 --> 00:09:35,040
-So the model's name
-is a string d-o-g,
-
 196
-00:09:35,040 --> 00:09:39,040
-which is not the same
-as the dog model, okay?
+00:09:32,020 --> 00:09:35,060
+So the model's name is a string DOG,
 
 197
-00:09:39,040 --> 00:09:43,500
-And so that just is a way,
-model name is gonna be
+00:09:35,060 --> 00:09:37,980
+which is not the same
+as the dog model.
 
 198
-00:09:43,500 --> 00:09:46,960
-lowercase dog, but if model is cat,
-then model name
+00:09:37,980 --> 00:09:39,040
+Okay?
 
 199
-00:09:46,960 --> 00:09:48,880
-will be lowercase cat in this bit.
+00:09:39,040 --> 00:09:42,820
+And so that just is
+a way, model name
 
 200
-00:09:48,880 --> 00:09:50,640
-So I'm trying to make reusable code.
+00:09:42,820 --> 00:09:45,700
+is gonna be lowercase dog,
+but if model is cat,
 
 201
+00:09:45,700 --> 00:09:48,900
+then model name will be
+lowercase cat in this bit.
+
+202
+00:09:48,900 --> 00:09:50,640
+So I'm trying to make reusable code.
+
+203
 00:09:50,640 --> 00:09:53,940
 So yes, the reusable code
 looks a little more complex
 
-202
+204
 00:09:53,940 --> 00:09:56,580
 because it's generic.
 
-203
+205
 00:09:56,580 --> 00:09:59,220
 But you'll notice that
 I'm creating a variable
 
-204
+206
 00:09:59,220 --> 00:10:01,600
 called model name underscore list,
 
-205
-00:10:01,600 --> 00:10:03,220
+207
+00:10:01,600 --> 00:10:03,180
 because I'm just
 concatenating it together.
 
-206
-00:10:03,220 --> 00:10:06,220
-So it's model name is gonna
-be dog underscore list,
-
-207
-00:10:06,220 --> 00:10:07,740
-so that's what's gonna happen.
-
 208
-00:10:07,740 --> 00:10:11,040
+00:10:03,180 --> 00:10:06,220
+So it's model name is gonna
+be dog underscore list.
+
+209
+00:10:06,220 --> 00:10:07,740
+So that's what's gonna happen.
+
+210
+00:10:07,740 --> 00:10:11,060
 I am going to talk to the model
 and retrieve all the objects.
 
-209
-00:10:11,040 --> 00:10:13,560
+211
+00:10:11,060 --> 00:10:13,540
 That's okay, I don't have
 to change it to a string.
 
-210
-00:10:13,560 --> 00:10:17,520
+212
+00:10:13,540 --> 00:10:17,540
 Self.model is dog.objects.all,
 so then I'm gonna get a list
 
-211
-00:10:17,520 --> 00:10:21,700
+213
+00:10:17,540 --> 00:10:21,460
 of all the objects and stuff,
-and I'll put that in a context.
+and I'll put that in the context.
 
-212
-00:10:21,700 --> 00:10:25,080
+214
+00:10:21,460 --> 00:10:25,140
 And then I'm gonna go
 get myself a template
 
-213
-00:10:25,080 --> 00:10:28,420
-out of the gvue folder with
-the model name underscore list,
-
-214
-00:10:28,420 --> 00:10:31,660
-so that what used to be
-cat list in here is now dog
-
 215
-00:10:31,660 --> 00:10:35,160
-underscore list,
-I'm concatenating it together,
+00:10:25,140 --> 00:10:28,380
+out of the gvue folder with
+the model name underscore list
 
 216
-00:10:35,160 --> 00:10:37,680
-and I passed the context in.
+00:10:28,380 --> 00:10:30,820
+so that what used to
+be cat list in here
 
 217
-00:10:37,680 --> 00:10:39,880
+00:10:30,820 --> 00:10:32,360
+is now dog underscore list.
+
+218
+00:10:32,360 --> 00:10:37,540
+I'm concatenating it together,
+and I passed the context in.
+
+219
+00:10:37,540 --> 00:10:39,820
 And so then when that happens,
 then you get a dog list
 
-218
-00:10:39,880 --> 00:10:41,880
+220
+00:10:39,820 --> 00:10:41,820
 and some list of dogs,
 and away you go.
 
-219
-00:10:41,880 --> 00:10:45,160
+221
+00:10:41,820 --> 00:10:45,060
 So what I did is I generalized
 this code and put it in here,
 
-220
-00:10:45,160 --> 00:10:48,460
+222
+00:10:45,060 --> 00:10:48,380
 and then I passed in,
 in a sense, to the object
 
-221
-00:10:48,460 --> 00:10:51,000
-that was made from
-the DogListView class,
-
-222
-00:10:51,000 --> 00:10:54,120
-the actual model that I
-wanted it to operate on.
-
 223
-00:10:54,120 --> 00:10:54,960
-Okay?
+00:10:48,380 --> 00:10:50,940
+that was made from the
+dog list view class,
 
 224
-00:10:57,180 --> 00:11:01,960
+00:10:50,940 --> 00:10:54,880
+the actual model that I
+wanted it to operate on. Okay?
+
+225
+00:10:57,100 --> 00:11:01,900
 So I do this to give you
 a sense of how this works.
 
-225
-00:11:01,960 --> 00:11:06,120
-You can do the exact same
-thing for horses by doing this.
-
 226
-00:11:06,120 --> 00:11:11,920
-And that is, you import the
-generic Django views generic
+00:11:01,900 --> 00:11:06,060
+You can do the exact same
+thing for horses by doing this,
 
 227
-00:11:11,920 --> 00:11:15,680
-right here, and you say,
-I'm gonna make a class
+00:11:06,060 --> 00:11:11,860
+and that is you import the
+generic django views generic
 
 228
-00:11:15,680 --> 00:11:20,180
-called horseListViews,
-I'm gonna extend not just view,
+00:11:11,860 --> 00:11:15,700
+right here, and you say
+I'm gonna make a class
 
 229
-00:11:20,180 --> 00:11:22,000
-but genericListView.
+00:11:15,700 --> 00:11:17,980
+called horse list views.
 
 230
-00:11:22,000 --> 00:11:24,220
-So this is a generic class,
-you can go look at the Django
+00:11:17,980 --> 00:11:21,900
+I'm gonna extend not just view,
+but generic list view.
 
 231
-00:11:24,220 --> 00:11:27,040
-documentation for this,
-it's a generic class
+00:11:21,900 --> 00:11:23,320
+So this is a generic class.
 
 232
-00:11:27,040 --> 00:11:29,360
-that does a ListView in general.
+00:11:23,320 --> 00:11:25,540
+You can go look at the django
+documentation for this.
 
 233
-00:11:29,360 --> 00:11:33,020
-And the rule for the class is
-you have to add one line here
+00:11:25,540 --> 00:11:29,260
+It's a generic class that
+does a list view in general,
 
 234
-00:11:33,020 --> 00:11:37,280
+00:11:29,260 --> 00:11:32,920
+and the rule for the class is
+you have to add one line here
+
+235
+00:11:32,920 --> 00:11:37,220
 to say which model it functions on,
 and that's it.
 
-235
-00:11:37,280 --> 00:11:42,160
+236
+00:11:37,220 --> 00:11:42,000
 And that's because the get
 code is already in this model.
 
-236
-00:11:42,160 --> 00:11:45,700
-We're extending that model,
-we're inheriting all this code,
-
 237
-00:11:45,700 --> 00:11:50,340
-not from DogListView,
-but instead from genericListView.
+00:11:42,000 --> 00:11:43,900
+We're extending that model.
 
 238
-00:11:50,340 --> 00:11:53,440
+00:11:43,900 --> 00:11:46,660
+We're inheriting all this code,
+not from dog list view,
+
+239
+00:11:46,660 --> 00:11:49,360
+but instead from generic list view.
+
+240
+00:11:49,360 --> 00:11:53,340
 So we took something
 that was five lines,
 
-239
-00:11:53,440 --> 00:11:57,480
-more generalized, it's like eight
-lines, and now it's one line.
-
-240
-00:11:57,480 --> 00:12:01,100
-And so that's how the extension
-works, but you have to trust,
-
 241
-00:12:01,100 --> 00:12:03,320
-and you have to go read the
-documentation for ListView
+00:11:53,340 --> 00:11:55,300
+a little more generalized,
+it's like eight lines,
 
 242
-00:12:03,320 --> 00:12:05,480
-to know how it is that you inform it
+00:11:55,300 --> 00:11:57,380
+and now it's one line.
 
 243
-00:12:05,480 --> 00:12:08,740
-as to what model
-you're supposed to use.
+00:11:57,380 --> 00:11:59,020
+And so that's how
+the extension works,
 
 244
-00:12:08,740 --> 00:12:12,040
+00:11:59,020 --> 00:12:01,660
+but you have to trust,
+and you have to go read
+
+245
+00:12:01,660 --> 00:12:04,160
+the documentation for list
+view to know how it is
+
+246
+00:12:04,160 --> 00:12:08,700
+that you inform it as to what
+model you're supposed to use.
+
+247
+00:12:08,700 --> 00:12:11,980
 So I wanna show you a little
 bit of how this is happening
 
-245
-00:12:12,040 --> 00:12:15,720
+248
+00:12:11,980 --> 00:12:15,820
 by making one of these
-ListViews that's mine.
+list views that's mine.
 
-246
-00:12:15,720 --> 00:12:19,680
+249
+00:12:15,820 --> 00:12:19,580
 It's not as cool as the
-real Django ListView,
+real django list view,
 
-247
-00:12:19,680 --> 00:12:21,760
+250
+00:12:19,580 --> 00:12:21,700
 just to give you a
 sense of what's going on
 
-248
-00:12:21,760 --> 00:12:25,480
+251
+00:12:21,700 --> 00:12:25,280
 behind the scenes in
-the Django ListView.
+the django list view.
 
-249
-00:12:25,480 --> 00:12:27,840
-So if you say,
-so I'm gonna make a new class,
+252
+00:12:26,300 --> 00:12:30,300
+So I'm gonna make a new class,
+dj4e list view,
 
-250
-00:12:27,840 --> 00:12:31,760
-dj4elistview,
+253
+00:12:30,300 --> 00:12:32,740
 and then I'm gonna extend view,
 
-251
-00:12:31,760 --> 00:12:34,740
+254
+00:12:32,740 --> 00:12:34,740
 and then I'm gonna
 have a get method,
 
-252
+255
 00:12:34,740 --> 00:12:36,040
 and it's gonna be all this code.
 
-253
-00:12:36,040 --> 00:12:37,920
+256
+00:12:36,040 --> 00:12:37,940
 It's looking for a
 variable called model,
 
-254
-00:12:37,920 --> 00:12:40,180
+257
+00:12:37,940 --> 00:12:40,200
 and you'll notice that it's
 not defining model up here,
 
-255
-00:12:40,180 --> 00:12:42,660
+258
+00:12:40,200 --> 00:12:42,660
 'cause it's intended
 that this is a class
 
-256
+259
 00:12:42,660 --> 00:12:44,480
 that's going to be reused.
 
-257
+260
 00:12:44,480 --> 00:12:46,940
 So I'm gonna say, oh,
 well, whatever the model is
 
-258
-00:12:46,940 --> 00:12:50,580
-that's been set up here by the class
+261
+00:12:46,940 --> 00:12:51,360
+that's been set up here by
+the class that's being created
 
-259
-00:12:50,580 --> 00:12:52,920
-that's being created
+262
+00:12:51,360 --> 00:12:54,180
 while we're extending it,
+go grab that,
 
-260
-00:12:52,920 --> 00:12:57,320
-go grab that, convert it to a text,
+263
+00:12:54,180 --> 00:12:57,440
+convert it to a text,
 get the title of it,
 
-261
-00:12:57,320 --> 00:13:01,040
+264
+00:12:57,440 --> 00:13:01,140
 and then convert it to lowercase,
 make that model name.
 
-262
-00:13:01,040 --> 00:13:03,280
+265
+00:13:01,140 --> 00:13:03,320
 Whatever the model is,
 retrieve all of its objects
 
-263
-00:13:03,280 --> 00:13:06,440
-and put it into stuff,
-and then put model name underscore
+266
+00:13:03,320 --> 00:13:07,500
+and put it into stuff, and then
+put model name underscore list,
 
-264
-00:13:06,440 --> 00:13:11,080
-list, you know,
-in this case car underscore list,
+267
+00:13:07,500 --> 00:13:11,200
+you know, in this case,
+car underscore list,
 
-265
-00:13:11,080 --> 00:13:13,400
+268
+00:13:11,200 --> 00:13:13,540
 and then pass that
 list into the template,
 
-266
-00:13:13,400 --> 00:13:17,800
+269
+00:13:13,540 --> 00:13:17,720
 and then render, you know,
 gview car underscore list context.
 
-267
-00:13:17,800 --> 00:13:21,660
+270
+00:13:17,720 --> 00:13:21,720
 Okay, so this is not
 doing anything per se.
 
-268
-00:13:21,660 --> 00:13:25,120
+271
+00:13:21,720 --> 00:13:25,220
 DJ4EListView is creating a class
 
-269
-00:13:25,120 --> 00:13:26,920
+272
+00:13:25,220 --> 00:13:26,960
 that I'm gonna extend later,
 
-270
-00:13:26,920 --> 00:13:28,920
+273
+00:13:26,960 --> 00:13:28,940
 and I'm gonna extend
 that two lines lighter.
 
-271
-00:13:28,920 --> 00:13:33,080
-I'm making a car list view
+274
+00:13:28,940 --> 00:13:33,100
+I'm making a carlistview
 that extends DJ4EListView,
 
-272
-00:13:33,080 --> 00:13:36,960
+275
+00:13:33,100 --> 00:13:36,980
 and the only thing I need to
 do to get all of this code
 
-273
-00:13:36,960 --> 00:13:39,760
-in here is extend it,
-and then I do need
-
-274
-00:13:39,760 --> 00:13:42,080
-to add model equals car.
-
-275
-00:13:42,080 --> 00:13:45,680
-So you'll notice that car list view,
-
 276
-00:13:45,680 --> 00:13:48,560
-car list view has
-the exact same syntax
+00:13:36,980 --> 00:13:40,440
+in here is extend it,
+and then I do need to add
 
 277
-00:13:48,560 --> 00:13:51,820
-as horse list view, right?
+00:13:40,440 --> 00:13:42,140
+model equals car.
 
 278
-00:13:51,820 --> 00:13:54,840
-Horse list view,
-you basically tell it,
+00:13:42,140 --> 00:13:45,680
+So you'll notice that carlistview,
 
 279
-00:13:54,840 --> 00:13:57,040
+00:13:45,680 --> 00:13:49,860
+carlistview has the exact
+same syntax as horstlistview,
+
+280
+00:13:50,820 --> 00:13:54,940
+right, horstlistview,
+you basically tell it,
+
+281
+00:13:54,940 --> 00:13:57,140
 the generic list view,
 tell what model to work on,
 
-280
-00:13:57,040 --> 00:13:59,240
-and then generic list
-view does it all.
-
-281
-00:13:59,240 --> 00:14:00,800
-And if you look at car list view,
-
 282
-00:14:00,800 --> 00:14:04,040
-it says use this generic list
-view that I just invented
+00:13:57,140 --> 00:13:59,340
+and then genericlistview
+does it all.
 
 283
-00:14:04,040 --> 00:14:06,080
+00:13:59,340 --> 00:14:01,320
+And if you look at
+carlistview, it says,
+
+284
+00:14:01,320 --> 00:14:04,140
+use this genericlistview
+that I just invented
+
+285
+00:14:04,140 --> 00:14:06,180
 to show you the source
 code of what it is,
 
-284
-00:14:06,080 --> 00:14:07,880
-that's the source
-code behind the scene.
-
-285
-00:14:07,880 --> 00:14:09,320
-Like I said, it's way more complex
-
 286
-00:14:09,320 --> 00:14:10,960
-and sophisticated than what I did.
+00:14:06,180 --> 00:14:08,000
+that's the source code
+behind the scenes.
 
 287
-00:14:10,960 --> 00:14:13,040
-This is the crudest,
-simplest version
+00:14:08,000 --> 00:14:10,100
+Like I said, it's way more
+complex and sophisticated
 
 288
-00:14:13,040 --> 00:14:16,480
-of an extendable generic list view.
+00:14:10,100 --> 00:14:13,120
+than what I did, this is the
+crudest, simplest version
 
 289
-00:14:16,480 --> 00:14:18,040
-But when it's all said and done,
+00:14:13,120 --> 00:14:16,600
+of an extendable genericlistview.
 
 290
-00:14:18,040 --> 00:14:19,560
+00:14:16,600 --> 00:14:18,160
+But when it's all said and done,
+
+291
+00:14:18,160 --> 00:14:19,700
 you don't write any
 of those versions.
 
-291
-00:14:19,560 --> 00:14:22,180
-You literally make a list view
-and tell it what model it is.
-
 292
-00:14:22,180 --> 00:14:24,020
-You make a cat view and
-tell it what model it is,
+00:14:19,700 --> 00:14:22,300
+You literally make a list view
+and tell it what model it is,
 
 293
-00:14:24,020 --> 00:14:25,640
-and you just reuse the list view
+00:14:22,300 --> 00:14:24,160
+you make a cat view and
+tell it what model it is,
 
 294
-00:14:25,640 --> 00:14:27,480
-over and over and over again.
+00:14:24,160 --> 00:14:26,760
+and you just reuse the
+list view over and over
 
 295
-00:14:27,480 --> 00:14:31,280
-So the fact that I give you
-four different ways to do this,
+00:14:26,760 --> 00:14:29,060
+and over again,
+so the fact that I give you
 
 296
-00:14:31,280 --> 00:14:34,560
+00:14:29,060 --> 00:14:31,380
+four different ways to do this,
+
+297
+00:14:31,380 --> 00:14:34,720
 yeah, I think four
 different ways, maybe five,
 
-297
-00:14:34,560 --> 00:14:36,820
-four or five different
-ways to doing this,
-
 298
-00:14:36,820 --> 00:14:38,360
-the real way to do it is one way,
+00:14:34,720 --> 00:14:36,940
+four or five different
+ways of doing this,
 
 299
-00:14:38,360 --> 00:14:39,720
-but when you look at code like that,
+00:14:36,940 --> 00:14:38,480
+the real way to do it is one way,
 
 300
-00:14:39,720 --> 00:14:42,800
-you're like horse list view is
-an extending generic list view
+00:14:38,480 --> 00:14:39,800
+but when you look at code like that,
 
 301
-00:14:42,800 --> 00:14:45,780
-and the model is horse,
-I'm trusting a lot.
+00:14:39,800 --> 00:14:42,900
+you're like, horstlistview is
+an extending genericlistview
 
 302
-00:14:45,780 --> 00:14:47,420
-And the answer is yeah,
-you get used to it.
+00:14:42,900 --> 00:14:45,920
+and the model is horse,
+I'm trusting a lot,
 
 303
-00:14:47,420 --> 00:14:49,280
-And now the code you have to write
+00:14:45,920 --> 00:14:47,540
+and the answer is yeah,
+you get used to it,
 
 304
-00:14:49,280 --> 00:14:51,240
-is only two lines of code.
+00:14:47,540 --> 00:14:51,320
+and now the code you have to
+write is only two lines of code,
 
 305
-00:14:51,240 --> 00:14:53,240
-And you have to write
+00:14:51,320 --> 00:14:53,320
+and you have to write
 the template still,
 
 306
-00:14:53,240 --> 00:14:54,980
+00:14:53,320 --> 00:14:55,080
 because it's gonna
 call your templates,
 
 307
-00:14:54,980 --> 00:14:56,880
+00:14:55,080 --> 00:14:56,980
 but it knows the
 name of the template
 
 308
-00:14:56,880 --> 00:14:59,080
+00:14:56,980 --> 00:14:59,180
 by looking at that horse, right?
 
 309
-00:14:59,080 --> 00:15:04,080
-It knows oh, horse, oh yeah,
-horse underscore detail, right?
+00:14:59,180 --> 00:15:03,340
+It knows, oh, horse,
+oh yeah, horse_detail, right?
 
 310
-00:15:04,080 --> 00:15:06,360
-Or horse underscore list.
+00:15:03,340 --> 00:15:08,820
+Or horse_list, and so this
+is the actual detail page
 
 311
-00:15:06,360 --> 00:15:08,740
-And so this is the
-actual detail page
-
-312
-00:15:08,740 --> 00:15:11,300
+00:15:08,820 --> 00:15:11,360
 that shows you the horse
 and goes back to the list,
 
-313
-00:15:11,300 --> 00:15:13,040
+312
+00:15:11,360 --> 00:15:13,140
 et cetera, et cetera, et cetera.
 
-314
-00:15:13,040 --> 00:15:15,720
+313
+00:15:13,140 --> 00:15:15,820
 And so using these generic views,
 
-315
-00:15:15,720 --> 00:15:18,000
+314
+00:15:15,820 --> 00:15:18,060
 you can make things really short
 
-316
-00:15:18,000 --> 00:15:21,000
+315
+00:15:18,060 --> 00:15:21,060
 and really succinct
 and really simple.
 
-317
-00:15:21,000 --> 00:15:23,240
-So generic views are excellent.
+316
+00:15:21,060 --> 00:15:23,340
+So generic views are excellent,
 
-318
-00:15:23,240 --> 00:15:25,560
-They allow us to produce
+317
+00:15:23,340 --> 00:15:25,580
+they allow us to produce
 lots of similar pages
 
-319
-00:15:25,560 --> 00:15:27,280
+318
+00:15:25,580 --> 00:15:28,720
 without repeating ourselves.
 
-320
-00:15:27,280 --> 00:15:31,680
-They keep your code consistent.
+319
+00:15:28,720 --> 00:15:31,760
+They keep your code consistent,
 
-321
-00:15:31,680 --> 00:15:33,960
-They don't, they're
+320
+00:15:31,760 --> 00:15:34,060
+they don't, they're
 repeating yourself,
 
-322
-00:15:33,960 --> 00:15:35,200
+321
+00:15:34,060 --> 00:15:35,260
 doing the same thing over and over,
 
-323
-00:15:35,200 --> 00:15:37,560
+322
+00:15:35,260 --> 00:15:37,620
 even if it seems quick to cut,
 paste, change,
 
-324
-00:15:37,560 --> 00:15:40,200
+323
+00:15:37,620 --> 00:15:40,300
 cut, paste, change,
 cut, paste, change.
 
-325
-00:15:40,200 --> 00:15:41,860
+324
+00:15:40,300 --> 00:15:41,900
 If you really wanna
 build reliable code
 
-326
-00:15:41,860 --> 00:15:44,680
+325
+00:15:41,900 --> 00:15:44,720
 and code that's thousands
 and thousands of lines
 
-327
-00:15:44,680 --> 00:15:46,400
+326
+00:15:44,720 --> 00:15:46,440
 with hundreds of features,
 
-328
-00:15:46,400 --> 00:15:47,960
+327
+00:15:46,440 --> 00:15:47,980
 you don't wanna be able to,
 
-329
-00:15:47,960 --> 00:15:51,440
+328
+00:15:47,980 --> 00:15:51,460
 you don't wanna be pasting
 the same thing over and over.
 
-330
-00:15:51,440 --> 00:15:53,680
+329
+00:15:51,460 --> 00:15:53,700
 And so less lines of code
 means fewer mistakes.
 
-331
-00:15:53,680 --> 00:15:56,920
+330
+00:15:53,700 --> 00:15:56,940
 So this is kind of the end
 of our talk about views.
 
-332
-00:15:56,920 --> 00:16:00,520
+331
+00:15:56,940 --> 00:16:00,580
 It's really where we're gonna
 start doing most of the work.
 
-333
-00:16:00,520 --> 00:16:01,960
+332
+00:16:00,580 --> 00:16:02,000
 The URLs, the models,
 
-334
-00:16:01,960 --> 00:16:04,720
+333
+00:16:02,000 --> 00:16:04,760
 they sort of don't get
-the kind of activity.
+the kind of activity,
+
+334
+00:16:04,760 --> 00:16:07,740
+although we are gonna
+talk upcoming about forms,
 
 335
-00:16:04,720 --> 00:16:07,680
-Although we are gonna talk
-about upcoming about forms,
-
-336
-00:16:07,680 --> 00:16:10,440
+00:16:07,740 --> 00:16:10,480
 which touch on views
 and they touch on models
 
-337
-00:16:10,440 --> 00:16:12,000
+336
+00:16:10,480 --> 00:16:11,500
 and they touch on templates.
 
-338
-00:16:12,000 --> 00:16:13,320
+337
+00:16:11,500 --> 00:16:14,780
 So forms are one of the things
-
-339
-00:16:13,320 --> 00:16:17,240
 that lets us take our user
+
+338
+00:16:14,780 --> 00:16:17,300
 experience and really up it.
 
-340
-00:16:17,240 --> 00:16:18,680
+339
+00:16:17,300 --> 00:16:18,960
 So we'll see you soon.
 
-341
-00:16:18,680 --> 00:16:21,260
+340
+00:16:18,960 --> 00:16:21,540
 (upbeat music)

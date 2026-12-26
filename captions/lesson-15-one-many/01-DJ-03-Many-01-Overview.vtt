@@ -1,68 +1,65 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.080
-- Hello and welcome to our
+00:00:00.000 --> 00:00:03.020
+Hello, and welcome to our
 lecture on data modeling.
 
-00:00:03.080 --> 00:00:04.720
+00:00:03.020 --> 00:00:04.660
 We're gonna have a couple
 lectures on data modeling.
 
-00:00:04.720 --> 00:00:06.600
+00:00:04.660 --> 00:00:06.540
 This first one is sort
 of the one to many,
 
-00:00:06.600 --> 00:00:08.080
-which is the easiest to understand.
+00:00:06.540 --> 00:00:08.020
+which is the easiest to understand,
 
-00:00:08.080 --> 00:00:10.760
-And then we'll have another
+00:00:08.020 --> 00:00:10.700
+and then we'll have another
 lecture on many to many.
 
-00:00:10.760 --> 00:00:14.520
+00:00:10.700 --> 00:00:14.480
 Just to give you sort of,
 we're still sort of building
 
-00:00:14.520 --> 00:00:16.740
+00:00:14.480 --> 00:00:16.700
 a Django application
 one piece at a time,
 
-00:00:16.740 --> 00:00:20.520
+00:00:16.700 --> 00:00:20.460
 and we haven't built a
 whole Django application.
 
-00:00:20.520 --> 00:00:25.060
+00:00:20.460 --> 00:00:25.020
 But basically,
 we're really focused on model.py,
 
-00:00:25.060 --> 00:00:29.740
+00:00:25.020 --> 00:00:29.700
 and a little bit more
 on admin to inform.
 
-00:00:29.740 --> 00:00:34.340
+00:00:29.700 --> 00:00:34.320
 So model.py is where we define
 the structure of our database,
 
-00:00:34.340 --> 00:00:38.380
+00:00:34.320 --> 00:00:38.400
 and we see this database
 through data models,
 
-00:00:38.380 --> 00:00:42.060
+00:00:38.400 --> 00:00:42.060
 data model objects,
 and we can register our data models
 
-00:00:42.060 --> 00:00:43.120
-in admin.py.
+00:00:42.060 --> 00:00:45.960
+in admin.py, there's not
+too much in this admin.py.
 
-00:00:43.120 --> 00:00:45.960
-There's not too much
-in this admin.py.
-
-00:00:45.960 --> 00:00:47.840
+00:00:45.960 --> 00:00:47.820
 But we really, and so we're
 gonna be talking to things
 
-00:00:47.840 --> 00:00:50.500
+00:00:47.820 --> 00:00:50.500
 like the shell,
 or you can even run scripts in here.
 
@@ -73,31 +70,30 @@ So the whole thing in this lecture,
 we're not talking much
 about the routing,
 
-00:00:55.360 --> 00:00:57.480
+00:00:55.360 --> 00:00:57.500
 or the views,
 or forms, or templates.
 
-00:00:57.480 --> 00:01:00.480
+00:00:57.500 --> 00:01:00.480
 So we're really focused
 down in this area
 
-00:01:00.480 --> 00:01:02.520
+00:01:00.480 --> 00:01:02.540
 of our Django application,
 and it's okay.
 
-00:01:02.520 --> 00:01:03.800
+00:01:02.540 --> 00:01:03.800
 We'll get to the rest of them,
 
-00:01:03.800 --> 00:01:07.040
-and we're just kind of talking
+00:01:03.800 --> 00:01:07.060
+and we're just kinda talking
 about the data modeling now.
 
-00:01:07.040 --> 00:01:11.940
-So, I came to
-databases late in life.
+00:01:07.060 --> 00:01:11.940
+So I came to databases late in life.
 
 00:01:11.940 --> 00:01:14.320
-I saw them a little
+I saw 'em a little
 bit in grad school,
 
 00:01:14.320 --> 00:01:15.460
@@ -105,84 +101,84 @@ which was a very long time ago,
 
 00:01:15.460 --> 00:01:17.880
 and I didn't like
-relational databases much,
+relational database as much,
 
 00:01:17.880 --> 00:01:22.720
 and I went to a job, and I had
 learned relational databases
 
-00:01:22.720 --> 00:01:26.960
+00:01:22.720 --> 00:01:26.940
 for the job, and I actually was
 a pretty advanced programmer
 
-00:01:26.960 --> 00:01:28.320
+00:01:26.940 --> 00:01:28.340
 at that point in time.
 
-00:01:28.320 --> 00:01:32.100
+00:01:28.340 --> 00:01:32.100
 And so they taught me how
 to do data model design,
 
-00:01:32.100 --> 00:01:33.640
+00:01:32.100 --> 00:01:33.620
 and I picked it up really fast,
 
-00:01:33.640 --> 00:01:36.600
+00:01:33.620 --> 00:01:36.580
 and I like totally fell
 in love with databases.
 
-00:01:36.600 --> 00:01:41.120
+00:01:36.580 --> 00:01:41.140
 So model design is a
 interesting problem to solve.
 
-00:01:41.120 --> 00:01:44.680
+00:01:41.140 --> 00:01:44.700
 The basic idea really
 comes down to efficiency
 
-00:01:44.680 --> 00:01:46.840
+00:01:44.700 --> 00:01:46.820
 of storing and retrieving data.
 
-00:01:46.840 --> 00:01:48.320
+00:01:46.820 --> 00:01:48.340
 And it just comes down to like,
 
-00:01:48.320 --> 00:01:51.840
+00:01:48.340 --> 00:01:51.840
 if you build an online
 application like Facebook,
 
-00:01:51.840 --> 00:01:54.080
+00:01:51.840 --> 00:01:54.060
 and if you're not clever
 about how to store your data,
 
-00:01:54.080 --> 00:01:56.040
+00:01:54.060 --> 00:01:56.060
 and somehow every time
 you logged into Facebook,
 
-00:01:56.040 --> 00:01:59.440
+00:01:56.060 --> 00:01:59.420
 you had to read all the
 Facebook's data to finally log in,
 
-00:01:59.440 --> 00:02:04.320
+00:01:59.420 --> 00:02:04.300
 it would literally take
 you two to 3,000 hours
 
-00:02:04.320 --> 00:02:06.600
+00:02:04.300 --> 00:02:06.580
 to log into Facebook if it
 had to read all of its data.
 
-00:02:06.600 --> 00:02:09.000
-Now, obviously,
+00:02:06.580 --> 00:02:08.980
+Now obviously,
 millions of people log in
 
-00:02:09.000 --> 00:02:10.840
+00:02:08.980 --> 00:02:10.820
 per second in Facebook,
 
-00:02:10.840 --> 00:02:12.680
+00:02:10.820 --> 00:02:12.660
 and so obviously they're
 a little faster than that.
 
-00:02:12.680 --> 00:02:15.080
+00:02:12.660 --> 00:02:15.060
 So somewhere between
 days and days and days
 
-00:02:15.080 --> 00:02:16.180
+00:02:15.060 --> 00:02:16.180
 to read the data,
 
 00:02:16.180 --> 00:02:19.160
@@ -192,325 +188,316 @@ million times a second,
 00:02:19.160 --> 00:02:20.880
 in there is where databases win.
 
-00:02:20.880 --> 00:02:24.080
+00:02:20.880 --> 00:02:24.060
 And so at times,
 it seems like when we're building
 
-00:02:24.080 --> 00:02:26.240
+00:02:24.060 --> 00:02:26.220
 a data model, you're like,
 oh, this is so difficult,
 
-00:02:26.240 --> 00:02:28.160
+00:02:26.220 --> 00:02:28.140
 why are we working so hard?
 
-00:02:28.160 --> 00:02:30.920
+00:02:28.140 --> 00:02:30.860
 And the answer is,
 you just can't scale.
 
-00:02:30.920 --> 00:02:32.560
+00:02:30.860 --> 00:02:32.500
 I mean, you can read
 through your data
 
-00:02:32.560 --> 00:02:33.960
+00:02:32.500 --> 00:02:33.940
 for simple data mining things,
 
-00:02:33.960 --> 00:02:35.560
+00:02:33.940 --> 00:02:35.540
 but databases are really important.
 
-00:02:35.560 --> 00:02:36.640
+00:02:35.540 --> 00:02:36.620
 And especially when you're building
 
-00:02:36.640 --> 00:02:39.200
+00:02:36.620 --> 00:02:39.160
 interactive online applications,
 speed's important.
 
-00:02:39.200 --> 00:02:43.560
+00:02:39.160 --> 00:02:43.500
 So it turns out that like
 most things in database,
 
-00:02:43.560 --> 00:02:45.340
+00:02:43.500 --> 00:02:45.300
 you can learn the
 basics pretty quick,
 
-00:02:45.340 --> 00:02:46.900
+00:02:45.300 --> 00:02:46.860
 and the rest of it is
 sort of an art form
 
-00:02:46.900 --> 00:02:49.520
+00:02:46.860 --> 00:02:49.480
 that you learn as you go.
 
-00:02:49.520 --> 00:02:52.520
+00:02:49.480 --> 00:02:52.500
 And so the goal is to
 figure out the data
 
-00:02:52.520 --> 00:02:54.640
+00:02:52.500 --> 00:02:54.620
 that you wanna store
 in your application,
 
-00:02:54.640 --> 00:02:56.640
+00:02:54.620 --> 00:02:56.620
 and then draw a picture,
 
-00:02:56.640 --> 00:02:58.980
+00:02:56.620 --> 00:02:58.940
 spreading that data
 across multiple tables,
 
-00:02:58.980 --> 00:03:01.560
+00:02:58.940 --> 00:03:01.540
 and then creating links
 between those tables.
 
-00:03:01.560 --> 00:03:03.840
+00:03:01.540 --> 00:03:03.820
 So you kind of start
 with a sample data set.
 
-00:03:03.840 --> 00:03:05.240
+00:03:03.820 --> 00:03:05.220
 Now this is where
 we're gonna end up,
 
-00:03:05.240 --> 00:03:07.660
+00:03:05.220 --> 00:03:07.620
 and this is the model for the data
 
-00:03:07.660 --> 00:03:10.040
+00:03:07.620 --> 00:03:09.980
 for this local library
 application that we're building,
 
-00:03:10.040 --> 00:03:12.480
-and this is the thing we're
-gonna keep coming back to
+00:03:09.980 --> 00:03:13.300
+and this is the thing we're gonna
+keep coming back to over and over.
 
-00:03:12.480 --> 00:03:13.320
-over and over.
-
-00:03:13.320 --> 00:03:15.380
+00:03:13.300 --> 00:03:15.340
 So this is the destination,
 
-00:03:15.380 --> 00:03:17.200
+00:03:15.340 --> 00:03:17.140
 but we're not gonna
 hit this destination.
 
-00:03:17.200 --> 00:03:19.520
+00:03:17.140 --> 00:03:19.500
 We're gonna start
 more with the data.
 
-00:03:19.520 --> 00:03:20.920
+00:03:19.500 --> 00:03:20.860
 Now different applications,
 
-00:03:20.920 --> 00:03:22.600
+00:03:20.860 --> 00:03:22.580
 when you work at
 different organizations,
 
-00:03:22.600 --> 00:03:26.080
+00:03:22.580 --> 00:03:26.060
 you're going to find that the
 data model is very important.
 
-00:03:26.080 --> 00:03:28.040
+00:03:26.060 --> 00:03:28.020
 So this is the data
 model of my autograder,
 
-00:03:28.040 --> 00:03:30.840
+00:03:28.020 --> 00:03:30.820
 which is based on a framework
-I built called Tsugi.
+I built called Sugie.
 
-00:03:30.840 --> 00:03:34.060
+00:03:30.820 --> 00:03:34.020
 And so if you were
 to learn this thing,
 
-00:03:34.060 --> 00:03:36.040
+00:03:34.020 --> 00:03:35.980
 early on I say, oh,
 and here's our data model,
 
-00:03:36.040 --> 00:03:37.080
+00:03:35.980 --> 00:03:37.060
 and here's how we store stuff,
 
-00:03:37.080 --> 00:03:38.840
+00:03:37.060 --> 00:03:38.820
 and here's this, that,
 and the other thing.
 
-00:03:38.840 --> 00:03:41.760
+00:03:38.820 --> 00:03:41.740
 And this data model took a
 lot of time to get right,
 
-00:03:41.760 --> 00:03:45.520
+00:03:41.740 --> 00:03:45.500
 and it's a real important
 part of the application.
 
-00:03:45.520 --> 00:03:47.680
+00:03:45.500 --> 00:03:47.660
 And another project I
 work on is called Sakai.
 
-00:03:47.680 --> 00:03:50.240
+00:03:47.660 --> 00:03:50.200
 It's a learning management
 system that's open source.
 
-00:03:50.240 --> 00:03:53.080
+00:03:50.200 --> 00:03:53.060
 And this is a tiny
 fraction of the data model,
 
-00:03:53.080 --> 00:03:54.760
+00:03:53.060 --> 00:03:54.700
 but if you wanna work
 in this application,
 
-00:03:54.760 --> 00:03:57.200
+00:03:54.700 --> 00:03:57.140
 you wanna improve
 something or add a feature,
 
-00:03:57.200 --> 00:03:58.640
+00:03:57.140 --> 00:03:58.620
 you gotta figure
 out this data model,
 
-00:03:58.640 --> 00:04:00.840
+00:03:58.620 --> 00:04:00.780
 because where the data goes,
 
-00:04:00.840 --> 00:04:03.560
+00:04:00.780 --> 00:04:03.540
 it shows up kind of flat
 in the user interface,
 
-00:04:03.560 --> 00:04:04.680
+00:04:03.540 --> 00:04:06.740
 but eventually it's stored
+in very specific locations
 
-00:04:04.680 --> 00:04:07.320
-in very specific
-locations and linked.
+00:04:06.740 --> 00:04:08.700
+and linked, and that's why you
+see all these little boxes,
 
-00:04:07.320 --> 00:04:08.740
-And that's why you see
-all these little boxes,
+00:04:08.700 --> 00:04:12.920
+but then lines. The lines are also
+the links between the various tables.
 
-00:04:08.740 --> 00:04:09.580
-but then lines.
-
-00:04:09.580 --> 00:04:12.960
-The lines are also the links
-between the various tables.
-
-00:04:12.960 --> 00:04:15.380
+00:04:12.920 --> 00:04:15.340
 So there's a whole bunch of theory
 
-00:04:15.380 --> 00:04:18.140
+00:04:15.340 --> 00:04:18.100
 about database normalization,
 and it's important.
 
-00:04:18.140 --> 00:04:18.980
-It really is.
+00:04:18.100 --> 00:04:19.980
+It really is,
+and if you take some time,
 
-00:04:18.980 --> 00:04:22.240
-And if you take some time,
-go ahead and read about it.
+00:04:19.980 --> 00:04:22.220
+you wanna go ahead
+and read about it.
 
-00:04:22.240 --> 00:04:24.040
+00:04:22.220 --> 00:04:24.020
 First normal form,
 second normal form,
 
-00:04:24.040 --> 00:04:27.640
+00:04:24.020 --> 00:04:27.620
 third normal form, third normal
 form, version A and stuff.
 
-00:04:27.640 --> 00:04:28.920
+00:04:27.620 --> 00:04:28.860
 I'm not really into the math.
 
-00:04:28.920 --> 00:04:32.000
+00:04:28.860 --> 00:04:31.980
 I don't really wanna
 explain the math to you.
 
-00:04:32.000 --> 00:04:36.380
+00:04:31.980 --> 00:04:36.340
 The key thing about database
 normalization, ultimately,
 
-00:04:36.380 --> 00:04:40.620
+00:04:36.340 --> 00:04:40.580
 that it can be sort
 of distilled down to,
 
-00:04:40.620 --> 00:04:43.000
+00:04:40.580 --> 00:04:42.980
 don't replicate string data.
 
-00:04:43.000 --> 00:04:46.800
+00:04:42.980 --> 00:04:45.700
 And what I mean by string
-data is like names and URLs
+data is like names,
 
-00:04:46.800 --> 00:04:48.180
-and things like that.
+00:04:45.700 --> 00:04:48.140
+and URLs, and things like that.
 
-00:04:49.520 --> 00:04:51.520
+00:04:49.500 --> 00:04:51.480
 So in a system, ultimately,
 
-00:04:51.520 --> 00:04:56.440
+00:04:51.480 --> 00:04:56.380
 if my email address is stored
 in text in that system,
 
-00:04:56.440 --> 00:04:58.140
+00:04:56.380 --> 00:04:58.100
 it literally should be stored once.
 
-00:04:58.140 --> 00:05:00.800
+00:04:58.100 --> 00:05:00.180
 There should be no email address,
-email address,
 
-00:05:00.800 --> 00:05:01.640
-email address.
+00:05:00.180 --> 00:05:01.380
+email address, email address.
 
-00:05:01.640 --> 00:05:04.000
+00:05:01.380 --> 00:05:03.980
 What you need is to have
 the email address one place,
 
-00:05:04.000 --> 00:05:06.040
+00:05:03.980 --> 00:05:06.000
 and then kind of give that
 email address a number
 
-00:05:06.040 --> 00:05:08.320
+00:05:06.000 --> 00:05:08.300
 and all the places
 you wanna indicate
 
-00:05:08.320 --> 00:05:10.280
+00:05:08.300 --> 00:05:10.220
 about that email address
 you used the number in.
 
-00:05:10.280 --> 00:05:12.840
+00:05:10.220 --> 00:05:12.820
 So these integer
 numbers are the key.
 
-00:05:12.840 --> 00:05:16.400
+00:05:12.820 --> 00:05:16.340
 So we create keys,
 which are the lookup handles,
 
-00:05:16.400 --> 00:05:18.000
-and then we point to those keys.
+00:05:16.340 --> 00:05:17.980
+and then we point to those keys,
 
-00:05:18.000 --> 00:05:20.360
-And we use integers to make
+00:05:17.980 --> 00:05:20.340
+and we use integers to make
 links between the tables
 
-00:05:20.360 --> 00:05:22.760
+00:05:20.340 --> 00:05:22.740
 'cause integers are fast.
 
-00:05:22.760 --> 00:05:24.600
+00:05:22.740 --> 00:05:24.580
 They're the thing that
 computers understand better.
 
-00:05:24.600 --> 00:05:26.720
+00:05:24.580 --> 00:05:26.700
 They understand,
-and computers understand
+computers understand
 
-00:05:26.720 --> 00:05:28.440
+00:05:26.700 --> 00:05:28.440
 and move integers around.
 
 00:05:28.440 --> 00:05:30.420
 They use less data, they calculate,
 
-00:05:30.420 --> 00:05:32.040
+00:05:30.420 --> 00:05:32.060
 they compare really fast.
 
-00:05:32.040 --> 00:05:34.480
+00:05:32.060 --> 00:05:34.460
 And so it's very,
 integers are very important.
 
-00:05:34.480 --> 00:05:39.280
+00:05:34.460 --> 00:05:39.260
 So up next, we're gonna take
 a look at some example data,
 
-00:05:39.280 --> 00:05:42.280
+00:05:39.260 --> 00:05:42.080
 and then we're gonna design
 a data model for that data.
 
-00:05:42.280 --> 00:05:44.860
+00:05:42.080 --> 00:05:44.660
 (upbeat music)
 
-00:05:48.000 --> 00:05:50.920
-(jazz piano music)
+00:05:47.980 --> 00:05:50.560
+(upbeat music)

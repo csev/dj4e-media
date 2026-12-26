@@ -4,12 +4,12 @@ So now we've kind of
 understood a little bit about
 
 2
-00:00:02,460 --> 00:00:05,300
+00:00:02,460 --> 00:00:05,320
 the user object and how
 we do things in templates
 
 3
-00:00:05,300 --> 00:00:07,880
+00:00:05,320 --> 00:00:07,880
 and how we get at the
 URLs for login and logout
 
@@ -19,12 +19,12 @@ and then how we redirect
 back to ourselves.
 
 5
-00:00:10,120 --> 00:00:13,080
+00:00:10,120 --> 00:00:13,000
 Let's talk a little bit
 about the login page itself.
 
 6
-00:00:13,080 --> 00:00:17,200
+00:00:13,000 --> 00:00:17,200
 And so the login page is something
 that's provided by Django,
 
@@ -52,302 +52,301 @@ the codes that, you know,
 gives you errors.
 
 12
-00:00:29,040 --> 00:00:32,120
-That's all taken care of,
-all the views are taken care of.
+00:00:29,040 --> 00:00:30,720
+That's all taken care of.
 
 13
+00:00:30,720 --> 00:00:32,120
+All the views are taken care of.
+
+14
 00:00:32,120 --> 00:00:35,380
 And what we get to do is we
 get to describe a template
 
-14
+15
 00:00:35,380 --> 00:00:37,120
 that controls our look and feel.
 
-15
+16
 00:00:37,120 --> 00:00:39,080
 And so we can have
 a simple login thing
 
-16
-00:00:39,080 --> 00:00:41,280
-or a pretty login thing
-and we can have links
-
 17
-00:00:41,280 --> 00:00:42,920
-to the rest of our application.
+00:00:39,080 --> 00:00:40,680
+or a pretty login thing,
 
 18
+00:00:40,680 --> 00:00:42,920
+and we can have links to
+the rest of our application.
+
+19
 00:00:42,920 --> 00:00:46,120
 And so we want control
 over our login page
 
-19
+20
 00:00:46,120 --> 00:00:48,120
 so it looks like it comes
 from our application
 
-20
+21
 00:00:48,120 --> 00:00:50,800
 rather than having it look
 like it came from Django.
 
-21
+22
 00:00:50,800 --> 00:00:54,120
 So I'm not gonna go
 through in much detail
 
-22
+23
 00:00:54,120 --> 00:00:55,540
 about how this works.
 
-23
+24
 00:00:55,540 --> 00:00:59,540
 You have to create a
 template that can be accessed
 
-24
+25
 00:00:59,540 --> 00:01:02,840
 as registration/login.html.
 
-25
+26
 00:01:02,840 --> 00:01:04,920
 And remember that no
 matter which application
 
-26
+27
 00:01:04,920 --> 00:01:06,800
 in a Django project
 you're working in,
 
-27
+28
 00:01:06,800 --> 00:01:08,200
 those names are global.
 
-28
+29
 00:01:08,200 --> 00:01:11,960
 So for example,
 this name right here,
 
-29
+30
 00:01:11,960 --> 00:01:13,920
 registration/login.html,
 
-30
+31
 00:01:13,920 --> 00:01:17,060
 the fact that it's in my home
 application doesn't matter.
 
-31
+32
 00:01:17,060 --> 00:01:20,120
 And that's why we have
 this extra slash in here.
 
-32
+33
 00:01:20,120 --> 00:01:21,780
 So just 'cause it's in
 the home application
 
-33
+34
 00:01:21,780 --> 00:01:24,080
 doesn't mean it has to be,
 
-34
+35
 00:01:24,080 --> 00:01:26,120
 the home and the registration
 don't have to be the same
 
-35
-00:01:26,120 --> 00:01:27,480
+36
+00:01:26,120 --> 00:01:27,440
 in this particular case.
 
-36
-00:01:27,480 --> 00:01:30,760
+37
+00:01:27,440 --> 00:01:30,760
 And so this is a template
 that if they just do a render,
 
-37
+38
 00:01:30,760 --> 00:01:33,000
 so in their view, in the login view
 
-38
+39
 00:01:33,000 --> 00:01:34,600
 that's somewhere deep in Django,
 
-39
+40
 00:01:34,600 --> 00:01:35,680
 they're just gonna do a render
 
-40
+41
 00:01:35,680 --> 00:01:37,920
 to registration/login.html.
 
-41
+42
 00:01:37,920 --> 00:01:39,920
 You have this somewhere
 in some application
 
-42
+43
 00:01:39,920 --> 00:01:41,880
 because the templates are global.
 
-43
+44
 00:01:41,880 --> 00:01:44,220
 It's gonna find your
 template and put that in.
 
-44
+45
 00:01:44,220 --> 00:01:45,400
 So within this template,
 
-45
+46
 00:01:45,400 --> 00:01:47,800
 there's a few rules that
 you've gotta follow.
 
-46
+47
 00:01:47,800 --> 00:01:49,960
 They're gonna send in you some,
 
-47
+48
 00:01:49,960 --> 00:01:51,840
 they're gonna send some errors.
 
-48
+49
 00:01:51,840 --> 00:01:54,320
 And there's errors,
 if the form has errors,
 
-49
+50
 00:01:54,320 --> 00:01:57,660
 you have to have some
 output that deals with that.
 
-50
-00:01:57,660 --> 00:02:02,020
+51
+00:01:57,660 --> 00:02:02,040
 If next, that's actually that
 next equals parameter, okay?
 
-51
-00:02:02,020 --> 00:02:07,020
-And so if the next is there,
-
 52
-00:02:07,020 --> 00:02:08,560
-and you've come into this login,
+00:02:02,040 --> 00:02:07,040
+And so if the next is there
 
 53
+00:02:07,040 --> 00:02:08,560
+and you've come into this login,
+
+54
 00:02:08,560 --> 00:02:09,920
 this one's a little bit weird.
 
-54
+55
 00:02:09,920 --> 00:02:12,340
 If you have a going forward page,
 
-55
+56
 00:02:12,340 --> 00:02:15,080
 that means you came from a page
 
-56
+57
 00:02:15,080 --> 00:02:16,240
 and you're gonna go back to a page.
 
-57
+58
 00:02:16,240 --> 00:02:18,140
 If the authentication happens,
 
-58
+59
 00:02:18,140 --> 00:02:21,920
 that means you've been logged in,
 you went to the page,
 
-59
+60
 00:02:21,920 --> 00:02:23,420
 the page kicked you back
 
-60
-00:02:23,420 --> 00:02:26,780
+61
+00:02:23,420 --> 00:02:26,760
 because it's protected by
 more than just logged in user.
 
-61
-00:02:26,780 --> 00:02:28,720
+62
+00:02:26,760 --> 00:02:28,720
 Okay, so this little bit right here,
 
-62
+63
 00:02:28,720 --> 00:02:30,760
 this is a little bit subtle.
 
-63
+64
 00:02:30,760 --> 00:02:32,900
 If you're not logged in,
 that's kind of the normal case.
 
-64
+65
 00:02:32,900 --> 00:02:34,840
 Please log in to see the site.
 
-65
+66
 00:02:34,840 --> 00:02:38,480
 And then we basically
 create a simple form.
 
-66
+67
 00:02:38,480 --> 00:02:40,540
 We're gonna post to the login URL.
 
-67
+68
 00:02:40,540 --> 00:02:43,000
 That just looks up the login URL.
 
-68
+69
 00:02:43,000 --> 00:02:46,200
 And we've got this context
-variable called form,
+variable called form
 
-69
+70
 00:02:46,200 --> 00:02:47,660
 and we can print that out.
 
-70
+71
 00:02:47,660 --> 00:02:52,160
 That form has all of
 the input stuff in it.
 
-71
-00:02:52,160 --> 00:02:54,980
+72
+00:02:52,160 --> 00:02:54,960
 We're gonna talk about
 forms coming up soon.
 
-72
-00:02:54,980 --> 00:02:56,840
+73
+00:02:54,960 --> 00:02:56,840
 And so that's what generates.
 
-73
+74
 00:02:56,840 --> 00:03:00,320
 This form here generates
 all this stuff right here.
 
-74
+75
 00:03:00,320 --> 00:03:02,160
 And so there could be a
 bunch of things in there.
 
-75
+76
 00:03:02,160 --> 00:03:05,320
 But the form is a variable
 created by the view
 
-76
-00:03:05,320 --> 00:03:08,840
-that has all the input
-names and areas, et cetera,
-
 77
-00:03:08,840 --> 00:03:09,680
-that it wants.
+00:03:05,320 --> 00:03:09,680
+that has all the input names and
+areas, et cetera, that it wants.
 
 78
 00:03:09,680 --> 00:03:11,960
@@ -370,19 +369,19 @@ next back as a hidden field.
 
 82
 00:03:20,260 --> 00:03:22,980
-Now a hidden form field
-is just like a text field,
+Now, a hidden form field
+is just like a text field
 
 83
 00:03:22,980 --> 00:03:24,720
 except that it doesn't show up here.
 
 84
-00:03:24,720 --> 00:03:25,960
+00:03:24,720 --> 00:03:25,920
 And so that's in there.
 
 85
-00:03:25,960 --> 00:03:28,160
+00:03:25,920 --> 00:03:28,160
 And if you were to view source,
 you would see that.
 
@@ -397,12 +396,12 @@ it needs to know where
 we're gonna go next.
 
 88
-00:03:33,120 --> 00:03:35,300
+00:03:33,120 --> 00:03:35,280
 So then if you're
 successfully logged in,
 
 89
-00:03:35,300 --> 00:03:36,720
+00:03:35,280 --> 00:03:36,720
 it's gonna log you in, say yay,
 
 90
@@ -419,23 +418,22 @@ And that's our way of,
 it's gonna give us the next value
 
 93
-00:03:43,880 --> 00:03:46,440
-inside this template,
-but we have to give it back
+00:03:43,880 --> 00:03:46,880
+inside this template, but we
+have to give it back to the view
 
 94
-00:03:46,440 --> 00:03:50,520
-to the view when we
-post back into the view.
+00:03:46,880 --> 00:03:49,400
+when we post back into the view.
 
 95
-00:03:50,520 --> 00:03:51,360
+00:03:49,400 --> 00:03:52,440
 So like I mentioned,
+there's a whole bunch of data
 
 96
-00:03:51,360 --> 00:03:54,120
-there's a whole bunch
-of data that we can get.
+00:03:52,440 --> 00:03:54,120
+that we can get.
 
 97
 00:03:54,120 --> 00:03:56,120
@@ -469,102 +467,101 @@ user data in Python.
 It's in a little different spot.
 
 104
-00:04:13,200 --> 00:04:15,160
+00:04:13,200 --> 00:04:15,120
 It's in the request.
 
 105
-00:04:15,160 --> 00:04:18,660
+00:04:15,120 --> 00:04:18,640
 So I just changed the
 name of request to req.
 
 106
-00:04:18,660 --> 00:04:21,000
+00:04:18,640 --> 00:04:20,960
 That's just a variable
 name you pick.
 
 107
-00:04:21,000 --> 00:04:25,060
+00:04:20,960 --> 00:04:25,000
 I will generally always
 write it as request or req.
 
 108
-00:04:25,060 --> 00:04:31,000
+00:04:25,000 --> 00:04:30,960
 And so the user information
 that is pretty much the same
 
 109
-00:04:31,000 --> 00:04:36,000
+00:04:30,960 --> 00:04:35,960
 as what's in the template tag,
 well, template context user.
 
 110
-00:04:36,000 --> 00:04:39,860
+00:04:35,960 --> 00:04:39,820
 User is authenticated.
 
 111
-00:04:39,860 --> 00:04:41,440
+00:04:39,820 --> 00:04:41,400
 Their username, their email,
 
 112
-00:04:41,440 --> 00:04:44,800
+00:04:41,400 --> 00:04:44,760
 I could have had a
 req.user.id if I wanted here.
 
 113
-00:04:44,800 --> 00:04:46,640
+00:04:44,760 --> 00:04:46,600
 And otherwise, it's not logged in.
 
 114
-00:04:46,640 --> 00:04:50,840
+00:04:46,600 --> 00:04:50,800
 And then I just throw this
 back as a simple HTTP response.
 
 115
-00:04:50,840 --> 00:04:52,100
+00:04:50,800 --> 00:04:52,080
 This isn't all that useful.
 
 116
-00:04:52,100 --> 00:04:55,360
+00:04:52,080 --> 00:04:55,320
 It's just showing you
 how to get your hands
 
 117
-00:04:55,360 --> 00:04:57,800
+00:04:55,320 --> 00:04:57,760
 on those values if you're in Python.
 
 118
-00:04:57,800 --> 00:04:59,800
+00:04:57,760 --> 00:04:59,760
 So sometimes you're in Python.
 
 119
-00:04:59,800 --> 00:05:01,440
+00:04:59,760 --> 00:05:01,400
 Sometimes you're in templates.
 
 120
-00:05:01,440 --> 00:05:04,120
+00:05:01,400 --> 00:05:04,100
 Quite commonly, you're in templates.
 
 121
-00:05:04,120 --> 00:05:07,400
+00:05:04,100 --> 00:05:07,380
 So I've been talking about a view
 
 122
-00:05:07,400 --> 00:05:09,440
+00:05:07,380 --> 00:05:09,420
 that requires a logged in user.
 
 123
-00:05:09,440 --> 00:05:11,800
-And so again,
-imagine something where
+00:05:09,420 --> 00:05:11,440
+And so again, imagine something
 
 124
-00:05:11,800 --> 00:05:15,240
-you're sort of reading your
-messages on a online system.
+00:05:11,440 --> 00:05:15,240
+where you're sort of reading
+your messages on a online system
 
 125
 00:05:15,240 --> 00:05:18,560
-And you bookmark the
+and you bookmark the
 message reading URL.
 
 126
@@ -610,12 +607,12 @@ of ways in views
 135
 00:05:36,920 --> 00:05:39,760
 to write that kind of
-feature that basically says,
+feature that basically says
 
 136
 00:05:39,760 --> 00:05:42,400
-this view is fine,
-but only fine for logged in users.
+this view is fine but only
+fine for logged in users.
 
 137
 00:05:42,400 --> 00:05:43,640
@@ -631,18 +628,17 @@ see if user is authenticated.
 So I have two views in here.
 
 140
-00:05:49,880 --> 00:05:52,160
-One is, I'm gonna
-protect it manually.
+00:05:49,880 --> 00:05:52,180
+One is I'm gonna protect it manually
 
 141
-00:05:52,160 --> 00:05:54,200
-And that's so you
-can see how it works.
+00:05:52,180 --> 00:05:54,200
+and that's so you
+can see how it works,
 
 142
 00:05:54,200 --> 00:05:56,520
-But it's really not
+but it's really not
 the right way to do it.
 
 143
@@ -664,31 +660,31 @@ Always a better way in Django.
 So here we have a class-based view.
 
 147
-00:06:05,560 --> 00:06:09,040
+00:06:05,560 --> 00:06:09,060
 And we ask, is the
 user authenticated?
 
 148
-00:06:09,040 --> 00:06:12,760
+00:06:09,060 --> 00:06:12,760
 If the user is authenticated,
 we just do whatever.
 
 149
-00:06:12,760 --> 00:06:14,720
+00:06:12,760 --> 00:06:14,680
 Now there might be a whole
 bunch of stuff in here.
 
 150
-00:06:14,720 --> 00:06:15,880
+00:06:14,680 --> 00:06:15,920
 There might be a whole bunch of,
 
 151
-00:06:15,880 --> 00:06:18,720
+00:06:15,920 --> 00:06:18,760
 but I'm just gonna render the
 thing so that that's a view.
 
 152
-00:06:18,720 --> 00:06:21,720
+00:06:18,760 --> 00:06:21,720
 So I'm protecting this
 particular manual protected view.
 
@@ -698,427 +694,407 @@ But if you're authenticated,
 you can see it, right?
 
 154
-00:06:25,480 --> 00:06:26,800
+00:06:25,480 --> 00:06:26,760
 It doesn't do anything in particular
 
 155
-00:06:26,800 --> 00:06:29,440
+00:06:26,760 --> 00:06:29,440
 other than dump a bunch of data out.
 
 156
-00:06:29,440 --> 00:06:31,200
+00:06:29,440 --> 00:06:32,080
 If you're not authenticated,
+then I'm gonna construct
 
 157
-00:06:31,200 --> 00:06:34,360
-then I'm gonna construct a
-login URL by calling reverse.
+00:06:32,080 --> 00:06:34,360
+a login URL by calling reverse.
 
 158
-00:06:34,360 --> 00:06:37,760
+00:06:34,360 --> 00:06:37,720
 Say, look up the URL for login,
 add a question mark,
 
 159
-00:06:37,760 --> 00:06:39,920
+00:06:37,720 --> 00:06:39,880
 and then add the request path,
 
 160
-00:06:39,920 --> 00:06:42,640
+00:06:39,880 --> 00:06:42,600
 which means wherever we're at,
 come back to it.
 
 161
-00:06:42,640 --> 00:06:46,520
+00:06:42,600 --> 00:06:46,480
 So that's the next,
 and that's gonna put next equals,
 
 162
-00:06:46,520 --> 00:06:48,000
+00:06:46,480 --> 00:06:47,960
 blah, blah, blah, blah, blah, blah.
 
 163
-00:06:48,000 --> 00:06:50,120
+00:06:47,960 --> 00:06:50,080
 And then instead of
 returning a render,
 
 164
-00:06:50,120 --> 00:06:53,520
+00:06:50,080 --> 00:06:53,480
 we return a redirect and say,
 okay, go to the login URL.
 
 165
-00:06:53,520 --> 00:06:55,480
+00:06:53,480 --> 00:06:55,460
 So the way this is gonna work is,
 
 166
-00:06:55,480 --> 00:06:59,640
-it's gonna come in once,
-right, you're not logged in,
+00:06:55,460 --> 00:06:58,400
+it's gonna come in once, right?
 
 167
-00:06:59,640 --> 00:07:01,960
-so it's redirecting,
-it's gonna go out,
+00:06:58,400 --> 00:07:00,540
+You're not logged in,
+so it's redirecting.
 
 168
-00:07:01,960 --> 00:07:03,560
-but then it's gonna
-come in back again,
+00:07:00,540 --> 00:07:03,520
+It's gonna go out, but then
+it's gonna come in back again
 
 169
-00:07:03,560 --> 00:07:05,080
-and this time the user's redirected
+00:07:03,520 --> 00:07:05,040
+and this time the user's redirected,
 
 170
-00:07:05,080 --> 00:07:06,680
+00:07:05,040 --> 00:07:06,640
 and so it's gonna show you the page.
 
 171
-00:07:06,680 --> 00:07:09,400
+00:07:06,640 --> 00:07:09,360
 So you end up going
 through this twice.
 
 172
-00:07:09,400 --> 00:07:11,360
+00:07:09,360 --> 00:07:11,320
 Now, that's the bad way to do it,
 
 173
-00:07:11,360 --> 00:07:13,960
+00:07:11,320 --> 00:07:13,880
 or the wordy way to do it.
 
 174
-00:07:13,960 --> 00:07:15,760
+00:07:13,880 --> 00:07:15,720
 I mean, it's only
 five lines of code,
 
 175
-00:07:15,760 --> 00:07:18,160
+00:07:15,720 --> 00:07:18,120
 but I don't like five lines of code.
 
 176
-00:07:18,160 --> 00:07:21,080
-So there's this thing
-called a mix-in,
+00:07:18,120 --> 00:07:21,040
+So there's this
+thing called a mixin,
 
 177
-00:07:21,080 --> 00:07:24,080
-and a mix-in is a class.
+00:07:21,040 --> 00:07:24,040
+and a mixin is a class.
 
 178
-00:07:24,080 --> 00:07:25,800
-The idea of a mix-in
-is that, you know,
+00:07:24,040 --> 00:07:26,920
+The idea of a mixin is that
+we have kind of an inherited
 
 179
-00:07:25,800 --> 00:07:27,440
-we have kind of an inherited class,
+00:07:26,920 --> 00:07:29,600
+class, we inherit
+things that are like
 
 180
-00:07:27,440 --> 00:07:30,920
-we inherit things that are
-like just a feature almost.
+00:07:29,600 --> 00:07:30,880
+just a feature almost.
 
 181
-00:07:30,920 --> 00:07:33,760
+00:07:30,880 --> 00:07:33,720
 So what we're doing is we're
-gonna take our protect view,
+gonna take our protect view.
 
 182
-00:07:33,760 --> 00:07:35,720
-it really extends a view,
+00:07:33,720 --> 00:07:37,240
+It really extends a view,
+but it's gonna also add
 
 183
-00:07:35,720 --> 00:07:38,360
-but it's gonna also
-add the capabilities
+00:07:37,240 --> 00:07:40,240
+the capabilities of
+LoginRequiredMixin.
 
 184
-00:07:38,360 --> 00:07:40,240
-of login-required mix-in.
-
-185
 00:07:40,240 --> 00:07:43,600
-So login-required mix-in
+So LoginRequiredMixin
 basically says to Django,
 
-186
+185
 00:07:43,600 --> 00:07:46,520
 if this is here,
 hey, I wanna do this.
 
-187
+186
 00:07:46,520 --> 00:07:49,080
 Don't let the user into
 this particular view.
 
-188
+187
 00:07:49,080 --> 00:07:50,200
 You protect the view.
 
-189
+188
 00:07:50,200 --> 00:07:52,040
 So this is another protected view,
 
-190
+189
 00:07:52,040 --> 00:07:55,080
 but by simply including
 this little signal
 
-191
-00:07:55,080 --> 00:07:56,560
-that says login-required mix-in,
-
-192
-00:07:56,560 --> 00:07:58,920
+190
+00:07:55,080 --> 00:07:58,920
+that says LoginRequiredMixin,
 I've mixed this into my view,
 
-193
+191
 00:07:58,920 --> 00:08:01,520
 then it does all this work for us.
 
-194
+192
 00:08:01,520 --> 00:08:05,560
-So what'll happen is,
-it won't even come in, right?
+So what'll happen is it
+won't even come in, right?
 
-195
+193
 00:08:05,560 --> 00:08:07,800
 It won't even come in if
 the user's not logged in.
 
-196
+194
 00:08:07,800 --> 00:08:10,160
 It will redirect and then come back,
 
-197
+195
 00:08:10,160 --> 00:08:12,520
 and then let this
 code in the get run
 
-198
+196
 00:08:12,520 --> 00:08:14,840
 only when the user's logged in.
 
-199
+197
 00:08:14,840 --> 00:08:17,560
 And so this is by far the
 most common way to do it,
 
-200
+198
 00:08:17,560 --> 00:08:19,440
-is just called
-login-required mix-in,
+is just called LoginRequiredMixin,
 
-201
+199
 00:08:19,440 --> 00:08:22,360
 saving you from writing all
 these lines of code, right?
 
-202
+200
 00:08:22,360 --> 00:08:23,720
 So all these extra things,
 
-203
+201
 00:08:23,720 --> 00:08:25,880
 'cause do I remember how to do this?
 
-204
+202
 00:08:25,880 --> 00:08:28,480
 What if I write that 5,000
 times in an application?
 
-205
+203
 00:08:28,480 --> 00:08:31,760
 It's really kinda silly when
-we've got login-required mix-in
+we've got LoginRequiredMixin
 
-206
+204
 00:08:31,760 --> 00:08:33,840
 that takes care of all this stuff.
 
-207
+205
 00:08:33,840 --> 00:08:36,280
 And just to review,
 this is what that view looks like.
 
-208
+206
 00:08:36,280 --> 00:08:39,080
 It just sorta dumps
 all that stuff out.
 
-209
+207
 00:08:39,080 --> 00:08:41,960
 I use the same view for,
 I mean, I use the same template
 
-210
+208
 00:08:41,960 --> 00:08:44,880
 for all of these views.
 
-211
-00:08:44,880 --> 00:08:48,840
-So login, like many things
-in Django, is simple.
+209
+00:08:44,880 --> 00:08:49,680
+So login, like many things in
+Django, is simple. It's easy.
 
-212
-00:08:48,840 --> 00:08:49,680
-It's easy.
-
-213
-00:08:49,680 --> 00:08:53,020
+210
+00:08:49,680 --> 00:08:53,000
 You add the things to installed
 apps and URL patterns.
 
-214
-00:08:53,020 --> 00:08:54,720
+211
+00:08:53,000 --> 00:08:54,720
 You make yourself a template.
 
-215
+212
 00:08:54,720 --> 00:08:56,200
 I didn't go into great detail.
 
-216
+213
 00:08:56,200 --> 00:08:57,680
 Django has great documentation
 
-217
-00:08:57,680 --> 00:08:59,920
+214
+00:08:57,680 --> 00:08:59,880
 if you wanna get
 really sophisticated.
 
-218
-00:08:59,920 --> 00:09:02,000
-What I tend to do is I
-get one or two templates
+215
+00:08:59,880 --> 00:09:02,920
+What I tend to do is I get one or
+two templates working for login.
 
-219
-00:09:02,000 --> 00:09:02,920
-working for login.
-
-220
+216
 00:09:02,920 --> 00:09:04,800
 I'm like, I wanna use this
 one today, or that one.
 
-221
+217
 00:09:04,800 --> 00:09:07,920
 So this is where the sample
 code has two different logins
 
-222
+218
 00:09:07,920 --> 00:09:09,080
 that we're gonna use.
 
-223
+219
 00:09:09,080 --> 00:09:11,000
 One is a simple local login,
 
-224
+220
 00:09:11,000 --> 00:09:13,000
 and the other one
 actually is a login
 
-225
+221
 00:09:13,000 --> 00:09:15,680
 when we're gonna use
 GitHub to do our logins.
 
-226
+222
 00:09:15,680 --> 00:09:20,040
-You can get yourself,
-you get your URLs for login
+You can get your URLs for login
 
-227
+223
 00:09:20,040 --> 00:09:23,080
 with reverse, reverse lazy,
 or the URL template tag.
 
-228
+224
 00:09:23,080 --> 00:09:24,380
 And then if we wanna come back,
 
-229
+225
 00:09:24,380 --> 00:09:26,720
 we add an X parameter to those URLs.
 
-230
+226
 00:09:26,720 --> 00:09:28,440
 And then when we have
 a view and we say,
 
-231
+227
 00:09:28,440 --> 00:09:31,360
 look, this view is gonna
 depend on request.user
 
-232
+228
 00:09:31,360 --> 00:09:35,640
 or the user template tag,
 
-233
-00:09:35,640 --> 00:09:37,420
-just add login required mixin,
+229
+00:09:35,640 --> 00:09:37,400
+just add LoginRequiredMixin,
 
-234
-00:09:37,420 --> 00:09:39,780
+230
+00:09:37,400 --> 00:09:39,780
 and then Django takes
 care of making sure
 
-235
+231
 00:09:39,780 --> 00:09:42,280
 that you can't get to the
 view unless you're logged in.
 
-236
+232
 00:09:42,280 --> 00:09:43,360
 And if you try to get to the view,
 
-237
+233
 00:09:43,360 --> 00:09:44,720
 it tries to let you log in.
 
-238
+234
 00:09:44,720 --> 00:09:46,520
 And if you were
 logged in successful,
 
-239
+235
 00:09:46,520 --> 00:09:49,480
 you come back to the view and
 it's all transparent to you.
 
-240
+236
 00:09:49,480 --> 00:09:53,720
 And it's literally just one
 little comma thing in the create.
 
-241
+237
 00:09:53,720 --> 00:09:54,920
 So it's pretty simple.
 
-242
+238
 00:09:54,920 --> 00:09:56,080
 It's pretty awesome.
 
-243
+239
 00:09:56,080 --> 00:09:58,680
 I just want you to
 understand what's going on
 
-244
+240
 00:09:58,680 --> 00:10:03,080
 'cause again, sometimes the
 fewer the lines of code to write,
 
-245
-00:10:03,080 --> 00:10:05,000
-the harder it is to understand.
+241
+00:10:03,080 --> 00:10:05,900
+the harder it is to
+understand. Cheers.
 
-246
-00:10:05,000 --> 00:10:05,900
-Cheers.
-
-247
+242
 00:10:05,900 --> 00:10:08,480
 (upbeat music)

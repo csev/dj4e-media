@@ -1,2197 +1,2146 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.400
-- Hello and welcome to another
-code walkthrough for Django for
+00:00:00.000 --> 00:00:05.620
+Hello and welcome to another code
+walk-through for Django for Everybody.
 
-00:00:04.400 --> 00:00:05.000
-Everybody.
+00:00:05.620 --> 00:00:11.180
+In this we're going to walk through
+the how to handle pictures and in
 
-00:00:05.000 --> 00:00:10.000
-In this, we're going to walk
-through the how to handle pictures.
+00:00:11.180 --> 00:00:12.660
+our DJ Free samples
 
-00:00:10.000 --> 00:00:14.000
-And in our DJ4E samples,
+00:00:12.660 --> 00:00:14.700
 I'm going to walk through the code.
 
-00:00:14.000 --> 00:00:20.000
-So first, let's walk through
+00:00:14.700 --> 00:00:20.080
+So first let's walk through
 just how it basically works.
 
-00:00:20.000 --> 00:00:24.000
+00:00:20.080 --> 00:00:24.020
 It's a CRUD application.
 
-00:00:24.000 --> 00:00:27.000
-This is CRUD.
+00:00:24.020 --> 00:00:33.340
+This is CRUD and now we have this
+browsing to upload a file and so we'll
 
-00:00:27.000 --> 00:00:32.000
-And now we have this
-browsing to upload a file.
+00:00:33.340 --> 00:00:37.860
+upload that file and then when we
+look at it we're going to see it.
 
-00:00:32.000 --> 00:00:35.000
-And so we'll upload that file.
+00:00:37.860 --> 00:00:41.600
+If I click on the picture I
+get kind of this overlay view.
 
-00:00:35.000 --> 00:00:38.000
-And then when we look at it,
-we're going to see it.
+00:00:41.600 --> 00:00:47.220
+That's all JavaScript and then
+I hide it and I can upload it.
 
-00:00:38.000 --> 00:00:41.000
-If I click on the picture,
-I get kind of this overlay view.
-
-00:00:41.000 --> 00:00:44.000
-That's all JavaScript.
-And then I hide it.
-
-00:00:44.000 --> 00:00:49.000
-And I can upload it.
+00:00:47.220 --> 00:00:49.260
 I can edit and delete it.
 
-00:00:49.000 --> 00:00:54.000
+00:00:49.260 --> 00:00:54.400
 So let me kind of walk
 through how this works.
 
-00:00:54.000 --> 00:00:59.000
+00:00:54.400 --> 00:00:59.260
 So first off,
 let's take a look at urls.py.
 
-00:00:59.000 --> 00:01:03.000
+00:00:59.260 --> 00:01:03.780
 There's nothing
 particularly special.
 
-00:01:03.000 --> 00:01:06.000
+00:01:03.780 --> 00:01:06.180
 The whole pattern
 is kind of the same.
 
-00:01:06.000 --> 00:01:10.000
+00:01:06.180 --> 00:01:11.780
 I'll come back to this particular
-URL, the actual picture,
+URL, the actual picture, the thing
 
-00:01:10.000 --> 00:01:14.000
-the thing that, in a sense,
+00:01:11.780 --> 00:01:13.020
+that in a sense
+
+00:01:13.020 --> 00:01:14.260
 serves the picture.
 
-00:01:14.000 --> 00:01:19.000
-So if I open this,
-view the image in a new tab,
+00:01:14.260 --> 00:01:20.548
+So if I open this, view the image
+in a new tab, well it's this URL
 
-00:01:19.000 --> 00:01:23.000
-well, it's this URL that's
-actually serving the image.
+00:01:20.548 --> 00:01:21.120
+that's
 
-00:01:23.000 --> 00:01:26.000
-This image is stored
-in the database.
+00:01:21.120 --> 00:01:22.580
+actually serving
 
-00:01:26.000 --> 00:01:29.000
-And so we'll come back
-to that particular one.
+00:01:22.580 --> 00:01:23.580
+the image.
 
-00:01:29.000 --> 00:01:33.000
-It's the stream file view.
+00:01:23.580 --> 00:01:28.440
+This image is stored in the database
+and so we'll come back to that
 
-00:01:33.000 --> 00:01:36.000
-So let's go back to all pics.
+00:01:28.440 --> 00:01:29.860
+particular one, it's
 
-00:01:36.000 --> 00:01:39.000
-And let's start taking a look first.
+00:01:29.860 --> 00:01:33.280
+the stream file view.
 
-00:01:39.000 --> 00:01:43.000
-Let's go at the model first, because
+00:01:33.280 --> 00:01:39.700
+So let's go back to all pics and
+let's start taking a look first.
+
+00:01:39.700 --> 00:01:43.140
+Let's go at the model first because
 this is where everything starts.
 
-00:01:43.000 --> 00:01:46.000
-Sure, let's go put the model here.
+00:01:43.140 --> 00:01:49.640
+Sure, let's go put the model here,
+put the views there, and the forms
 
-00:01:46.000 --> 00:01:49.000
-Put the views there.
+00:01:49.640 --> 00:01:51.940
+there. Okay,
+so let's start the model.
 
-00:01:49.000 --> 00:01:51.000
-And the forms there.
+00:01:51.940 --> 00:01:54.020
+We'll start from the
+back and forwards.
 
-00:01:51.000 --> 00:01:54.000
-So let's start the model.
-We'll start from the back forwards.
+00:01:54.020 --> 00:01:57.590
+So if we were to go look at the
+admin, I think I've got the admin
 
-00:01:54.000 --> 00:01:56.000
-So if we were to go
-look at the admin,
+00:01:57.590 --> 00:01:59.180
+hidden in this particular
 
-00:01:56.000 --> 00:02:02.000
-I think I've got the admin
-hidden in this particular one.
+00:01:59.180 --> 00:02:00.420
+one.
 
-00:02:02.000 --> 00:02:06.000
+00:02:00.420 --> 00:02:07.820
 Let's take a look at admin.py.
 
-00:02:06.000 --> 00:02:09.000
-Yeah, so this is one of the things.
+00:02:07.820 --> 00:02:10.620
+So this is one of the things,
+let me show you how the admin works.
 
-00:02:09.000 --> 00:02:12.000
-Let me show you how the admin works.
+00:02:10.620 --> 00:02:15.420
+I hope I got admin going, probably
+don't have my admin account.
 
-00:02:12.000 --> 00:02:14.000
-I hope I got admin going.
+00:02:15.420 --> 00:02:19.860
+Oh, there we are, we have admin.
 
-00:02:14.000 --> 00:02:18.000
-I probably don't have
-my admin account.
-
-00:02:18.000 --> 00:02:20.000
-There we are. We have admin.
-
-00:02:20.000 --> 00:02:23.000
+00:02:19.860 --> 00:02:23.500
 So if I'm to take
 a look at the pics.
 
-00:02:23.000 --> 00:02:32.990
+00:02:23.500 --> 00:02:31.790
 So it turned out that I didn't want
 either of these two things to show
 
-00:02:32.990 --> 00:02:33.000
-up,
+00:02:31.790 --> 00:02:33.540
+up because it
 
-00:02:33.000 --> 00:02:36.540
-because it turned out it made it
-difficult because I couldn't update
+00:02:33.540 --> 00:02:37.100
+turned out it made it difficult
+because I couldn't update things.
 
-00:02:36.540 --> 00:02:37.000
-things.
+00:02:37.100 --> 00:02:42.820
+So you won't see picture or content
+type here in admin, and I do that
 
-00:02:37.000 --> 00:02:42.000
-So you won't see picture or
-content type here in admin.
+00:02:42.820 --> 00:02:45.100
+by excluding this.
 
-00:02:42.000 --> 00:02:45.000
-And I do that by excluding this.
-
-00:02:45.000 --> 00:02:51.000
+00:02:45.100 --> 00:02:50.670
 Instead of doing the shortcut, I'm
-going to register for the model pic,
+going to register for the model pic
 
-00:02:51.000 --> 00:02:54.620
-this particular class, and it
-allows me to have this class-wide
+00:02:50.670 --> 00:02:51.940
+this particular
 
-00:02:54.620 --> 00:02:57.000
-variable called exclude,
+00:02:51.940 --> 00:02:56.310
+class and it allows me to have this
+class-wide variable called exclude
 
-00:02:57.000 --> 00:02:59.000
-so that I don't show those things.
+00:02:56.310 --> 00:02:57.500
+so that I don't show
 
-00:02:59.000 --> 00:03:01.000
-And so that's just a
-little trick on admin,
+00:02:57.500 --> 00:02:58.500
+those things.
 
-00:03:01.000 --> 00:03:05.460
-so that when you see it, when they're
-in the database, they're just not
+00:02:58.500 --> 00:03:02.290
+And so that's just a little trick
+on admin so that when you see it,
 
-00:03:05.460 --> 00:03:06.000
-there.
+00:03:02.290 --> 00:03:03.260
+when they're in the
 
-00:03:06.000 --> 00:03:10.260
-Because the admin interface is
-not smart enough to update these
+00:03:03.260 --> 00:03:08.030
+database, they're just not there
+because the admin interface is not
 
-00:03:10.260 --> 00:03:13.000
-pictures the way I
-want to update them.
+00:03:08.030 --> 00:03:09.580
+smart enough to update
 
-00:03:13.000 --> 00:03:16.000
-So I can hide that.
+00:03:09.580 --> 00:03:12.660
+these pictures the way
+I want to update them.
 
-00:03:16.000 --> 00:03:20.370
-So in the model,
-we've got a binary field,
-which is like a blob if you're
+00:03:12.660 --> 00:03:15.780
+So I'm going to hide that.
 
-00:03:20.370 --> 00:03:21.000
-into databases,
+00:03:15.780 --> 00:03:19.336
+So in the model, we've got a binary
+field, which is like a blob if
 
-00:03:21.000 --> 00:03:24.000
-and I'm allowing it to be
-null and blank and editable.
+00:03:19.336 --> 00:03:19.660
+you're
 
-00:03:24.000 --> 00:03:26.000
+00:03:19.660 --> 00:03:23.980
+into databases and I'm allowing it
+to be null and blank and editable.
+
+00:03:23.980 --> 00:03:26.060
 And then there is this thing
 called the content type.
 
-00:03:26.000 --> 00:03:34.000
-And the content type is -- I'm
-going to open this in a new window.
+00:03:26.060 --> 00:03:33.890
+And the content type is-- let me
+open this in a new window and copy
 
-00:03:34.000 --> 00:03:36.000
-And I copy this location.
+00:03:33.890 --> 00:03:36.220
+this location.
 
-00:03:36.000 --> 00:03:44.000
-So if I were to do a view
-developer console network,
+00:03:36.220 --> 00:03:43.250
+So if I were to do a view, develop
+a console network, one of the things
 
-00:03:44.000 --> 00:03:50.500
-one of the things when you're serving
-images is that you've got to set
+00:03:43.250 --> 00:03:45.420
+when you're serving
 
-00:03:50.500 --> 00:03:52.000
-the MIME type.
+00:03:45.420 --> 00:03:52.120
+images is that you've
+got to set the MIME type.
 
-00:03:52.000 --> 00:03:55.000
-So this is a GET request,
-and it's sent a bunch of data.
+00:03:52.120 --> 00:03:56.000
+So this is a GET request and it's
+sent a bunch of data, but if I look
 
-00:03:55.000 --> 00:03:59.170
-But if I look at the headers here,
+00:03:56.000 --> 00:03:57.340
+at the headers here,
+
+00:03:57.340 --> 00:04:01.660
 the response header includes this
-
-00:03:59.170 --> 00:04:02.000
 header called the content type.
 
-00:04:02.000 --> 00:04:05.000
+00:04:01.660 --> 00:04:03.900
 Oh, no, that was the icon.
 
-00:04:05.000 --> 00:04:07.000
-What am I doing? Persist Logs.
+00:04:03.900 --> 00:04:05.900
+What am I doing?
 
-00:04:07.000 --> 00:04:09.000
-I'll clear this. It's not the icon.
+00:04:05.900 --> 00:04:06.900
+Persist logs.
 
-00:04:09.000 --> 00:04:13.000
+00:04:06.900 --> 00:04:08.340
+I'll clear this.
+
+00:04:08.340 --> 00:04:09.340
+It's not the icon.
+
+00:04:09.340 --> 00:04:13.620
 That was the icon,
 but let me retrash this.
 
-00:04:13.000 --> 00:04:16.000
-And so this is the actual PNG.
+00:04:13.620 --> 00:04:17.460
+And so this is the actual PNG
+and then the icon comes as well.
 
-00:04:16.000 --> 00:04:17.000
-And then the icon comes as well.
+00:04:17.460 --> 00:04:21.540
+Of course, the icon's that little
+picture, but the content type is
 
-00:04:17.000 --> 00:04:20.000
-Of course, the icon's
-that little picture.
+00:04:21.540 --> 00:04:22.660
+image slash PNG.
 
-00:04:20.000 --> 00:04:22.000
-But the content type is image/png.
-
-00:04:22.000 --> 00:04:24.000
+00:04:22.660 --> 00:04:24.560
 And that's really important.
 
-00:04:24.000 --> 00:04:27.420
+00:04:24.560 --> 00:04:27.720
 When you're uploading the file, you
-get to have it, and then you have
+get to have it and then you have to
 
-00:04:27.420 --> 00:04:28.000
-to send it back out.
+00:04:27.720 --> 00:04:29.380
+send it back out.
 
-00:04:28.000 --> 00:04:32.000
+00:04:29.380 --> 00:04:32.380
 Otherwise, the browser will not
 know how to properly format this.
 
-00:04:32.000 --> 00:04:35.000
+00:04:32.380 --> 00:04:35.420
 So that is what is here.
 
-00:04:35.000 --> 00:04:37.000
+00:04:35.420 --> 00:04:36.900
 That's the content type.
 
-00:04:37.000 --> 00:04:38.000
+00:04:36.900 --> 00:04:38.340
 It's just a string field.
 
-00:04:38.000 --> 00:04:40.000
-The content type is just a string.
+00:04:38.340 --> 00:04:42.420
+The content type is just a string,
+but it's very important to track it.
 
-00:04:40.000 --> 00:04:42.000
-But it's very important to track it.
-
-00:04:42.000 --> 00:04:49.000
+00:04:42.420 --> 00:04:49.160
 So when I am in an ad, when I
-upload the file and I pick it,
+upload the file and I pick it, it's
 
-00:04:49.000 --> 00:04:53.000
-it's actually communicated to
-me as part of the uploaded data.
+00:04:49.160 --> 00:04:50.160
+actually communicated
 
-00:04:53.000 --> 00:04:54.000
-But I've got to remember it.
+00:04:50.160 --> 00:04:53.940
+to me as part of the uploaded data,
+but I gotta remember it.
 
-00:04:54.000 --> 00:05:00.110
-I've got actual pixels go in here,
-and the content type goes in its own
+00:04:53.940 --> 00:05:00.000
+I got actual pixels go in here and
+the content type goes in its own
 
-00:05:00.110 --> 00:05:02.000
+00:05:00.000 --> 00:05:02.020
 character field.
 
-00:05:02.000 --> 00:05:06.780
+00:05:02.020 --> 00:05:07.590
 The pixels of the picture, the
-actual colors and stuff, go into this
+actual colors and stuff go into this
 
-00:05:06.780 --> 00:05:08.000
+00:05:07.590 --> 00:05:08.680
 binary field.
 
-00:05:08.000 --> 00:05:11.000
+00:05:08.680 --> 00:05:10.920
 And I'm going to use the owner.
 
-00:05:11.000 --> 00:05:13.000
-So we did this before.
+00:05:10.920 --> 00:05:13.980
+So we're going to have this, we did
+this before we have an owner and
 
-00:05:13.000 --> 00:05:14.000
-We have an owner.
+00:05:13.980 --> 00:05:14.980
+that's just going to
 
-00:05:14.000 --> 00:05:18.000
-And that's just going to
-be automatically created.
+00:05:14.980 --> 00:05:27.597
+be automatically created when I,
+there's a owners.py, there's a
 
-00:05:18.000 --> 00:05:29.000
-There's owners.py.
+00:05:27.597 --> 00:05:29.600
+owners.py.
 
-00:05:29.000 --> 00:05:32.000
-So there's owners.py.
+00:05:29.600 --> 00:05:34.210
+So there's owners.py and I mean the
+owner.py from the previous thing
 
-00:05:32.000 --> 00:05:35.000
-I mean, the owner.py
-from the previous thing.
+00:05:34.210 --> 00:05:35.360
+and that gets all
 
-00:05:35.000 --> 00:05:38.000
-And that gets all taken
-care of in the views.
+00:05:35.360 --> 00:05:38.160
+taken care of in the views.
 
-00:05:38.000 --> 00:05:41.430
-So all we got, it's pretty much a
-standard thing, except we've got
+00:05:38.160 --> 00:05:41.670
+So all we got is pretty much a
+standard thing except we've got these
 
-00:05:41.430 --> 00:05:42.000
-these two things.
+00:05:41.670 --> 00:05:42.840
+two things and those
 
-00:05:42.000 --> 00:05:45.000
-And those are hidden from the admin.
+00:05:42.840 --> 00:05:45.580
+are hidden from the admin.
 
-00:05:45.000 --> 00:05:49.000
-So now let's take a
-look at the views.
+00:05:45.580 --> 00:05:50.300
+So now let's take a look at the
+views and so we're going to use the
 
-00:05:49.000 --> 00:05:52.000
-And so we're going to use
-the owner views again.
+00:05:50.300 --> 00:05:51.800
+owner views again
 
-00:05:52.000 --> 00:05:58.080
-And those are automatically handling
+00:05:51.800 --> 00:05:58.000
+and those are automatically handling
 all of the detail of setting the
 
-00:05:58.080 --> 00:05:59.000
-owner field.
+00:05:58.000 --> 00:05:59.460
+owner field and
 
-00:05:59.000 --> 00:06:02.990
-And there is just not a single line
-of code in here that has anything
+00:05:59.460 --> 00:06:03.220
+there is just not a single line of
+code in here that has anything to do
 
-00:06:02.990 --> 00:06:05.000
-to do with setting the owner field.
+00:06:03.220 --> 00:06:05.000
+with setting the owner field.
 
-00:06:05.000 --> 00:06:08.000
-I have this owner field in my model.
+00:06:05.000 --> 00:06:09.710
+So let me set, have this owner field
+in my model and then I just extend
 
-00:06:08.000 --> 00:06:12.000
-And then I just extend
-for all of my other views.
-
-00:06:12.000 --> 00:06:13.000
+00:06:09.710 --> 00:06:13.400
+for all of my other views,
 I extend that.
 
-00:06:13.000 --> 00:06:16.000
-OK, so I have an owner list view,
-an owner detail view.
+00:06:13.400 --> 00:06:14.400
+Okay.
 
-00:06:16.000 --> 00:06:19.000
-And you'll notice those
-do not require login.
+00:06:14.400 --> 00:06:17.330
+So I have an OwnerListView,
+an OwnerDetailView and you'll notice
 
-00:06:19.000 --> 00:06:21.000
+00:06:17.330 --> 00:06:19.120
+those do not require login.
+
+00:06:19.120 --> 00:06:21.440
 I'm going to specify
 the template name.
 
-00:06:21.000 --> 00:06:25.310
+00:06:21.440 --> 00:06:25.480
 I'm getting a little tired of just
 remembering I don't necessarily like
 
-00:06:25.310 --> 00:06:27.000
-their naming conventions.
+00:06:25.480 --> 00:06:27.080
+their naming conventions
 
-00:06:27.000 --> 00:06:30.000
-And so I'm going to have
-my own template names here.
+00:06:27.080 --> 00:06:32.130
+and so this, I'm going to have my
+own template names here and create
 
-00:06:30.000 --> 00:06:33.000
-And create view.
+00:06:32.130 --> 00:06:34.000
+view, this one you're
 
-00:06:33.000 --> 00:06:36.000
-This one you're going to make one.
+00:06:34.000 --> 00:06:40.290
+going to make one, okay, and we're
+going to have a get request and it's
 
-00:06:36.000 --> 00:06:40.000
-OK, and we're going
-to have a get request.
+00:06:40.290 --> 00:06:41.880
+like going back
 
-00:06:40.000 --> 00:06:45.000
-It's like going back because I
-can't quite make this one complete.
+00:06:41.880 --> 00:06:47.450
+because I can't quite make this one
+complete and my post request and so
 
-00:06:45.000 --> 00:06:47.000
-And my post request.
+00:06:47.450 --> 00:06:52.080
+the post request.
 
-00:06:47.000 --> 00:06:51.000
-And so the post request.
-
-00:06:51.000 --> 00:06:57.260
-Yeah, I'm going to--so I'm just--this
+00:06:52.080 --> 00:06:57.650
+Yeah I'm going to, so I'm just, this
 I might have been able to extend
 
-00:06:57.260 --> 00:06:59.000
-something or put inside.
+00:06:57.650 --> 00:06:59.000
+something or put
 
-00:06:59.000 --> 00:07:01.000
-But I'm just going
-to do all the work.
+00:06:59.000 --> 00:07:00.920
+inside but I'm just
+going to do all the work.
 
-00:07:01.000 --> 00:07:02.000
-You'll notice I'll
-walk through this.
+00:07:00.920 --> 00:07:05.360
+You'll notice, I'll walk through
+this, this will be a good review of
 
-00:07:02.000 --> 00:07:05.000
-This will be a good review of that.
+00:07:05.360 --> 00:07:05.960
+that.
 
-00:07:05.000 --> 00:07:11.000
-So let's just look at the--let's
+00:07:05.960 --> 00:07:11.720
+So let's just look at the, let's
 look at the pick create view next.
 
-00:07:11.000 --> 00:07:15.000
+00:07:11.720 --> 00:07:15.600
 So let's take a look at forms.html.
 
-00:07:15.000 --> 00:07:18.000
+00:07:15.600 --> 00:07:19.220
 So now let's look at forms.py.
 
-00:07:18.000 --> 00:07:20.000
-So the create form.
+00:07:19.220 --> 00:07:25.020
+So the create form, so if you think
+about it, if you recall, right,
 
-00:07:20.000 --> 00:07:26.190
-So if you think about it, if you
-recall, right, there is the views in
+00:07:25.020 --> 00:07:26.600
+there is the views
 
-00:07:26.190 --> 00:07:28.000
-the middle, views.
+00:07:26.600 --> 00:07:30.640
+in the middle, views, and then the
+thing that talks to the browser that
 
-00:07:28.000 --> 00:07:31.350
-And then the thing that talks to
-the browser that really controls our
+00:07:30.640 --> 00:07:31.700
+really controls
 
-00:07:31.350 --> 00:07:34.000
-relationship with the
-browser is the form.
+00:07:31.700 --> 00:07:34.730
+our relationship with the browser
+is the form and the thing that
 
-00:07:34.000 --> 00:07:37.910
-And the thing that controls our
-relationship with the database is the
+00:07:34.730 --> 00:07:36.120
+controls our relationship
 
-00:07:37.910 --> 00:07:39.000
-model, right?
+00:07:36.120 --> 00:07:39.340
+with the database
+is the model, right?
 
-00:07:39.000 --> 00:07:42.000
+00:07:39.340 --> 00:07:42.270
 So the view is interacting with the
-form to get what it needs to do.
+form to get what it needs to do and
 
-00:07:42.000 --> 00:07:45.000
-And then it kind of
-transports it to the model.
+00:07:42.270 --> 00:07:45.640
+then it kind of transports
+it to the model.
 
-00:07:45.000 --> 00:07:47.710
+00:07:45.640 --> 00:07:48.350
 So that would be kind of like a
-controller function if we're thinking
+controller function if we're thinking a
 
-00:07:47.710 --> 00:07:49.000
-of model view controller.
+00:07:48.350 --> 00:07:49.480
+model view controller,
 
-00:07:49.000 --> 00:07:51.000
-This would be--but that's OK.
+00:07:49.480 --> 00:07:52.700
+this would be, but that's okay.
 
-00:07:51.000 --> 00:07:58.000
-So the form is what determines all
-of what's going on on this screen.
+00:07:52.700 --> 00:07:57.460
+So the form, the form is what determines
+all of what's going on on this
 
-00:07:58.000 --> 00:08:06.430
-And then the model--yeah, oh yeah,
-that's not--that looks really not
+00:07:57.460 --> 00:07:58.280
+screen and then
 
-00:08:06.430 --> 00:08:07.000
-good.
+00:07:58.280 --> 00:08:07.000
+the model, yeah, oh yeah, that's
+not, that looks really not good.
 
-00:08:07.000 --> 00:08:10.000
+00:08:07.000 --> 00:08:09.800
 The model is what is
 going on back here.
 
-00:08:10.000 --> 00:08:17.440
-And so you can think of the view as
-like manipulating both the form and
+00:08:09.800 --> 00:08:16.150
+And so you can think of the view
+as like manipulating both the form,
 
-00:08:17.440 --> 00:08:19.000
-the model.
+00:08:16.150 --> 00:08:18.880
+both the form and the model.
 
-00:08:19.000 --> 00:08:20.000
+00:08:18.880 --> 00:08:20.040
 So it's interacting with them.
 
-00:08:20.000 --> 00:08:28.580
+00:08:20.040 --> 00:08:26.480
 And so you'll see when it's doing
 things in the beginning, like clear,
 
-00:08:28.580 --> 00:08:30.000
-escape.
+00:08:26.480 --> 00:08:30.480
+escape, okay.
 
-00:08:30.000 --> 00:08:34.180
-OK, so you'll see that in the view,
-when it's doing its work, it's
+00:08:30.480 --> 00:08:34.610
+So you'll see that in the view, when
+it's doing its work, it's working
 
-00:08:34.180 --> 00:08:35.000
-working with the form.
+00:08:34.610 --> 00:08:35.440
+with the form
 
-00:08:35.000 --> 00:08:38.000
-And then eventually, it's working
-with the model toward the end.
+00:08:35.440 --> 00:08:38.720
+and then eventually it's working
+with the model toward the end, okay?
 
-00:08:38.000 --> 00:08:42.580
-OK, and so to some degree, this
-POST request is to get data from the
+00:08:38.720 --> 00:08:44.290
+And so to some degree, this POST
+request is to get data from the form
 
-00:08:42.580 --> 00:08:46.000
-form and handle everything
+00:08:44.290 --> 00:08:46.080
+and handle everything
+
+00:08:46.080 --> 00:08:47.080
 when it's doing it.
 
-00:08:46.000 --> 00:08:52.000
-So let's avoid, to some degree,
-the hardest bits.
+00:08:47.080 --> 00:08:54.190
+So let's avoid to some degree the
+hardest bits, we'll come back to that
 
-00:08:52.000 --> 00:08:55.000
-We'll come back to that in a second.
+00:08:54.190 --> 00:08:55.520
+in a second.
 
-00:08:55.000 --> 00:08:57.000
-So let's go and hit cancel.
+00:08:55.520 --> 00:09:02.140
+So let's go and hit cancel and then
+add a PIC, add a PIC basically runs
 
-00:08:57.000 --> 00:09:00.000
-And then add a PIC.
+00:09:02.140 --> 00:09:04.280
+this GET request.
 
-00:09:00.000 --> 00:09:04.000
-Add a PIC basically
-runs this GET request.
+00:09:04.280 --> 00:09:07.020
+So we're gonna grab the form, it's
+the CREATE form and there's a little
 
-00:09:04.000 --> 00:09:05.000
-So we're going to grab the form.
-
-00:09:05.000 --> 00:09:06.000
-It's the create form.
-
-00:09:06.000 --> 00:09:08.000
-And there's a little
+00:09:07.020 --> 00:09:08.080
 bit of work in here.
 
-00:09:08.000 --> 00:09:10.000
-There's the create form.
+00:09:08.080 --> 00:09:11.940
+There's the CREATE form and we're
+gonna jack into, just object-oriented
 
-00:09:10.000 --> 00:09:12.740
-And we're going to jack into, just
-object-oriented ways, we're going to
+00:09:11.940 --> 00:09:13.040
+ways, we're gonna
 
-00:09:12.740 --> 00:09:14.000
-jack into the clean.
+00:09:13.040 --> 00:09:17.740
+jack into the clean, we're gonna
+jack into the save, but for now, all
 
-00:09:14.000 --> 00:09:16.000
-We're going to jack into the save.
+00:09:17.740 --> 00:09:18.960
+it's doing is this
 
-00:09:16.000 --> 00:09:20.510
-But for now, all it's doing is this
+00:09:18.960 --> 00:09:23.400
 bit right here that you've been
+using for a while and so we're gonna
 
-00:09:20.510 --> 00:09:22.000
-using for a while.
+00:09:23.400 --> 00:09:24.480
+tell it what, we're
 
-00:09:22.000 --> 00:09:26.000
-And so we're going to tell it what--
-we're going to make a picture form.
+00:09:24.480 --> 00:09:28.640
+gonna make a picture form
+and so here's a thing.
 
-00:09:26.000 --> 00:09:28.000
-And so here's a thing.
+00:09:28.640 --> 00:09:36.120
+So there is a file field and so we're
+asking the form to include a file
 
-00:09:28.000 --> 00:09:31.000
-So there is a file field.
+00:09:36.120 --> 00:09:38.080
+field, okay?
 
-00:09:31.000 --> 00:09:37.000
-And so we're asking the form
-to include a file field.
+00:09:38.080 --> 00:09:41.770
+And so that's what puts out this
+file to upload less than or equal to
 
-00:09:37.000 --> 00:09:40.590
-OK, and so that's what puts out this
-file to upload less than or equal
+00:09:41.770 --> 00:09:42.720
+megabytes.
 
-00:09:40.590 --> 00:09:42.000
-to 10 megabytes.
-
-00:09:42.000 --> 00:09:49.030
+00:09:42.720 --> 00:09:48.890
 We've got a little bit of code to
 both have a numeric limit of the size,
 
-00:09:49.030 --> 00:09:50.000
-max upload limit.
+00:09:48.890 --> 00:09:50.700
+max upload limit,
 
-00:09:50.000 --> 00:09:52.000
-That's just a class-wide variable.
+00:09:50.700 --> 00:09:54.320
+that's just a class-wide variable
+and then the max upload limit text,
 
-00:09:52.000 --> 00:09:55.000
-And then the max upload limit text,
-which is that in text.
+00:09:54.320 --> 00:09:55.200
+which is that in
 
-00:09:55.000 --> 00:09:59.020
-And that little file to upload less
-than or equal to 2 megabytes, that's
+00:09:55.200 --> 00:09:58.550
+text and that little file to upload
+less than or equal to two megabytes,
 
-00:09:59.020 --> 00:10:01.000
-because I'm doing this in the form.
+00:09:58.550 --> 00:10:01.360
+that's because I'm
+doing this in the form.
 
-00:10:01.000 --> 00:10:03.000
-So I've got a little bit
-of logic in the form.
+00:10:01.360 --> 00:10:05.950
+So I got a little bit of logic in
+the form and it is a model form,
 
-00:10:03.000 --> 00:10:11.000
-And it is a model form, which means
-that it takes its input from--
+00:10:05.950 --> 00:10:07.440
+which means that it
 
-00:10:11.000 --> 00:10:13.000
-I don't have to put
-these things in there.
+00:10:07.440 --> 00:10:13.240
+takes its input from, I don't have
+to put these things in there, but I
 
-00:10:13.000 --> 00:10:17.000
-But I do have to tell it which
-things I actually want to do.
+00:10:13.240 --> 00:10:14.480
+do have to tell
 
-00:10:17.000 --> 00:10:19.000
-And so I want the
-title and the text.
+00:10:14.480 --> 00:10:18.720
+it which things I actually wanna
+do and so I want the title and the
 
-00:10:19.000 --> 00:10:20.000
-I don't want the owner.
+00:10:18.720 --> 00:10:20.040
+text, I don't want
 
-00:10:20.000 --> 00:10:23.000
-And create it at an update
-or kind of automatically.
+00:10:20.040 --> 00:10:23.640
+the owner and create it at an update
+or kind of automatically, so that's
 
-00:10:23.000 --> 00:10:27.550
-So that's why I've got the fact that
-inherit from the pick model, which
+00:10:23.640 --> 00:10:24.400
+why I've got the
 
-00:10:27.550 --> 00:10:32.310
-is this model, inherit from the
-pick model, and include title, text,
+00:10:24.400 --> 00:10:29.970
+fact that inherit from the PIC model,
+which is this model, inherit from
 
-00:10:32.310 --> 00:10:33.000
-and picture.
+00:10:29.970 --> 00:10:33.760
+the PIC model and include title,
+text, and picture.
 
-00:10:33.000 --> 00:10:36.000
-Now, title and text
-come from the model.
+00:10:33.760 --> 00:10:38.180
+Now, title and text come from the
+model and picture comes from right
 
-00:10:36.000 --> 00:10:38.000
-And picture comes from right here.
+00:10:38.180 --> 00:10:40.680
+here, so we're not,
 
-00:10:38.000 --> 00:10:45.840
-So if Django were our friend, it
-would understand this would be a file
+00:10:40.680 --> 00:10:46.570
+if Django were our friend, it would
+understand this would be a file
 
-00:10:45.840 --> 00:10:47.000
-field.
+00:10:46.570 --> 00:10:48.560
+field, but it's not and
 
-00:10:47.000 --> 00:10:48.000
-But it's not.
-
-00:10:48.000 --> 00:10:51.000
-And so we have to actually
+00:10:48.560 --> 00:10:51.440
+so we have to actually
 manipulate it and convert it.
 
-00:10:51.000 --> 00:10:52.000
-It's not hard.
+00:10:51.440 --> 00:10:55.810
+It's not hard, but in between the
+view, I mean the form in the model,
 
-00:10:52.000 --> 00:10:57.000
-But in between the form and the
-model, we've got to do a bit of work.
+00:10:55.810 --> 00:10:59.720
+we gotta do a bit of work and
+we do it here in forms.py.
 
-00:10:57.000 --> 00:11:00.000
-And we do it here in forms.py.
+00:10:59.720 --> 00:11:08.760
+Okay, so meta, okay, so this part
+here in the top is all that is
 
-00:11:00.000 --> 00:11:01.000
-OK, so meta.
+00:11:08.760 --> 00:11:11.600
+affected to create
 
-00:11:05.000 --> 00:11:11.100
-OK, so this part here in the top is
-all that is affected to create this
+00:11:11.600 --> 00:11:15.360
+this screen, right, so that's what
+the get is doing, so if we look at
 
-00:11:11.100 --> 00:11:13.000
-screen, right?
+00:11:15.360 --> 00:11:16.400
+the get, it makes
 
-00:11:13.000 --> 00:11:15.000
-So that's what the get is doing.
+00:11:16.400 --> 00:11:23.230
+a form and then it renders it to
+self-template, which is picks.form.html
 
-00:11:15.000 --> 00:11:18.000
-So if we look at the get,
-it makes a form.
+00:11:23.230 --> 00:11:24.800
+and here we go.
 
-00:11:18.000 --> 00:11:23.000
-And then it renders it to self
-template, which is picks.form.html.
+00:11:24.800 --> 00:11:28.150
+It's pretty straightforward now,
+we're just gonna load our crispy form
 
-00:11:23.000 --> 00:11:25.000
-And here we go.
+00:11:28.150 --> 00:11:28.760
+tag, extend our
 
-00:11:25.000 --> 00:11:26.000
-It's pretty straightforward now.
+00:11:28.760 --> 00:11:32.570
+base bootstrap, put out the CSRF
+token, pretty up the form in crispy
 
-00:11:26.000 --> 00:11:30.010
-We're just going to load our Crispy
-form tag, extend our base bootstrap,
+00:11:32.570 --> 00:11:34.080
+and that's sort of everything
 
-00:11:30.010 --> 00:11:33.000
-put out the CSRF token,
-pretty up the form in Crispy.
+00:11:34.080 --> 00:11:37.650
+from title into file upload and
+then we have a submit button and a
 
-00:11:33.000 --> 00:11:36.000
-And that's sort of everything
-from title and to file upload.
+00:11:37.650 --> 00:11:38.800
+cancel button.
 
-00:11:36.000 --> 00:11:38.000
-And then we have a submit
-button and a cancel button.
-
-00:11:38.000 --> 00:11:43.870
+00:11:38.800 --> 00:11:44.610
 So one of the things that we're going
 to do is we are going to add some
 
-00:11:43.870 --> 00:11:45.000
-jQuery.
+00:11:44.610 --> 00:11:45.760
+jQuery and that
 
-00:11:45.000 --> 00:11:49.000
-And that is we're going
-to connect into this form.
+00:11:45.760 --> 00:11:51.330
+is we're going to connect into this
+form and when the submit button is
 
-00:11:49.000 --> 00:11:52.680
-And when the submit button is
-pressed, we're going to run this
+00:11:51.330 --> 00:11:52.360
+pressed, we're gonna
 
-00:11:52.680 --> 00:11:54.000
-JavaScript code.
+00:11:52.360 --> 00:11:54.440
+run this JavaScript code.
 
-00:11:54.000 --> 00:11:57.990
-So this line right here, upload form,
+00:11:54.440 --> 00:11:58.980
+So this line right here, upload form
 submit function, that makes it so
 
-00:11:57.990 --> 00:12:01.000
-that whenever the submit button,
+00:11:58.980 --> 00:12:00.240
+that whenever the
 
-00:12:01.000 --> 00:12:04.790
-whenever this submit button here is
-pressed on this form, this jQuery
+00:12:00.240 --> 00:12:04.180
+submit button, whenever this submit
+button here is pressed on this form,
 
-00:12:04.790 --> 00:12:06.000
-is going to run.
+00:12:04.180 --> 00:12:04.880
+this jQuery
 
-00:12:06.000 --> 00:12:10.000
-And so we will do a web developer.
+00:12:04.880 --> 00:12:09.600
+is going to run and so we will do a
+web developer, well it's not gonna
 
-00:12:10.000 --> 00:12:13.000
-Well, it's not going to do us
-much good because actually we can.
+00:12:09.600 --> 00:12:12.520
+do us much good because,
 
-00:12:13.000 --> 00:12:16.000
-So I'll show you how that works.
+00:12:12.520 --> 00:12:16.000
+actually we can,
+so I'll show you how that works.
 
-00:12:16.000 --> 00:12:18.000
-So what we're going to do
-here is this is a bit of code.
+00:12:16.000 --> 00:12:18.638
+So what we're gonna do here is
+this is a bit of code, I got this
 
-00:12:18.000 --> 00:12:20.000
-I've got this off stack
-overflow right there.
+00:12:18.638 --> 00:12:19.010
+off-stack
 
-00:12:20.000 --> 00:12:24.610
-And what I'm going to do basically
-is I'm going to read whether or not
+00:12:19.010 --> 00:12:19.680
+overflow right
 
-00:12:24.610 --> 00:12:27.000
-this file is greater than
-or equal to two megabytes.
+00:12:19.680 --> 00:12:24.270
+there and what I'm gonna do basically
+is I'm going to read whether or
 
-00:12:27.000 --> 00:12:30.500
+00:12:24.270 --> 00:12:25.400
+not this file is
+
+00:12:25.400 --> 00:12:27.440
+greater than or equal
+to two megabytes.
+
+00:12:27.440 --> 00:12:31.200
 So if it's greater than two megabytes,
-I'm going to stop and complain
+I'm gonna stop and complain with
 
-00:12:30.500 --> 00:12:32.000
-with an alert statement.
+00:12:31.200 --> 00:12:32.400
+an alert statement.
 
-00:12:32.000 --> 00:12:36.090
+00:12:32.400 --> 00:12:36.740
 So this is JavaScript and returning
 false here says I'm not going to
 
-00:12:36.090 --> 00:12:37.000
+00:12:36.740 --> 00:12:37.720
 upload it.
 
-00:12:37.000 --> 00:12:43.000
-So let me create one with
-some stuff and let me browse.
+00:12:37.720 --> 00:12:45.420
+So let me create one with some stuff
+and let me browse, let me find a
 
-00:12:43.000 --> 00:12:48.000
-Let me find a really large file.
+00:12:45.420 --> 00:12:48.000
+really large file.
 
-00:12:48.000 --> 00:12:54.000
-OK, so now I'm going to do a web
-developer JavaScript console.
+00:12:48.000 --> 00:12:55.110
+Okay, so now I'm gonna do a web
+developer JavaScript console, oh and by
 
-00:12:54.000 --> 00:12:57.990
-And by the way, let me do a view
-source on this so you can kind of see
+00:12:55.110 --> 00:12:56.080
+the way let
 
-00:12:57.990 --> 00:13:02.000
-that you can see all the stuff
-that came from base bootstrap.
+00:12:56.080 --> 00:12:59.430
+me do a view source on this so you
+can kind of see that, you can see
 
-00:13:02.000 --> 00:13:07.000
-And you can see
-there's the CSRF token.
+00:12:59.430 --> 00:13:00.440
+all the stuff that
 
-00:13:07.000 --> 00:13:11.000
-There is the file input types.
+00:13:00.440 --> 00:13:08.350
+came from base bootstrap and you can
+see there's the CSRF token, there
 
-00:13:11.000 --> 00:13:12.000
-And then here's submit.
+00:13:08.350 --> 00:13:11.000
+is the file, input types
 
-00:13:12.000 --> 00:13:15.000
-And then here's the
-JavaScript at the bottom.
+00:13:11.000 --> 00:13:15.140
+and then here's submit and then here's
+the JavaScript at the bottom and
 
-00:13:15.000 --> 00:13:18.000
-And this JavaScript is
-running code out of jQuery.
+00:13:15.140 --> 00:13:16.200
+this JavaScript
 
-00:13:18.000 --> 00:13:20.000
-And we'll talk about
-jQuery right now.
+00:13:16.200 --> 00:13:19.413
+is running code out of jQuery and
+we'll talk about jQuery right now,
 
-00:13:20.000 --> 00:13:23.350
-We'll just look at it as JavaScript
-and we happen to be using the jQuery
+00:13:19.413 --> 00:13:19.650
+we'll
 
-00:13:23.350 --> 00:13:24.000
-library.
+00:13:19.650 --> 00:13:20.360
+just look at
 
-00:13:24.000 --> 00:13:28.510
-OK, so now what I'm going to do is
-I'm going to press submit and I'll
+00:13:20.360 --> 00:13:24.920
+it as JavaScript and we happen to
+be using the jQuery library, okay.
 
-00:13:28.510 --> 00:13:30.000
-watch this console.
+00:13:24.920 --> 00:13:28.270
+So now what I'm gonna do is I'm
+going to press submit and I'm gonna
 
-00:13:30.000 --> 00:13:33.350
-I'm going to press the submit button
-and code is going to run and you're
+00:13:28.270 --> 00:13:29.760
+watch this console, I'm
 
-00:13:33.350 --> 00:13:35.000
-going to see the JavaScript run.
+00:13:29.760 --> 00:13:32.900
+gonna press the submit button and
+code is going to run and you're gonna
 
-00:13:35.000 --> 00:13:38.000
-And it's not going to
-be happy with this file.
+00:13:32.900 --> 00:13:33.880
+see the JavaScript
 
-00:13:38.000 --> 00:13:44.000
-Sakai, ladies of Sakai,
+00:13:33.880 --> 00:13:39.450
+run and it's not gonna be happy with
+this file, Sakai, ladies of Sakai
+
+00:13:39.450 --> 00:13:42.680
 because it's too big, I think.
 
-00:13:44.000 --> 00:13:45.000
-Yeah, so there you go.
+00:13:42.680 --> 00:13:46.360
+Yeah, so there you go, look it
+said checking file size and it
 
-00:13:45.000 --> 00:13:49.260
-It's a checking file size and it
-complained that this ladies of Sakai
+00:13:46.360 --> 00:13:48.240
+complained that this ladies
 
-00:13:49.260 --> 00:13:53.990
-camp type must be less than two
-megabytes, which is exactly what I
+00:13:48.240 --> 00:13:53.870
+of Sakai camp type must be less
+than two megabytes which is exactly
 
-00:13:53.990 --> 00:13:55.000
-wanted.
+00:13:53.870 --> 00:13:56.040
+what I wanted and so that
 
-00:13:55.000 --> 00:13:59.000
-And so that I enforce
-that rule right here.
+00:13:56.040 --> 00:14:00.600
+I enforce that rule
+right here, okay.
 
-00:13:59.000 --> 00:14:03.610
-OK, now it turns out that I got
-to also enforce it in the server
+00:14:00.600 --> 00:14:04.690
+Now it turns out that I gotta also
+enforce it in the server because
 
-00:14:03.610 --> 00:14:08.990
-because somebody could easily just
-override that and force it to be
+00:14:04.690 --> 00:14:06.220
+somebody could easily
 
-00:14:08.990 --> 00:14:10.000
-uploaded.
+00:14:06.220 --> 00:14:10.700
+just override that and force it to
+be uploaded but you see that the
 
-00:14:10.000 --> 00:14:13.630
-But but you see that the JavaScript
-is running in this browser and it's
+00:14:10.700 --> 00:14:12.360
+JavaScript is running
 
-00:14:13.630 --> 00:14:15.000
-kind of protecting it.
+00:14:12.360 --> 00:14:15.800
+in this browser and it's kind of
+protecting it, other than that this
 
-00:14:15.000 --> 00:14:18.500
-Other than that, this looks pretty
-much like a standard crud thing,
+00:14:15.800 --> 00:14:16.800
+looks pretty much
 
-00:14:18.500 --> 00:14:21.660
-except very importantly, if you're
-uploading files, you've got to say
+00:14:16.800 --> 00:14:20.670
+like a standard CRUD thing except
+very importantly if you're uploading
 
-00:14:21.660 --> 00:14:24.000
-and type equals multipart
-slash form data.
+00:14:20.670 --> 00:14:22.000
+files you gotta say and
 
-00:14:24.000 --> 00:14:27.000
-And that has to do with the
-format that the data is sent.
+00:14:22.000 --> 00:14:25.350
+type equals multipart slash form
+data and that has to do with the
 
-00:14:27.000 --> 00:14:30.000
+00:14:25.350 --> 00:14:26.480
+format that the data
+
+00:14:26.480 --> 00:14:27.920
+is sent.
+
+00:14:27.920 --> 00:14:30.560
 If you just have like a few text
-fields, then you don't need this.
+fields then you don't need this but if
 
-00:14:30.000 --> 00:14:33.000
-But if you have longer things
-like files, you need that.
+00:14:30.560 --> 00:14:31.360
+you have longer
 
-00:14:33.000 --> 00:14:41.000
-And so that is how we get
-through the get request.
+00:14:31.360 --> 00:14:39.060
+things like files you need that and
+so that is how we get through the
 
-00:14:41.000 --> 00:14:51.000
-So now let me pick up better
-file pong, my favorite pong.
+00:14:39.060 --> 00:14:41.400
+get request, okay.
 
-00:14:51.000 --> 00:14:55.000
-That's dangerous.
+00:14:41.400 --> 00:14:52.550
+So now let me pick a better file,
+Pong, my favorite, oh my Pong, that's
 
-00:14:55.000 --> 00:14:58.000
-One of my earliest.
+00:14:52.550 --> 00:14:55.240
+dangerous, one
 
-00:14:58.000 --> 00:15:00.000
-I don't know.
+00:14:55.240 --> 00:15:03.610
+of my earliest, I don't know, got
+so many little files, Apple iPhone,
 
-00:15:00.000 --> 00:15:03.000
-Got so many little files.
+00:15:03.610 --> 00:15:06.680
+Sakai JPEG, whatever,
 
-00:15:03.000 --> 00:15:06.000
-Apple iPhone.
+00:15:06.680 --> 00:15:07.740
+I don't know, whatever.
 
-00:15:06.000 --> 00:15:07.000
-I don't know.
+00:15:07.740 --> 00:15:10.400
+So this one's nice less than
+two and I'm gonna hit the post.
 
-00:15:07.000 --> 00:15:08.000
-Whatever.
+00:15:10.400 --> 00:15:13.010
+So I'm gonna hit the submit, now the
+post is gonna come through and it's
 
-00:15:08.000 --> 00:15:09.000
-So this one's nice less than two.
+00:15:13.010 --> 00:15:13.520
+gonna run this
 
-00:15:09.000 --> 00:15:10.000
-And I'm going to hit the post.
+00:15:13.520 --> 00:15:18.460
+code right here and this is probably
+the trickiest part of this code.
 
-00:15:10.000 --> 00:15:11.000
-So I'm going to hit the submit.
+00:15:18.460 --> 00:15:24.160
+So if you recall we can construct a
+create form and get it back and we
 
-00:15:11.000 --> 00:15:14.140
-Now the post is going to come through
-and it's going to run this code
+00:15:24.160 --> 00:15:25.760
+pull the data,
 
-00:15:14.140 --> 00:15:15.000
-right here.
+00:15:25.760 --> 00:15:26.760
+request dot post.
 
-00:15:15.000 --> 00:15:18.000
-And this is probably the
-trickiest part of this code.
-
-00:15:18.000 --> 00:15:23.570
-So if you recall, we can construct
-a create form and get it back and we
-
-00:15:23.570 --> 00:15:26.000
-pull the data request at post.
-
-00:15:26.000 --> 00:15:31.570
+00:15:26.760 --> 00:15:30.690
 Now it turns out that these little
 attached files like Apple iPhone,
-jpeg
 
-00:15:31.570 --> 00:15:36.670
-comes in in request files and or
-none just is just in case it's not
+00:15:30.690 --> 00:15:31.720
+Sakai JPEG comes
 
-00:15:36.670 --> 00:15:37.000
-there.
+00:15:31.720 --> 00:15:38.880
+in in request dot files and or none
+just in case it's not there, okay.
 
-00:15:37.000 --> 00:15:38.000
-OK.
+00:15:38.880 --> 00:15:43.930
+And so what happens is this is where
+we're going to do some of our work,
 
-00:15:38.000 --> 00:15:43.570
-And so what happens is, is this is
-where we're going to do some of our
+00:15:43.930 --> 00:15:44.920
+we're gonna
 
-00:15:43.570 --> 00:15:44.000
-work.
+00:15:44.920 --> 00:15:50.490
+actually pull data from this request
+dot files and so we're going to
 
-00:15:44.000 --> 00:15:47.000
-We're going to actually pull
-data from this request files.
-
-00:15:47.000 --> 00:15:51.000
-And so we're going to
+00:15:50.490 --> 00:15:52.040
 jack into the clean.
 
-00:15:51.000 --> 00:15:55.000
-So clean is one of the life
-cycles of a model form.
+00:15:52.040 --> 00:15:55.970
+So clean is one of the life cycles
+of a model form, meaning once the
 
-00:15:55.000 --> 00:15:58.000
-I mean, once the data comes in,
-it's going to ask to be cleaned.
+00:15:55.970 --> 00:15:57.160
+data comes in it's
 
-00:15:58.000 --> 00:16:01.850
+00:15:57.160 --> 00:15:58.980
+gonna ask to be cleaned.
+
+00:15:58.980 --> 00:16:02.420
 So what we do is we call the super,
 call the super class, the model
 
-00:16:01.850 --> 00:16:04.000
-form class and do the clean there.
+00:16:02.420 --> 00:16:03.600
+form class and do the
 
-00:16:04.000 --> 00:16:07.460
+00:16:03.600 --> 00:16:04.820
+clean there.
+
+00:16:04.820 --> 00:16:09.280
 It doesn't know anything about picture
 because we're the one that added
 
-00:16:07.460 --> 00:16:08.000
-that.
+00:16:09.280 --> 00:16:10.340
+that, okay.
 
-00:16:08.000 --> 00:16:10.000
-OK.
-
-00:16:10.000 --> 00:16:15.570
+00:16:10.340 --> 00:16:15.910
 But then we get the data in cleaned
 data and it's a dictionary at that
 
-00:16:15.570 --> 00:16:16.000
-point.
+00:16:15.910 --> 00:16:18.560
+point and so I can get the picture.
 
-00:16:16.000 --> 00:16:18.000
-And so I can get the picture.
-
-00:16:18.000 --> 00:16:23.000
+00:16:18.560 --> 00:16:24.130
 So remember that the form is the part
-that's coming in from the browser.
+that's coming in from the browser,
 
-00:16:23.000 --> 00:16:24.000
-Right.
+00:16:24.130 --> 00:16:28.660
+right. And then I can make the
+picture, I can get it from there.
 
-00:16:24.000 --> 00:16:26.000
-And then I can make the picture.
+00:16:28.660 --> 00:16:33.920
+If I got no picture I don't need
+to do anything special, right.
 
-00:16:26.000 --> 00:16:28.000
-I can get it from there.
-
-00:16:28.000 --> 00:16:31.000
-If I got no picture, it's I don't
-need to do anything special.
-
-00:16:31.000 --> 00:16:33.000
-Right.
-
-00:16:33.000 --> 00:16:36.650
+00:16:33.920 --> 00:16:37.270
 If I do, I am checking to see if
 the amount of data that I got from
 
-00:16:36.650 --> 00:16:41.000
+00:16:37.270 --> 00:16:38.480
 that upload is greater
-than that upload limit.
 
-00:16:41.000 --> 00:16:42.000
-It's it's good.
+00:16:38.480 --> 00:16:42.960
+than that upload limit, it's good.
 
-00:16:42.000 --> 00:16:47.000
+00:16:42.960 --> 00:16:47.440
 So this is mostly here to check to
-make sure I'm cleaning the data.
+make sure I'm cleaning the data, I'm
 
-00:16:47.000 --> 00:16:51.210
-I'm not actually saving it, but I am
-grabbing the picture from the form
+00:16:47.440 --> 00:16:49.120
+not actually saving
 
-00:16:51.210 --> 00:16:55.000
-and I'm checking to see if it's
-greater than two megabytes.
+00:16:49.120 --> 00:16:52.880
+it, but I am grabbing the picture
+from the form and I'm checking to see
 
-00:16:55.000 --> 00:16:57.000
-And then I'm going to add
-this is what you do in clean.
+00:16:52.880 --> 00:16:55.280
+if it's greater than two megabytes.
 
-00:16:57.000 --> 00:17:00.000
-Clean is just to
+00:16:55.280 --> 00:16:58.950
+And then I'm gonna add, this is what
+you do in clean, clean is just to
+
+00:16:58.950 --> 00:17:00.240
 say a nasty message.
 
-00:17:00.000 --> 00:17:03.170
-Now, in this case, the nasty message
+00:17:00.240 --> 00:17:03.300
+Now in this case, the nasty message
 I showed you before came from
 
-00:17:03.170 --> 00:17:04.000
+00:17:03.300 --> 00:17:04.120
 JavaScript.
 
-00:17:04.000 --> 00:17:08.720
-But if you somehow trick tricked my
-JavaScript and sent it, this clean
+00:17:04.120 --> 00:17:09.770
+But if you somehow tricked my
+JavaScript and sent it, this clean would
 
-00:17:08.720 --> 00:17:10.000
-would catch it.
+00:17:09.770 --> 00:17:10.800
+catch it.
 
-00:17:10.000 --> 00:17:15.000
-And so if I'm my view here,
+00:17:10.800 --> 00:17:16.040
+So if I view here,
 clean is happening right now.
 
-00:17:15.000 --> 00:17:18.000
+00:17:16.040 --> 00:17:18.480
 Form is valid happens afterwards.
 
-00:17:18.000 --> 00:17:20.000
-So it's a side effect of clean.
+00:17:18.480 --> 00:17:22.440
+So it's a side effect of clean,
+you're saying is the form valid?
 
-00:17:20.000 --> 00:17:22.000
-You're saying is the form valid?
-
-00:17:22.000 --> 00:17:25.680
+00:17:22.440 --> 00:17:26.460
 And if there was an error from this
-or if there was an error, like my
+or if there was an error like my
 
-00:17:25.680 --> 00:17:31.950
-title was too short, right, then
-it would come back and say titles
+00:17:26.460 --> 00:17:28.440
+title was too short,
 
-00:17:31.950 --> 00:17:33.000
-greater than two characters.
+00:17:28.440 --> 00:17:32.150
+then boop, it would come back
+and say title is greater than two
 
-00:17:33.000 --> 00:17:34.000
-Oh, we love crispy forms.
+00:17:32.150 --> 00:17:33.560
+characters, oh we love
 
-00:17:34.000 --> 00:17:36.000
-Look how pretty errors
-aren't crispy forms.
+00:17:33.560 --> 00:17:36.680
+crispy forms, look how pretty
+errors are in crispy forms.
 
-00:17:36.000 --> 00:17:38.000
+00:17:36.680 --> 00:17:39.040
 That is running this little
 bit of code right here.
 
-00:17:38.000 --> 00:17:42.750
-If the form is not valid and it could
-have been and in that particular
+00:17:39.040 --> 00:17:42.820
+If the form is not valid,
+and it could have been, and in that
 
-00:17:42.750 --> 00:17:45.000
-case, the super got upset.
+00:17:42.820 --> 00:17:44.720
+particular case, the super
 
-00:17:45.000 --> 00:17:46.000
-Right.
+00:17:44.720 --> 00:17:50.750
+got upset, right, because this min
+length validator triggered, and so
 
-00:17:46.000 --> 00:17:50.000
-Because because this min
-length validator triggered.
+00:17:50.750 --> 00:17:52.840
+the super got upset and
 
-00:17:50.000 --> 00:17:54.000
-And so the super got upset
-and set form was not valid.
+00:17:52.840 --> 00:17:54.840
+set form was not valid.
 
-00:17:54.000 --> 00:17:56.000
-Now, mine looked good.
+00:17:54.840 --> 00:17:59.590
+Now mine looked good, right, but now
+the picture is gone, so I can make
 
-00:17:56.000 --> 00:17:57.000
-Right.
+00:17:59.590 --> 00:18:00.920
+a slightly longer title
 
-00:17:57.000 --> 00:17:58.000
-But now the picture is gone.
+00:18:00.920 --> 00:18:07.430
+here and browse a completely, I
+don't know what I'm doing, these are
 
-00:17:58.000 --> 00:18:07.000
-So I can make a slightly longer
-title here and browse completely.
+00:18:07.430 --> 00:18:09.460
+really old pictures
 
-00:18:07.000 --> 00:18:08.000
-I don't know what I'm doing.
+00:18:09.460 --> 00:18:10.460
+of mine.
 
-00:18:08.000 --> 00:18:10.000
-These are really old
-pictures of mine.
+00:18:10.460 --> 00:18:14.830
+So now it's going to pass, it's
+going to pass, this is going to pass,
 
-00:18:10.000 --> 00:18:12.000
-So now it's going to pass.
+00:18:14.830 --> 00:18:16.120
+and I'm going to grab
 
-00:18:12.000 --> 00:18:13.000
-It's going to pass.
+00:18:16.120 --> 00:18:19.470
+this and I'm going to do my own check
+that's sort of a double check on
 
-00:18:13.000 --> 00:18:15.000
-This is going to pass.
+00:18:19.470 --> 00:18:20.320
+this less than two
 
-00:18:15.000 --> 00:18:18.000
-And I'm going to grab this and
-I'm going to do my own check.
+00:18:20.320 --> 00:18:25.100
+megabytes because even though the
+client protects you, and that's the
 
-00:18:18.000 --> 00:18:21.880
-That's sort of a double check on
-this less than two megabytes, because
+00:18:25.100 --> 00:18:26.920
+more user friendly because
 
-00:18:21.880 --> 00:18:26.000
-even though the client protects you
-and that's the more user friendly,
+00:18:26.920 --> 00:18:30.610
+this is catching it after the upload
+happened, and that might be long,
 
-00:18:26.000 --> 00:18:30.000
-because this is going to this is
-catching it after the upload happened.
+00:18:30.610 --> 00:18:31.880
+two megabytes doesn't
 
-00:18:30.000 --> 00:18:31.000
-And that might be long.
+00:18:31.880 --> 00:18:36.930
+take that long, but now it's going
+to come and it's going to pass this
 
-00:18:31.000 --> 00:18:33.000
-Two megabytes doesn't
-take that long.
+00:18:36.930 --> 00:18:38.040
+and skip and then
 
-00:18:33.000 --> 00:18:38.000
-But now it's going to come and
-it's going to pass this and skip.
+00:18:38.040 --> 00:18:44.160
+it's going to come here,
+boop, and it worked.
 
-00:18:38.000 --> 00:18:42.000
-And then it's going to come here.
+00:18:44.160 --> 00:18:48.100
+So here's what's happening, so you've
+got the form, the form has like
 
-00:18:42.000 --> 00:18:43.000
-Boop.
+00:18:48.100 --> 00:18:48.960
+took all that
 
-00:18:43.000 --> 00:18:44.000
-And it worked.
+00:18:48.960 --> 00:18:54.010
+data including the file, right, and
+cleaned it all up and I'm going to
 
-00:18:44.000 --> 00:18:46.000
-So here's what's happening.
+00:18:54.010 --> 00:18:55.280
+call form.save
 
-00:18:46.000 --> 00:18:47.000
-So you've got the form.
+00:18:55.280 --> 00:18:59.467
+commit equals false and then I'm
+going to set the owner field because
 
-00:18:47.000 --> 00:18:51.000
-The form has like took all
-that data, including the file.
+00:18:59.467 --> 00:18:59.650
+I'm
 
-00:18:51.000 --> 00:18:52.000
-Right.
+00:18:59.650 --> 00:19:00.520
+not extending
 
-00:18:52.000 --> 00:18:53.000
-And cleaned it all up.
+00:19:00.520 --> 00:19:03.450
+owner view here, so I've got to set
+that owner view because I'm going
 
-00:18:53.000 --> 00:18:55.000
-And I'm going to call form.save.
+00:19:03.450 --> 00:19:04.520
+to ultimately override
 
-00:18:55.000 --> 00:18:56.000
-Commit equals false.
+00:19:04.520 --> 00:19:07.890
+both this post and the get and I
+wasn't going to get much help out of
 
-00:18:56.000 --> 00:19:00.560
-And then I'm going to set the owner
-field because I'm not extending
+00:19:07.890 --> 00:19:09.000
+owner at that point
 
-00:19:00.560 --> 00:19:02.000
-owner view here.
+00:19:09.000 --> 00:19:12.950
+and then I'm going to save the
+model, so form.save gives me back a
 
-00:19:02.000 --> 00:19:04.430
-So I've got to set that owner view
-because I'm going to ultimately
+00:19:12.950 --> 00:19:14.520
+model, if I don't say commit
 
-00:19:04.430 --> 00:19:06.000
-override both this post and the get.
+00:19:14.520 --> 00:19:18.610
+equals false, it actually does the
+pick.save also, so if you save the
 
-00:19:06.000 --> 00:19:09.000
-And I wasn't going to get much
-help out of owner at that point.
+00:19:18.610 --> 00:19:19.960
+form without commit
 
-00:19:09.000 --> 00:19:11.000
-And then I'm going
-to save the model.
+00:19:19.960 --> 00:19:24.570
+equals false, commit equals false
+means don't store it in the database,
 
-00:19:11.000 --> 00:19:14.000
-So form.save gives me back a model.
+00:19:24.570 --> 00:19:25.840
+okay, so let's take
 
-00:19:14.000 --> 00:19:18.000
-If I don't say commit equals false,
-it actually does the pick.save also.
+00:19:25.840 --> 00:19:32.230
+a look at what's going on here in
+form.save, so I have also overridden
 
-00:19:18.000 --> 00:19:21.510
-So if you save the form without
-commit equals false, commit equals
+00:19:32.230 --> 00:19:34.200
+form.save and I'm
 
-00:19:21.510 --> 00:19:24.000
-false means don't store
-it in the database.
+00:19:34.200 --> 00:19:38.220
+just behaving, commit equals true
+is a default, but when I say commit
 
-00:19:24.000 --> 00:19:25.000
-OK.
+00:19:38.220 --> 00:19:39.880
+equals false, then commit
 
-00:19:25.000 --> 00:19:29.000
-So let's take a look at what's
-going on here in form.save.
+00:19:39.880 --> 00:19:45.790
+will be false and so I have got to
+call the super, right, actually,
 
-00:19:29.000 --> 00:19:34.000
-So I have also overridden form.save.
+00:19:45.790 --> 00:19:47.440
+this is really not
 
-00:19:34.000 --> 00:19:38.000
-And I'm just behaving-- commit
-equals true is a default.
+00:19:47.440 --> 00:19:52.660
+right, oh I want, oh no, actually,
+no matter what the commit is, this
 
-00:19:38.000 --> 00:19:41.000
-But when I say commit equals false,
-then commit will be false.
+00:19:52.660 --> 00:19:53.960
+is the end user's
 
-00:19:41.000 --> 00:19:44.000
-And so I have got to call the super.
+00:19:53.960 --> 00:19:58.050
+wish for commit, I am going to do
+a super and I'm going to run a save
 
-00:19:44.000 --> 00:19:46.000
-Right.
+00:19:58.050 --> 00:19:59.520
+with commit false,
 
-00:19:46.000 --> 00:19:49.000
-Actually, this is really not right.
-
-00:19:49.000 --> 00:19:50.000
-Oh, I want-- oh, no.
-
-00:19:50.000 --> 00:19:54.420
-Actually, no matter what the commit
-is, this is the end user's wish for
-
-00:19:54.420 --> 00:19:55.000
-commit.
-
-00:19:55.000 --> 00:19:59.000
-I am going to do a super, and I'm
-going to run a save with commit false.
-
-00:19:59.000 --> 00:20:02.350
-No matter what this person wants it
+00:19:59.520 --> 00:20:02.650
+no matter what this person wants it
 to give me commit true or not, I'm
 
-00:20:02.350 --> 00:20:04.000
-going to run commit false.
+00:20:02.650 --> 00:20:03.640
+going to run commit
 
-00:20:04.000 --> 00:20:10.240
-Then what I've got to do is I've
-got to grab the picture, the picture
+00:20:03.640 --> 00:20:10.750
+false, then what I've got to do is
+I've got to grab the picture from
 
-00:20:10.240 --> 00:20:12.000
-from the form.
+00:20:10.750 --> 00:20:12.640
+the form, I'm in
 
-00:20:12.000 --> 00:20:14.000
-I'm in a form.
+00:20:12.640 --> 00:20:17.180
+a form and I check to see if this
+is an in memory uploaded file and
 
-00:20:14.000 --> 00:20:17.000
-And I check to see if this is
-an in-memory uploaded file.
+00:20:17.180 --> 00:20:18.560
+there's all kind
 
-00:20:17.000 --> 00:20:21.000
-And there's all kind of cool
-magic that's happening right here.
+00:20:18.560 --> 00:20:22.440
+of cool magic that's happening right
+here, it's got this, oh, it's in
 
-00:20:21.000 --> 00:20:24.800
-It's got this all, it's in memory,
-it's got this thing, it's an object,
+00:20:22.440 --> 00:20:23.400
+memory, it's got
 
-00:20:24.800 --> 00:20:26.000
-it's really nice.
+00:20:23.400 --> 00:20:27.770
+this thing, it's an object, it's
+really nice and then what I say is
 
-00:20:26.000 --> 00:20:30.550
-And then what I say is give me all
-the data, the byte array, which
+00:20:27.770 --> 00:20:29.640
+give me all the data,
 
-00:20:30.550 --> 00:20:34.000
-reads all of the pixels of the file.
+00:20:29.640 --> 00:20:34.848
+the byte array which reads all of
+the pixels of the file and then
 
-00:20:34.000 --> 00:20:38.000
-And then f.content
-type is that image/png.
+00:20:34.848 --> 00:20:35.570
+F.content
 
-00:20:38.000 --> 00:20:43.000
-And I then need to put that in
-the instance, which is the model.
+00:20:35.570 --> 00:20:36.640
+type is that
 
-00:20:43.000 --> 00:20:50.000
-I've got to add to it the byte array
-of the text and the content type.
+00:20:36.640 --> 00:20:42.470
+image/png and I then need to put
+that in the instance which is the
 
-00:20:50.000 --> 00:20:52.000
-I've got to store
-both of those things.
+00:20:42.470 --> 00:20:44.520
+model, I've got to add
 
-00:20:52.000 --> 00:20:54.000
-And now I'm talking to the database.
+00:20:44.520 --> 00:20:49.570
+to it the byte array of the text
+and the content type, I've got to
 
-00:20:54.000 --> 00:21:01.000
-The picture and the content type
-are being set as part of the save.
+00:20:49.570 --> 00:20:51.640
+store both of those things
 
-00:21:01.000 --> 00:21:06.570
-Then what I do is if commit is true,
-now I'm trying to mimic the save
+00:20:51.640 --> 00:20:56.340
+and now I'm talking to the database,
+the picture, oops, the picture and
 
-00:21:06.570 --> 00:21:07.000
-behavior.
+00:20:56.340 --> 00:20:57.720
+the content type are
 
-00:21:07.000 --> 00:21:11.000
-Now I'm only using this one way,
-right, with commit equals false.
+00:20:57.720 --> 00:21:03.990
+being set as part of the save, then
+what I do is if commit is true, now
 
-00:21:11.000 --> 00:21:15.000
-But someone might leave
-this out and call my form.
+00:21:03.990 --> 00:21:05.240
+I'm trying to
 
-00:21:15.000 --> 00:21:18.000
-I'm supposed to actually save
-the model if commit is true.
+00:21:05.240 --> 00:21:09.700
+mimic the save behavior, now I'm
+only using this one way, right, with
 
-00:21:18.000 --> 00:21:20.000
-In this case, commit will be false.
+00:21:09.700 --> 00:21:11.080
+commit equals false
 
-00:21:20.000 --> 00:21:22.000
-So I'm just going to
-return the instance.
+00:21:11.080 --> 00:21:15.180
+but someone might leave this out
+and call my form, I'm supposed to
 
-00:21:22.000 --> 00:21:24.000
-At this point,
-I have an object model.
+00:21:15.180 --> 00:21:16.400
+actually save the
 
-00:21:24.000 --> 00:21:28.320
-An object model and in that object
-model, all these two fields are
+00:21:16.400 --> 00:21:19.750
+model if commit is true but in this
+case commit will be false so I'm
 
-00:21:28.320 --> 00:21:30.000
-exactly the way they want to be.
+00:21:19.750 --> 00:21:20.760
+just going to return
 
-00:21:30.000 --> 00:21:33.680
-And the only thing I've got to do
-is set the owner field, which I'm
+00:21:20.760 --> 00:21:25.310
+the instance, at this point I have
+an object model, an object model and
 
-00:21:33.680 --> 00:21:35.000
-doing right there.
+00:21:25.310 --> 00:21:26.320
+in that object
 
-00:21:35.000 --> 00:21:37.000
-And then I'm storing
-it in the database.
+00:21:26.320 --> 00:21:29.670
+model all these two fields are exactly
+the way they want to be and the
 
-00:21:37.000 --> 00:21:40.000
-And then I redirect.
+00:21:29.670 --> 00:21:30.440
+only thing I've
 
-00:21:40.000 --> 00:21:44.000
-And that's how it works.
+00:21:30.440 --> 00:21:35.068
+got to do is set the owner field
+which I'm doing right there and then
 
-00:21:44.000 --> 00:21:45.000
-It's pretty cool.
+00:21:35.068 --> 00:21:35.270
+I'm
 
-00:21:45.000 --> 00:21:50.000
-You got to kind of get your
-object oriented Zen thing going.
+00:21:35.270 --> 00:21:36.040
+storing it
 
-00:21:50.000 --> 00:21:53.000
-And pretty awesome.
+00:21:36.040 --> 00:21:42.870
+in the database and then I redirect
+and that's how it works, it's
 
-00:21:53.000 --> 00:21:59.030
-So I'll just go through the update
-view because it's not that different
+00:21:42.870 --> 00:21:45.400
+pretty cool, you've got
 
-00:21:59.030 --> 00:22:02.000
-than the create view.
+00:21:45.400 --> 00:21:52.660
+to kind of get your object oriented
+zen thing going and pretty awesome,
 
-00:22:02.000 --> 00:22:04.000
-So it looks the same on the get.
+00:21:52.660 --> 00:21:54.200
+so I'll just go
 
-00:22:04.000 --> 00:22:09.000
-We're going to go grab the
-old copy out of the database.
+00:21:54.200 --> 00:22:01.680
+through the update view because it's
+not that different than the create
 
-00:22:09.000 --> 00:22:12.000
-And then we're going to make a
-form and inherit all the old data.
+00:22:01.680 --> 00:22:03.200
+view, so it looks
 
-00:22:12.000 --> 00:22:15.120
-Now in this one, it's not gonna
-put the picture out there,
+00:22:03.200 --> 00:22:07.790
+the same on the get, we're going
+to go grab the old copy out of the
 
-00:22:15.120 --> 00:22:16.460
-it'll just put out a new one.
+00:22:07.790 --> 00:22:09.200
+database and then
 
-00:22:16.460 --> 00:22:21.580
-So if I'm in the edit right here,
-it's not going to put the picture
+00:22:09.200 --> 00:22:12.870
+we're going to make a form and
+inherit all the old data, now in this
 
-00:22:21.580 --> 00:22:22.300
-here, but it'll let
+00:22:12.870 --> 00:22:13.760
+one it's not going
 
-00:22:22.300 --> 00:22:25.220
-me put a new picture here,
-'cause that's in the form.
+00:22:13.760 --> 00:22:16.880
+to put the picture out there, it'll
+just put out a new one so if I'm in
 
-00:22:25.220 --> 00:22:29.620
-But all the old data is sitting
-right here, and then that renders the
+00:22:16.880 --> 00:22:17.520
+the edit right
 
-00:22:29.620 --> 00:22:30.940
-update form, and
+00:22:17.520 --> 00:22:22.130
+here it's not going to put the picture
+here but it'll let me put a new
 
-00:22:30.940 --> 00:22:36.510
-then I make my changes, blah blah
-blah blah blah, actually blah blah
+00:22:22.130 --> 00:22:23.760
+picture here because
 
-00:22:36.510 --> 00:22:37.820
-blah, right?
+00:22:23.760 --> 00:22:28.800
+that's in the form but all the old
+data is sitting right here and then
 
-00:22:37.820 --> 00:22:43.390
-Blah blah blah, and then when I post
-it, it's going to do this create
+00:22:28.800 --> 00:22:30.000
+that renders the
 
-00:22:43.390 --> 00:22:43.620
-form,
+00:22:30.000 --> 00:22:35.570
+update form and then I make my
+changes, blah blah blah blah, actually
 
-00:22:43.620 --> 00:22:47.240
-and the difference is it's going
-to do a get_object_or_404 so
+00:22:35.570 --> 00:22:37.760
+blah blah blah, right,
 
-00:22:47.240 --> 00:22:52.080
-that it pulls that old
-data from the database.
+00:22:37.760 --> 00:22:42.260
+blah blah blah and then when I post
+it it's going to do this create
 
-00:22:52.080 --> 00:22:54.340
-And then it does the
-validation automatically.
+00:22:42.260 --> 00:22:44.080
+form and the difference
 
-00:22:54.340 --> 00:23:01.320
-It calls this clean to do that
-validation, and then we save it, etc.
+00:22:44.080 --> 00:22:50.320
+is it's going to do a get_object_or_404
+so that it pulls that old data
 
-00:23:01.320 --> 00:23:04.640
-And so that's how it actually
-updates all of this stuff.
+00:22:50.320 --> 00:22:51.960
+from the database
 
-00:23:06.280 --> 00:23:10.040
-So the only thing left to take
-a look at is the detail page.
+00:22:51.960 --> 00:22:57.070
+and then it does the validation
+automatically, it calls this clean to
 
-00:23:10.040 --> 00:23:13.240
-And so some of these things, we don't
-have detail pages, and some we do.
+00:22:57.070 --> 00:22:58.520
+do that validation
 
-00:23:13.240 --> 00:23:16.200
-So let's take a look
-at this one, right?
+00:22:58.520 --> 00:23:05.040
+and then we save it etc. and so
+that's how it actually updates all of
 
-00:23:16.200 --> 00:23:20.180
-So this detail page looks just
-about like every detail page.
+00:23:05.040 --> 00:23:06.340
+this stuff.
 
-00:23:20.180 --> 00:23:25.020
-Let's go take a look at the view,
-and so it's pretty good.
+00:23:06.340 --> 00:23:10.200
+So the only thing left to take a look
+at is the detail page and so some
 
-00:23:25.020 --> 00:23:28.780
-I mean, we're just, it looks, we're
-using the same code that we've used
+00:23:10.200 --> 00:23:11.240
+of these things
 
-00:23:28.780 --> 00:23:29.020
-for
+00:23:11.240 --> 00:23:15.210
+we don't have detail pages and some
+we do so let's take a look at this
 
-00:23:29.020 --> 00:23:30.980
-everything, and we're
-using owner detail view.
+00:23:15.210 --> 00:23:16.280
+one, right, so
 
-00:23:30.980 --> 00:23:35.500
-We're telling it what model to use,
-and I'm going to use pics detail.
+00:23:16.280 --> 00:23:21.790
+this detail page looks just about
+like every detail page, let's go take
 
-00:23:35.500 --> 00:23:40.370
-And most of this, like, again,
-humanizes to make times and dates look
+00:23:21.790 --> 00:23:23.080
+a look at the view
 
-00:23:40.370 --> 00:23:40.940
-better.
+00:23:23.080 --> 00:23:26.880
+and so it's pretty good, I mean
+we're just, it looks, we're using the
 
-00:23:40.940 --> 00:23:44.740
-I'll get back to that CSS in a bit.
+00:23:26.880 --> 00:23:27.920
+same code that we've
 
-00:23:44.740 --> 00:23:52.660
-Here you have, we'll come
-back to this too in a second.
+00:23:27.920 --> 00:23:31.370
+used for everything and we're using
+OwnerDetailView, we're telling it
 
-00:23:52.660 --> 00:23:56.080
+00:23:31.370 --> 00:23:32.040
+what model to
+
+00:23:32.040 --> 00:23:37.687
+use and I'm going to use picks
+detail and most of this like again
+
+00:23:37.687 --> 00:23:38.470
+humanizes
+
+00:23:38.470 --> 00:23:39.180
+to make
+
+00:23:39.180 --> 00:23:47.470
+times and dates look better, I'll
+get back to that CSS in a bit, here
+
+00:23:47.470 --> 00:23:49.520
+you have, we'll
+
+00:23:49.520 --> 00:23:53.890
+come back to this too in a second,
 I'm just showing you the parts that
-are like the way you've been doing
 
-00:23:56.080 --> 00:23:56.420
-it.
+00:23:53.890 --> 00:23:54.920
+are like the way
 
-00:23:56.420 --> 00:23:58.980
-It's got the buttons for the update.
+00:23:54.920 --> 00:23:59.130
+you've been doing it, it's got the
+buttons for the update, this is part
 
-00:23:58.980 --> 00:24:00.860
-This is part of the
-owner code, right?
+00:23:59.130 --> 00:23:59.920
+of the owner
 
-00:24:00.860 --> 00:24:05.690
-If the owner is the user, we're
-going to write a pencil on a trash
+00:23:59.920 --> 00:24:04.760
+code right, if the owner is the user
+we're going to write a pencil on a
 
-00:24:05.690 --> 00:24:07.020
-little icon.
+00:24:04.760 --> 00:24:05.800
+trash little
 
-00:24:07.020 --> 00:24:12.860
-And then print out the title, and
-then the text, and then some all,
+00:24:05.800 --> 00:24:12.250
+icon and then print out the title
+and then the text and then some all
 
-00:24:12.860 --> 00:24:13.460
-right?
+00:24:12.250 --> 00:24:14.000
+right, some all
 
-00:24:13.460 --> 00:24:15.940
-Some all stuff, okay?
+00:24:14.000 --> 00:24:21.950
+stuff, okay, so that's what's
+familiar, let's now talk about what's
 
-00:24:15.940 --> 00:24:19.780
-So that's what's familiar.
+00:24:21.950 --> 00:24:24.160
+different, so let's
 
-00:24:19.780 --> 00:24:23.700
-Let's now talk about
-what's different.
+00:24:24.160 --> 00:24:30.010
+first talk about the HTML that
+generates this little picture, so if I
 
-00:24:23.700 --> 00:24:30.100
-So let's first talk about the HTML
-that generates this little picture.
+00:24:30.010 --> 00:24:31.920
+do an inspect element
 
-00:24:30.100 --> 00:24:34.000
-So if I do an inspect element,
+00:24:31.920 --> 00:24:38.260
 we'll see that what we've got here
+is image style, float right, max
 
-00:24:34.000 --> 00:24:40.340
-is image style, float right,
-max width, that's some CSS.
+00:24:38.260 --> 00:24:40.280
+width, add some CSS
 
-00:24:40.340 --> 00:24:45.140
-But the source here is pics,
-pic picture three.
+00:24:40.280 --> 00:24:45.330
+but the source here is picks, pick
+picture three and so if you look
 
-00:24:45.140 --> 00:24:48.620
-And so if you look, what I'm doing
-here is I'm going to the pics, pic
+00:24:45.330 --> 00:24:46.840
+what I'm doing here
 
-00:24:48.620 --> 00:24:50.020
-picture view,
+00:24:46.840 --> 00:24:50.880
+is I'm going to the picks, pick
+picture view and then the pick ID and
 
-00:24:50.020 --> 00:24:51.140
-and then the pic ID.
+00:24:50.880 --> 00:24:52.160
+that pick ID is just
 
-00:24:51.140 --> 00:24:54.020
-And that pic ID is just
-the pic that came in.
+00:24:52.160 --> 00:24:57.360
+the pick that came in and if we go
+back to URLs now that's this one and
 
-00:24:54.020 --> 00:24:57.780
-And if we go back to URLs now,
-that's this one.
+00:24:57.360 --> 00:24:58.440
+it goes into
 
-00:24:57.780 --> 00:25:00.920
-And it goes into stream,
-view stream file.
+00:24:58.440 --> 00:25:04.010
+the stream, view stream file and it
+passes in an integer number as the
 
-00:25:00.920 --> 00:25:04.660
-And it passes in an integer
-number as the variable pk.
+00:25:04.010 --> 00:25:04.760
+variable PK, so
 
-00:25:04.660 --> 00:25:06.140
-So let's go take a look at that.
+00:25:04.760 --> 00:25:10.330
+let's go take a look at that, so
+that's this one and you'll notice that
 
-00:25:06.140 --> 00:25:08.580
-So that's this one.
+00:25:10.330 --> 00:25:11.320
+this is not a class
 
-00:25:08.580 --> 00:25:12.530
-And you'll notice that this is
-not a class based one, it's an old
+00:25:11.320 --> 00:25:15.340
+based one, it's an old school one
+mostly because hey, I'm just going to
 
-00:25:12.530 --> 00:25:13.340
-school one.
+00:25:15.340 --> 00:25:16.720
+do get, the class based
 
-00:25:13.340 --> 00:25:16.100
-Mostly because, hey,
-I'm just going to do get.
+00:25:16.720 --> 00:25:21.040
+one we can do def get and def post
+but this one I'm just going to do an
 
-00:25:16.100 --> 00:25:19.140
-The class based one,
-we can do def get and def post.
+00:25:21.040 --> 00:25:22.440
+old school thing,
 
-00:25:19.140 --> 00:25:22.300
-But this one, I'm just going
-to do an old school thing.
+00:25:22.440 --> 00:25:26.280
+passes in the request and the first
+parameter which of course is that
 
-00:25:22.300 --> 00:25:25.860
-Passes in the request and the first
-parameter, which of course is that
+00:25:26.280 --> 00:25:27.640
+number three, that's
 
-00:25:25.860 --> 00:25:26.140
-number
+00:25:27.640 --> 00:25:33.210
+the primary key of the image that
+we're trying to see, so I'm going to
 
-00:25:26.140 --> 00:25:30.920
-three, that's the primary key of
-the image that we're trying to see,
+00:25:33.210 --> 00:25:34.520
+do a get objector
 
-00:25:30.920 --> 00:25:31.980
-all right?
+00:25:34.520 --> 00:25:40.320
+404 and of type pick and I'm going
+to look it up by its primary key
 
-00:25:31.980 --> 00:25:38.500
-So I'm going to do a
-get_object_or_404 and of type pic.
+00:25:40.320 --> 00:25:41.960
+which is that three
 
-00:25:38.500 --> 00:25:42.020
-And I'm going to look it up by its
-primary key, which is that three.
+00:25:41.960 --> 00:25:47.150
+and now I have it and so I'm going
+to send an HTTP response but this is
 
-00:25:42.020 --> 00:25:42.820
-And now I have it.
+00:25:47.150 --> 00:25:48.780
+not a text response
 
-00:25:42.820 --> 00:25:47.260
-And so I'm going to send
-an HTTP response, but
+00:25:48.780 --> 00:25:53.150
+nor is it an HTML response, this is
+where that content type, going back
 
-00:25:47.260 --> 00:25:50.340
-this is not a text response,
-nor is it HTML response.
+00:25:53.150 --> 00:25:53.920
+to the model
 
-00:25:50.340 --> 00:25:53.980
-This is where that content type,
-going back to the model.
+00:25:53.920 --> 00:26:00.210
+remember this is the mind type, that
+image slash PNG and so, oops come
 
-00:25:53.980 --> 00:25:58.100
-Remember, this is the mind type,
-that image slash PNG.
+00:26:00.210 --> 00:26:01.800
+back, so as part
 
-00:25:58.100 --> 00:25:59.420
-And so, oops, come back.
+00:26:01.800 --> 00:26:07.370
+of the response, so now if I can
+get this guy to open in a new, can I
 
-00:25:59.420 --> 00:26:06.700
-So as part of the response, so now
-if I can get this guy to open in a
+00:26:07.370 --> 00:26:08.320
+make that guy
 
-00:26:06.700 --> 00:26:07.140
-new,
+00:26:08.320 --> 00:26:14.820
+open, come on, open a new page, can
+I do that, come on, open in a new
 
-00:26:07.140 --> 00:26:08.900
-can I make that guy open?
+00:26:14.820 --> 00:26:17.040
+page, view image, is
 
-00:26:08.900 --> 00:26:11.540
-Come on, open a new page,
-can I do that?
+00:26:17.040 --> 00:26:24.150
+that going to work, well okay I guess
+it sort of worked, I want to view
 
-00:26:11.540 --> 00:26:17.660
-Come on, open in a new page,
-view image, is that going to work?
+00:26:24.150 --> 00:26:26.480
+image in, okay there
 
-00:26:17.660 --> 00:26:20.980
-Well, okay, I guess
-it's sort of worked.
+00:26:26.480 --> 00:26:31.290
+we go, that's what I wanted,
+I'll just go back and put this in by
 
-00:26:20.980 --> 00:26:27.460
-I want to view image in, okay,
-there we go, that's what I wanted.
+00:26:31.290 --> 00:26:32.840
+itself, so now I can
 
-00:26:27.460 --> 00:26:32.300
-I'll just go back and
-put this in by itself.
+00:26:32.840 --> 00:26:37.320
+see that this is the URL that generates
+the picture, now the picture is
 
-00:26:32.300 --> 00:26:36.820
-So now I can see that this is the
-URL that generates the picture.
+00:26:37.320 --> 00:26:38.240
+sitting in my
 
-00:26:36.820 --> 00:26:40.020
-Now, the picture is sitting
-in my database, right?
+00:26:38.240 --> 00:26:46.260
+database, right, but if I do view
+developer and go into network and
 
-00:26:40.020 --> 00:26:47.300
-But if I do view the developer
-and go into network and
+00:26:46.260 --> 00:26:48.480
+clear the network
 
-00:26:47.300 --> 00:26:51.820
-clear the network, and make sure
-I've got, it's already cleared.
+00:26:48.480 --> 00:26:52.500
+and make sure I've got, oh it's
+already cleared, persist logs and
 
-00:26:51.820 --> 00:26:53.700
-Persist logs and disable cache.
+00:26:52.500 --> 00:26:54.000
+disable cache, now if I
 
-00:26:53.700 --> 00:26:59.940
-Now, if I hit refresh, you're going
-to see that it's coming back and
+00:26:54.000 --> 00:26:59.900
+hit refresh, we're going to see that
+it's coming back and the response
 
-00:26:59.940 --> 00:27:03.020
-the response content
-type is image dash PNG.
+00:26:59.900 --> 00:27:01.040
+content type
 
-00:27:03.020 --> 00:27:06.980
-So to set that, to set this,
-and that's essential so
+00:27:01.040 --> 00:27:06.610
+is image dash PNG, so to set that,
+to set this and that's essential so
 
-00:27:06.980 --> 00:27:10.820
-that when the browser is seeing the
-pixels, it knows that this is a PNG,
+00:27:06.610 --> 00:27:07.680
+that when the
 
-00:27:10.820 --> 00:27:15.260
-not a JPEG, or a GIF, or an MPG,
-or a PDF, or whatever.
+00:27:07.680 --> 00:27:12.770
+browser is seeing the pixels, it
+knows that this is a PNG, not a JPEG
 
-00:27:15.260 --> 00:27:18.180
-So this content type is
-something that we stored.
+00:27:12.770 --> 00:27:13.760
+or a GIF or MPG
 
-00:27:18.180 --> 00:27:21.500
-We got it when we
-were doing the post.
+00:27:13.760 --> 00:27:18.990
+or a PDF or whatever, so this content
+type is something that we stored,
 
-00:27:21.500 --> 00:27:23.620
-And we pulled it in,
-we took all that stuff.
+00:27:18.990 --> 00:27:20.080
+we got it when
 
-00:27:23.620 --> 00:27:29.460
-And if you look at forms.py, it was
-grabbing it here in the save method.
+00:27:20.080 --> 00:27:23.380
+we were doing the post and we pulled
+it in, we took all that stuff and
 
-00:27:29.460 --> 00:27:34.580
-And we got it from the form, and
-then we stored it in the database.
+00:27:23.380 --> 00:27:24.060
+if you look at
 
-00:27:34.580 --> 00:27:37.980
-And now we've got it
-back from the database.
+00:27:24.060 --> 00:27:31.330
+forms.py, it was grabbing it here in
+the save method and we got it from
 
-00:27:37.980 --> 00:27:39.740
-And so we're just
-saying the content type,
+00:27:31.330 --> 00:27:32.800
+the form and then
 
-00:27:39.740 --> 00:27:43.860
-which is a header, is pic.content
-type, that's a string.
+00:27:32.800 --> 00:27:36.820
+we stored it in the database and
+now we've got it back from the
 
-00:27:43.860 --> 00:27:47.940
-And then we also have to tell it how
-long it is, but pic.picture is the
+00:27:36.820 --> 00:27:38.360
+database and so we're
 
-00:27:47.940 --> 00:27:48.580
-actual
+00:27:38.360 --> 00:27:42.770
+just saying the content type, which
+is a header, is pic.contentType,
 
-00:27:48.580 --> 00:27:51.900
-pixels that are the picture, and
-you have to tell it how long it is.
+00:27:42.770 --> 00:27:44.080
+that's a string and then
 
-00:27:51.900 --> 00:27:58.460
-So if you look at content length,
-right there, 470,152.
+00:27:44.080 --> 00:27:48.510
+we also have to tell it how long it
+is, but pic.picture is the actual
 
-00:27:58.460 --> 00:28:02.100
-Yeah, 470,152,
-so that's content length.
+00:27:48.510 --> 00:27:49.600
+pixels that are
 
-00:28:02.100 --> 00:28:03.660
-We knew that from the database.
+00:27:49.600 --> 00:27:52.950
+the picture and you have to tell it
+how long it is, so if you look at
 
-00:28:03.660 --> 00:28:06.860
-And then we actually
-write the pixels.
+00:27:52.950 --> 00:27:54.360
+content length, right
 
-00:28:06.860 --> 00:28:09.700
-And the place you see this is
-when you click on response.
+00:27:54.360 --> 00:28:02.140
+there, 470,152, yeah, 470,152, so
+that's content length, we knew that
 
-00:28:09.700 --> 00:28:12.860
-Now it's basically showing you,
-yeah, that's a picture.
+00:28:02.140 --> 00:28:03.560
+from the database
 
-00:28:12.860 --> 00:28:17.470
-But if you really looked at it, it's
-just bits, and bytes, and complete
+00:28:03.560 --> 00:28:07.510
+and then we actually write the
+pixels and the place you see this is
 
-00:28:17.470 --> 00:28:18.060
-gibberish.
+00:28:07.510 --> 00:28:08.640
+when you click on
 
-00:28:18.060 --> 00:28:23.540
-And so that's what it takes
-to send that stream out.
+00:28:08.640 --> 00:28:12.880
+response, now it's basically showing
+you, yeah, that's a picture, but
 
-00:28:23.540 --> 00:28:29.140
-And so that's what makes it so
-that when I have an image tag,
+00:28:12.880 --> 00:28:13.760
+if you really
 
-00:28:29.140 --> 00:28:33.910
-when I have this image tag, I can
-source, but I'm actually feeding that
+00:28:13.760 --> 00:28:18.150
+looked at it, it's just bits and
+bytes and complete gibberish and so
 
-00:28:33.910 --> 00:28:34.860
-picture.
+00:28:18.150 --> 00:28:20.320
+that's what it takes
 
-00:28:34.860 --> 00:28:40.260
-Okay, so that's how
-the picture gets there.
+00:28:20.320 --> 00:28:26.140
+to send that stream out, so that's
+what makes it so that when I have an
 
-00:28:40.260 --> 00:28:43.610
-But then I'm gonna show you how,
-when I click on this picture, I get
+00:28:26.140 --> 00:28:29.240
+image tag, when
 
-00:28:43.610 --> 00:28:44.660
-this overlay.
+00:28:29.240 --> 00:28:36.350
+I have this image tag, I can source,
+but I'm actually feeding that
 
-00:28:44.660 --> 00:28:47.780
-And then when I click on
-the overlay, it goes away.
+00:28:36.350 --> 00:28:38.640
+picture, okay, so that's
 
-00:28:47.780 --> 00:28:52.300
-Now there's all kinds of fancy
-things, and Bootstrap has modals.
+00:28:38.640 --> 00:28:41.990
+how the picture gets there, but then
+I'm going to show you how when I
 
-00:28:52.300 --> 00:28:57.080
-I did this with the simplest and
-crudest of CSS and JavaScript tricks,
+00:28:41.990 --> 00:28:43.120
+click on this picture,
 
-00:28:57.080 --> 00:28:57.620
-okay?
+00:28:43.120 --> 00:28:47.840
+I get this overlay and then when I
+click on the overlay, it goes away,
 
-00:28:57.620 --> 00:28:59.620
-So let's take a look
-at how I did that.
+00:28:47.840 --> 00:28:49.280
+now this is, there's
 
-00:28:59.620 --> 00:29:02.180
-At that point,
-now we're in JavaScript.
+00:28:49.280 --> 00:28:53.160
+all kind of fancy things and bootstrap
+has modals, I did this with the
 
-00:29:02.180 --> 00:29:08.420
-So first thing I've got is a CSS,
-and it's this overlay position fixed.
+00:28:53.160 --> 00:28:54.520
+simplest and crudest
 
-00:29:08.420 --> 00:29:16.020
-And you'll see that I have a div
-tag that has the picture in it.
+00:28:54.520 --> 00:28:58.840
+of CSS and JavaScript tricks, okay,
+so let's take a look at how I did
 
-00:29:16.020 --> 00:29:20.620
-And it's got a whole
-bunch of CSS in it.
+00:28:58.840 --> 00:29:00.360
+that, at that point,
 
-00:29:20.620 --> 00:29:24.190
-The width is 90%, the margin top,
-the border is three pixel with a
+00:29:00.360 --> 00:29:05.930
+now we're in JavaScript, so first
+thing I've got is a CSS and it's this
 
-00:29:24.190 --> 00:29:24.900
-solid black.
+00:29:05.930 --> 00:29:07.000
+overlay position
 
-00:29:24.900 --> 00:29:26.540
-So you'll see this.
+00:29:07.000 --> 00:29:16.180
+fixed and you'll see that I have a
+div tag that has the picture in it
 
-00:29:26.540 --> 00:29:29.860
-It's 90% of the width,
-it's got a three pixel margin.
+00:29:16.180 --> 00:29:17.960
+and it's got a
 
-00:29:29.860 --> 00:29:34.420
-The margin top is 50 pixels,
-so there's 50 pixels here.
+00:29:17.960 --> 00:29:23.000
+whole bunch of CSS in it, the width
+is 90%, the margin top, the border's
 
-00:29:34.420 --> 00:29:38.460
-And so, so that
-picture is there, but
+00:29:23.000 --> 00:29:24.000
+three pixel with
 
-00:29:38.460 --> 00:29:47.150
-because this class equals overlay,
+00:29:24.000 --> 00:29:29.230
+a solid black, so you'll see this,
+it's 90% of the width, it's got a
+
+00:29:29.230 --> 00:29:30.720
+three pixel margin,
+
+00:29:30.720 --> 00:29:36.680
+the margin top is 50 pixels, so
+there's 50 pixels here and so that
+
+00:29:36.680 --> 00:29:38.280
+picture is there,
+
+00:29:38.280 --> 00:29:46.570
+but because this class equals overlay,
 all this other stuff is there as
 
-00:29:47.150 --> 00:29:47.860
-well.
+00:29:46.570 --> 00:29:48.440
+well, so that's
 
-00:29:47.860 --> 00:29:50.180
-So that's not the picture,
-that's the rest of it.
+00:29:48.440 --> 00:29:52.340
+not the picture, that's the rest
+of it, so you can see that this is
 
-00:29:50.180 --> 00:29:55.420
-So you can see that this is fixed,
-which means it overlaps.
+00:29:52.340 --> 00:29:53.680
+fixed, which means
 
-00:29:55.420 --> 00:30:00.580
-This div and the rest of the page,
-this div right here and
+00:29:53.680 --> 00:29:59.990
+it overlaps, this div and the rest
+of the page, this div right here and
 
-00:30:00.580 --> 00:30:07.500
-the rest of the page are like two
-layers, z index is 10, puts it on top.
+00:29:59.990 --> 00:30:01.040
+the rest of
 
-00:30:07.500 --> 00:30:12.980
-100% width, 100% height, display
-none means it starts out hidden.
+00:30:01.040 --> 00:30:08.230
+the page are like two layers, z index
+is 10, puts it on top, 100% width,
 
-00:30:12.980 --> 00:30:15.910
-And then I've got kind of this
-little gray, you see this little gray
+00:30:08.230 --> 00:30:10.440
+100% height, display
 
-00:30:15.910 --> 00:30:17.500
-bit, okay?
+00:30:10.440 --> 00:30:14.200
+none means it starts out hidden and
+then I've got kind of this little
 
-00:30:17.500 --> 00:30:24.860
-And then the image has this style,
-the width 90% margin top, 50 pixels.
+00:30:14.200 --> 00:30:15.560
+gray, see this little
 
-00:30:24.860 --> 00:30:29.820
-That's giving me the border and the
-margin and making it 90% wide, okay?
+00:30:15.560 --> 00:30:22.980
+gray bit, and then the image has
+this style, the width 90% margin top,
 
-00:30:31.060 --> 00:30:33.820
-Well, let me get rid of it,
-or hit refresh.
+00:30:22.980 --> 00:30:25.400
+50 pixels, that's
 
-00:30:33.820 --> 00:30:36.740
-So it's not there, it's not there.
+00:30:25.400 --> 00:30:30.970
+giving me the border and the margin
+and making it 90% wide, okay, well
 
-00:30:36.740 --> 00:30:41.790
-But if I do a view page source,
-booda, booda, booda, view page source,
+00:30:30.970 --> 00:30:31.940
+let me get rid of
 
-00:30:41.790 --> 00:30:42.860
-it is there.
+00:30:31.940 --> 00:30:36.700
+it or hit refresh, so it's not
+there, it's not there, but if I do a
 
-00:30:42.860 --> 00:30:47.700
-It is there,
-it's just hidden, right?
+00:30:36.700 --> 00:30:39.760
+view page source,
 
-00:30:47.700 --> 00:30:52.780
-It's hidden because I
-told it to be hidden here.
+00:30:39.760 --> 00:30:47.589
+view page source, it is there, it
+is there, it's just hidden, right,
 
-00:30:52.780 --> 00:30:56.500
-So it starts out hidden,
-so how does it unhide?
+00:30:47.589 --> 00:30:48.050
+it's
 
-00:30:56.500 --> 00:31:01.020
-Well, if I look,
-I've got this image here.
+00:30:48.050 --> 00:30:49.720
+hidden because
 
-00:31:01.020 --> 00:31:02.700
-This is the actual image.
+00:30:49.720 --> 00:30:56.093
+I told it to be hidden here, so it
+starts out hidden, so how does it
 
-00:31:02.700 --> 00:31:05.780
-That's this image that's
-really showing on the page.
+00:30:56.093 --> 00:30:56.750
+unhide,
 
-00:31:05.780 --> 00:31:09.420
-And I've got an onclick,
-a bit of JavaScript.
+00:30:56.750 --> 00:30:57.680
+well, if
 
-00:31:09.420 --> 00:31:15.620
-So, onclick, so what I'm doing
-is I've got an onclick there.
+00:30:57.680 --> 00:31:02.730
+I look, I've got this image here,
+this is the actual image, that's this
 
-00:31:15.620 --> 00:31:19.340
-And then I say
-document.getElementById overlay,
+00:31:02.730 --> 00:31:03.680
+image that's
 
-00:31:19.340 --> 00:31:26.340
-which is looking for whatever
-tag has ID equals overlay.
+00:31:03.680 --> 00:31:11.970
+really showing on the page and I've
+got an onclick, a bit of JavaScript,
 
-00:31:26.340 --> 00:31:31.500
-And then I'm changing its
-display from hidden to block.
+00:31:11.970 --> 00:31:13.520
+so onclick,
 
-00:31:31.500 --> 00:31:39.020
-So when that onclick happens,
-when I click on, goodbye, goodbye.
+00:31:13.520 --> 00:31:16.802
+so what I'm doing is I've got
+an onclick there and then I say
 
-00:31:39.020 --> 00:31:42.370
-So when I click on this image, I've
-got an onclick event anywhere in
+00:31:16.802 --> 00:31:18.040
+document.getelementbyid
 
-00:31:42.370 --> 00:31:43.400
-this image
+00:31:18.040 --> 00:31:19.440
+overlay,
 
-00:31:43.400 --> 00:31:46.300
-that is going to
-show this other div.
+00:31:19.440 --> 00:31:26.290
+which is looking for whatever tag
+has ID equals overlay and then I'm
 
-00:31:46.300 --> 00:31:48.540
-So this other div, poof, pops out.
+00:31:26.290 --> 00:31:28.560
+changing its display
 
-00:31:48.540 --> 00:31:54.820
-Now what I've got is an
-onclick method on that div,
+00:31:28.560 --> 00:31:36.930
+from hidden to block, so when that
+onclick happens, when I click on
 
-00:31:54.820 --> 00:31:57.680
-so that I can click anywhere,
-anywhere in here,
+00:31:36.930 --> 00:31:39.240
+goodbye, so when
 
-00:31:57.680 --> 00:32:00.670
-including the picture or the
-background, because that's part of the
+00:31:39.240 --> 00:31:43.030
+I click on this image, I've got an
+onclick event anywhere in this image
 
-00:32:00.670 --> 00:32:01.300
-overlay.
+00:31:43.030 --> 00:31:43.800
+that is going
 
-00:32:01.300 --> 00:32:03.860
-The overlay is the entire
-div in the background.
+00:31:43.800 --> 00:31:50.020
+to show this other div, so this other
+div, poof, pops out, now what I've
 
-00:32:03.860 --> 00:32:09.820
-So I can click anywhere, click,
-and then that triggers this
-document.getElementId
+00:31:50.020 --> 00:31:51.560
+got is an onclick
 
-00:32:09.820 --> 00:32:11.380
-style display none.
+00:31:51.560 --> 00:31:57.130
+method on that div so that I can
+click anywhere, anywhere in here,
 
-00:32:11.380 --> 00:32:17.420
-So it's still there, it's hidden,
-so I can bring it up, I can hide it.
+00:31:57.130 --> 00:31:58.680
+including the picture or
 
-00:32:17.420 --> 00:32:18.900
-I can bring it up, I can hide it.
+00:31:58.680 --> 00:32:02.120
+the background, 'cause that's part
+of the overlay, the overlay is the
 
-00:32:18.900 --> 00:32:20.980
-I can bring it up, I can hide it.
+00:32:02.120 --> 00:32:02.880
+entire div in
 
-00:32:20.980 --> 00:32:23.460
-And I tried to make this
-one as simple as possible.
+00:32:02.880 --> 00:32:07.250
+the background, so I can click
+anywhere, click, and then that triggers
 
-00:32:23.460 --> 00:32:27.850
-There are prettier ways, and people
-put a little x up here, and it
+00:32:07.250 --> 00:32:10.280
+this document.getelementbyid
 
-00:32:27.850 --> 00:32:28.820
-hides it.
+00:32:10.280 --> 00:32:15.950
+will display none, so it's still
+there, it's hidden, so I can bring it
 
-00:32:28.820 --> 00:32:33.330
-They make a whole modal, they use
-bootstrap, they use all kinds of
+00:32:15.950 --> 00:32:17.360
+up, I can hide it,
 
-00:32:33.330 --> 00:32:35.340
-clever things.
+00:32:17.360 --> 00:32:20.710
+I can bring it up, I can hide it,
+I can bring it up, I can hide it and
 
-00:32:35.340 --> 00:32:39.140
-This is like the least clever
-way to make a full screen,
+00:32:20.710 --> 00:32:21.720
+I tried to make this
 
-00:32:39.140 --> 00:32:44.540
-semi full screen pop up of an image
-using a bit of JavaScript here and
+00:32:21.720 --> 00:32:26.170
+one as simple as possible, there
+are prettier ways and people put
 
-00:32:44.540 --> 00:32:49.940
-a bit of JavaScript here, and then
-some just slightly clever CSS.
+00:32:26.170 --> 00:32:27.720
+little x up here and it
 
-00:32:49.940 --> 00:32:54.440
-And I'm sure I found most of
-this on Stack Overflow somewhere.
+00:32:27.720 --> 00:32:33.310
+hides it, they make a whole modal,
+they use bootstrap, they use all
 
-00:32:54.440 --> 00:32:58.900
-So I hope that you
-found this particular
+00:32:33.310 --> 00:32:35.440
+kinds of clever things,
 
-00:32:58.900 --> 00:33:03.300
-walkthrough of how to add images
-to a CRUD application useful.
+00:32:35.440 --> 00:32:39.780
+this is like the least clever way
+to make a full screen, semi full
 
-00:33:03.300 --> 00:33:05.180
-So hope you found it useful.
+00:32:39.780 --> 00:32:41.000
+screen pop-up of
 
-00:33:05.180 --> 00:33:05.680
-Cheers.
+00:32:41.000 --> 00:32:45.820
+an image using a bit of JavaScript
+here and a bit of JavaScript here,
+
+00:32:45.820 --> 00:32:47.200
+and then some just
+
+00:32:47.200 --> 00:32:53.240
+slightly clever CSS, and I'm sure I
+found most of this on Stack Overflow
+
+00:32:53.240 --> 00:32:54.560
+somewhere.
+
+00:32:54.560 --> 00:33:00.130
+So I hope that you found this
+particular walkthrough of how to add
+
+00:33:00.130 --> 00:33:02.480
+images to a CRUD application
+
+00:33:02.480 --> 00:33:07.440
+useful. So find it useful. Cheers!

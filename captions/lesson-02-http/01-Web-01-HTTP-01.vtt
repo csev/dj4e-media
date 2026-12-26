@@ -1,173 +1,192 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.800
+00:00:00.000 --> 00:00:04.760
 Hello, and welcome to our
 lecture on dynamic web content.
 
-00:00:04.800 --> 00:00:07.160
+00:00:04.760 --> 00:00:07.160
 It may seem kind of weird to
 be talking about building web
 
-00:00:07.160 --> 00:00:11.160
-applications and when we start
-out talking about building web
+00:00:07.160 --> 00:00:09.640
+applications, and when we start out
 
-00:00:11.160 --> 00:00:14.320
-applications that we're going to
-talk about protocols and stuff.
+00:00:09.640 --> 00:00:11.800
+talking about building
+web applications,
 
-00:00:14.320 --> 00:00:18.560
-But in a way, when you're
-building a web application, if
+00:00:11.800 --> 00:00:14.320
+that we're going to talk
+about protocols and stuff.
 
-00:00:18.560 --> 00:00:20.520
-you don't understand the
-protocol and you just sort of
+00:00:14.320 --> 00:00:18.360
+But in a way, when you are
+building a web application,
 
-00:00:20.520 --> 00:00:22.840
-say, I changed this little bit
-of code and I hit refresh and
+00:00:18.360 --> 00:00:19.960
+if you don't understand
+the protocol,
 
-00:00:22.840 --> 00:00:28.840
-some magic happened, you really
-are cheating yourself in terms
+00:00:19.960 --> 00:00:21.200
+and you just sort of say, I changed
 
-00:00:28.840 --> 00:00:31.800
-of becoming a really good
-web application developer.
+00:00:21.200 --> 00:00:23.120
+this little bit of code,
+and I hit refresh,
 
-00:00:31.800 --> 00:00:34.400
-Because ultimately,
-these protocols are what enable web
+00:00:23.120 --> 00:00:26.040
+and some magic happened, you really
 
-00:00:34.400 --> 00:00:39.200
-applications and as you go
-forward and use frameworks, you
+00:00:26.040 --> 00:00:29.480
+are cheating yourself
+in terms of becoming
 
-00:00:39.200 --> 00:00:42.040
-don't need to know all
+00:00:29.480 --> 00:00:31.760
+a really good web
+application developer.
+
+00:00:31.760 --> 00:00:33.480
+Because ultimately, these protocols
+
+00:00:33.480 --> 00:00:35.240
+are what enable web applications.
+
+00:00:35.240 --> 00:00:39.040
+And as you go forward
+and use frameworks,
+
+00:00:39.040 --> 00:00:42.040
+you don't need to know all
 these things in detail.
 
-00:00:42.040 --> 00:00:45.040
+00:00:42.040 --> 00:00:44.960
 But when you debug your
 applications, you absolutely do.
 
-00:00:45.040 --> 00:00:50.320
-And I don't know if you've had
-your Firefox console or looked
+00:00:44.960 --> 00:00:49.580
+And I don't know if you've
+had your Firefox console
 
-00:00:50.320 --> 00:00:53.880
-at things and watched,
-there's so much complexity going on.
+00:00:49.580 --> 00:00:51.640
+or looked at things and watched.
 
-00:00:53.880 --> 00:00:57.520
-And when you're using a web
-application, then hopefully
+00:00:51.640 --> 00:00:54.640
+There's so much complexity going on.
 
-00:00:57.520 --> 00:01:00.280
-everything works and that
-complexity is hidden from you.
+00:00:54.640 --> 00:00:57.200
+And when you're using
+a web application,
 
-00:01:00.280 --> 00:01:04.600
-So if you have some interest in
-this and want to go even lower
+00:00:57.200 --> 00:01:00.280
+hopefully everything works,
+and that complexity is hidden from.
 
-00:01:04.600 --> 00:01:08.520
-to sort of more of the network
-protocols, not just the HTTP
+00:01:00.280 --> 00:01:03.360
+So if you have some interest in this
 
-00:01:08.520 --> 00:01:12.320
-protocols, I've written a
-free book on networking called
+00:01:03.360 --> 00:01:05.760
+and want to go even lower to
+sort of more of the network
 
-00:01:12.320 --> 00:01:14.880
-Introduction to Networking,
-How the Internet Works, that you
+00:01:05.760 --> 00:01:09.720
+protocols, not just
+the HTTP protocols,
 
-00:01:14.880 --> 00:01:18.600
-are welcome, you can buy print
-if you want, but it's also
+00:01:09.720 --> 00:01:12.920
+I've written a free book on
+networking called Introduction
 
-00:01:18.600 --> 00:01:22.720
-completely free like every
-book that I write these days.
+00:01:12.920 --> 00:01:16.520
+to Networking, How the Internet
+Works that you are welcome.
 
-00:01:22.720 --> 00:01:26.120
-And so if we take a look at
-what we're going to really be
+00:01:16.520 --> 00:01:19.400
+You can buy a print if you want,
+but it's also completely free,
 
-00:01:26.120 --> 00:01:29.600
-talking about in this lecture
-and in this web application
+00:01:19.400 --> 00:01:22.720
+like every book that
+I write these days.
 
-00:01:29.600 --> 00:01:33.720
-course is the technologies,
-the different technologies that
+00:01:22.720 --> 00:01:25.440
+And so if we take a
+look at what we're
 
-00:01:33.720 --> 00:01:36.520
-are used to, in effect,
+00:01:25.440 --> 00:01:27.840
+going to really be talking
+about in this lecture
+
+00:01:27.840 --> 00:01:30.560
+and in this web application course
+
+00:01:30.560 --> 00:01:33.680
+is the technologies,
+the different technologies
+
+00:01:33.680 --> 00:01:36.560
+that are used to, in effect,
 produce a web page.
 
-00:01:36.520 --> 00:01:38.160
+00:01:36.560 --> 00:01:38.480
 So we have a web page over here.
 
-00:01:38.160 --> 00:01:47.080
-You go to URL
-www.dj4e.com/page1.htm and here
+00:01:38.480 --> 00:01:45.320
+You go to
+url/data.pr4e.org/page1.htm.
 
-00:01:47.080 --> 00:01:47.720
-comes a page.
+00:01:45.320 --> 00:01:47.760
+And here comes a page.
 
-00:01:47.720 --> 00:01:50.240
+00:01:47.760 --> 00:01:50.280
 And this is like a
 super simple page.
 
-00:01:50.240 --> 00:01:52.920
+00:01:50.280 --> 00:01:52.080
 But there are so many technologies,
-like how browsers
 
-00:01:52.920 --> 00:01:56.520
-work with JavaScript and
-jQuery and CSS and eventually
+00:01:52.080 --> 00:01:55.880
+like how browsers work with
+JavaScript and jQuery and CSS
 
-00:01:56.520 --> 00:01:58.800
-Vue and things like that.
+00:01:55.880 --> 00:01:58.840
+and eventually Vue
+and things like that.
 
-00:01:58.800 --> 00:02:00.960
+00:01:58.840 --> 00:02:01.000
 That's a whole set of
 front end technologies.
 
-00:02:00.960 --> 00:02:03.320
+00:02:01.000 --> 00:02:03.360
 And then there's sort of
 back end technologies,
 
-00:02:03.320 --> 00:02:05.760
+00:02:03.360 --> 00:02:05.800
 like Django or Flask and databases.
 
-00:02:05.760 --> 00:02:08.080
+00:02:05.800 --> 00:02:08.120
 And we're going to learn--
 
-00:02:08.080 --> 00:02:10.040
+00:02:08.120 --> 00:02:10.080
 my focus in this class
 is less about how
 
-00:02:10.040 --> 00:02:13.000
+00:02:10.080 --> 00:02:13.040
 to make it all look beautiful,
 although that's important,
 
-00:02:13.000 --> 00:02:17.120
+00:02:13.040 --> 00:02:17.160
 and more about how to
 deal with the back end.
 
-00:02:17.120 --> 00:02:19.120
-So what we're going to
-see is these technologies
+00:02:17.160 --> 00:02:19.480
+So what we're going to see
+is these technologies that
 
-00:02:19.120 --> 00:02:22.020
-that define the look and
-feel and the interactivity
+00:02:19.480 --> 00:02:22.040
+define the look and feel
+and the interactivity
 
-00:02:22.020 --> 00:02:26.720
+00:02:22.040 --> 00:02:26.720
 of your web pages, but also
 then how data and HTML, CSS,
 
@@ -175,119 +194,116 @@ then how data and HTML, CSS,
 and JavaScript are served
 up by the remote server.
 
-00:02:29.800 --> 00:02:31.800
+00:02:29.800 --> 00:02:31.840
 And so the internet
 here is in the middle.
 
-00:02:31.800 --> 00:02:34.960
+00:02:31.840 --> 00:02:34.960
 The browser is sitting on
 your laptop or your phone
 
-00:02:34.960 --> 00:02:37.160
+00:02:34.960 --> 00:02:37.880
 or whatever, and it has all
-these technologies built
+these technologies built into it.
 
-00:02:37.160 --> 00:02:37.840
-into it.
-
-00:02:37.840 --> 00:02:39.760
+00:02:37.880 --> 00:02:39.760
 It makes requests,
 and then the server
 
-00:02:39.760 --> 00:02:43.920
+00:02:39.760 --> 00:02:44.000
 comes back with responses.
 
-00:02:43.920 --> 00:02:47.880
+00:02:44.000 --> 00:02:47.900
 And so the simplest
 version of this protocol
 
-00:02:47.880 --> 00:02:49.680
+00:02:47.900 --> 00:02:49.760
 is that you click on a tag.
 
-00:02:49.680 --> 00:02:53.720
+00:02:49.760 --> 00:02:53.700
 And when you click on that tag,
 you get a new web page.
 
-00:02:53.720 --> 00:02:55.880
+00:02:53.700 --> 00:02:55.860
 Now, if you watch
 your debug console,
 
-00:02:55.880 --> 00:02:59.360
+00:02:55.860 --> 00:02:59.320
 you will see that sometimes it's
 120 different request response
 
-00:02:59.360 --> 00:03:01.840
+00:02:59.320 --> 00:03:01.800
 cycles used to construct the page.
 
-00:03:01.840 --> 00:03:04.040
+00:03:01.800 --> 00:03:03.920
 But in a sense,
 they're all the same.
 
-00:03:04.040 --> 00:03:06.360
+00:03:03.920 --> 00:03:06.320
 Now, as we move to
 things like HTTP/2,
 
-00:03:06.360 --> 00:03:08.880
+00:03:06.320 --> 00:03:08.840
 there are ways to pull
 down multiple documents
 
-00:03:08.880 --> 00:03:10.400
+00:03:08.840 --> 00:03:10.360
 in a single connection, but we'll
 
-00:03:10.400 --> 00:03:13.960
+00:03:10.360 --> 00:03:13.920
 stick with the old HTTP/1
 way of thinking about it.
 
-00:03:13.960 --> 00:03:16.280
+00:03:13.920 --> 00:03:16.280
 In the simplest form, the browser
 
-00:03:16.280 --> 00:03:18.920
+00:03:16.280 --> 00:03:18.880
 asks for a document and
 then retrieves the document
 
-00:03:18.920 --> 00:03:20.000
+00:03:18.880 --> 00:03:19.960
 and then shows the document.
 
-00:03:20.000 --> 00:03:23.840
+00:03:19.960 --> 00:03:23.720
 And that is the basic
 request response cycle.
 
-00:03:23.840 --> 00:03:26.040
+00:03:23.720 --> 00:03:26.000
 So if you look at how this works,
 
-00:03:26.040 --> 00:03:28.320
+00:03:26.000 --> 00:03:28.280
 that browser is an
 application running
 
-00:03:28.320 --> 00:03:31.440
+00:03:28.280 --> 00:03:31.440
 inside your computer on
 your laptop or your phone.
 
-00:03:31.440 --> 00:03:32.960
+00:03:31.440 --> 00:03:32.920
 That is a piece of code.
 
-00:03:32.960 --> 00:03:35.560
+00:03:32.920 --> 00:03:35.520
 And in that, it's got a connection
 
-00:03:35.560 --> 00:03:38.640
+00:03:35.520 --> 00:03:38.600
 to the screen or the keyboard
 or the mouse or whatever.
 
-00:03:38.640 --> 00:03:41.640
+00:03:38.600 --> 00:03:41.600
 And it's watching
 for events, meaning
 
-00:03:41.640 --> 00:03:44.680
+00:03:41.600 --> 00:03:44.640
 that you're going to go and
 you're going to click somewhere.
 
-00:03:44.680 --> 00:03:46.440
+00:03:44.640 --> 00:03:46.400
 And then this application is going
 
-00:03:46.440 --> 00:03:48.040
+00:03:46.400 --> 00:03:48.000
 to respond to the events.
 
-00:03:48.040 --> 00:03:49.560
+00:03:48.000 --> 00:03:49.560
 So on a web page,
 in the simplest case,
 
@@ -306,12 +322,12 @@ to click on part of that web page.
 And that click is intercepted
 by the application,
 
-00:04:00.360 --> 00:04:04.080
-whether it's Chrome or
-Firefox or Safari running
+00:04:00.360 --> 00:04:03.700
+whether it's Chrome
+or Firefox or Safari,
 
-00:04:04.080 --> 00:04:06.920
-on your piece of equipment.
+00:04:03.700 --> 00:04:06.920
+running on your piece of equipment.
 
 00:04:06.920 --> 00:04:09.640
 And then that application then opens
@@ -330,11 +346,14 @@ as we'll see in a bit,
 00:04:19.640 --> 00:04:21.960
 is a specially formatted request.
 
-00:04:21.960 --> 00:04:24.200
-It has a get command, and then it
+00:04:21.960 --> 00:04:23.760
+It has a get command.
 
-00:04:24.200 --> 00:04:27.040
-has the URL that it wants
+00:04:23.760 --> 00:04:25.600
+And then it has the
+URL that it wants
+
+00:04:25.600 --> 00:04:27.040
 to get from the web server.
 
 00:04:27.040 --> 00:04:31.000
@@ -351,30 +370,31 @@ and running the programs, generating
 00:04:36.360 --> 00:04:38.040
 what it is that you want.
 
-00:04:38.040 --> 00:04:40.160
+00:04:38.040 --> 00:04:40.180
 And then it sends the response back
 
-00:04:40.160 --> 00:04:42.040
+00:04:40.180 --> 00:04:41.960
 on that same socket connection.
 
-00:04:42.040 --> 00:04:44.880
-So there's like this socket
-connection through which
+00:04:41.960 --> 00:04:44.360
+So there's like this
+socket connection
 
-00:04:44.880 --> 00:04:47.080
-all of this stuff is viewed.
+00:04:44.360 --> 00:04:47.080
+through which all of
+this stuff is viewed.
 
 00:04:47.080 --> 00:04:51.440
 And so the HTML is the
 basic thing that comes back.
 
-00:04:51.440 --> 00:04:54.400
-As we go further, we'll see that
-it's not just HTML that comes
+00:04:51.440 --> 00:04:54.160
+As we go further, we'll see
+that it's not just HTML that
 
-00:04:54.400 --> 00:04:57.200
-back, but other things
-as well come back.
+00:04:54.160 --> 00:04:57.200
+comes back, but other things
+as well that come back.
 
 00:04:57.200 --> 00:05:01.200
 And so when the browser receives
@@ -390,24 +410,20 @@ I've got this header one tag.
 Here, let me change
 the color of this thing
 
-00:05:07.640 --> 00:05:09.120
-so you can see that.
+00:05:07.640 --> 00:05:11.360
+so you can see it a little better.
 
-00:05:09.120 --> 00:05:11.360
-See it a little better.
-
-00:05:11.360 --> 00:05:12.800
+00:05:11.360 --> 00:05:13.200
 Yellow is way better.
 
-00:05:12.800 --> 00:05:17.240
-OK, so when the browser
-receives this page,
+00:05:13.200 --> 00:05:18.840
+So when the browser receives
+this page, it sort of sees it
 
-00:05:17.240 --> 00:05:19.920
-it sort of sees it
+00:05:18.840 --> 00:05:19.960
 and it looks at it.
 
-00:05:19.920 --> 00:05:21.800
+00:05:19.960 --> 00:05:21.800
 And then it looks at all the HTML.
 
 00:05:21.800 --> 00:05:25.960
@@ -422,29 +438,27 @@ build good HTML and CSS
 and how to make it look beautiful.
 
 00:05:31.520 --> 00:05:34.280
-But ultimately,
-something in that HTML plus its CSS
+But ultimately, something
+in that HTML, plus its CSS,
 
 00:05:34.280 --> 00:05:37.680
-plus its JavaScript leads to
+plus its JavaScript, leads to
 a visual display of the page.
 
-00:05:37.680 --> 00:05:39.680
+00:05:37.680 --> 00:05:39.720
 And then that's the thing you see.
 
-00:05:39.680 --> 00:05:42.640
-And so this is the request response.
-
-00:05:42.640 --> 00:05:45.240
-Cycle.
+00:05:39.720 --> 00:05:45.240
+And so this is the
+request response cycle.
 
 00:05:45.240 --> 00:05:48.240
 So up next, we're going to
 talk about what these network
 
-00:05:48.240 --> 00:05:51.760
+00:05:48.240 --> 00:05:51.720
 sockets are or the things
 that fundamentally underlie
 
-00:05:51.760 --> 00:05:54.360
+00:05:51.720 --> 00:05:54.240
 this request response cycle.

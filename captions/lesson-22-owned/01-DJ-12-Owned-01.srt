@@ -1,25 +1,26 @@
 1
 00:00:00,000 --> 00:00:04,100
-- Hello and welcome to our
+Hello, and welcome to our
 lecture on owned rows in Django.
 
 2
-00:00:04,100 --> 00:00:07,080
+00:00:04,100 --> 00:00:07,120
 So what do I mean by an owned row?
 
 3
-00:00:07,080 --> 00:00:11,100
-Well up to now, every CRUD
+00:00:07,120 --> 00:00:11,100
+Well, up to now, every CRUD
 application that you've written,
 
 4
 00:00:11,100 --> 00:00:14,720
-you got a table or a model or two,
+you got a table, or a,
+you know, model or two.
 
 5
 00:00:14,720 --> 00:00:17,240
-maybe they're connected,
-but basically if you log in,
+Maybe they're connected,
+but basically, if you log in,
 
 6
 00:00:17,240 --> 00:00:20,480
@@ -27,28 +28,28 @@ you can edit every row,
 and so if you do a list,
 
 7
-00:00:20,480 --> 00:00:23,580
+00:00:20,480 --> 00:00:23,600
 you see an update and
 delete button on every row.
 
 8
-00:00:23,580 --> 00:00:25,420
+00:00:23,600 --> 00:00:25,440
 Real applications
 don't work that way.
 
 9
-00:00:25,420 --> 00:00:28,240
+00:00:25,440 --> 00:00:28,240
 If you're building a
 classified ad system,
 
 10
 00:00:28,240 --> 00:00:31,300
-some ads belong to you and some
-ads belong to other people,
+some ads belong to you,
+and some ads belong to other people.
 
 11
 00:00:31,300 --> 00:00:33,480
-you can see them all,
+You can see them all,
 but you can't edit them all.
 
 12
@@ -58,8 +59,8 @@ when to put the edit
 
 13
 00:00:36,240 --> 00:00:40,120
-and delete buttons up and
-only do those for the owner.
+and delete buttons up,
+and only do those for the owner.
 
 14
 00:00:40,120 --> 00:00:42,000
@@ -104,15 +105,15 @@ If there's a row you don't own,
 
 23
 00:00:59,000 --> 00:01:00,520
-you'll see the row and the data
+you'll see the row and the data,
 
 24
-00:01:00,520 --> 00:01:03,560
+00:01:00,520 --> 00:01:03,580
 and you'll be able to read it
 and view it, and that's it.
 
 25
-00:01:03,560 --> 00:01:07,200
+00:01:03,580 --> 00:01:07,200
 And so if we go back
 to how we were working
 
@@ -148,12 +149,12 @@ You ended up with a horse list view
 that extended generic list view.
 
 33
-00:01:27,200 --> 00:01:31,200
+00:01:27,200 --> 00:01:31,320
 Generic list view is
 provided to us by Django.
 
 34
-00:01:31,200 --> 00:01:34,720
+00:01:31,320 --> 00:01:34,720
 And the only thing we had
 to do was take this code,
 
@@ -195,95 +196,96 @@ And from that point on,
 all kinds of convention happens.
 
 43
-00:01:56,840 --> 00:01:58,280
-And so we know things like
+00:01:56,840 --> 00:01:58,720
+And so we know things
+like the variable
 
 44
-00:01:58,280 --> 00:02:00,000
-the variable will
-be named horse list.
+00:01:58,720 --> 00:01:59,960
+will be named horse list.
 
 45
-00:02:00,000 --> 00:02:03,160
+00:01:59,960 --> 00:02:03,880
 It'll be a list of objects
 that are retrieved from,
 
 46
-00:02:03,160 --> 00:02:07,280
-a list of model objects that
-are retrieved from the database.
+00:02:03,880 --> 00:02:05,920
+the list of model objects
+that are retrieved
 
 47
-00:02:07,280 --> 00:02:09,920
-And so we kinda know how that works.
+00:02:05,920 --> 00:02:07,240
+from the database.
 
 48
-00:02:09,920 --> 00:02:14,240
+00:02:07,240 --> 00:02:09,900
+And so we kinda know how that works.
+
+49
+00:02:09,900 --> 00:02:14,200
 And it makes things really simple,
 not a lot of repetition.
 
-49
-00:02:14,240 --> 00:02:16,000
+50
+00:02:14,200 --> 00:02:16,000
 Every view kinda looks the same.
 
-50
+51
 00:02:16,000 --> 00:02:19,400
 You probably have done
 cats or dogs or autos,
 
-51
+52
 00:02:19,400 --> 00:02:20,840
 a couple of different things.
 
-52
-00:02:20,840 --> 00:02:23,840
+53
+00:02:20,840 --> 00:02:23,800
 And they all look
 very much the same,
 
-53
-00:02:23,840 --> 00:02:25,200
-and if you get good at it,
-
 54
-00:02:25,200 --> 00:02:28,600
-you should be able to make
-these changes very rapidly.
+00:02:23,800 --> 00:02:25,920
+and if you get good at it,
+you should be able
 
 55
-00:02:28,600 --> 00:02:30,240
-So if we look at how this is working
+00:02:25,920 --> 00:02:27,720
+to make these changes very rapidly.
 
 56
+00:02:27,720 --> 00:02:30,240
+So if we look at how this is working
+
+57
 00:02:30,240 --> 00:02:33,160
 kinda from an
 object-oriented perspective,
 
-57
-00:02:33,160 --> 00:02:37,280
-we are making a new class
-
 58
-00:02:37,280 --> 00:02:40,440
-called gView.Views.HorseListView,
+00:02:33,160 --> 00:02:38,160
+we are making a new class called
+gView.Views.HorseListView,
 
 59
-00:02:40,440 --> 00:02:42,000
-and we are extending,
+00:02:38,160 --> 00:02:43,140
+and we are extending
+our parent class
 
 60
-00:02:42,000 --> 00:02:44,800
-our parent class is
-the generic list view,
+00:02:43,140 --> 00:02:44,800
+is the generic list view,
 
 61
-00:02:44,800 --> 00:02:48,720
+00:02:44,800 --> 00:02:48,700
 and we're sort of adding
 our own little special sauce
 
 62
-00:02:48,720 --> 00:02:53,280
-by saying one class variable,
-model equals horse.
+00:02:48,700 --> 00:02:53,280
+by saying one class
+variable model equals horse.
 
 63
 00:02:53,280 --> 00:02:55,880
@@ -291,319 +293,305 @@ Okay, and so that's kinda
 what's going on here.
 
 64
-00:02:55,880 --> 00:03:00,720
+00:02:55,880 --> 00:03:00,700
 Now, in this owner view,
 
 65
-00:03:00,720 --> 00:03:03,240
+00:03:00,700 --> 00:03:03,240
 we're going to do
-something quite similar.
+something quite similar,
 
 66
-00:03:03,240 --> 00:03:05,680
-And that is,
-when we're going to have an article,
+00:03:03,240 --> 00:03:05,660
+and that is when we're
+going to have an article,
 
 67
-00:03:05,680 --> 00:03:10,440
+00:03:05,660 --> 00:03:10,440
 and this is all from the
 DJ4E Samples myarts example,
 
 68
 00:03:10,440 --> 00:03:13,360
-we're going to extend
-owner list view.
+we're going to extend OwnerListView.
 
 69
-00:03:13,360 --> 00:03:14,560
-Now, if we were, and soon,
+00:03:13,360 --> 00:03:16,440
+Now, and soon we will
+look inside OwnerListView,
 
 70
-00:03:14,560 --> 00:03:16,440
-we will look inside owner list view,
+00:03:16,440 --> 00:03:17,880
+and we will see that OwnerListView
 
 71
-00:03:16,440 --> 00:03:17,880
-and we will see that owner list view
-
-72
-00:03:17,880 --> 00:03:21,400
+00:03:17,880 --> 00:03:21,380
 is extending generic list view,
 
+72
+00:03:21,380 --> 00:03:26,380
+and this model equals article
+
 73
-00:03:21,400 --> 00:03:26,400
-and we're, this model equals article
+00:03:26,380 --> 00:03:28,880
+is informing OwnerListView.
 
 74
-00:03:26,400 --> 00:03:28,880
-is informing owner list view.
+00:03:28,880 --> 00:03:31,240
+The difference is this is our code.
 
 75
-00:03:28,880 --> 00:03:31,240
-The difference is, this is our code.
+00:03:31,240 --> 00:03:33,680
+That belongs to us,
+and in the last part,
 
 76
-00:03:31,240 --> 00:03:32,680
-That belongs to us.
+00:03:33,680 --> 00:03:35,920
+we will show you everything
+that you have to do
 
 77
-00:03:32,680 --> 00:03:34,960
-And in the last part,
-we will show you everything
+00:03:35,920 --> 00:03:37,160
+to build one of these things,
 
 78
-00:03:34,960 --> 00:03:37,160
-that you have to do to
-build one of these things.
+00:03:37,160 --> 00:03:39,140
+and so we're taking the list view,
 
 79
-00:03:37,160 --> 00:03:39,120
-And so we're taking the list view,
-
-80
-00:03:39,120 --> 00:03:41,600
+00:03:39,140 --> 00:03:41,600
 which has almost everything we want,
 
-81
+80
 00:03:41,600 --> 00:03:43,520
 and we're gonna add
 one feature to it,
 
-82
+81
 00:03:43,520 --> 00:03:45,200
 and then we're gonna
 extend the list view
 
-83
-00:03:45,200 --> 00:03:48,120
+82
+00:03:45,200 --> 00:03:48,140
 and create a new view
-called owner list view,
+called OwnerListView,
+
+83
+00:03:48,140 --> 00:03:51,560
+or you might call it
+list view for owned rows,
 
 84
-00:03:48,120 --> 00:03:51,560
-or you might call it
-list view for owned rows.
+00:03:51,560 --> 00:03:55,680
+and at that point, you're good,
 
 85
-00:03:51,560 --> 00:03:55,680
-And at that point,
-you just are, you're good,
+00:03:55,680 --> 00:03:58,400
+and this class, OwnerListView,
 
 86
-00:03:55,680 --> 00:03:58,400
-and this has,
-this class owner list view,
-
-87
 00:03:58,400 --> 00:03:59,680
 which we'll see in a second,
 
-88
+87
 00:03:59,680 --> 00:04:03,800
 has everything you need to
-deal with rows that are owned.
+deal with rows that are owned,
+
+88
+00:04:03,800 --> 00:04:08,800
+and for example,
+we're going to have an owner column,
 
 89
-00:04:03,800 --> 00:04:08,800
-And for example,
-we're going to have a owner column.
-
-90
 00:04:08,800 --> 00:04:11,600
-So every article is
+so every article is
 gonna have an owner,
 
-91
+90
 00:04:11,600 --> 00:04:13,960
 and if that's equal to the
 current logged in user,
 
+91
+00:04:13,960 --> 00:04:17,760
+then we're going to show these
+little edit and delete buttons,
+
 92
-00:04:13,960 --> 00:04:16,640
-then we are going to
-show these little edit
+00:04:17,760 --> 00:04:19,240
+but if the article owner,
 
 93
-00:04:16,640 --> 00:04:17,760
-and delete buttons.
-
-94
-00:04:17,760 --> 00:04:19,240
-But if the article owner,
-
-95
-00:04:19,240 --> 00:04:23,720
+00:04:19,240 --> 00:04:23,700
 the owner value inside the
 article object, or the model,
 
-96
-00:04:23,720 --> 00:04:26,760
+94
+00:04:23,700 --> 00:04:26,760
 if that owner is not
 equal to the current user,
 
-97
-00:04:26,760 --> 00:04:27,800
+95
+00:04:26,760 --> 00:04:27,820
 we don't show it.
 
-98
-00:04:27,800 --> 00:04:30,240
+96
+00:04:27,820 --> 00:04:30,240
 Now, not showing a
 link does not mean
 
-99
+97
 00:04:30,240 --> 00:04:31,600
 you've protected it from editing.
 
-100
+98
 00:04:31,600 --> 00:04:35,720
 We'll show you later how that
-protection from editing happens.
+protection from editing happens,
+
+99
+00:04:35,720 --> 00:04:38,080
+but this is such a common problem
+
+100
+00:04:38,080 --> 00:04:40,340
+that we wanna just be
+able to, in a sense,
 
 101
-00:04:35,720 --> 00:04:38,080
-But this is such a common problem
+00:04:40,340 --> 00:04:42,340
+say look, here's a list view.
 
 102
-00:04:38,080 --> 00:04:40,560
-that we wanna just be able to,
-in a sense, say,
-
-103
-00:04:40,560 --> 00:04:42,360
-look, here's a list view.
-
-104
-00:04:42,360 --> 00:04:44,720
+00:04:42,340 --> 00:04:44,740
 Here's a list view with this
 special owner column in it,
 
-105
-00:04:44,720 --> 00:04:46,880
+103
+00:04:44,740 --> 00:04:46,880
 and we wanna maintain
 the owner column.
 
-106
-00:04:46,880 --> 00:04:49,520
+104
+00:04:46,880 --> 00:04:49,500
 We don't wanna have to write
 hundreds of lines of code
 
-107
-00:04:49,520 --> 00:04:52,160
+105
+00:04:49,500 --> 00:04:52,160
 in every view that we wanna
-have this owner column.
+have this owner column,
 
-108
-00:04:52,160 --> 00:04:54,320
-So we just use
-object-oriented techniques
+106
+00:04:52,160 --> 00:04:55,760
+so we just use object-oriented
+techniques to accomplish this,
 
-109
-00:04:54,320 --> 00:04:55,880
-to accomplish this.
-
-110
-00:04:55,880 --> 00:04:57,720
-And so we're going
+107
+00:04:55,760 --> 00:04:57,720
+and so we're going
 to use inheritance,
 
-111
+108
 00:04:57,720 --> 00:05:00,560
 and we talked about it,
 and we'll talk about it again.
 
-112
+109
 00:05:00,560 --> 00:05:03,680
 Inheritance is the idea
 that you have a class,
 
-113
-00:05:03,680 --> 00:05:05,080
-you're gonna make another class
+110
+00:05:03,680 --> 00:05:06,680
+you're gonna make another
+class that inherits all of its,
 
-114
-00:05:05,080 --> 00:05:07,880
-that inherits all of its,
+111
+00:05:06,680 --> 00:05:09,000
 all that parent class,
-
-115
-00:05:07,880 --> 00:05:11,200
 and then extends it,
-adds a little bit of stuff to it.
 
-116
-00:05:11,200 --> 00:05:13,760
-And it's another form of
+112
+00:05:09,000 --> 00:05:11,180
+adds a little bit of stuff to it,
+
+113
+00:05:11,180 --> 00:05:13,760
+and it's another form of
 don't repeat yourself.
 
-117
-00:05:13,760 --> 00:05:17,000
+114
+00:05:13,760 --> 00:05:17,020
 Do something once in a parent class.
 
-118
-00:05:17,000 --> 00:05:20,280
+115
+00:05:17,020 --> 00:05:20,260
 You make the parent class
 sometimes quite generic,
 
-119
-00:05:20,280 --> 00:05:22,840
+116
+00:05:20,260 --> 00:05:22,800
 then you make a child class
 that extends the parent class,
 
-120
-00:05:22,840 --> 00:05:24,520
+117
+00:05:22,800 --> 00:05:24,520
 and then we use the child class.
 
-121
-00:05:24,520 --> 00:05:28,040
+118
+00:05:24,520 --> 00:05:28,060
 Or we could call them
 subclasses or child classes.
 
-122
-00:05:28,040 --> 00:05:29,720
+119
+00:05:28,060 --> 00:05:29,720
 There's a whole bunch of
 different terminology,
 
-123
+120
 00:05:29,720 --> 00:05:31,240
 and it's all pretty much equivalent.
 
-124
+121
 00:05:31,240 --> 00:05:34,360
 Subclasses are more specialized
 versions of a class.
 
-125
+122
 00:05:34,360 --> 00:05:36,480
 They inherit attributes and methods
 
-126
+123
 00:05:36,480 --> 00:05:39,680
 from their parent classes
 and can introduce their own.
 
-127
-00:05:39,680 --> 00:05:43,800
+124
+00:05:39,680 --> 00:05:43,120
 Again, basic
 object-oriented programming.
 
-128
-00:05:43,800 --> 00:05:45,760
+125
+00:05:43,760 --> 00:05:45,760
 So up next, we're
 gonna talk a little bit
 
-129
-00:05:45,760 --> 00:05:47,840
+126
+00:05:45,760 --> 00:05:47,800
 about how it is that we can peek in
 
-130
-00:05:47,840 --> 00:05:49,760
-to one of these generic views
+127
+00:05:47,800 --> 00:05:49,720
+to one of these generic views,
 
-131
-00:05:49,760 --> 00:05:51,840
+128
+00:05:49,720 --> 00:05:51,860
 and add our own
 special sauce for it.
 
-132
-00:05:51,840 --> 00:05:54,420
-(upbeat music)
+129
+00:05:51,860 --> 00:05:54,780
+(jazz piano music)
