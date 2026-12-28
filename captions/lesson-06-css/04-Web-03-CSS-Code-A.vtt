@@ -1,984 +1,994 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.160
-Hello and welcome to Web Applications
-for Everybody. We are taking a
+00:00:00.000 --> 00:00:02.960
+>> Hello, and welcome to Web
+Applications for Everybody.
 
-00:00:04.160 --> 00:00:04.980
-look today at
+00:00:02.960 --> 00:00:06.440
+We are taking a look today
+at cascading style sheets.
 
-00:00:04.980 --> 00:00:09.240
-Cascading Style Sheets. You can
-download the source code and unzip it
+00:00:06.440 --> 00:00:08.880
+You can download the source code
 
-00:00:09.240 --> 00:00:09.760
-on your
+00:00:08.880 --> 00:00:10.880
+and unzip it on your computer,
+if you like,
 
-00:00:09.760 --> 00:00:15.560
-computer if you like, or you can
-browse this code and just play with it
+00:00:10.880 --> 00:00:13.800
+or you can browse this code
 
-00:00:15.560 --> 00:00:16.140
-in the
+00:00:13.800 --> 00:00:16.040
+and just play with it in
 
-00:00:16.140 --> 00:00:20.160
-browser because it's all static
-content so it's just as easy to play
+00:00:16.040 --> 00:00:18.990
+the browser because
+it's all static content,
 
-00:00:20.160 --> 00:00:20.780
-with it in
+00:00:18.990 --> 00:00:21.280
+so it's just as easy to
+play with it in the browser.
 
-00:00:20.780 --> 00:00:24.200
-the browser. And of course we're
-going to want to take a look at this
+00:00:21.280 --> 00:00:23.480
+And of course,
+we're going to want to
 
-00:00:24.200 --> 00:00:24.560
-in the
+00:00:23.480 --> 00:00:26.400
+take a look at this in
+the developer console.
 
-00:00:24.560 --> 00:00:30.160
-developer console. It just makes a
-lot more sense to get into this. And
+00:00:26.400 --> 00:00:30.040
+It just makes a lot more
+sense to get into this.
 
-00:00:30.160 --> 00:00:30.880
-so you,
+00:00:30.040 --> 00:00:33.250
+And so here we go.
 
-00:00:30.880 --> 00:00:37.050
-and so here we go. We're taking a
-look at CSS. There's a couple of ways
+00:00:33.250 --> 00:00:35.760
+We're taking a look at CSS.
 
-00:00:37.050 --> 00:00:37.480
-to do this.
+00:00:35.760 --> 00:00:39.080
+There's a couple of ways to do this.
+We can see here.
 
-00:00:37.480 --> 00:00:42.760
-We can see here, we can see the
-style attribute, style color equals
+00:00:39.080 --> 00:00:41.780
+We can see the style attribute.
 
-00:00:42.760 --> 00:00:43.720
-blue, and
+00:00:41.780 --> 00:00:43.340
+Style color equals blue,
 
-00:00:43.720 --> 00:00:49.280
-there's all kinds of various CSS
-parameters. Color is the parameter and
+00:00:43.340 --> 00:00:47.700
+and there's all kinds of
+various CSS parameters.
 
-00:00:49.280 --> 00:00:52.160
-blue is one of the values and you've
-got to look all these things up.
+00:00:47.700 --> 00:00:49.220
+Color is the parameter,
 
-00:00:52.160 --> 00:00:52.880
-One of the
+00:00:49.220 --> 00:00:50.340
+and blue is one of the values,
 
-00:00:52.880 --> 00:00:58.160
-nice things that we can see is we
-can see over here, as we move between
+00:00:50.340 --> 00:00:52.320
+and you got to look
+all these things up.
 
-00:00:58.160 --> 00:00:59.600
-elements in
+00:00:52.320 --> 00:00:53.960
+One of the nice things that we can
 
-00:00:59.600 --> 00:01:03.926
-the document object model, we can
-see what the CSS values are. And so
+00:00:53.960 --> 00:00:57.220
+see is we can see over here,
 
-00:01:03.926 --> 00:01:04.240
-Arial
+00:00:57.220 --> 00:00:59.340
+as we move between elements
 
-00:01:04.240 --> 00:01:05.240
-Sans,
+00:00:59.340 --> 00:01:01.225
+in the document object model,
 
-00:01:05.240 --> 00:01:11.390
-like for example, this is cascading.
-The body on here is Arial or Sans
+00:01:01.225 --> 00:01:03.520
+what the CSS values are.
 
-00:01:11.390 --> 00:01:11.960
-Serif, and
+00:01:03.520 --> 00:01:05.170
+And so arial, sans,
 
-00:01:11.960 --> 00:01:15.910
-that means that Arial font, if we
-can get it, Sans Serif is a fallback
+00:01:05.170 --> 00:01:06.920
+for example, this is cascading.
 
-00:01:15.910 --> 00:01:17.320
-font. And so
+00:01:06.920 --> 00:01:11.875
+The body on here is
+arial or sans-serif.
 
-00:01:17.320 --> 00:01:22.790
-that this H1, this little bit right
-here, this H1 is being colored.
+00:01:11.875 --> 00:01:13.180
+And that means that arial font,
 
-00:01:22.790 --> 00:01:23.360
-This, it's
+00:01:13.180 --> 00:01:16.640
+if we can get it,
+sans-serif is a fallback font.
 
-00:01:23.360 --> 00:01:28.400
-color, this is ours. Browsers have
-their own default, so display block,
+00:01:16.640 --> 00:01:18.520
+And so this h1,
 
-00:01:28.400 --> 00:01:29.160
-font size,
+00:01:18.520 --> 00:01:20.060
+this little bit right here,
 
-00:01:29.160 --> 00:01:33.800
-2em, which is twice as big as the
-rest of the font, etc, etc. And so
+00:01:20.060 --> 00:01:22.235
+this h1 is being colored.
 
-00:01:33.800 --> 00:01:34.240
-those, this
+00:01:22.235 --> 00:01:25.360
+This is ours.
 
-00:01:34.240 --> 00:01:38.840
-came from the browser, and then
-this came from the style sheet. So
+00:01:25.360 --> 00:01:28.620
+Browsers have their own default,
+so display: block,
 
-00:01:38.840 --> 00:01:39.720
-these, this is
+00:01:28.620 --> 00:01:30.420
+font-size: 2em,
 
-00:01:39.720 --> 00:01:44.240
-cascading. And the bottom ones
-here are, I mean, this is the most
+00:01:30.420 --> 00:01:33.450
+which is twice as big as
+the rest of the font, etc.
 
-00:01:44.240 --> 00:01:44.840
-important one
+00:01:33.450 --> 00:01:35.860
+And so this came from the browser,
 
-00:01:44.840 --> 00:01:47.480
-because this is the one we said
-that's closest, and that's how the
+00:01:35.860 --> 00:01:38.685
+and then this came
+from the style sheet.
 
-00:01:47.480 --> 00:01:47.840
-cascading
+00:01:38.685 --> 00:01:40.880
+So this is cascading.
 
-00:01:47.840 --> 00:01:56.485
-works. You already saw that.
-You already saw that. And then the
+00:01:40.880 --> 00:01:43.165
+And the bottom ones here,
 
-00:01:56.485 --> 00:01:57.720
-cascading
+00:01:43.165 --> 00:01:44.860
+this is the most important one
 
-00:01:57.720 --> 00:01:58.720
-is, again,
+00:01:44.860 --> 00:01:46.720
+because this is the one
+we said that's closest,
 
-00:01:58.720 --> 00:02:02.220
-we take a look at this, this little
-guy here, right here, and so the
+00:01:46.720 --> 00:01:48.195
+and that's how the cascading works.
 
-00:02:02.220 --> 00:02:02.960
-closest one
+00:01:48.195 --> 00:01:53.590
+We already saw that.
 
-00:02:02.960 --> 00:02:07.030
-is we want a monospace font family,
-but the body said the font family
+00:01:54.530 --> 00:01:58.210
+And then the cascading is,
 
-00:02:07.030 --> 00:02:07.520
-is Arial
+00:01:58.210 --> 00:02:01.310
+again, we take a look at
+this little guy right here.
 
-00:02:07.520 --> 00:02:10.570
-and Sans Serif, but this one has
-been overwritten, and we can kind of
+00:02:01.310 --> 00:02:02.970
+And so the closest one
 
-00:02:10.570 --> 00:02:11.000
-see that,
+00:02:02.970 --> 00:02:05.250
+is we want a monospace font family.
 
-00:02:11.000 --> 00:02:15.900
-and that's why this particular text
-is monospace. Another thing we can
+00:02:05.250 --> 00:02:07.110
+But the body said the font family
 
-00:02:15.900 --> 00:02:16.280
-do is we
+00:02:07.110 --> 00:02:08.350
+is arial and sans-serif,
 
-00:02:16.280 --> 00:02:19.290
-put border style. Now, when I'm
-working with this stuff, I tend to
+00:02:08.350 --> 00:02:10.990
+but this one has been overridden,
+and we can see that,
 
-00:02:19.290 --> 00:02:19.800
-remember
+00:02:10.990 --> 00:02:14.315
+and that's why this
+particular text is monospace.
 
-00:02:19.800 --> 00:02:23.480
-border a lot because it's a good way
-for you to mark something out, say,
+00:02:14.315 --> 00:02:17.235
+Another thing we can do
+is we put border-style.
 
-00:02:23.480 --> 00:02:23.760
-"What am I
+00:02:17.235 --> 00:02:18.600
+When I'm working with this stuff,
 
-00:02:23.760 --> 00:02:27.800
-doing here?" And we'll see, like,
-when we're moving text around, border,
+00:02:18.600 --> 00:02:21.060
+I tend to remember
+border a lot because it's
 
-00:02:27.800 --> 00:02:28.720
-solid
+00:02:21.060 --> 00:02:22.440
+a good way for you to
 
-00:02:28.720 --> 00:02:32.200
-border, a red border, and a five
-pixel border. So that's what we see.
+00:02:22.440 --> 00:02:24.320
+mark something out and say,
+what am I doing here?
 
-00:02:32.200 --> 00:02:32.820
-And you can
+00:02:24.320 --> 00:02:27.800
+And we'll see when we're
+moving text around border,
 
-00:02:32.820 --> 00:02:38.280
-also see that there's some extra
-padding around there as well, or some
+00:02:27.800 --> 00:02:30.120
+solid border, a red border,
 
-00:02:38.280 --> 00:02:38.600
-extra
+00:02:30.120 --> 00:02:32.220
+and a five pixel border,
+and so that's what we see.
 
-00:02:38.600 --> 00:02:43.880
-margin. And margin top, that's another
-one. We'll scroll this up a bit.
+00:02:32.220 --> 00:02:35.140
+And you can also see that there's
 
-00:02:43.880 --> 00:02:45.120
-Margin top
+00:02:35.140 --> 00:02:36.580
+some extra padding around
 
-00:02:45.120 --> 00:02:50.350
-throws five M's of space above
-the text, and so this is a normal
+00:02:36.580 --> 00:02:39.900
+there as well or some extra margin.
 
-00:02:50.350 --> 00:02:51.440
-paragraph. We've
+00:02:39.900 --> 00:02:42.320
+And margin-top, that's another one.
 
-00:02:51.440 --> 00:02:55.440
-got five extra M's. Now, what's an
-M? M is the height of a character in
+00:02:42.320 --> 00:02:44.015
+Let me scroll this up a bit.
 
-00:02:55.440 --> 00:02:58.760
-the current font, and so M's is a
-really convenient measure. There's M's
+00:02:44.015 --> 00:02:49.450
+Margin top throws 5ems
+of space above the text.
 
-00:02:58.760 --> 00:03:04.080
-and pixels and percent. So margin
-before, that's one M over here. The
+00:02:49.450 --> 00:02:50.910
+And so this is a normal paragraph.
 
-00:03:04.080 --> 00:03:04.640
-paragraph
+00:02:50.910 --> 00:02:53.735
+We got five extra ems. What's an em?
 
-00:03:04.640 --> 00:03:11.600
-already has an M. Margin before,
-and then, well, hang on, come down
+00:02:53.735 --> 00:02:56.110
+Em is the height of a
+character on the current font.
 
-00:03:11.600 --> 00:03:13.200
-here. Down to
+00:02:56.110 --> 00:02:58.000
+And so ems is a really
+convenient measure.
 
-00:03:13.200 --> 00:03:17.690
-here. We've added the margin top.
-So this margin top overrode the
+00:02:58.000 --> 00:03:01.110
+There's ems,
+and pixels, and percent.
 
-00:03:17.690 --> 00:03:18.480
-margin top that
+00:03:01.110 --> 00:03:03.950
+So margin before,
+that's one em over here.
 
-00:03:18.480 --> 00:03:25.000
-was part of the paragraph tag
-automatically. So that's these style
+00:03:03.950 --> 00:03:06.730
+The paragraph already has an em.
 
-00:03:25.000 --> 00:03:30.600
-rules. Let's keep on going. While
-this is technically possible, this
+00:03:08.990 --> 00:03:13.650
+And then come down to here,
 
-00:03:30.600 --> 00:03:31.160
-would really
+00:03:13.650 --> 00:03:15.395
+we've added the margin-top.
 
-00:03:31.160 --> 00:03:34.980
-be overwhelming to put a style on
-every tag. And so one of the things
+00:03:15.395 --> 00:03:17.370
+So this margin-top overrode
 
-00:03:34.980 --> 00:03:35.520
-we tend to
+00:03:17.370 --> 00:03:19.230
+the margin-top that was part of
 
-00:03:35.520 --> 00:03:40.140
-do is we want to put style rules
-that are generic. So we'll say we
+00:03:19.230 --> 00:03:23.430
+the paragraph tag automatically.
 
-00:03:40.140 --> 00:03:40.760
-would like
+00:03:23.430 --> 00:03:25.390
+So that's these style rules.
 
-00:03:40.760 --> 00:03:44.960
-the body tag, and this is a style
-rule. This is a selector, body, and
+00:03:25.390 --> 00:03:30.510
+Let's keep on going.
+While this is technically possible,
 
-00:03:44.960 --> 00:03:45.640
-then font
+00:03:30.510 --> 00:03:32.190
+this would really be overwhelming
 
-00:03:45.640 --> 00:03:49.070
-family. And again, font family works
-as please give me the arial font,
+00:03:32.190 --> 00:03:34.170
+to put a style on every tag.
 
-00:03:49.070 --> 00:03:49.760
-and if
+00:03:34.170 --> 00:03:36.290
+And so one of the things
+we tend to do is we want to
 
-00:03:49.760 --> 00:03:54.560
-that's not available, give me sans-serif
-font. Curly brace, curly brace,
+00:03:36.290 --> 00:03:39.210
+put style rules that are generic.
 
-00:03:54.560 --> 00:03:55.760
-H1 tags.
+00:03:39.210 --> 00:03:40.870
+So we'll say, we would like
 
-00:03:55.760 --> 00:03:59.710
-We want to go through the whole
-document and paint H1 tags blue. Go
+00:03:40.870 --> 00:03:42.970
+the body tag,
+and this is a style rule.
 
-00:03:59.710 --> 00:03:59.920
-through the
+00:03:42.970 --> 00:03:46.190
+This is the selector,
+body, and then font family.
 
-00:03:59.920 --> 00:04:03.530
-whole document, whole document,
-find every paragraph tag, set the
+00:03:46.190 --> 00:03:47.950
+And again, font family works is,
 
-00:04:03.530 --> 00:04:04.240
-border style to
+00:03:47.950 --> 00:03:49.370
+please give me the arial font,
 
-00:04:04.240 --> 00:04:07.970
-solid, border color to red,
-five pixels. So you see that. Every
+00:03:49.370 --> 00:03:51.030
+and if that's not available,
 
-00:04:07.970 --> 00:04:09.200
-paragraph. And
+00:03:51.030 --> 00:03:52.760
+give me sans- serif font,
 
-00:04:09.200 --> 00:04:12.930
-we're going to change our anchor
-tags to have green and have no text
+00:03:52.760 --> 00:03:56.270
+curly brace, curly brace, h1 tags.
 
-00:04:12.930 --> 00:04:18.120
-decoration because they're defaulted
-by to have, they're default to have
+00:03:56.270 --> 00:03:57.570
+We're going to go through
+the whole document
 
-00:04:18.120 --> 00:04:19.800
-underscore. And
+00:03:57.570 --> 00:03:59.310
+and paint h1 tags blue,
 
-00:04:19.800 --> 00:04:22.210
-we're going to make the background
-color light gray. Why? Just so we
+00:03:59.310 --> 00:04:01.460
+go through the whole document,
 
-00:04:22.210 --> 00:04:22.640
-see it. So
+00:04:01.460 --> 00:04:03.350
+find every paragraph tag,
 
-00:04:22.640 --> 00:04:27.140
-you can see that particular thing
-up there. And then if you look down
+00:04:03.350 --> 00:04:04.650
+set the border-style to solid,
 
-00:04:27.140 --> 00:04:27.920
-into the
+00:04:04.650 --> 00:04:06.625
+border-color to red, five pixels,
 
-00:04:27.920 --> 00:04:34.120
-text here, we have paragraph tags
-and an anchor tag and no style equals
+00:04:06.625 --> 00:04:09.010
+so you see that, every paragraph.
 
-00:04:34.120 --> 00:04:34.640
-down here.
+00:04:09.010 --> 00:04:11.030
+And we're going to
+change our anchor tags to
 
-00:04:34.640 --> 00:04:38.250
-So what we've done, ignore that
-little part there, that's what puts
+00:04:11.030 --> 00:04:13.690
+have green and to have no
+text decoration because
 
-00:04:38.250 --> 00:04:38.600
-this little
+00:04:13.690 --> 00:04:19.360
+they're default to have underscore.
 
-00:04:38.600 --> 00:04:42.340
-thing in the corner. So that's not
-what we're talking about. We put no
+00:04:19.360 --> 00:04:21.400
+And we're going to make the
+background color light gray.
 
-00:04:42.340 --> 00:04:43.080
-style
+00:04:21.400 --> 00:04:25.130
+Why? So you can see that
+particular thing up there.
 
-00:04:43.080 --> 00:04:46.570
-tags whatsoever, and we put all the
-style tags up here. But now we've
+00:04:25.130 --> 00:04:28.910
+And then if you look
+down into the text here,
 
-00:04:46.570 --> 00:04:47.120
-also done
+00:04:28.910 --> 00:04:32.750
+we have paragraph tags
+and an anchor tag,
 
-00:04:47.120 --> 00:04:50.280
-something that all the paragraphs
-have to have the same style, which
+00:04:32.750 --> 00:04:35.510
+and no style equals down here.
 
-00:04:50.280 --> 00:04:50.840
-sometimes
+00:04:35.510 --> 00:04:37.590
+Ignore that little part over there.
 
-00:04:50.840 --> 00:04:53.480
-is what you want, and sometimes
-it's not what you want. Now what
+00:04:37.590 --> 00:04:39.460
+That's what puts this
+little thing in the corner.
 
-00:04:53.480 --> 00:04:54.400
-happens again now,
+00:04:39.460 --> 00:04:41.385
+So that's not what
+we're talking about.
 
-00:04:54.400 --> 00:04:58.360
-if you have multiple pages, as we
-have here, it gets a little tiresome
+00:04:41.385 --> 00:04:44.040
+We put no style tags whatsoever,
 
-00:04:58.360 --> 00:04:58.640
-to put
+00:04:44.040 --> 00:04:46.060
+and we put all the
+style tags up here.
 
-00:04:58.640 --> 00:05:03.840
-this text in every page. And so what's
-really common instead, so now we
+00:04:46.060 --> 00:04:47.960
+But now we've also
+done something that
 
-00:05:03.840 --> 00:05:04.120
-have the
+00:04:47.960 --> 00:04:50.140
+all the paragraphs have
+to have the same style,
 
-00:05:04.120 --> 00:05:08.800
-same basic rough paragraph stuff
-here. Nothing in here. We have a pre
+00:04:50.140 --> 00:04:51.600
+which sometimes is what you want,
 
-00:05:08.800 --> 00:05:09.400
-tag, of
+00:04:51.600 --> 00:04:52.920
+and sometimes it's
+not what you want.
 
-00:05:09.400 --> 00:05:13.620
-course. We have a paragraph tag.
-There's, there's no style equals on
+00:04:52.920 --> 00:04:54.520
+What happens again now,
 
-00:05:13.620 --> 00:05:14.240
-these things.
+00:04:54.520 --> 00:04:57.160
+if you have multiple
+pages as we have here,
 
-00:05:14.240 --> 00:05:18.740
-But up in the head, we have one
-line right here that basically says,
+00:04:57.160 --> 00:05:00.660
+it gets a little tiresome to
+put this text in every page.
 
-00:05:18.740 --> 00:05:19.120
-let's
+00:05:00.660 --> 00:05:03.405
+And so what's really common instead,
 
-00:05:19.120 --> 00:05:23.210
+00:05:03.405 --> 00:05:06.690
+so now we have the same basic
+rough paragraph stuff here,
+
+00:05:06.690 --> 00:05:10.310
+nothing in here,
+we have a pre tag, of course.
+
+00:05:10.310 --> 00:05:12.370
+We have a paragraph tag.
+
+00:05:12.370 --> 00:05:14.610
+There's no style
+equals on these things.
+
+00:05:14.610 --> 00:05:17.570
+But up in the head,
+we have one line, right here,
+
+00:05:17.570 --> 00:05:19.290
+that basically says let's
+
+00:05:19.290 --> 00:05:21.500
 take a look at this style sheet.
-And if we were to look at the style
 
-00:05:23.210 --> 00:05:29.760
-sheet dot CSS,
-it is in the same folder,
+00:05:21.500 --> 00:05:25.870
+And if we were to look
+at the stylesheet.css,
 
-00:05:29.760 --> 00:05:37.140
-rules dot CSS. It's in the same
-folder as that HTML file, and it's
+00:05:25.870 --> 00:05:36.460
+it is in the same
+folder as that HTM file,
 
-00:05:37.140 --> 00:05:37.440
-exactly the
+00:05:36.460 --> 00:05:38.160
+and it's exactly the
+stuff we had there.
 
-00:05:37.440 --> 00:05:41.050
-stuff we had there. It's just a set
-of selectors, and then a select of
+00:05:38.160 --> 00:05:40.300
+It's just a set of selectors,
 
-00:05:41.050 --> 00:05:41.280
-key
+00:05:40.300 --> 00:05:43.250
+and then a select of key
+values we want, color: blue,
 
-00:05:41.280 --> 00:05:46.670
-values, we want color blue, border
-style, border color, etc, etc, etc.
+00:05:43.250 --> 00:05:46.490
+border-style, border color, etc.
 
-00:05:46.670 --> 00:05:47.560
-And so it
+00:05:46.490 --> 00:05:49.675
+And so it really is the
+same as what we showed
 
-00:05:47.560 --> 00:05:52.990
-really is the same as what we, what
-we showed before, except now that
+00:05:49.675 --> 00:05:55.820
+before except now we have
+to put this into every file,
 
-00:05:52.990 --> 00:05:53.900
-we have, we
+00:05:55.820 --> 00:05:57.180
+and you'll see we'll put this,
 
-00:05:53.900 --> 00:05:57.030
-have to put this into every file,
-and you'll see we'll put this now
+00:05:57.180 --> 00:06:00.140
+from now on,
+in every one that I'm looking at.
 
-00:05:57.030 --> 00:05:57.560
-from now
+00:06:00.920 --> 00:06:04.080
+But now our problem
+is that we've done
 
-00:05:57.560 --> 00:06:03.330
-on in every one that I'm looking at.
-And so, but now our problem is, is
+00:06:04.080 --> 00:06:06.665
+something with this
+to do all the headers,
 
-00:06:03.330 --> 00:06:03.600
-that we've
+00:06:06.665 --> 00:06:08.580
+all h1s, all paragraphs,
 
-00:06:03.600 --> 00:06:07.840
-done something with this to do all
-the headers, right? All h1s, all
+00:06:08.580 --> 00:06:11.220
+but we need better
+ways to mark text.
 
-00:06:07.840 --> 00:06:08.440
-paragraphs.
+00:06:11.220 --> 00:06:17.300
+And so we have these tags,
 
-00:06:08.440 --> 00:06:17.080
-But we need better ways to mark text.
-And so, and so we have these tags,
+00:06:17.300 --> 00:06:22.000
+and these tags that we use
+just to put handles on.
 
-00:06:17.080 --> 00:06:17.520
-and these
+00:06:22.000 --> 00:06:24.680
+And in the old days,
 
-00:06:17.520 --> 00:06:25.080
-tags that we use just to put handles
-on. And in the old days, like this
+00:06:24.680 --> 00:06:27.100
+like this paragraph tag,
+has this border,
 
-00:06:25.080 --> 00:06:25.560
-paragraph
+00:06:27.100 --> 00:06:30.570
+that has the margin up there.
 
-00:06:25.560 --> 00:06:31.980
-tag has this border, see that that
-has the margin up there? I mean, it
+00:06:30.710 --> 00:06:36.115
+It has the border but
+it has this 1em margin.
 
-00:06:31.980 --> 00:06:37.360
-has the border, but it has this 1M
-margin. That's that space that you're
+00:06:36.115 --> 00:06:37.460
+That's that space that you're
 
-00:06:37.360 --> 00:06:41.310
-seeing that makes paragraphs look
-good. I mean, it's not a bad thing.
+00:06:37.460 --> 00:06:39.140
+seeing that makes
+paragraphs look good.
 
-00:06:41.310 --> 00:06:43.200
-And so, if so,
+00:06:39.140 --> 00:06:41.120
+It's not a bad thing.
 
-00:06:43.200 --> 00:06:48.040
-if you look at that, we have all
-these, these colors, we've got the
+00:06:41.120 --> 00:06:44.380
+And so if you look at that,
 
-00:06:48.040 --> 00:06:51.720
-strong tag, by
+00:06:44.380 --> 00:06:47.440
+we have all these colors.
 
-00:06:51.720 --> 00:06:58.520
-default, the thing uses serif font.
-I don't like that. So, let's get
+00:06:47.440 --> 00:06:49.980
+We've got this strong tag.
 
-00:06:58.520 --> 00:06:58.840
-down to
+00:06:50.640 --> 00:06:54.050
+By default, the thing
+use a serif font.
 
-00:06:58.840 --> 00:07:07.100
-here, and it's. Let's just look
-at it here, the span tag, inspect
+00:06:54.050 --> 00:06:59.405
+I don't like that.
+So let's get down to here.
 
-00:07:07.100 --> 00:07:07.720
-element right
+00:06:59.405 --> 00:07:05.830
+Let's just look at it here.
 
-00:07:07.720 --> 00:07:13.330
-there. Okay, so the first thing is,
-is the span tag is an inline tag
+00:07:05.830 --> 00:07:09.000
+The span tag,
+inspect element, right there.
 
-00:07:13.330 --> 00:07:14.520
-that has no
+00:07:09.000 --> 00:07:12.250
+So the first thing is,
+is the span tag is
 
-00:07:14.520 --> 00:07:18.520
-styling. The problem is, is before
-CSS, which is a long time ago, all
+00:07:12.250 --> 00:07:15.190
+an inline tag that has no styling.
 
-00:07:18.520 --> 00:07:19.160
-these tags
+00:07:15.190 --> 00:07:18.390
+The problem is before CSS,
+which is a long time ago,
 
-00:07:19.160 --> 00:07:23.960
-had default styling. But the span
-tag is an inline tag with absolutely
+00:07:18.390 --> 00:07:21.010
+all these tags had default styling,
 
-00:07:23.960 --> 00:07:29.080
-no styling whatsoever. And then the
-div tag is a tag that, a block tag
+00:07:21.010 --> 00:07:23.110
+but the span tag is an inline tag
 
-00:07:29.080 --> 00:07:29.720
-that has no
+00:07:23.110 --> 00:07:25.370
+with absolutely no
+styling whatsoever.
 
-00:07:29.720 --> 00:07:32.590
-styling whatsoever, and it can
-be nested. So it's kind of like a
+00:07:25.370 --> 00:07:27.690
+And then the div tag is
 
-00:07:32.590 --> 00:07:33.960
-paragraph tag, but
+00:07:27.690 --> 00:07:30.710
+a block tag that has
+no styling whatsoever,
 
-00:07:33.960 --> 00:07:38.040
-with, it has no styling whatsoever.
-Now, I've added a one pixel style,
+00:07:30.710 --> 00:07:31.890
+and it can be nested.
 
-00:07:38.040 --> 00:07:38.240
-and you'll
+00:07:31.890 --> 00:07:33.670
+So it's like a paragraph tag,
 
-00:07:38.240 --> 00:07:41.850
-see that these div tags don't have
-any extra space, like the paragraph
+00:07:33.670 --> 00:07:35.890
+but it has no styling whatsoever.
 
-00:07:41.850 --> 00:07:42.960
-tags came
+00:07:35.890 --> 00:07:37.830
+I've added a one pixel style,
 
-00:07:42.960 --> 00:07:45.870
-with space. Now, some people would
-go and turn off the space on a
+00:07:37.830 --> 00:07:39.810
+and you'll see that these div tags
 
-00:07:45.870 --> 00:07:47.000
-paragraph tag, and
+00:07:39.810 --> 00:07:41.050
+don't have any extra space,
 
-00:07:47.000 --> 00:07:51.160
-there's even CSS files that you
-can to, to take all the styling,
+00:07:41.050 --> 00:07:43.530
+like the paragraph
+tags came with space.
 
-00:07:51.160 --> 00:07:52.200
-default styling
+00:07:43.530 --> 00:07:45.050
+Some people would go and
 
-00:07:52.200 --> 00:07:56.690
-off tags. But you'll notice these
-divs don't have any space, they're,
+00:07:45.050 --> 00:07:47.010
+turn off the space
+on a paragraph tag,
 
-00:07:56.690 --> 00:07:56.940
-they're
+00:07:47.010 --> 00:07:49.865
+and there's even CSS
+files that you can,
 
-00:07:56.940 --> 00:08:01.380
-really kind of a block. When I put
-these pixel on, you see the border,
+00:07:49.865 --> 00:07:53.530
+to take all the default
+styling off tags.
 
-00:08:01.380 --> 00:08:01.760
-if you look
+00:07:53.530 --> 00:07:56.570
+But you'll notice these
+divs don't have any space.
 
-00:08:01.760 --> 00:08:04.960
-really close, you'll see that there's
-a blue, a one pixel blue line and
+00:07:56.570 --> 00:07:58.675
+They're really a block.
 
-00:08:04.960 --> 00:08:05.260
-a one
+00:07:58.675 --> 00:08:01.420
+When I put these pixel on,
+you'll see the border.
 
-00:08:05.260 --> 00:08:12.250
-pixel orange or santa line right
-there. But the divs can be nested, and
+00:08:01.420 --> 00:08:02.980
+If you look really
+close you'll see that
 
-00:08:12.250 --> 00:08:12.800
-they don't
+00:08:02.980 --> 00:08:04.940
+there's one pixel blue line
 
-00:08:12.800 --> 00:08:17.900
-themselves start. So you'll notice
-that here they don't start with any
+00:08:04.940 --> 00:08:09.075
+and a one pixel orange or
+[inaudible] line right there.
 
-00:08:17.900 --> 00:08:21.460
-kind of formatting that comes from
-the browser. Whereas if we look at
+00:08:09.075 --> 00:08:11.300
+But the divs can be nested
 
-00:08:21.460 --> 00:08:22.520
-paragraphs, there is
+00:08:11.300 --> 00:08:14.040
+and they don't themselves start.
 
-00:08:22.520 --> 00:08:28.050
-formatting that comes from the browser.
-And so the div tag are, and the
+00:08:14.040 --> 00:08:16.820
+So you'll notice that here
+they don't start with any kind
 
-00:08:28.050 --> 00:08:28.640
-div tag
+00:08:16.820 --> 00:08:20.300
+of formatting that
+comes from the browser.
 
-00:08:28.640 --> 00:08:32.250
-and span tag are just our, our ways
-to put handles around blocks of
+00:08:20.300 --> 00:08:21.980
+Whereas, if we look at paragraphs,
 
-00:08:32.250 --> 00:08:32.800
-text, or
+00:08:21.980 --> 00:08:24.200
+there's formatting that
+comes from the browser.
 
-00:08:32.800 --> 00:08:37.770
-chunks of text, and then style those.
-But then we still have to figure
+00:08:24.200 --> 00:08:29.420
+And so the div tag and span tag
 
-00:08:37.770 --> 00:08:39.080
-out how to
+00:08:29.420 --> 00:08:31.940
+are ways to put handles
+around blocks of
 
-00:08:39.080 --> 00:08:44.120
-style, how to grab our handles and
-make it so that our styling doesn't
+00:08:31.940 --> 00:08:35.440
+text or chunks of text
+and then style those.
 
-00:08:44.120 --> 00:08:44.800
-just touch
+00:08:35.440 --> 00:08:39.870
+But then we still have
+to figure out how to
 
-00:08:44.800 --> 00:08:50.600
-one thing. And so here I've got a
-couple of things. I've got the body
+00:08:39.870 --> 00:08:42.130
+grab our handles and make it so that
 
-00:08:50.600 --> 00:08:51.400
-tag, and I'm
+00:08:42.130 --> 00:08:45.750
+our styling doesn't
+just touch one thing.
 
-00:08:51.400 --> 00:08:55.720
-setting font family, you'll see me
-do this all the time. And now I have
+00:08:45.750 --> 00:08:49.170
+And so here I've got
+a couple of things.
 
-00:08:55.720 --> 00:08:55.880
-a, a
+00:08:49.170 --> 00:08:50.830
+I've got the body tag,
 
-00:08:55.880 --> 00:08:59.610
-pound sign. And this says, go find
-all the tags named body. This says,
+00:08:50.830 --> 00:08:52.460
+and I'm setting font family,
 
-00:08:59.610 --> 00:09:00.040
-go find all
+00:08:52.460 --> 00:08:53.850
+you'll see me do this all the time.
 
-00:09:00.040 --> 00:09:05.160
-the tags with a attribute of first,
-id equals first, id equals second,
+00:08:53.850 --> 00:08:56.670
+And now I have a pound sign.
 
-00:09:05.160 --> 00:09:05.640
-and then
+00:08:56.670 --> 00:08:59.190
+And this says go find
+all the tags named body.
 
-00:09:05.640 --> 00:09:11.510
-class and shout. So if we take a
-look at the text, there is the notion
+00:08:59.190 --> 00:09:00.770
+This says go find all the tags with
 
-00:09:11.510 --> 00:09:12.400
-of an id
+00:09:00.770 --> 00:09:03.780
+a attribute of id = first,
 
-00:09:12.400 --> 00:09:17.280
-tag. Okay, an id tag that can, is
-unique within the document. So we're
+00:09:03.780 --> 00:09:05.275
+id = second,
 
-00:09:17.280 --> 00:09:17.760
-gonna call
+00:09:05.275 --> 00:09:07.050
+and then class, and shout.
 
-00:09:17.760 --> 00:09:21.520
-this div first, we're gonna call
-this div second and this div third,
+00:09:07.050 --> 00:09:09.230
+So if we take a look at the text,
 
-00:09:21.520 --> 00:09:21.920
-and they
+00:09:09.230 --> 00:09:11.530
+there is the notion of
 
-00:09:21.920 --> 00:09:27.800
-correspond to first, second, and
-third. Okay, and so, you know, first
+00:09:11.530 --> 00:09:16.790
+an id tag that is unique
+within the document.
 
-00:09:27.800 --> 00:09:30.800
-is, first is
+00:09:16.790 --> 00:09:19.050
+So we're going to
+call this div, first.
 
-00:09:30.800 --> 00:09:37.680
-monospace. What is it? First is
-monospace. Second is green. So
+00:09:19.050 --> 00:09:20.390
+We're going to call this div,
 
-00:09:37.680 --> 00:09:38.600
-everything that's in
+00:09:20.390 --> 00:09:21.590
+second and this div, third,
 
-00:09:38.600 --> 00:09:43.190
-this block that's second has been
-green. And then, but you can only
+00:09:21.590 --> 00:09:25.475
+and they correspond to first,
+second, and third.
 
-00:09:43.190 --> 00:09:44.640
-have one id
+00:09:25.475 --> 00:09:33.635
+And so first is monospace.
 
-00:09:44.640 --> 00:09:50.040
-name first, but class you can have
-all over the place. So we can have,
+00:09:33.635 --> 00:09:37.070
+Second is green.
 
-00:09:50.040 --> 00:09:50.320
-we can put
+00:09:37.070 --> 00:09:39.090
+So everything that's in this block
 
-00:09:50.320 --> 00:09:58.520
-the more space class on a couple of
-different tags. So this tag, more
+00:09:39.090 --> 00:09:41.370
+that's second has been green.
 
-00:09:58.520 --> 00:09:59.000
-space, all
+00:09:41.950 --> 00:09:45.250
+But you can only have
+one id name first.
 
-00:09:59.000 --> 00:10:03.150
-more space does is shove it in from
-the left and the right. Margin left
+00:09:45.250 --> 00:09:47.210
+But class you can have
+all over the place.
 
-00:10:03.150 --> 00:10:03.680
-and margin
+00:09:47.210 --> 00:09:50.390
+So we can put
 
-00:10:03.680 --> 00:10:08.640
-right. So it's gonna pushes this in.
-And so you can put this on here,
+00:09:50.390 --> 00:09:55.580
+the morespace class on a
+couple of different tags.
 
-00:10:08.640 --> 00:10:09.000
-you can put
+00:09:55.580 --> 00:09:58.900
+So this tag, morespace.
 
-00:10:09.000 --> 00:10:15.440
-it in another place, and so the more
-space pulls in something here. So
+00:09:58.900 --> 00:10:00.120
+All morespace does is
 
-00:10:15.440 --> 00:10:15.600
-here's
+00:10:00.120 --> 00:10:02.240
+shove it in from the
+left and the right,
 
-00:10:15.600 --> 00:10:19.430
-another paragraph that's got more
-space. That one has more space. This
+00:10:02.240 --> 00:10:04.220
+margin left and margin right.
 
-00:10:19.430 --> 00:10:19.720
-one has
+00:10:04.220 --> 00:10:06.260
+So it pushes this in.
 
-00:10:19.720 --> 00:10:23.330
-more space. See that one? And so
-you can put more space on as many
+00:10:06.260 --> 00:10:08.360
+And so you can put this on here.
 
-00:10:23.330 --> 00:10:28.120
-times as you like. And then,
-you know, div third.
+00:10:08.360 --> 00:10:09.760
+You can put it another place.
 
-00:10:28.120 --> 00:10:38.540
-So the hierarchical section means,
-in this case, this here, this one's
+00:10:09.760 --> 00:10:13.840
+And so the morespace
+pulls in something here.
 
-00:10:38.540 --> 00:10:38.760
-a little
+00:10:14.280 --> 00:10:17.795
+So here's another paragraph
+that's got morespace.
 
-00:10:38.760 --> 00:10:43.920
-bit, and loud is red, so where's
-loud at? Let's inspect that one.
+00:10:17.795 --> 00:10:19.240
+That one has morespace.
 
-00:10:43.920 --> 00:10:45.440
+00:10:19.240 --> 00:10:20.400
+This one has morespace.
+
+00:10:20.400 --> 00:10:22.060
+See that one. And so you can
+
+00:10:22.060 --> 00:10:24.440
+put morespace on as
+many times as you like.
+
+00:10:24.440 --> 00:10:27.350
+And then div third.
+
+00:10:38.060 --> 00:10:41.015
+Loud is red. So where's loud at?
+
+00:10:41.015 --> 00:10:46.560
+Let's inspect that one.
 Inspect element.
 
-00:10:45.440 --> 00:10:50.660
-Yeah, so that's a, and this, the
-loud is not only red, but it's also
+00:10:47.320 --> 00:10:49.940
+Loud is not only red,
 
-00:10:50.660 --> 00:10:51.280
-forced
+00:10:49.940 --> 00:10:51.880
+but it's also forced uppercase,
 
-00:10:51.280 --> 00:10:56.720
-uppercase, text transformed to
-uppercase. Shouting and loud. And you
+00:10:51.880 --> 00:10:54.420
+text transform to uppercase.
 
-00:10:56.720 --> 00:10:58.000
-can have more
+00:10:54.420 --> 00:10:57.520
+Shouting and loud, and you can have
 
-00:10:58.000 --> 00:11:04.940
-than one class on, on a tag. And then
-you can be even more precise with
+00:10:57.520 --> 00:11:02.720
+more than one class on a tag,
 
-00:11:04.940 --> 00:11:05.200
-your
+00:11:02.720 --> 00:11:04.300
+and then you can be even more
 
-00:11:05.200 --> 00:11:12.920
-selection. This is basically, this
-says, find a third id and then only
+00:11:04.300 --> 00:11:06.800
+precise with your selection.
 
-00:11:12.920 --> 00:11:13.440
-paragraphs
+00:11:07.520 --> 00:11:12.440
+Basically this says,
+finding a third id,
 
-00:11:13.440 --> 00:11:18.640
-within that tag third make their
-background color yellow. And so that
+00:11:12.440 --> 00:11:15.505
+and then only paragraphs
+within that tag third,
 
-00:11:18.640 --> 00:11:21.962
-means that background color yellow
-does not apply to this tag, it
+00:11:15.505 --> 00:11:17.680
+make their background color yellow.
 
-00:11:21.962 --> 00:11:22.320
-doesn't
+00:11:17.680 --> 00:11:19.880
+And so that means that background
 
-00:11:22.320 --> 00:11:22.440
-apply
+00:11:19.880 --> 00:11:21.900
+color yellow does not
+apply to this tag.
 
-00:11:22.440 --> 00:11:26.390
-to this paragraph, doesn't apply
-to this paragraph, but when you see
+00:11:21.900 --> 00:11:23.600
+It doesn't apply to this paragraph,
 
-00:11:26.390 --> 00:11:26.880
-div id
+00:11:23.600 --> 00:11:25.560
+it doesn't apply to this paragraph.
 
-00:11:26.880 --> 00:11:31.510
-third, we have selected this
-paragraph and this paragraph, and they
+00:11:25.560 --> 00:11:27.580
+But when you see div id third,
 
-00:11:31.510 --> 00:11:32.200
-have a
+00:11:27.580 --> 00:11:31.040
+we have selected this
+paragraph and this paragraph,
 
-00:11:32.200 --> 00:11:37.120
-background color of yellow. So
-continuing on, let's take a look at a
+00:11:31.040 --> 00:11:34.500
+and they have a background
+color of yellow.
 
-00:11:37.120 --> 00:11:37.520
-simple
+00:11:34.500 --> 00:11:36.440
+So continuing on, let's take
 
-00:11:37.520 --> 00:11:42.960
-navigation bar. Now, there's this
-nav tag that's an HTML5 thing, and if
+00:11:36.440 --> 00:11:39.065
+a look at a simple navigation bar.
 
-00:11:42.960 --> 00:11:43.420
-you look at
+00:11:39.065 --> 00:11:42.545
+There's this nav tag
+that's an HTML5 thing.
 
-00:11:43.420 --> 00:11:47.410
-most navigation on pages, let's,
-let's go to the next one. They're
+00:11:42.545 --> 00:11:45.130
+And if you look at most
+navigation on pages,
 
-00:11:47.410 --> 00:11:48.080
-pretty and they
+00:11:45.130 --> 00:11:46.990
+let's go to the next one,
 
-00:11:48.080 --> 00:11:52.030
-got colors and they move around and
-stuff. But what we don't, we want
+00:11:46.990 --> 00:11:48.950
+they are pretty,
+and they got colors,
 
-00:11:52.030 --> 00:11:52.320
-to be
+00:11:48.950 --> 00:11:50.965
+and they move around and stuff.
 
-00:11:52.320 --> 00:11:56.920
-careful when we build our HTML for
-these kinds of things to make them
+00:11:50.965 --> 00:11:53.530
+We want to be careful when we build
 
-00:11:56.920 --> 00:11:57.600
-very, very
+00:11:53.530 --> 00:11:55.750
+our HTML for these kinds of
 
-00:11:57.600 --> 00:12:03.280
-simple. And so what I've got is a
-navigation is usually, we describe it,
+00:11:55.750 --> 00:11:58.490
+things to make them very simple.
 
-00:12:03.280 --> 00:12:07.450
-we use a nav tag, which is a block
-tag that says, hey, this is our
+00:11:58.490 --> 00:12:02.130
+And so what I've got as
+a navigation is usually
 
-00:12:07.450 --> 00:12:09.120
-navigation, useful
+00:12:02.130 --> 00:12:06.110
+we use a nav tag which
+is a block tag that says,
 
-00:12:09.120 --> 00:12:12.249
-for screen readers, etc. And then
-we're gonna say, we're gonna have,
+00:12:06.110 --> 00:12:08.230
+hey, this is our navigation,
 
-00:12:12.249 --> 00:12:12.480
-we're
+00:12:08.230 --> 00:12:10.550
+useful for screen readers, etc.
 
-00:12:12.480 --> 00:12:12.560
-gonna
+00:12:10.550 --> 00:12:12.970
+And then we're going to have
 
-00:12:12.560 --> 00:12:16.776
-have two, a list of two, two links.
+00:12:12.970 --> 00:12:16.510
+a list of two links.
 And so that's what we're doing.
 
-00:12:16.776 --> 00:12:17.280
-Unsigned
+00:12:16.510 --> 00:12:18.930
+Unsigned list, unordered list,
 
-00:12:17.280 --> 00:12:17.800
-list,
+00:12:18.930 --> 00:12:21.870
+and a list element that's
+just no paragraph here,
 
-00:12:17.800 --> 00:12:21.840
-unordered list, and a list element
-that's just no paragraph here, just
+00:12:21.870 --> 00:12:26.310
+just an include, just a anchor tag.
 
-00:12:21.840 --> 00:12:22.560
-an, just an
+00:12:26.310 --> 00:12:28.905
+And we're going to put a
+class=back and class=forward,
 
-00:12:22.560 --> 00:12:27.950
-include, just a anchor tag. And we're
-gonna put a class equals back and
+00:12:28.905 --> 00:12:30.210
+so we can style these two things
 
-00:12:27.950 --> 00:12:31.290
-class equals forward so we can style
-these two things differently in the
+00:12:30.210 --> 00:12:31.810
+differently in the future.
 
-00:12:31.290 --> 00:12:32.040
-future. And so
+00:12:31.810 --> 00:12:33.210
+And so this is what this looks like
 
-00:12:32.040 --> 00:12:36.960
-this is what this looks like with
-no CSS whatsoever. And so this is a
+00:12:33.210 --> 00:12:35.415
+with no CSS whatsoever.
 
-00:12:36.960 --> 00:12:37.440
-nice,
+00:12:35.415 --> 00:12:40.570
+And so this is a nice,
+elegant, clear HTML.
 
-00:12:37.440 --> 00:12:42.920
-elegant, clear HTML. And so if you
-were just looking at this HTML, like
+00:12:40.570 --> 00:12:42.610
+And so if you were just
+looking at this HTML,
 
-00:12:42.920 --> 00:12:43.280
-a screen
+00:12:42.610 --> 00:12:44.410
+like a screen reader
+might be looking at,
 
-00:12:43.280 --> 00:12:47.780
-reader might be looking at, you
-can see what this really intends to
+00:12:44.410 --> 00:12:47.690
+you can see what this
+really intends to mean.
 
-00:12:47.780 --> 00:12:49.720
-mean. Now,
+00:12:48.710 --> 00:12:53.040
+Then what we do is we add a
+little bit of HTML to this.
 
-00:12:49.720 --> 00:12:53.760
-then what we do is we add a little
-bit of HTML to this. And so for now,
+00:12:53.040 --> 00:12:55.260
+And so for now we're
+just not going to bother,
 
-00:12:53.760 --> 00:12:54.160
-we're just
+00:12:55.260 --> 00:13:01.220
+but navbar.css is the HTML
 
-00:12:54.160 --> 00:13:04.640
-not gonna bother, but in navbar.css
-is the HTML or the CSS that, that
+00:13:01.220 --> 00:13:05.340
+or the CSS that makes this pretty.
 
-00:13:04.640 --> 00:13:05.080
-makes this
+00:13:05.340 --> 00:13:06.580
+And so there's a
+whole bunch of stuff,
 
-00:13:05.080 --> 00:13:07.220
-pretty. And so there's a whole bunch
-of stuff. And we'll come back and
+00:13:06.580 --> 00:13:09.115
+and we'll come back and take
+a look at that in a second.
 
-00:13:07.220 --> 00:13:07.480
-take a
+00:13:09.115 --> 00:13:12.020
+So there's our styled navbar.
 
-00:13:07.480 --> 00:13:12.540
-look at that in a second. Okay. And
-so, so there's our styled navbar.
-
-00:13:12.540 --> 00:13:17.080
+00:13:12.020 --> 00:13:13.700
 So I'll come back in another
+
+00:13:13.700 --> 00:13:16.100
 video and pick up right here.

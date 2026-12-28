@@ -1,664 +1,703 @@
 1
-00:00:00,000 --> 00:00:02,520
-So now we're going to start
-producing the actual output
+00:00:00,000 --> 00:00:01,640
+>> So now we're going
+to start producing
 
 2
-00:00:02,520 --> 00:00:05,800
-of our application in the
-views and using templates.
+00:00:01,640 --> 00:00:04,415
+the actual output of our
+application and the views,
 
 3
-00:00:05,800 --> 00:00:07,680
-And there's a lot to cover here.
+00:00:04,415 --> 00:00:07,520
+and using templates,
+and there's a lot to cover here.
 
 4
-00:00:07,680 --> 00:00:10,320
-So up till now, we've been starting
+00:00:07,520 --> 00:00:09,660
+So up till now, we've
 
 5
-00:00:10,320 --> 00:00:12,160
-to talk about URLs,
-which are simple.
+00:00:09,660 --> 00:00:12,060
+been starting to talk about URLs,
+which are simple,
 
 6
-00:00:12,160 --> 00:00:15,720
-It says when you get the request
-with a URL of this format,
+00:00:12,060 --> 00:00:13,660
+it says, when you get
 
 7
-00:00:15,720 --> 00:00:18,520
+00:00:13,660 --> 00:00:15,680
+a request with a URL of this format,
+
+8
+00:00:15,680 --> 00:00:18,050
 choose a view and
 send it to that view.
 
-8
-00:00:18,520 --> 00:00:21,400
-We're going to talk a lot
-about views.py and templates
-
 9
-00:00:21,400 --> 00:00:22,880
-in an upcoming lecture.
+00:00:18,050 --> 00:00:21,435
+We're going to talk a lot
+about views.py and templates.
 
 10
-00:00:22,880 --> 00:00:24,320
-We'll talk about forms.
+00:00:21,435 --> 00:00:24,160
+In an upcoming lecture
+we'll talk about forms.
 
 11
-00:00:24,320 --> 00:00:26,960
-And we spent a bunch of
-time talking about models.py
+00:00:24,160 --> 00:00:27,000
+And we spent a bunch of time
+talking about models.py,
 
 12
-00:00:26,960 --> 00:00:29,600
+00:00:27,000 --> 00:00:29,620
 and how the models can
 talk to Python code,
 
 13
-00:00:29,600 --> 00:00:31,480
+00:00:29,620 --> 00:00:32,060
 talk to the shell,
-how the models get
+how the models can inform,
 
 14
-00:00:31,480 --> 00:00:33,560
-in for how we write to the database
+00:00:32,060 --> 00:00:33,600
+how we write to the database,
 
 15
-00:00:33,560 --> 00:00:35,480
+00:00:33,600 --> 00:00:35,320
 and how we read from the database.
 
 16
-00:00:35,480 --> 00:00:37,600
+00:00:35,320 --> 00:00:37,360
 So we're starting to fill parts in.
 
 17
-00:00:37,600 --> 00:00:39,240
-As we put the views together, we're
+00:00:37,360 --> 00:00:39,080
+As we put the views together,
 
 18
-00:00:39,240 --> 00:00:42,760
-really starting to really
-create our entire application.
+00:00:39,080 --> 00:00:40,700
+we're really starting to really
 
 19
-00:00:42,760 --> 00:00:45,160
-And I know it's taken a
-while to get to the point
+00:00:40,700 --> 00:00:42,750
+create our entire application,
 
 20
-00:00:45,160 --> 00:00:50,280
-where we can get to the point
-where we see the whole thing.
+00:00:42,750 --> 00:00:44,410
+and I know it's taken a while to
 
 21
-00:00:50,280 --> 00:00:54,000
-So I just want to say that from
-time to time, wherever you have
+00:00:44,410 --> 00:00:50,050
+get to the point where
+we see the whole thing.
 
 22
-00:00:54,000 --> 00:00:56,520
-dj-free samples,
-whether it's on your laptop
+00:00:50,050 --> 00:00:53,110
+So I just want to say
+that from time to time,
 
 23
-00:00:56,520 --> 00:01:00,920
-or whether it's on PythonAnywhere,
+00:00:53,110 --> 00:00:55,165
+wherever you have dj3 samples,
 
 24
-00:01:00,920 --> 00:01:03,600
-you should do a get
-pull from time to time.
+00:00:55,165 --> 00:00:57,150
+whether it's on your
+laptop or whether
 
 25
-00:01:03,600 --> 00:01:05,720
-Because I'm always
-working on these samples.
+00:00:57,150 --> 00:01:00,990
+it's on PythonAnywhere,
 
 26
-00:01:05,720 --> 00:01:07,560
-And I want you to make
-sure you have the latest
+00:01:00,990 --> 00:01:03,350
+you should do a git
+pull from time to
 
 27
-00:01:07,560 --> 00:01:09,200
-copies of these samples.
+00:01:03,350 --> 00:01:05,750
+time because I'm always
+working on these samples,
 
 28
-00:01:09,200 --> 00:01:10,760
-Sometimes I add little bits of--
+00:01:05,750 --> 00:01:07,150
+and I want you to make sure you have
 
 29
-00:01:10,760 --> 00:01:13,440
-I don't change the samples,
-but I add bits of documentation,
+00:01:07,150 --> 00:01:09,230
+the latest copies of these samples.
 
 30
-00:01:13,440 --> 00:01:16,080
-as I'm like, oh,
-I should have added that.
+00:01:09,230 --> 00:01:11,750
+Sometimes I don't
+change the samples,
 
 31
-00:01:16,080 --> 00:01:19,000
-So views are like the
-core of the application.
+00:01:11,750 --> 00:01:13,790
+but I add bits of
+documentation as I like,
 
 32
-00:01:19,000 --> 00:01:21,840
-I mean, the URLs find
-their way to views.
+00:01:13,790 --> 00:01:16,100
+I should have added that.
 
 33
-00:01:21,840 --> 00:01:25,600
+00:01:16,100 --> 00:01:19,265
+So views are the core
+of the application.
+
+34
+00:01:19,265 --> 00:01:21,860
+The URLs find their way to views.
+
+35
+00:01:21,860 --> 00:01:25,340
 Models tend to serve
 the needs of views,
 
-34
-00:01:25,600 --> 00:01:30,160
-act as this layer to allow views
-to write and read the database.
-
-35
-00:01:30,160 --> 00:01:34,840
-And so the views.py
-has a model aspect
-
 36
-00:01:34,840 --> 00:01:36,400
-and it handles incoming data.
+00:01:25,340 --> 00:01:27,280
+act as this layer to allow views
 
 37
-00:01:36,400 --> 00:01:38,720
-When we get the forms and post data,
+00:01:27,280 --> 00:01:29,860
+to write and read the database.
 
 38
-00:01:38,720 --> 00:01:42,000
-then we copy that into the database.
+00:01:29,860 --> 00:01:33,675
+And so the views.py has
 
 39
-00:01:42,000 --> 00:01:45,280
-The views.py decides
-sometimes whether or not
+00:01:33,675 --> 00:01:35,620
+a model aspect in that handles
 
 40
-00:01:45,280 --> 00:01:47,200
-to send the user to
-a different screen
+00:01:35,620 --> 00:01:38,555
+incoming data when we get
+to forms and post data.
 
 41
-00:01:47,200 --> 00:01:51,040
-or if it's going to produce
-the actual screen in the HTML,
+00:01:38,555 --> 00:01:41,165
+Then we copy that into the database.
 
 42
-00:01:51,040 --> 00:01:53,640
-it produces that HTML,
-often using template,
+00:01:41,165 --> 00:01:44,470
+The views.py decides sometimes
 
 43
-00:01:53,640 --> 00:01:55,000
-and then sends it back.
+00:01:44,470 --> 00:01:47,270
+whether or not to send the
+user to a different screen,
 
 44
-00:01:55,000 --> 00:01:58,280
+00:01:47,270 --> 00:01:49,910
+or if it's going to
+produce the actual screen,
+
+45
+00:01:49,910 --> 00:01:51,770
+the HTML, it produces that
+
+46
+00:01:51,770 --> 00:01:54,670
+HTML often using template
+and then sends it back.
+
+47
+00:01:54,670 --> 00:01:58,050
 So the views are where
 the work really gets done.
 
-45
-00:01:58,280 --> 00:02:01,960
+48
+00:01:58,050 --> 00:02:01,930
 And what you see is you write
 a lot of code in the views.
 
-46
-00:02:01,960 --> 00:02:05,600
-You write one line in the URL,
-few lines in the models file,
-
-47
-00:02:05,600 --> 00:02:08,000
-and then lots of stuff in the views.
-
-48
-00:02:08,000 --> 00:02:10,480
-And I consider the templates
-kind of part of the views
-
 49
-00:02:10,480 --> 00:02:11,960
-as well.
+00:02:01,930 --> 00:02:03,870
+You write one line in the URL,
 
 50
-00:02:11,960 --> 00:02:13,880
-So the first thing that Django does
+00:02:03,870 --> 00:02:05,550
+few lines in the model's file,
 
 51
-00:02:13,880 --> 00:02:16,600
-when it receives an
-incoming document, a request
+00:02:05,550 --> 00:02:07,875
+and then lots of stuff in the views.
 
 52
-00:02:16,600 --> 00:02:19,920
-for a document,
-it basically parses that URL.
+00:02:07,875 --> 00:02:11,465
+And I consider the templates
+part of the views as well.
 
 53
-00:02:19,920 --> 00:02:23,000
-And the first thing
-after the domain name
+00:02:11,465 --> 00:02:13,860
+So the first thing that Django does
 
 54
-00:02:23,000 --> 00:02:25,600
-is generally the application.
+00:02:13,860 --> 00:02:16,090
+when it receives an
+incoming document,
 
 55
-00:02:25,600 --> 00:02:28,600
-So remember that
-Django has a project.
+00:02:16,090 --> 00:02:17,620
+a request for a document,
 
 56
-00:02:28,600 --> 00:02:30,080
-And then underneath that, there's
+00:02:17,620 --> 00:02:19,780
+it basically parses that URL.
 
 57
-00:02:30,080 --> 00:02:31,320
-one or more applications.
+00:02:19,780 --> 00:02:21,440
+And the first thing after
 
 58
-00:02:31,320 --> 00:02:35,120
-And each of the DJ4E samples,
-you see lots of applications,
+00:02:21,440 --> 00:02:25,560
+the domain name is
+generally the application.
 
 59
-00:02:35,120 --> 00:02:37,880
-each application kind of to
-show a little bit of sample
+00:02:25,560 --> 00:02:28,280
+So remember that
+Django has a project,
 
 60
-00:02:37,880 --> 00:02:39,480
-code for a topic.
+00:02:28,280 --> 00:02:29,810
+and then underneath that
 
 61
-00:02:39,480 --> 00:02:43,480
-And so that second part of the URL,
+00:02:29,810 --> 00:02:31,300
+there's one or more applications.
 
 62
-00:02:43,480 --> 00:02:46,320
-that is the application name.
+00:02:31,300 --> 00:02:33,390
+In each of the dj3 samples,
 
 63
-00:02:46,320 --> 00:02:47,800
-And for all intents and purposes,
+00:02:33,390 --> 00:02:35,140
+you see lots of applications,
 
 64
-00:02:47,800 --> 00:02:51,280
+00:02:35,140 --> 00:02:37,000
+each application to show
+
+65
+00:02:37,000 --> 00:02:39,220
+a little bit of sample
+code for a topic.
+
+66
+00:02:39,220 --> 00:02:43,260
+And so that second part of the URL,
+
+67
+00:02:43,260 --> 00:02:46,110
+that is the application name,
+
+68
+00:02:46,110 --> 00:02:47,800
+and for all intents and purposes,
+
+69
+00:02:47,800 --> 00:02:51,000
 it's also the folder name
 within the Django project.
 
-65
-00:02:51,280 --> 00:02:55,360
-Now within that,
+70
+00:02:51,000 --> 00:02:55,200
+Now, within that,
 usually the next chunk is the view.
 
-66
-00:02:55,360 --> 00:02:58,320
-And so that view within application,
+71
+00:02:55,200 --> 00:02:59,700
+And so the view with an application
 
-67
-00:02:58,320 --> 00:03:05,800
-the view within application
+72
+00:02:59,700 --> 00:03:05,820
 is defined in urls.py.
 
-68
-00:03:05,800 --> 00:03:08,800
+73
+00:03:05,820 --> 00:03:08,760
 And then after that,
 there are two kinds of parameters.
 
-69
-00:03:08,800 --> 00:03:10,400
-One is like a key value parameter
+74
+00:03:08,760 --> 00:03:10,460
+One is a key value parameter
 
-70
-00:03:10,400 --> 00:03:12,320
+75
+00:03:10,460 --> 00:03:12,060
 that comes after a question mark.
 
-71
-00:03:12,320 --> 00:03:14,160
+76
+00:03:12,060 --> 00:03:13,960
 It also uses ampersands for that.
 
-72
-00:03:14,160 --> 00:03:17,240
+77
+00:03:13,960 --> 00:03:17,100
 And then sometimes we
 just put after slashes.
 
-73
-00:03:17,240 --> 00:03:22,720
-This is more of a REST style
-URL that's very pretty.
-
-74
-00:03:22,720 --> 00:03:24,560
-And you put the parameters
-right on the URL
-
-75
-00:03:24,560 --> 00:03:26,280
-rather than the question mark, which
-
-76
-00:03:26,280 --> 00:03:29,680
-is sort of the old school
-for doing all this stuff.
-
-77
-00:03:29,680 --> 00:03:33,680
-So there is this thing in Django
-called the URL dispatcher.
-
 78
-00:03:33,680 --> 00:03:36,000
-I sort of call it
-router on my picture.
+00:03:17,100 --> 00:03:22,520
+This is more of a REST-style
+URL that's very pretty,
 
 79
-00:03:36,000 --> 00:03:40,040
-It's basically to get you to
-be able to define the URLs
+00:03:22,520 --> 00:03:24,060
+and you put the parameters right on
 
 80
-00:03:40,040 --> 00:03:42,040
-and how those URLs are
-to be parsed and handled
+00:03:24,060 --> 00:03:25,880
+the URL rather than
+the question mark,
 
 81
-00:03:42,040 --> 00:03:46,600
-and how those URLs to be routed
-to the various bits of view
+00:03:25,880 --> 00:03:29,160
+which is the old school
+for doing all this stuff.
 
 82
-00:03:46,600 --> 00:03:47,600
-code.
+00:03:29,160 --> 00:03:31,640
+So there is this thing
 
 83
-00:03:47,600 --> 00:03:50,200
-And so we do this in urls.py.
+00:03:31,640 --> 00:03:33,700
+in Django called the URL dispatcher.
 
 84
-00:03:50,200 --> 00:03:52,800
-There are three basic patterns.
+00:03:33,700 --> 00:03:35,740
+I call it router on my picture.
 
 85
-00:03:52,800 --> 00:03:56,200
-First, you might route
-a particular URL pattern
+00:03:35,740 --> 00:03:40,030
+It's basically to get you to
+be able to define the URLs,
 
 86
-00:03:56,200 --> 00:03:58,200
-to a predefined class.
+00:03:40,030 --> 00:03:42,080
+and how those URLs are
+to be parsed and handled,
 
 87
-00:03:58,200 --> 00:04:00,880
-And you'll see the
-example of that coming up.
+00:03:42,080 --> 00:03:43,840
+and how those URLs to be
 
 88
-00:04:00,880 --> 00:04:04,440
-Or there's sort of functions,
-really old school function,
+00:03:43,840 --> 00:03:47,260
+routed to the various
+bits of view code.
 
 89
-00:04:04,440 --> 00:04:08,600
-that take this request,
-which is an object that
+00:03:47,260 --> 00:03:49,995
+And so we do this in urls.py.
 
 90
-00:04:08,600 --> 00:04:12,360
-captures all of the data,
-the parameters, the URL,
+00:03:49,995 --> 00:03:52,440
+There are three basic patterns.
 
 91
-00:04:12,360 --> 00:04:15,360
-whether it was a secure request
-or not, what host it came from,
+00:03:52,440 --> 00:03:54,680
+First, you might route
 
 92
-00:04:15,360 --> 00:04:17,320
-what's the IP address it came from.
+00:03:54,680 --> 00:03:57,940
+a particular URL pattern
+to a predefined class,
 
 93
-00:04:17,320 --> 00:04:20,480
-All that stuff is wrapped up
-into this request object, which
+00:03:57,940 --> 00:04:00,520
+and you'll see the
+example of that coming up.
 
 94
-00:04:20,480 --> 00:04:22,120
-we'll talk about in a second.
+00:04:00,520 --> 00:04:03,000
+Or there's functions,
 
 95
-00:04:22,120 --> 00:04:24,520
+00:04:03,000 --> 00:04:06,820
+really old school function
+that take this request,
+
+96
+00:04:06,820 --> 00:04:08,640
+which is an object that
+
+97
+00:04:08,640 --> 00:04:10,980
+captures all of the data,
+the parameters,
+
+98
+00:04:10,980 --> 00:04:12,820
+the URL, whether it was
+
+99
+00:04:12,820 --> 00:04:15,260
+a secure request or not,
+what host it came from,
+
+100
+00:04:15,260 --> 00:04:17,120
+what's the IP address it came from,
+
+101
+00:04:17,120 --> 00:04:20,280
+all that stuff is wrapped
+up into this request object,
+
+102
+00:04:20,280 --> 00:04:21,950
+which we'll talk about in a second.
+
+103
+00:04:21,950 --> 00:04:24,580
 And that view function looks
 at that request object,
 
-96
-00:04:24,520 --> 00:04:28,000
-decides what to do,
-talks to the database, maybe,
-
-97
-00:04:28,000 --> 00:04:30,600
-and then sends back a response,
-whether it's
-
-98
-00:04:30,600 --> 00:04:33,460
-a redirect or some HTML.
-
-99
-00:04:33,460 --> 00:04:35,460
-And the function is kind
-of the low level thing.
-
-100
-00:04:35,460 --> 00:04:37,600
-But you can also
-then define a class.
-
-101
-00:04:37,600 --> 00:04:42,640
-And defining classes,
-as we'll see, is really quite nice.
-
-102
-00:04:42,640 --> 00:04:45,960
-The classes have methods,
-like for get and for post,
-
-103
-00:04:45,960 --> 00:04:50,160
-depending on the kind of incoming
-HTTP request that we're handling.
-
 104
-00:04:50,160 --> 00:04:53,760
-And it also,
-in those methods, the request
+00:04:24,580 --> 00:04:27,200
+decides what to do,
+talks to the database,
 
 105
-00:04:53,760 --> 00:04:57,840
-and any other URL parameters
-can also be sent in.
+00:04:27,200 --> 00:04:30,160
+maybe, and then sends
+back a response,
 
 106
-00:04:57,840 --> 00:05:01,760
-So let's take a look at a
-sample urls.py from views.
+00:04:30,160 --> 00:04:33,100
+whether it's a
+redirect or some HTML.
 
 107
-00:05:01,760 --> 00:05:06,740
-And we see examples of all
-three kinds of these routes.
+00:04:33,100 --> 00:04:35,460
+And the function is
+the low-level thing,
 
 108
-00:05:06,740 --> 00:05:08,800
-urlpatterns is a global variable.
+00:04:35,460 --> 00:04:37,620
+but you can also
+then define a class.
 
 109
-00:05:08,800 --> 00:05:10,720
-It's just a list.
+00:04:37,620 --> 00:04:39,640
+Defining classes, as we'll see,
 
 110
-00:05:10,720 --> 00:05:12,520
-But it has very special meaning.
+00:04:39,640 --> 00:04:41,920
+is really quite nice.
 
 111
-00:05:12,520 --> 00:05:15,780
-This list has very
-special meaning to Django.
+00:04:41,920 --> 00:04:45,980
+The classes have methods
+like forget and for post
 
 112
-00:05:15,780 --> 00:05:19,040
-And you see these path commands.
+00:04:45,980 --> 00:04:47,180
+depending on the kind of
 
 113
-00:05:19,040 --> 00:05:21,200
-And there's other ways
-to describe these things.
+00:04:47,180 --> 00:04:50,120
+incoming HTTP request
+that we're handling,
 
 114
-00:05:21,200 --> 00:05:22,440
-And then you have the path.
+00:04:50,120 --> 00:04:52,740
+and it also, in those methods,
 
 115
-00:05:22,440 --> 00:05:25,560
-And the blank path means
-sort of just slash right
+00:04:52,740 --> 00:04:55,580
+the request and any
+other URL parameters
 
 116
-00:05:25,560 --> 00:05:28,040
-after the application name.
+00:04:55,580 --> 00:04:57,500
+can also be sent in.
 
 117
-00:05:28,040 --> 00:05:30,760
-And then we have which
-view to send it to.
+00:04:57,500 --> 00:05:01,640
+So let's take a look at a
+sample urls.py from views,
 
 118
-00:05:30,760 --> 00:05:34,320
-And so this template view as view,
+00:05:01,640 --> 00:05:06,125
+and we see examples of all
+three kinds of these routes.
 
 119
-00:05:34,320 --> 00:05:37,560
-this is basically to save
-you from writing code
+00:05:06,125 --> 00:05:08,710
+Urlpatterns is a global variable.
 
 120
-00:05:37,560 --> 00:05:40,520
-if all you want to do is take
-a template out of the templates
+00:05:08,710 --> 00:05:11,815
+It's just a list, but
 
 121
-00:05:40,520 --> 00:05:42,740
-folder and return it.
+00:05:11,815 --> 00:05:15,455
+this list has very
+special meaning to Django.
 
 122
-00:05:42,740 --> 00:05:45,160
+00:05:15,455 --> 00:05:18,970
+And you see these path commands,
+
+123
+00:05:18,970 --> 00:05:20,810
+and there's other ways
+to describe these things.
+
+124
+00:05:20,810 --> 00:05:22,450
+And then you have the path,
+
+125
+00:05:22,450 --> 00:05:24,530
+and the blank path means just
+
+126
+00:05:24,530 --> 00:05:27,730
+slash right after
+the application name,
+
+127
+00:05:27,730 --> 00:05:30,550
+and then we have which
+view to send it to.
+
+128
+00:05:30,550 --> 00:05:34,090
+And so this template view as view,
+
+129
+00:05:34,090 --> 00:05:36,230
+this is basically to save you
+
+130
+00:05:36,230 --> 00:05:38,270
+from writing code if all you want to
+
+131
+00:05:38,270 --> 00:05:39,950
+do is take a template out of
+
+132
+00:05:39,950 --> 00:05:42,445
+the templates folder and return it.
+
+133
+00:05:42,445 --> 00:05:45,535
 So you don't have to write
 your own code in views.py.
 
-123
-00:05:45,160 --> 00:05:47,000
-And so this, it's already there.
+134
+00:05:45,535 --> 00:05:47,880
+It's already there,
+and that's why we go
 
-124
-00:05:47,000 --> 00:05:49,560
-And that's why we go into
-Django views generic import
+135
+00:05:47,880 --> 00:05:50,435
+into django.views.generic
+import TemplateView,
 
-125
-00:05:49,560 --> 00:05:50,560
-template view.
+136
+00:05:50,435 --> 00:05:52,405
+and we're going to say,
+you know what?
 
-126
-00:05:50,560 --> 00:05:53,560
-And we're going to say,
-you know what, I'm going to route--
+137
+00:05:52,405 --> 00:05:55,900
+I wrote that template,
 
-127
-00:05:53,560 --> 00:05:56,040
-I mean, I wrote that template.
+138
+00:05:55,900 --> 00:05:58,900
+but I just don't want to write
+the code to go send that.
 
-128
-00:05:56,040 --> 00:05:58,920
-But I just don't want to
-write the code to go send it.
-
-129
-00:05:58,920 --> 00:06:00,720
+139
+00:05:58,900 --> 00:06:00,540
 We just read that
 template and send it back.
 
-130
-00:06:00,720 --> 00:06:05,440
-And so this is a predefined bit
-of Django that does this for us.
-
-131
-00:06:05,440 --> 00:06:09,800
-Sort of the more old school
-thing is this syntax right here.
-
-132
-00:06:09,800 --> 00:06:16,320
-And basically from.import views
-pulls in views slash views.py.
-
-133
-00:06:16,320 --> 00:06:20,040
-And then this, you will see
-our functions inside there.
-
-134
-00:06:20,040 --> 00:06:24,000
-And then these are classes
-also from our views.py
-
-135
-00:06:24,000 --> 00:06:26,920
-for this particular application.
-
-136
-00:06:26,920 --> 00:06:28,840
-And the syntax is a little weird.
-
-137
-00:06:28,840 --> 00:06:30,440
-This is the module we imported.
-
-138
-00:06:30,440 --> 00:06:31,680
-This is a class from that.
-
-139
-00:06:31,680 --> 00:06:34,880
-And then as view is a static method
-
 140
-00:06:34,880 --> 00:06:37,640
-that returns a
-function that then can
+00:06:00,540 --> 00:06:02,960
+And so this is a predefined bit
 
 141
-00:06:37,640 --> 00:06:40,760
-respond to the incoming requests.
+00:06:02,960 --> 00:06:05,165
+of Django that does this for us.
 
 142
-00:06:40,760 --> 00:06:44,200
-And we'll see these as we
-kind of go through these.
+00:06:05,165 --> 00:06:09,520
+The more old school thing
+is this syntax right here.
 
 143
-00:06:44,200 --> 00:06:46,800
-So up next, we're going to
-actually look at the views.py
+00:06:09,520 --> 00:06:12,860
+And basically, from.import views,
 
 144
-00:06:46,800 --> 00:06:50,160
-and take a look at the views.
+00:06:12,860 --> 00:06:15,905
+pulls in views/views.py,
+
+145
+00:06:15,905 --> 00:06:19,655
+and then you will see our
+functions inside there.
+
+146
+00:06:19,655 --> 00:06:23,020
+And then these are
+classes also from our
+
+147
+00:06:23,020 --> 00:06:26,590
+views.py for this
+particular application.
+
+148
+00:06:26,590 --> 00:06:28,610
+And the syntax is a little weird.
+
+149
+00:06:28,610 --> 00:06:30,410
+This is the module we imported.
+
+150
+00:06:30,410 --> 00:06:32,025
+This is the class
+from that, and then
+
+151
+00:06:32,025 --> 00:06:34,650
+as_view is a static method
+
+152
+00:06:34,650 --> 00:06:37,430
+that returns a function that then
+
+153
+00:06:37,430 --> 00:06:40,590
+can respond to the
+incoming requests.
+
+154
+00:06:40,590 --> 00:06:43,650
+And we'll see these as
+we go through these.
+
+155
+00:06:43,650 --> 00:06:45,910
+So up next, we're going
+to actually look at the
+
+156
+00:06:45,910 --> 00:06:48,928
+views.py and take a
+look at the views.
+
+157
+00:06:48,928 --> 00:06:50,090
+[MUSIC]

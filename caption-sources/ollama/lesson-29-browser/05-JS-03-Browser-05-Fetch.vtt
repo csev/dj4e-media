@@ -1,0 +1,431 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.760
+The last kind of events that we're
+going to talk about are network
+
+00:00:02.760 --> 00:00:03.240
+events.
+
+00:00:03.240 --> 00:00:08.140
+That is code that runs as your
+JavaScript is talking to the network.
+
+00:00:08.140 --> 00:00:11.040
+So we can do network
+operations in JavaScript.
+
+00:00:11.040 --> 00:00:17.600
+We can do the entire
+request-response cycle in JavaScript.
+
+00:00:17.600 --> 00:00:22.160
+The problem is that this has
+to be an asynchronous process
+
+00:00:22.160 --> 00:00:25.100
+because we can't pause our code.
+
+00:00:25.100 --> 00:00:27.660
+We can't say stop and
+read from the server
+
+00:00:27.660 --> 00:00:29.640
+because otherwise the
+browser would lock up.
+
+00:00:30.500 --> 00:00:33.490
+So we have to kind of use events,
+and we kind of chain these events
+
+00:00:33.490 --> 00:00:36.500
+together. We have a
+start the request,
+
+00:00:36.500 --> 00:00:40.560
+and then give me an event
+when the request is restarted,
+
+00:00:40.560 --> 00:00:43.340
+and then as the data
+is being retrieved,
+
+00:00:43.340 --> 00:00:46.300
+when the data is all retrieved,
+then you process the request.
+
+00:00:46.300 --> 00:00:49.600
+And so there's a multi-step process,
+
+00:00:49.600 --> 00:00:52.160
+and you do one step and then
+initiate the second step.
+
+00:00:52.160 --> 00:00:57.270
+And so that means that we're never
+in our JavaScript waiting for
+
+00:00:57.270 --> 00:00:57.860
+anything.
+
+00:00:57.940 --> 00:01:03.040
+We are responding to an event,
+and then triggering another event,
+
+00:01:03.040 --> 00:01:05.660
+and then responding to an event
+and triggering another event,
+
+00:01:05.660 --> 00:01:09.860
+but never doing anything
+that waits in our code.
+
+00:01:09.860 --> 00:01:13.260
+This particular code
+is 14-fetch.htm.
+
+00:01:13.260 --> 00:01:17.340
+Now fetch is a function
+that's available,
+
+00:01:17.340 --> 00:01:22.440
+and its parameter is a URL, so I've
+got this URL called secret.txt.
+
+00:01:22.440 --> 00:01:25.740
+Now fetch returns
+what's called a promise.
+
+00:01:25.740 --> 00:01:27.700
+A promise is something
+that hasn't happened yet,
+
+00:01:27.760 --> 00:01:31.740
+but will happen,
+and then you say .then,
+
+00:01:31.740 --> 00:01:38.400
+and the then code runs
+when the fetch has started.
+
+00:01:38.400 --> 00:01:43.000
+And so in this case, and I'm
+using this sort of short syntax,
+
+00:01:43.000 --> 00:01:46.440
+because inside the
+parentheses of the then,
+
+00:01:46.440 --> 00:01:50.130
+you see a function that takes a
+single parameter as the variable
+
+00:01:50.130 --> 00:01:53.100
+response. That's my
+choice as a variable name.
+
+00:01:53.100 --> 00:01:57.240
+I console.log,
+and then I return response.text.
+
+00:01:57.300 --> 00:02:01.960
+Now what that really is saying
+is now go retrieve that text,
+
+00:02:01.960 --> 00:02:07.140
+which will take some time, so
+response.text itself is another promise.
+
+00:02:07.140 --> 00:02:12.400
+And so the return value of the
+first then is itself a promise,
+
+00:02:12.400 --> 00:02:14.760
+and that's why you
+see the second then.
+
+00:02:14.760 --> 00:02:19.900
+Now the second then happens when the
+response text has been retrieved,
+
+00:02:19.900 --> 00:02:23.700
+and now we're being handed
+that as a text string,
+
+00:02:23.760 --> 00:02:27.600
+and then it says let's run code
+and console.log that text string.
+
+00:02:27.600 --> 00:02:31.100
+So fetch starts and
+returns a promise,
+
+00:02:31.100 --> 00:02:35.240
+then says when that promise
+completes, run this code,
+
+00:02:35.240 --> 00:02:37.000
+and then return another promise,
+
+00:02:37.000 --> 00:02:42.960
+and then the second then runs
+after the promise is retrieved,
+
+00:02:42.960 --> 00:02:44.200
+and then we're done.
+
+00:02:44.200 --> 00:02:47.300
+So you see there's
+three little steps,
+
+00:02:47.300 --> 00:02:50.440
+and each of those steps is instantaneous
+or as fast as we can do it,
+
+00:02:50.440 --> 00:02:51.840
+and there's no waiting,
+
+00:02:51.900 --> 00:02:57.040
+and each time we have to register a
+function to respond to the request.
+
+00:02:57.040 --> 00:03:03.560
+So JavaScript calls us back, okay?
+
+00:03:03.560 --> 00:03:07.500
+And so you can kind of
+see this happen, right?
+
+00:03:07.500 --> 00:03:11.860
+The fetch starts,
+the first promise resolves,
+
+00:03:11.860 --> 00:03:14.460
+and we see what the response is.
+
+00:03:14.460 --> 00:03:18.840
+Now if you look carefully,
+you see that the response is a 200,
+
+00:03:18.840 --> 00:03:21.060
+which means it looks like
+we're doing well, right?
+
+00:03:22.660 --> 00:03:27.560
+And it has a readable stream,
+
+00:03:27.560 --> 00:03:30.060
+but we have not yet
+used the body, okay?
+
+00:03:30.060 --> 00:03:32.700
+So when it says body
+used equals false,
+
+00:03:32.700 --> 00:03:35.340
+that means that we've sort
+of started the request,
+
+00:03:35.340 --> 00:03:37.000
+and it looks like
+it's going to go well,
+
+00:03:37.000 --> 00:03:39.560
+and now we're given a chance
+to see what we're going,
+
+00:03:39.560 --> 00:03:41.400
+once this request has started.
+
+00:03:41.400 --> 00:03:43.700
+Now by calling response.text,
+
+00:03:43.700 --> 00:03:47.560
+that's a method inside this
+response object that then says,
+
+00:03:47.560 --> 00:03:51.360
+oh, go back, make a new promise,
+
+00:03:51.440 --> 00:03:54.110
+and that promise will be fulfilled
+when we've actually retrieved the
+
+00:03:54.110 --> 00:03:57.700
+text. So at this moment where
+it says console log response,
+
+00:03:57.700 --> 00:03:59.760
+the text hasn't been retrieved yet,
+
+00:03:59.760 --> 00:04:03.160
+and so we're returning a
+promise to be fulfilled
+
+00:04:03.160 --> 00:04:05.260
+after the text is received.
+
+00:04:05.260 --> 00:04:07.700
+Then when that text
+receiving is finished,
+
+00:04:07.700 --> 00:04:10.440
+which might take, you know,
+two seconds or something,
+
+00:04:10.440 --> 00:04:12.500
+then it's like, oh,
+I've got some text,
+
+00:04:12.500 --> 00:04:16.140
+so I'm going to call you back,
+resolve that promise,
+
+00:04:16.140 --> 00:04:19.600
+and pass the actual retrieved
+text string back into us.
+
+00:04:19.660 --> 00:04:24.131
+And so that's the only moment
+that what the server has given for
+
+00:04:24.131 --> 00:04:24.900
+secret.txt,
+
+00:04:24.900 --> 00:04:27.260
+which the secret, of course,
+is 42 is the text,
+
+00:04:27.260 --> 00:04:29.740
+that's when we can
+actually print it out.
+
+00:04:29.740 --> 00:04:32.460
+We can make this a
+little bit more succinct,
+
+00:04:32.460 --> 00:04:34.060
+and then watch it as it happens.
+
+00:04:34.060 --> 00:04:37.140
+So this is 15-fetch.
+
+00:04:37.140 --> 00:04:40.460
+So we're going to do
+something with this text
+
+00:04:40.460 --> 00:04:41.860
+instead of just printing it,
+
+00:04:41.860 --> 00:04:46.400
+and we're going to use kind of the
+more succinct contraction style
+
+00:04:46.460 --> 00:04:50.640
+of this function code and not
+put so many console logs in.
+
+00:04:50.640 --> 00:04:53.800
+I was putting console logs so you
+could see the steps that happen.
+
+00:04:53.800 --> 00:04:56.040
+So this is a more typical
+way of doing something.
+
+00:04:56.040 --> 00:04:59.460
+So we're going to fetch secret.txt,
+which is your on the server.
+
+00:04:59.460 --> 00:05:03.600
+When that fetch has
+successfully started,
+
+00:05:03.600 --> 00:05:06.940
+we resolve the first promise,
+and then we say, okay.
+
+00:05:06.940 --> 00:05:10.400
+And the first response
+arrow response text,
+
+00:05:10.400 --> 00:05:12.100
+response is the parameter
+to the function,
+
+00:05:12.100 --> 00:05:15.100
+and response.text is calling
+the text method in that,
+
+00:05:15.940 --> 00:05:18.740
+which is the return value
+to this first promise,
+
+00:05:18.740 --> 00:05:21.900
+which is another promise,
+but that'll be it.
+
+00:05:21.900 --> 00:05:25.460
+When that promise resolves,
+it'll resolve to a text string,
+
+00:05:25.460 --> 00:05:28.740
+and that's why the second
+then says take a variable.
+
+00:05:28.740 --> 00:05:30.500
+Again, I could call text string x,
+
+00:05:30.500 --> 00:05:32.160
+it's just a variable
+in a function call,
+
+00:05:32.160 --> 00:05:34.260
+it's just a parameter
+in a function call.
+
+00:05:34.260 --> 00:05:38.940
+So call me back, call me this
+function I'm making, text string,
+
+00:05:38.940 --> 00:05:45.700
+and then in that code is document
+get element id by id zap,
+
+00:05:45.760 --> 00:05:50.200
+which is that p tag,
+and I set its inner text
+
+00:05:50.200 --> 00:05:53.040
+to be the text string that
+I retrieve from the server.
+
+00:05:53.040 --> 00:05:57.600
+And so you can kind of
+see that we can do things,
+
+00:05:57.600 --> 00:05:59.200
+we can get data from the server,
+
+00:05:59.200 --> 00:06:01.600
+and then we can move it into
+our document object model.
+
+00:06:01.600 --> 00:06:05.840
+And I tried to do this in the
+simplest and smallest version.
+
+00:06:05.840 --> 00:06:08.560
+We will cover this
+in a lot more detail
+
+00:06:08.560 --> 00:06:11.200
+when we actually have something
+more important to retrieve,
+
+00:06:11.200 --> 00:06:14.340
+like JSON, for example,
+JavaScript object notation,
+
+00:06:14.400 --> 00:06:16.300
+which is the next section.

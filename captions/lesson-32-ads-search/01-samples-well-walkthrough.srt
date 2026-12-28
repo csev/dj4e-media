@@ -1,1626 +1,1956 @@
 1
-00:00:00,000 --> 00:00:04,440
-Hello and welcome to another
-walkthrough for Django for Everybody.
+00:00:00,320 --> 00:00:03,040
+>> Hello, and welcome
+to another walk-through
 
 2
-00:00:04,440 --> 00:00:07,440
-In this walkthrough we're going
-to take a look at the sample code
+00:00:03,040 --> 00:00:04,680
+for Django for Everybody.
 
 3
-00:00:07,440 --> 00:00:09,120
-called WELL.
+00:00:04,680 --> 00:00:06,640
+In this walk-through,
+we're going to take a look at
 
 4
-00:00:09,120 --> 00:00:16,320
-The WELL is... the name WELL is based
-on a long time early pre-internet
+00:00:06,640 --> 00:00:09,940
+the sample code called well.
 
 5
-00:00:16,320 --> 00:00:19,120
-forum in Berkeley, California.
+00:00:10,100 --> 00:00:12,580
+The name well is based on
 
 6
-00:00:19,120 --> 00:00:22,120
-So you can go look up the WELL.
+00:00:12,580 --> 00:00:18,380
+a long time early pre-Internet
+forum in Berkeley,
 
 7
-00:00:22,120 --> 00:00:30,120
-So the basic idea of the WELL
-is it looks exactly like myarts.
+00:00:18,380 --> 00:00:22,260
+California, and so you
+can go look up the well.
 
 8
-00:00:30,120 --> 00:00:33,120
-It's pretty much a clone of myarts.
+00:00:22,260 --> 00:00:26,540
+So the basic idea of the well is it
 
 9
-00:00:33,120 --> 00:00:42,390
-So if you recall myarts, you had
-articles_crud, article, article_submit,
+00:00:26,540 --> 00:00:30,610
+looks exactly like myarts.
 
 10
-00:00:42,390 --> 00:00:46,120
-article_crud, delete, you know,
-just a basic article_crud, right?
+00:00:30,610 --> 00:00:33,280
+It's pretty much a clone of myarts.
 
 11
-00:00:46,120 --> 00:00:51,490
-So the only difference between this
-and the WELL is there's a search
+00:00:33,280 --> 00:00:35,210
+So if you recall myarts,
 
 12
-00:00:51,490 --> 00:00:52,120
-box here.
+00:00:35,210 --> 00:00:39,520
+you had articles CRUD,
 
 13
-00:00:52,120 --> 00:00:56,910
-So I can search for things that have
-yada in them and then I can clear
+00:00:39,520 --> 00:00:42,750
+article, article, Submit,
 
 14
-00:00:56,910 --> 00:00:58,120
-the search box.
+00:00:42,750 --> 00:00:44,835
+article CRUD, Delete,
 
 15
-00:00:58,120 --> 00:01:00,120
-And that's it.
+00:00:44,835 --> 00:00:46,600
+just a basic article CRUD.
 
 16
-00:01:00,120 --> 00:01:05,490
-So first let's observe something
-that we can observe from the outside
+00:00:46,600 --> 00:00:49,130
+So the only difference between
 
 17
-00:01:05,490 --> 00:01:07,120
-when I do a search.
+00:00:49,130 --> 00:00:52,890
+this and the well is
+there's a search box here.
 
 18
-00:01:07,120 --> 00:01:17,120
-The search is a get parameter and the
-reason for that is that we want...
+00:00:52,890 --> 00:00:56,890
+So I can search for things
+that have yada in them,
 
 19
-00:01:17,120 --> 00:01:18,120
-get parameters are...
-get URLs are idempotent.
+00:00:56,890 --> 00:01:00,030
+and then I can clear the search box,
+and that's it.
 
 20
-00:01:18,120 --> 00:01:22,280
-So that basically says go to my blog
-and find all the blog posts that
+00:01:00,030 --> 00:01:03,330
+So first, let's observe
+something that we
 
 21
-00:01:22,280 --> 00:01:24,120
-mention 1, 2, 3.
+00:01:03,330 --> 00:01:07,170
+can observe from the
+outside when I do a search.
 
 22
-00:01:24,120 --> 00:01:35,480
-I could put that in as... clear my
-search here and I could do... let's
+00:01:07,170 --> 00:01:10,370
+The search is a GET parameter,
 
 23
-00:01:35,480 --> 00:01:38,120
-search for DSS. DSS search here.
+00:01:10,370 --> 00:01:18,100
+and the reason for that is
+that GET URLs are idempotent.
 
 24
-00:01:38,120 --> 00:01:44,120
-So that is... this URL is the
-search for the ones that are DSS.
+00:01:18,100 --> 00:01:20,330
+So that basically says,
+go to my blog and find
 
 25
-00:01:44,120 --> 00:01:48,910
-So now I've bookmarked both these
-and now that is going to be a short
+00:01:20,330 --> 00:01:24,940
+all the blogposts that mention 123.
 
 26
-00:01:48,910 --> 00:01:51,120
-link to the ones that say DSS.
+00:01:25,400 --> 00:01:30,630
+Let me clear my search
+here and I could
 
 27
-00:01:51,120 --> 00:01:54,870
-So what I'm going to do is clear this
-search now and this will show you
+00:01:30,630 --> 00:01:37,915
+do let's search for DSS search here.
 
 28
-00:01:54,870 --> 00:01:57,120
-something about idempotent URLs.
+00:01:37,915 --> 00:01:44,245
+So this URL is the search
+for the ones that are DSS.
 
 29
-00:01:57,120 --> 00:02:04,120
-I'm going to say yada456,
-I was here, submit.
+00:01:44,245 --> 00:01:46,280
+So now I've bookmarked both these,
 
 30
-00:02:04,120 --> 00:02:08,120
-So now I have two that have
-the word yada in the title.
+00:01:46,280 --> 00:01:48,660
+and now that is going
+to be a short link to
 
 31
-00:02:08,120 --> 00:02:14,120
-But watch what happens when I
-go to the URL that I bookmarked.
+00:01:48,660 --> 00:01:51,030
+the ones that say DSS.
 
 32
-00:02:14,120 --> 00:02:19,490
-So I see now two posts. So the key
-of idempotent is not that you get
+00:01:51,030 --> 00:01:53,640
+So what I'm going to do
+is clear this search now,
 
 33
-00:02:19,490 --> 00:02:21,120
-the exact same page.
+00:01:53,640 --> 00:01:56,740
+and this will show you
+something about idempotent URLs.
 
 34
-00:02:21,120 --> 00:02:27,120
-You get the exact same logical page,
-not the exact same text every time.
+00:01:56,740 --> 00:02:02,980
+I'm going to say
+yada 456, I was here.
 
 35
-00:02:27,120 --> 00:02:31,120
+00:02:02,980 --> 00:02:05,920
+Submit. So now I
+
+36
+00:02:05,920 --> 00:02:08,300
+have two that have the
+word yada in the title,
+
+37
+00:02:08,300 --> 00:02:10,720
+but watch what happens when I go
+
+38
+00:02:10,720 --> 00:02:14,085
+to the URL that I bookmarked.
+
+39
+00:02:14,085 --> 00:02:16,150
+So I see now two posts.
+
+40
+00:02:16,150 --> 00:02:18,370
+So the key of idempotent is not that
+
+41
+00:02:18,370 --> 00:02:21,160
+you get the exact same page.
+
+42
+00:02:21,160 --> 00:02:25,450
+You get the exact same logical page,
+
+43
+00:02:25,450 --> 00:02:27,250
+not the exact same text every time.
+
+44
+00:02:27,250 --> 00:02:31,245
 It's not like a cache
 that just clones the text.
 
-36
-00:02:31,120 --> 00:02:36,120
-You know, I go to this before
-and then I go to it now.
+45
+00:02:31,245 --> 00:02:33,590
+I go to this before,
 
-37
-00:02:36,120 --> 00:02:41,740
-And if I then delete this one and
-then I go to this again, that's the
+46
+00:02:33,590 --> 00:02:36,045
+and then I go to it now,
 
-38
-00:02:41,740 --> 00:02:44,120
-ones that have yada in them.
+47
+00:02:36,045 --> 00:02:40,670
+and if I then delete this one,
 
-39
-00:02:44,120 --> 00:02:48,120
+48
+00:02:40,670 --> 00:02:42,730
+and then I go to this again,
+
+49
+00:02:42,730 --> 00:02:44,570
+that's the ones that
+have yada in them.
+
+50
+00:02:44,570 --> 00:02:47,995
 And so that's why we're going
 to do a search for yada.
 
-40
-00:02:48,120 --> 00:02:51,120
+51
+00:02:47,995 --> 00:02:50,370
 And it's really quite simple here.
 
-41
-00:02:51,120 --> 00:02:54,110
-I'll show you everything but let's
-just start with an inspect element
-
-42
-00:02:54,110 --> 00:02:57,120
-so you can see what's going on here.
-
-43
-00:02:57,120 --> 00:03:02,190
-The first little trick here is you
-can construct that URL and this goes
-
-44
-00:03:02,190 --> 00:03:03,120
-way back.
-
-45
-00:03:03,120 --> 00:03:06,940
-This goes way back to a form without
-a method equals post, which means
-
-46
-00:03:06,940 --> 00:03:08,120
-it's a get method,
-
-47
-00:03:08,120 --> 00:03:16,550
-which means that this name equals
-search becomes it just goes on and it
-
-48
-00:03:16,550 --> 00:03:18,120
-does a get request.
-
-49
-00:03:18,120 --> 00:03:21,760
-So instead of doing a post request,
-which we've been doing for weeks
-
-50
-00:03:21,760 --> 00:03:27,120
-now, this does a get request
-and it adds a get parameter.
-
-51
-00:03:27,120 --> 00:03:31,550
-And so we've got in our view, our
-main view that is well, we're seeing
-
 52
-00:03:31,550 --> 00:03:32,120
-a get parameter.
+00:02:50,370 --> 00:02:52,690
+I'll show you everything,
+but let's just start with
 
 53
-00:03:32,120 --> 00:03:36,120
-It is not a different view. We're
-getting a view with a get parameter.
+00:02:52,690 --> 00:02:56,070
+an inspect element so you
+can see what's going on here.
 
 54
-00:03:36,120 --> 00:03:40,350
-And that also means that if I inspect
-element on this little undo icon
+00:02:56,150 --> 00:02:58,630
+The first little trick here
 
 55
-00:03:40,350 --> 00:03:41,120
-that I made,
+00:02:58,630 --> 00:03:01,190
+is you can construct that URL,
 
 56
-00:03:41,120 --> 00:03:49,150
-inspect, all I'm doing is I'm making
-a link to slash well without the
+00:03:01,190 --> 00:03:06,470
+and this goes way back to a
+form without a method = post,
 
 57
-00:03:49,150 --> 00:03:50,120
-parameter.
+00:03:06,470 --> 00:03:08,010
+which means it's a GET method,
 
 58
-00:03:50,120 --> 00:03:54,180
-So it's super easy. So like get
-rid of the search is just go to a
+00:03:08,010 --> 00:03:12,475
+which means that this name = search
 
 59
-00:03:54,180 --> 00:03:55,120
-different URL.
+00:03:12,475 --> 00:03:17,940
+it just goes on and
+it does a GET request.
 
 60
-00:03:55,120 --> 00:03:58,120
-I could have done it. Well, it is an
-anchor tag. It's a href tag. Look.
+00:03:17,940 --> 00:03:19,840
+So instead of doing a POST request,
 
 61
-00:03:58,120 --> 00:04:03,120
-So I've just gone to well and it's
-not there. It's the same view.
+00:03:19,840 --> 00:03:22,100
+which we've been
+doing for weeks now,
 
 62
-00:04:03,120 --> 00:04:10,370
-So searching and if you were to go
-and take a look at how Amazon or
+00:03:22,100 --> 00:03:24,780
+this does a get request,
 
 63
-00:04:10,370 --> 00:04:12,120
-Google, they do search,
+00:03:24,780 --> 00:03:26,870
+and it adds a GETparameter.
 
 64
-00:04:12,120 --> 00:04:17,780
-they are forever putting that stuff
-in the URL so that you can then
+00:03:26,870 --> 00:03:29,160
+And so we've got, in our view,
 
 65
-00:04:17,780 --> 00:04:19,120
-bookmark them.
+00:03:29,160 --> 00:03:30,840
+our main view, that is, well,
 
 66
-00:04:19,120 --> 00:04:24,120
-And so I'll get rid of those bookmarks
-later. But you see how that's
+00:03:30,840 --> 00:03:32,440
+we're seeing a GET parameter.
 
 67
-00:04:24,120 --> 00:04:26,120
-that is idempotent.
+00:03:32,440 --> 00:03:33,860
+It is not a different view.
 
 68
-00:04:26,120 --> 00:04:30,120
-That's the get when I said weeks
-ago, I said get URLs are idempotent.
+00:03:33,860 --> 00:03:36,385
+We're getting a view
+with a GET parameter.
 
 69
-00:04:30,120 --> 00:04:34,120
-I can now sort of show you in code
-that we're writing how that works.
+00:03:36,385 --> 00:03:38,300
+And that also means
+that if I inspect
 
 70
-00:04:34,120 --> 00:04:39,120
-OK, so let's take a look at our
-code. I'll clear my search here.
+00:03:38,300 --> 00:03:41,440
+element on this little
+Undo icon that I made,
 
 71
-00:04:39,120 --> 00:04:42,900
-The code here is pretty straightforward.
-We've got a really simple
+00:03:41,440 --> 00:03:46,330
+inspect all I'm doing
 
 72
-00:04:42,900 --> 00:04:47,120
-model. It was pretty much taken
-straight from the myarts code.
+00:03:46,330 --> 00:03:50,760
+is I'm making a link to
+/well without the parameter.
 
 73
-00:04:47,120 --> 00:04:52,120
-This is like a it's you know,
-it's got a it's got a name.
+00:03:50,760 --> 00:03:52,210
+So it's super easy.
 
 74
-00:04:52,120 --> 00:04:55,280
-I call it post instead of articles
-because I've got all these
+00:03:52,210 --> 00:03:55,530
+So get rid of the search is
+just go to a different URL.
 
 75
-00:04:55,280 --> 00:04:57,120
-applications running
-at the same time.
+00:03:55,530 --> 00:03:56,730
+I could have done it. Well, it is
 
 76
-00:04:57,120 --> 00:05:00,846
-So I have to change a few names
-here and there. Related name is when
+00:03:56,730 --> 00:03:58,270
+an anchor tag. It's a HREF tag.
 
 77
-00:05:00,846 --> 00:05:01,120
-we're
+00:03:58,270 --> 00:04:01,050
+Look, so I've just gone to
+well and it's not there.
 
 78
-00:05:01,120 --> 00:05:04,120
-we're poking a lot of
+00:04:01,050 --> 00:04:03,090
+It's the same view.
 
 79
-00:05:04,120 --> 00:05:08,270
-we're putting a lot of foreign keys
-into owner across my all my Django
+00:04:03,090 --> 00:04:07,370
+So searching, and if you
+were to go and take a look at
 
 80
-00:05:08,270 --> 00:05:09,120
-project.
+00:04:07,370 --> 00:04:12,290
+how Amazon or Google they do search,
 
 81
-00:05:09,120 --> 00:05:13,270
-So you've got to be careful to choose
-a name for related names so you
+00:04:12,290 --> 00:04:14,870
+they're forever
+putting that stuff in
 
 82
-00:05:13,270 --> 00:05:17,120
-don't end up with a collision. You
-can't just say owner or whatever.
+00:04:14,870 --> 00:04:18,920
+the URL so that you
+can then bookmark them.
 
 83
-00:05:17,120 --> 00:05:22,120
-So I call this post owner so that
-you don't back in the owner model
+00:04:18,920 --> 00:04:23,080
+And so I'll get rid of
+those bookmarks later.
 
 84
-00:05:22,120 --> 00:05:24,120
-back in this model right here.
+00:04:23,080 --> 00:04:26,840
+That is idempotent.
 
 85
-00:05:24,120 --> 00:05:31,110
-The auth user model there we're
-pushing in effect methods or attributes
+00:04:27,000 --> 00:04:30,665
+Weeks ago, I said,
+GET URLs are idempotent,
 
 86
-00:05:31,110 --> 00:05:33,120
-into that model.
+00:04:30,665 --> 00:04:32,490
+I can now show you in
 
 87
-00:05:33,120 --> 00:05:36,470
-And so we got to name them. And so
-this related name is really quite
+00:04:32,490 --> 00:04:35,165
+code that we're
+writing how that works.
 
 88
-00:05:36,470 --> 00:05:41,120
-important to make sure across
-all of my applications.
+00:04:35,165 --> 00:04:38,150
+So let's take a look at our code.
 
 89
-00:05:41,120 --> 00:05:44,430
-And what I mean is by all these are
-all applications in one giant Django
+00:04:38,150 --> 00:04:39,690
+I'll clear my search here.
 
 90
-00:05:44,430 --> 00:05:45,120
-project.
+00:04:39,690 --> 00:04:42,310
+The code here is
+pretty straightforward.
 
 91
-00:05:45,120 --> 00:05:51,120
-So this name here wants to be and
-lots of these applications are using
+00:04:42,310 --> 00:04:44,930
+We've got a really simple
+model that was pretty much
 
 92
-00:05:51,120 --> 00:05:54,560
-owner and they're making a foreign
-key into the auth model, which is
+00:04:44,930 --> 00:04:48,550
+taken straight from the myarts code.
 
 93
-00:05:54,560 --> 00:05:55,120
-perfectly OK.
+00:04:50,870 --> 00:04:54,430
+It's got a name.
+I call it post instead of
 
 94
-00:05:55,120 --> 00:05:58,080
-It's just you've got to be careful
-about the related name. So that's
+00:04:54,430 --> 00:04:55,670
+articles because I've got
 
 95
-00:05:58,080 --> 00:06:00,120
-why that's there.
+00:04:55,670 --> 00:04:57,530
+all these applications
+running at the same time,
 
 96
-00:06:00,120 --> 00:06:05,860
-So let's take a look at the urls.py.
-The main URL that we're going to
+00:04:57,530 --> 00:04:59,560
+so I have to change a
+few names here and there.
 
 97
-00:06:05,860 --> 00:06:07,120
-change is this one.
+00:04:59,560 --> 00:05:01,475
+Related name is when
 
 98
-00:06:07,120 --> 00:06:12,120
-Right. It's the list view.
-And here it is in the list view.
+00:05:01,475 --> 00:05:05,670
+we're putting a lot
 
 99
-00:06:12,120 --> 00:06:17,120
-And I don't know which
-way to go first here.
+00:05:05,670 --> 00:05:09,610
+of foreign keys into owner
+across my Django project.
 
 100
-00:06:17,120 --> 00:06:22,490
-Let's let's compare and contrast this
-list view with the views in myarts
+00:05:09,610 --> 00:05:11,930
+So you got to be careful to choose
 
 101
-00:06:22,490 --> 00:06:29,120
-. So in in myarts, the list view,
-I could just borrow OwnerListView,
+00:05:11,930 --> 00:05:13,250
+a name for related names
 
 102
-00:06:29,120 --> 00:06:32,120
+00:05:13,250 --> 00:05:14,900
+so you don't end up
+with a collision.
+
+103
+00:05:14,900 --> 00:05:17,650
+You can't just say
+owner or whatever.
+
+104
+00:05:17,650 --> 00:05:19,490
+So I call this
+post_owner so that you
+
+105
+00:05:19,490 --> 00:05:21,965
+don't back in the owner model.
+
+106
+00:05:21,965 --> 00:05:26,680
+Back in this model right here,
+the auth_user_model.
+
+107
+00:05:27,000 --> 00:05:29,620
+We're pushing in effect,
+
+108
+00:05:29,620 --> 00:05:33,360
+methods or attributes
+into that model.
+
+109
+00:05:33,360 --> 00:05:34,560
+And so we got to name them.
+
+110
+00:05:34,560 --> 00:05:37,680
+And so this related name is
+really quite important to
+
+111
+00:05:37,680 --> 00:05:41,160
+make sure across all
+of my applications,
+
+112
+00:05:41,160 --> 00:05:43,280
+and what I mean is by all these are
+
+113
+00:05:43,280 --> 00:05:45,980
+all applications in one
+giant Django project.
+
+114
+00:05:45,980 --> 00:05:48,360
+So this name here wants to be,
+
+115
+00:05:48,360 --> 00:05:52,080
+and lots of these
+applications are using owner,
+
+116
+00:05:52,080 --> 00:05:53,760
+and they're making
+a foreign key into
+
+117
+00:05:53,760 --> 00:05:55,320
+the auth model,
+which is perfectly okay.
+
+118
+00:05:55,320 --> 00:05:58,185
+It's just you got to be
+careful about the related name.
+
+119
+00:05:58,185 --> 00:06:00,255
+So that's why that's there.
+
+120
+00:06:00,255 --> 00:06:04,305
+Let's take a look at the urls.py.
+
+121
+00:06:04,305 --> 00:06:07,660
+The main URL that we're
+going to change is this one.
+
+122
+00:06:07,660 --> 00:06:09,530
+It's the list view,
+
+123
+00:06:09,530 --> 00:06:13,270
+and here it is in the list view.
+
+124
+00:06:13,520 --> 00:06:17,315
+I don't know which
+way to go first here.
+
+125
+00:06:17,315 --> 00:06:19,830
+Let's compare and contrast
+
+126
+00:06:19,830 --> 00:06:23,875
+this list view with
+the views in myarts.
+
+127
+00:06:23,875 --> 00:06:27,470
+So in myarts, the list view,
+
+128
+00:06:27,470 --> 00:06:29,910
+I could just borrow OwnerListView,
+
+129
+00:06:29,910 --> 00:06:32,570
 which was like extended
 generic list view.
 
-103
-00:06:32,120 --> 00:06:35,120
-And I just say my models
-article and it was good.
+130
+00:06:32,570 --> 00:06:35,390
+And I just say my model is article,
+and it was good.
 
-104
-00:06:35,120 --> 00:06:39,120
+131
+00:06:35,390 --> 00:06:39,780
 But now I got to do a
 whole bunch more work here.
 
-105
-00:06:39,120 --> 00:06:43,260
-So I actually am going to and I might
-have been able to do this by sort
-
-106
-00:06:43,260 --> 00:06:47,120
-of overriding a few methods
-like we have done in the past.
-
-107
-00:06:47,120 --> 00:06:53,120
-But I just decided that I would
-simply write all the code.
-
-108
-00:06:53,120 --> 00:06:57,010
-And so I'm just extending view here.
-So I'm only extending view to make
-
-109
-00:06:57,010 --> 00:06:58,120
-post list view.
-
-110
-00:06:58,120 --> 00:07:06,690
-I'm still following the pattern so
-I can say what the model is. I'm not
-
-111
-00:07:06,690 --> 00:07:09,120
-sure I even use that.
-
-112
-00:07:09,120 --> 00:07:16,120
-See if I use model. Yeah,
-I don't even need that template.
-
-113
-00:07:16,120 --> 00:07:20,120
-I'm not using that.
-
-114
-00:07:20,120 --> 00:07:24,910
-I'm just kind of. Yeah, so I'm using
-the template name here, so I still
-
-115
-00:07:24,910 --> 00:07:28,120
-use the template name, but I
-didn't need the model because I am.
-
-116
-00:07:28,120 --> 00:07:32,910
-The reason I didn't need the model
-is I'm just explicitly using post in
-
-117
-00:07:32,910 --> 00:07:34,120
-all the places.
-
-118
-00:07:34,120 --> 00:07:39,120
-So just get that. So it's not I
-mean, I don't like I don't like code
-
-119
-00:07:39,120 --> 00:07:40,120
-that does nothing.
-
-120
-00:07:40,120 --> 00:07:43,120
-It's always it's always mistake.
-OK, so the get request.
-
-121
-00:07:43,120 --> 00:07:48,490
-Most of this is in a get request.
-There is no post here because in the
-
-122
-00:07:48,490 --> 00:07:49,120
-list view,
-
-123
-00:07:49,120 --> 00:07:55,120
-which is this view, there is no
-post. This form is a get request.
-
-124
-00:07:55,120 --> 00:07:58,540
-That's a get request. And all it
-does is we are going to do a get
-
-125
-00:07:58,540 --> 00:08:02,120
-request and we're going to do
-two versions of that get request.
-
-126
-00:08:02,120 --> 00:08:05,220
-And we're going to have one version
-of the get request based on whether
-
-127
-00:08:05,220 --> 00:08:07,120
-there's a search get
-parameter or not.
-
-128
-00:08:07,120 --> 00:08:11,120
-So we're basically saying
-go grab a get parameter.
-
-129
-00:08:11,120 --> 00:08:16,360
-Get parameter using the get method
-of a dictionary, big uppercase get
-
-130
-00:08:16,360 --> 00:08:21,120
-is the dictionary and lowercase get
-is the name of the method in Python.
-
-131
-00:08:21,120 --> 00:08:26,320
-Search is the key and then default
-is false. If we get a string, then
-
 132
-00:08:26,320 --> 00:08:28,120
-we've got to search and filter.
+00:06:39,780 --> 00:06:43,270
+And I might have
+been able to do this
 
 133
-00:08:28,120 --> 00:08:32,910
-But let's start with this. All we're
-doing here is we're grabbing the
+00:06:43,270 --> 00:06:45,850
+by overriding a few methods
 
 134
-00:08:32,910 --> 00:08:33,120
-objects.
+00:06:45,850 --> 00:06:47,690
+like we have done in the past,
 
 135
-00:08:33,120 --> 00:08:37,910
-And this is the kind of code that is
-done automatically in OwnerListView
+00:06:47,690 --> 00:06:50,070
+but I just decided that I
 
 136
-00:08:37,910 --> 00:08:40,120
-, which is then generic list view.
+00:06:50,070 --> 00:06:53,230
+would simply write all the code.
 
 137
-00:08:40,120 --> 00:08:43,120
-So this is just,
-I'm just doing the code.
+00:06:53,230 --> 00:06:55,410
+And so I'm just extending view here.
 
 138
-00:08:43,120 --> 00:08:47,950
-Now the thing I get to do with
-this that's really nice is I can go
+00:06:55,410 --> 00:06:58,605
+So I'm only extending
+view to make PostListView.
 
 139
-00:08:47,950 --> 00:08:51,120
-through and augment
-this object list.
+00:06:58,605 --> 00:07:00,590
+I'm still following the pattern,
 
 140
-00:08:51,120 --> 00:08:56,490
-So this is a list of objects and I'm
-going to change each object and I'm
+00:07:00,590 --> 00:07:02,690
+so I can say what the model is.
 
 141
-00:08:56,490 --> 00:08:57,120
-going to add a field.
+00:07:02,690 --> 00:07:04,245
+I'm not sure I even use that.
 
 142
-00:08:57,120 --> 00:09:05,120
-Undo, undo, undo. I don't know
-what I just did. Undo, undo, undo.
+00:07:04,245 --> 00:07:11,290
+Let's see if I use model.
 
 143
-00:09:05,120 --> 00:09:09,810
-So this is an object. So objects is
-a list of objects and I'm going to
+00:07:11,300 --> 00:07:18,350
+I don't even need that template.
+I'm not using that.
 
 144
-00:09:09,810 --> 00:09:11,120
-grab it and I'm
-going to add a field.
+00:07:20,970 --> 00:07:23,770
+So I'm using the template name here.
 
 145
-00:09:11,120 --> 00:09:16,120
-So you can sort of in the middle, you
-can add this natural dash updated.
+00:07:23,770 --> 00:07:25,700
+So I still am going to
+use the template name.
 
 146
-00:09:16,120 --> 00:09:20,480
-And I'm going to base it on updated
-at, which is the long ugly looking
+00:07:25,700 --> 00:07:27,550
+But I didn't need the model.
 
 147
-00:09:20,480 --> 00:09:23,120
-date. It's a real date,
-but it's a long ugly looking date.
+00:07:27,550 --> 00:07:29,890
+The reason I didn't need
+the model is I'm just
 
 148
-00:09:23,120 --> 00:09:26,500
-And I'm going to run that through
-the natural time filter, which again
+00:07:29,890 --> 00:07:33,645
+explicitly using post
+in all the places.
 
 149
-00:09:26,500 --> 00:09:31,120
-is something built into Django that
-puts in this 15 hours ago thing,
+00:07:33,645 --> 00:07:37,565
+So just get that.
 
 150
-00:09:31,120 --> 00:09:36,120
+00:07:37,565 --> 00:07:39,900
+I don't like code that does nothing.
+
+151
+00:07:39,900 --> 00:07:43,290
+It's always a mistake.
+So the GET request,
+
+152
+00:07:43,290 --> 00:07:45,680
+most of this is in a GET request.
+
+153
+00:07:45,680 --> 00:07:48,930
+There is no post here,
+because in the list view,
+
+154
+00:07:48,930 --> 00:07:51,660
+which is this view,
+there is no post.
+
+155
+00:07:51,660 --> 00:07:55,245
+This form is a GET request.
+
+156
+00:07:55,245 --> 00:07:57,320
+That's a GET request. And all it
+
+157
+00:07:57,320 --> 00:07:59,560
+does is we are going
+to do a GET request,
+
+158
+00:07:59,560 --> 00:08:02,340
+and we're going to do two
+versions of that GET request.
+
+159
+00:08:02,340 --> 00:08:04,380
+And we're going to have one
+version of the GET request
+
+160
+00:08:04,380 --> 00:08:07,300
+based on whether there's a
+search GET parameter or not.
+
+161
+00:08:07,300 --> 00:08:09,280
+So we're basically saying go grab
+
+162
+00:08:09,280 --> 00:08:14,230
+a GET parameter using the
+GET method of a dictionary.
+
+163
+00:08:14,230 --> 00:08:17,370
+The big uppercase GET
+is the dictionary,
+
+164
+00:08:17,370 --> 00:08:21,630
+and lowercase get is the
+name of the method in Python.
+
+165
+00:08:21,630 --> 00:08:24,630
+Search is the key and
+then default is false.
+
+166
+00:08:24,630 --> 00:08:26,970
+If we get a string,
+then we've got to
+
+167
+00:08:26,970 --> 00:08:30,530
+search and filter.
+But let's start with this.
+
+168
+00:08:30,530 --> 00:08:33,930
+All we're doing here is
+we're grabbing the objects,
+
+169
+00:08:33,930 --> 00:08:36,750
+and this is the code that is done
+
+170
+00:08:36,750 --> 00:08:38,875
+automatically in OwnerListView which
+
+171
+00:08:38,875 --> 00:08:40,655
+is then generic list view.
+
+172
+00:08:40,655 --> 00:08:43,710
+So this is just I'm
+just doing the code.
+
+173
+00:08:43,710 --> 00:08:45,310
+Now the thing I get to do with this
+
+174
+00:08:45,310 --> 00:08:47,430
+that's really nice is I can
+
+175
+00:08:47,430 --> 00:08:51,845
+go through and augment
+this object list.
+
+176
+00:08:51,845 --> 00:08:54,150
+So this is a list of objects,
+
+177
+00:08:54,150 --> 00:08:56,230
+and I'm going to change each object,
+
+178
+00:08:56,230 --> 00:08:58,095
+and I'm going to add a field.
+
+179
+00:08:58,095 --> 00:09:00,310
+Undo, undo, undo.
+I don't know what I just did.
+
+180
+00:09:00,310 --> 00:09:02,495
+Undo, undo, undo.
+
+181
+00:09:02,495 --> 00:09:06,570
+That I want to keep.
+So this is an object.
+
+182
+00:09:06,570 --> 00:09:09,210
+So objects is a list of objects,
+
+183
+00:09:09,210 --> 00:09:12,315
+and I'm going to grab it,
+and I'm going to add a field.
+
+184
+00:09:12,315 --> 00:09:16,195
+In the middle,
+you can add this natural_updated.
+
+185
+00:09:16,195 --> 00:09:18,620
+And I'm going to base
+it on updated_at,
+
+186
+00:09:18,620 --> 00:09:20,970
+which is the long,
+ugly looking date.
+
+187
+00:09:20,970 --> 00:09:23,530
+It's a real date, but it's a long,
+ugly looking date.
+
+188
+00:09:23,530 --> 00:09:26,090
+And I'm going to run that
+through the natural time filter,
+
+189
+00:09:26,090 --> 00:09:28,370
+which again is something
+built into Django
+
+190
+00:09:28,370 --> 00:09:31,110
+that puts in this
+15 hours ago thing,
+
+191
+00:09:31,110 --> 00:09:34,410
 which is much nicer than
 just putting the date out.
 
-151
-00:09:36,120 --> 00:09:42,640
-And so we're going to send the objects
-in this post list, which is the
+192
+00:09:35,150 --> 00:09:38,990
+And so we're going to
+send the objects in
 
-152
-00:09:42,640 --> 00:09:43,120
-list of objects.
+193
+00:09:38,990 --> 00:09:43,250
+this post list which
+is the list of objects,
 
-153
-00:09:43,120 --> 00:09:48,630
-And then we're going to send the
-search value in just so we can show
+194
+00:09:43,250 --> 00:09:47,480
+and then we're going to send
+the search value in just
 
-154
-00:09:48,630 --> 00:09:49,120
-that.
+195
+00:09:47,480 --> 00:09:52,130
+so that when we want
+to see this yada,
 
-155
-00:09:49,120 --> 00:09:56,120
-So that when we want to see this yada,
-so you can actually change this.
+196
+00:09:52,130 --> 00:09:55,410
+you can actually change this.
 
-156
-00:09:56,120 --> 00:10:01,860
+197
+00:09:56,060 --> 00:09:59,575
 So we want to put this back in.
-So we're going to pass that into the
 
-157
-00:10:01,860 --> 00:10:04,120
-template and then we're
-going to render the template.
+198
+00:09:59,575 --> 00:10:01,330
+So we're going to pass that into
 
-158
-00:10:04,120 --> 00:10:07,960
-Dump Queries is code just to show
-the queries that are actually being
+199
+00:10:01,330 --> 00:10:04,000
+the template and then we're
+going to render the template,
 
-159
-00:10:07,960 --> 00:10:10,120
-run if I was running this locally.
+200
+00:10:04,000 --> 00:10:07,070
+dump_queries as code
+just to show the queries
 
-160
-00:10:10,120 --> 00:10:16,030
+201
+00:10:07,070 --> 00:10:08,830
+that are actually being run if
+
+202
+00:10:08,830 --> 00:10:10,110
+I was running this locally.
+
+203
+00:10:10,110 --> 00:10:12,235
 So let's take a look at the code.
-So for most of this, literally it's
 
-161
-00:10:16,030 --> 00:10:18,120
-the same thing.
+204
+00:10:12,235 --> 00:10:14,270
+So for most of this,
 
-162
-00:10:18,120 --> 00:10:26,860
-So I'm just, I mean it's basically
-looping through. It's doing a little
+205
+00:10:14,270 --> 00:10:17,610
+literally, it's the same thing.
 
-163
-00:10:26,860 --> 00:10:28,120
-bit more tricky stuff here.
+206
+00:10:23,270 --> 00:10:25,730
+It's basically looping through.
 
-164
-00:10:28,120 --> 00:10:33,601
-If the text is less than 100, I'm
-putting it all in. And in the list,
+207
+00:10:25,730 --> 00:10:28,150
+It's doing a little bit
+more tricky stuff here.
 
-165
-00:10:33,601 --> 00:10:33,840
-I'm
+208
+00:10:28,150 --> 00:10:30,110
+If the text is less than 100,
 
-166
-00:10:33,840 --> 00:10:36,120
-only going to put,
+209
+00:10:30,110 --> 00:10:32,770
+I'm putting it all in,
+and in the list,
 
-167
-00:10:36,120 --> 00:11:00,120
-so if the post length is less than
-100, slice is 0.99. I can't see that.
+210
+00:10:32,770 --> 00:10:34,880
+I'm only going to put.
 
-168
-00:11:00,120 --> 00:11:05,040
-Oh, that's because I'm not the owner.
-That's because I'm not the owner
+211
+00:10:36,780 --> 00:10:42,170
+If the length is less than 100,
+slice is 0:99.
 
-169
-00:11:05,040 --> 00:11:07,120
-posted by DJ Free Samples.
+212
+00:10:42,170 --> 00:10:46,210
+How come I can't see
 
-170
-00:11:07,120 --> 00:11:14,120
-Who am I in this situation? Well,
-let's add a post. Type a title.
+213
+00:11:00,080 --> 00:11:03,370
+that. That's because
+I'm not the owner
 
-171
-00:11:14,120 --> 00:11:22,190
-1, 2, 3, submit. Yeah, so it's
-showing this detail. That's what I was
+214
+00:11:04,520 --> 00:11:07,295
+posted by dj4-e samples.
 
-172
-00:11:22,190 --> 00:11:23,120
-confused about.
+215
+00:11:07,295 --> 00:11:08,460
+Who am I in this situation?
 
-173
-00:11:23,120 --> 00:11:26,990
-See this little detail? Oops,
-not with that end if. That post text
+216
+00:11:08,460 --> 00:11:10,385
+Well, let's add a post.
 
-174
-00:11:26,990 --> 00:11:29,120
-length greater than 100.
+217
+00:11:10,385 --> 00:11:18,230
+A title, Zap 123, Submit.
 
-175
-00:11:29,120 --> 00:11:32,850
-So there's actually a bug in this
-code right here. And since I'm
+218
+00:11:18,230 --> 00:11:21,400
+So it's showing this detail.
 
-176
-00:11:32,850 --> 00:11:34,120
-running it on samples,
+219
+00:11:21,400 --> 00:11:23,160
+That's what I was confused about.
 
-177
-00:11:34,120 --> 00:11:36,880
-it'll take me a while to get it
-updated. But I'll just point out that
+220
+00:11:23,160 --> 00:11:24,580
+See this little detail,
 
-178
-00:11:36,880 --> 00:11:38,120
-there's a bug here
-and I want to fix it.
+221
+00:11:24,580 --> 00:11:26,285
+oops, not with that endif.
 
-179
-00:11:38,120 --> 00:11:44,810
-Because I really, this if, post
-owner ID, that's our standard like to
+222
+00:11:26,285 --> 00:11:29,760
+That post text length
+greater than 100.
 
-180
-00:11:44,810 --> 00:11:47,120
+223
+00:11:29,760 --> 00:11:32,110
+So there's actually a bug
+in this code right here.
+
+224
+00:11:32,110 --> 00:11:34,120
+And since I'm running it on samples,
+
+225
+00:11:34,120 --> 00:11:35,700
+it'll take me a while
+to get it updated.
+
+226
+00:11:35,700 --> 00:11:37,120
+But I'll just point out that there's
+
+227
+00:11:37,120 --> 00:11:38,865
+a bug here and I'm going to fix it.
+
+228
+00:11:38,865 --> 00:11:43,980
+Because really this
+if post.owner_id,
+
+229
+00:11:43,980 --> 00:11:47,520
+that's our standard to
 show the edit and delete.
 
-181
-00:11:47,120 --> 00:11:51,350
-And I inadvertently had this code
-that's showing the actual text. This
+230
+00:11:47,520 --> 00:11:49,240
+And I inadvertently had
 
-182
-00:11:51,350 --> 00:11:53,120
-is what I wanted it to look like.
+231
+00:11:49,240 --> 00:11:51,860
+this code that's
+showing the actual text.
 
-183
-00:11:53,120 --> 00:11:57,260
-I wanted a title and I wanted a short
-summary. So you'd have to go into
+232
+00:11:51,860 --> 00:11:53,760
+This is what I wanted to look like.
 
-184
-00:11:57,260 --> 00:11:59,120
-here to get the whole summary,
+233
+00:11:53,760 --> 00:11:56,500
+I wanted a title and I
+wanted a short summary.
 
-185
-00:11:59,120 --> 00:12:03,120
+234
+00:11:56,500 --> 00:11:59,500
+So you'd have to go into here
+to get the whole summary,
+
+235
+00:11:59,500 --> 00:12:01,235
 but the short summary of the text.
+
+236
+00:12:01,235 --> 00:12:03,940
 So this code, when you run it again,
 
-186
-00:12:03,120 --> 00:12:06,120
-you will see after I update all this
+237
+00:12:03,940 --> 00:12:07,280
+you will see after I update
+all this and push it through
 
-187
-00:12:06,120 --> 00:12:10,120
-and push it through GitHub and run
-it in production, I will fix this.
+238
+00:12:07,280 --> 00:12:11,640
+GitHub and run it in production,
+I will fix this.
 
-188
-00:12:10,120 --> 00:12:12,120
-Okay?
+239
+00:12:11,640 --> 00:12:14,480
+And so that is what
 
-189
-00:12:12,120 --> 00:12:17,820
-And so that is what makes this, to
-keep that nice and short, 99 might
+240
+00:12:14,480 --> 00:12:17,425
+makes this to keep
+that nice and short,
 
-190
-00:12:17,820 --> 00:12:19,120
-be too long of a thing.
+241
+00:12:17,425 --> 00:12:19,240
+99 might be too long a thing.
 
-191
-00:12:19,120 --> 00:12:24,120
+242
+00:12:19,240 --> 00:12:22,500
 I'd rather that stuck to one line,
 but whatever.
 
-192
-00:12:24,120 --> 00:12:31,120
-Posted by the username in this case.
-There's the username. That's nice.
-
-193
-00:12:31,120 --> 00:12:35,120
-And a URL into the post detail. So
-this is really straightforward stuff
-
-194
-00:12:35,120 --> 00:12:39,120
-other than that little cool bit
-there putting the summary in.
-
-195
-00:12:39,120 --> 00:12:45,160
-But the only thing we really've
-added here is this form. And we are
-
-196
-00:12:45,160 --> 00:12:47,120
-going to do a form.
-
-197
-00:12:47,120 --> 00:12:51,560
-Because we haven't said action equals
-on the form tag, it is going to
-
-198
-00:12:51,560 --> 00:12:54,120
-post right back to the
-same URL that it came to.
-
-199
-00:12:54,120 --> 00:12:57,080
-I mean, not post. It's going to
-do a get because there's no method
-
-200
-00:12:57,080 --> 00:12:58,120
-equals post here.
-
-201
-00:12:58,120 --> 00:13:03,490
-It is going to get right back to
-this same URL. And I have the input
-
-202
-00:13:03,490 --> 00:13:06,120
-with a placeholder.
-
-203
-00:13:06,120 --> 00:13:08,420
-The placeholder is what gives me
-this little searchy bit thing. See
-
-204
-00:13:08,420 --> 00:13:10,120
-that? It's not really string search.
-
-205
-00:13:10,120 --> 00:13:17,600
-It's a placeholder if it's empty.
-And then I have value equals. Oh no.
-
-206
-00:13:17,600 --> 00:13:19,120
-Undo. Value equals search here.
-
-207
-00:13:19,120 --> 00:13:24,120
-Which is taking the
-old search value.
-
-208
-00:13:24,120 --> 00:13:29,490
-Old search value. Zap was there.
-And so that's putting Zap back in
-
-209
-00:13:29,490 --> 00:13:30,120
-there.
-
-210
-00:13:30,120 --> 00:13:34,970
-And of course it's escaping it. And
-so if we were, you know, there's no
-
-211
-00:13:34,970 --> 00:13:38,120
-HTML entities problem
-here or whatever.
-
-212
-00:13:38,120 --> 00:13:43,490
-And I put this in an if. Right?
-And you don't have to put these on
-
-213
-00:13:43,490 --> 00:13:44,120
-separate lines.
-
-214
-00:13:44,120 --> 00:13:47,080
-You see me doing a lot of that where
-I'm having the if and end if on
-
-215
-00:13:47,080 --> 00:13:48,120
-separate lines.
-
-216
-00:13:48,120 --> 00:13:51,610
-But here I just have it like right
-in the middle of a line. And that
-
-217
-00:13:51,610 --> 00:13:55,120
-just is going to emit that text
-in the middle of that line.
-
-218
-00:13:55,120 --> 00:14:00,550
-I'm using a font awesome icon for
-the search so that I get this little
-
-219
-00:14:00,550 --> 00:14:03,120
-search button. That's kind of cute.
-
-220
-00:14:03,120 --> 00:14:08,490
-That's a thing called font awesome.
-You can go look that up. And then I
-
-221
-00:14:08,490 --> 00:14:11,120
-have a link that goes
-back to well colon all.
-
-222
-00:14:11,120 --> 00:14:15,310
-I could probably call this like
-request.path or something because it's
-
-223
-00:14:15,310 --> 00:14:17,120
-really would be the same thing.
-
-224
-00:14:17,120 --> 00:14:21,280
-Instead of url wellcol I could just
-go back to the request path which
-
-225
-00:14:21,280 --> 00:14:23,120
-would be slash well slash.
-
-226
-00:14:23,120 --> 00:14:27,180
-But it doesn't matter. Well colon
-all is nice. And then I throw another
-
-227
-00:14:27,180 --> 00:14:30,120
-font awesome in there which
-gives me a little undo thing.
-
-228
-00:14:30,120 --> 00:14:34,540
-And we've been using these little
-font awesome creatures for a while
-
-229
-00:14:34,540 --> 00:14:40,490
-now. And so that's really all that
-is needed to get this new bit of user
-
-230
-00:14:40,490 --> 00:14:43,120
-interface into the output.
-
-231
-00:14:43,120 --> 00:14:48,910
-And so really the only thing left
-to show you is the code where it
-
-232
-00:14:48,910 --> 00:14:51,120
-handles the search.
-
-233
-00:14:51,120 --> 00:15:01,000
-So there is a filter. So post objects
-all order by. That's what happens
-
-234
-00:15:01,000 --> 00:15:02,120
-if it's not searching.
-
-235
-00:15:02,120 --> 00:15:07,200
-So what you see here is all we've
-done is instead of saying all we say
-
-236
-00:15:07,200 --> 00:15:08,120
-filter.
-
-237
-00:15:08,120 --> 00:15:12,390
-And there's a couple of ways you
-can do filters. You can do like just
-
-238
-00:15:12,390 --> 00:15:14,120
-if you're doing one field.
-
-239
-00:15:14,120 --> 00:15:21,720
-This is a really funky syntax.
-It uses two underscores. Title is a
-
-240
-00:15:21,720 --> 00:15:23,120
-field in models.py.
-
-241
-00:15:23,120 --> 00:15:29,970
-Title is a field in models.py. Double
-underscore contains that is like
-
-242
-00:15:29,970 --> 00:15:31,120
-an operator.
-
 243
-00:15:31,120 --> 00:15:35,050
-And then this is a string value
-which is just a string here in our
+00:12:23,660 --> 00:12:26,220
+Posted by the user name in
 
 244
-00:15:35,050 --> 00:15:36,120
-Python code.
+00:12:26,220 --> 00:12:28,060
+this case. There's the user name.
 
 245
-00:15:36,120 --> 00:15:41,120
-Now I want to actually search
-through both the title and the text.
+00:12:28,060 --> 00:12:33,670
+That's nice.
+And a URL into the post detail.
 
 246
-00:15:41,120 --> 00:15:45,200
-So I'm going to have to make myself
-a combined search. So I'm going to
+00:12:33,670 --> 00:12:35,810
+So this is really straightforward
+stuff other than that
 
 247
-00:15:45,200 --> 00:15:46,120
-make a query.
+00:12:35,810 --> 00:12:39,150
+little cool bit there
+putting the summary in.
 
 248
-00:15:46,120 --> 00:15:49,660
-And I'm going to use this dbmodels
-queue which means allow I can create
+00:12:39,470 --> 00:12:41,850
+But the only thing we really have
 
 249
-00:15:49,660 --> 00:15:54,120
-a query. And I could do it in a
-really long yucky query there.
+00:12:41,850 --> 00:12:43,810
+added here is this form,
 
 250
-00:15:54,120 --> 00:15:57,080
-But I would like to I'm going to
-start with a query that says the title
+00:12:43,810 --> 00:12:48,090
+and we are going to do a form.
 
 251
-00:15:57,080 --> 00:15:59,120
-contains the string.
+00:12:48,090 --> 00:12:51,590
+Because we haven't said
+action= on the form tag,
 
 252
-00:15:59,120 --> 00:16:05,120
-And then I'm going to add to that
-an or clause. We're stuck in Python.
+00:12:51,590 --> 00:12:53,170
+it is going to post right back to
 
 253
-00:16:05,120 --> 00:16:06,120
-It's not SQL.
+00:12:53,170 --> 00:12:54,630
+the same URL that it came to.
 
 254
-00:16:06,120 --> 00:16:09,120
-We're stuck in Python. So we've
-got to have this funky thing.
+00:12:54,630 --> 00:12:56,030
+Not post. It's going to do a get
 
 255
-00:16:09,120 --> 00:16:13,910
-So this says these two things create
-a thing that basically says if the
+00:12:56,030 --> 00:12:57,990
+because there's no
+method = post here.
 
 256
-00:16:13,910 --> 00:16:15,120
-title contains that string,
+00:12:57,990 --> 00:13:00,920
+It is going to get right
+back to this same URL.
 
 257
-00:16:15,120 --> 00:16:18,790
-whatever it was, zap. So how it
-contains that string or if the text
+00:13:00,920 --> 00:13:06,110
+And I have the input
+with a placeholder.
 
 258
-00:16:18,790 --> 00:16:20,120
-contains that string.
+00:13:06,110 --> 00:13:07,380
+The placeholder is what gives me
 
 259
-00:16:20,120 --> 00:16:25,850
-Select it. Now instead of all, I put
-filter query. So I pull the query
+00:13:07,380 --> 00:13:09,020
+this little search
+bit thing. See that?
 
 260
-00:16:25,850 --> 00:16:28,120
-in and then select related.
+00:13:09,020 --> 00:13:10,360
+It's not really string search.
 
 261
-00:16:28,120 --> 00:16:32,200
-This is an efficiency thing that says,
-look, I'm going to actually look
+00:13:10,360 --> 00:13:12,080
+It's a placeholder, if it's empty,
 
 262
-00:16:32,200 --> 00:16:33,120
-at all the data.
+00:13:12,080 --> 00:13:13,780
+and then I have value= equals.
 
 263
-00:16:33,120 --> 00:16:38,120
-So run that whole filter, run the
-user name, do a bunch of stuff.
+00:13:13,780 --> 00:13:18,720
+Oh, no, undo value= search here,
 
 264
-00:16:38,120 --> 00:16:41,590
-So I got a comment toward the bottom
-of this that talks about select
+00:13:18,720 --> 00:13:23,780
+which is taking the
+old search value.
 
 265
-00:16:41,590 --> 00:16:42,120
-related.
+00:13:25,400 --> 00:13:30,700
+Zap was there. And so that's
+putting Zap back in there.
 
 266
-00:16:42,120 --> 00:16:45,760
-And then the order by and then show
-me just the first 10. That's the
+00:13:30,700 --> 00:13:32,960
+And of course, it's escaping it.
 
 267
-00:16:45,760 --> 00:16:50,120
-same. And there we go. And then we
-augment that. And then away we go.
+00:13:32,960 --> 00:13:38,280
+There's no HTML entities
+problem here, whatever.
 
 268
-00:16:50,120 --> 00:16:53,820
-So search is either in this case,
-search is either the get request from
+00:13:38,280 --> 00:13:41,200
+And I put this in if.
 
 269
-00:16:53,820 --> 00:16:55,120
-the former get,
+00:13:41,570 --> 00:13:44,540
+You don't have to put
+these on separate lines.
 
 270
-00:16:55,120 --> 00:16:59,120
-this is that value in this
-particular instance, or it is false.
+00:13:44,540 --> 00:13:46,380
+You see me doing a
+lot of that where I'm
 
 271
-00:16:59,120 --> 00:17:05,120
-And then that triggers, of course,
-this bit of code in the template.
+00:13:46,380 --> 00:13:48,520
+having the if and endif
+on separate lines.
 
 272
-00:17:05,120 --> 00:17:10,120
-So that's pretty much it. I mean,
-I certainly probably over talked it.
+00:13:48,520 --> 00:13:51,060
+But here I just have it right
+in the middle of a line,
 
 273
-00:17:10,120 --> 00:17:15,120
-It's not that complex.
+00:13:51,060 --> 00:13:52,480
+and that just is going to emit
 
 274
-00:17:15,120 --> 00:17:19,120
-So I want to show you only one more
-thing for this before we wrap it up.
+00:13:52,480 --> 00:13:54,835
+that text in the
+middle of that line.
 
 275
-00:17:19,120 --> 00:17:24,710
-And that is a new pattern. So you'll
-notice if you look in here, there
+00:13:54,835 --> 00:13:58,720
+I'm using a Font Awesome icon
 
 276
-00:17:24,710 --> 00:17:26,120
-is only one view.
+00:13:58,720 --> 00:14:02,080
+for the search so that I get
+this little search button.
 
 277
-00:17:26,120 --> 00:17:30,581
-There is just the post list view.
-And if we take a look at articles,
+00:14:02,080 --> 00:14:03,240
+That's cute.
 
 278
-00:17:30,581 --> 00:17:30,910
-we've
+00:14:03,240 --> 00:14:05,040
+That's a thing called Font Awesome.
 
 279
-00:17:30,910 --> 00:17:32,120
-got these views,
+00:14:05,040 --> 00:14:06,660
+You can go look that up.
 
 280
-00:17:32,120 --> 00:17:37,120
-the detail view, the create view,
-the update view, and the delete view.
+00:14:06,660 --> 00:14:10,980
+And then I have a link
+that goes back to well:all.
 
 281
-00:17:37,120 --> 00:17:40,290
-And they all extend to OwnerCreateView
-and then just change these
+00:14:10,980 --> 00:14:12,920
+I could probably call this like
 
 282
-00:17:40,290 --> 00:17:41,120
-variables.
+00:14:12,920 --> 00:14:15,675
+request.path or something because
 
 283
-00:17:41,120 --> 00:17:45,120
-I overwrote this list view because
-I had a whole bunch of other things
+00:14:15,675 --> 00:14:17,560
+would be the same thing.
 
 284
-00:17:45,120 --> 00:17:46,120
-I wanted to do
+00:14:17,560 --> 00:14:19,540
+Instead of URL well:all I
 
 285
-00:17:46,120 --> 00:17:50,120
-that OwnerListView wasn't
-going to do for me.
+00:14:19,540 --> 00:14:21,440
+could just go back
+to the request path,
 
 286
-00:17:50,120 --> 00:17:55,120
-And so, but you'll notice that
-in the well, I don't have those.
+00:14:21,440 --> 00:14:24,095
+which would be /well/.
+But it doesn't matter.
 
 287
-00:17:55,120 --> 00:17:59,725
-So let me show you how these are,
-and you'll notice I have edit views,
+00:14:24,095 --> 00:14:26,120
+Well:all is nice, and then
 
 288
-00:17:59,725 --> 00:18:00,120
-right?
+00:14:26,120 --> 00:14:28,160
+I throw another Font
+Awesome in there,
 
 289
-00:18:00,120 --> 00:18:06,120
-I got them. They're still there.
-And there are templates.
+00:14:28,160 --> 00:14:30,160
+which gives me a little undo thing,
 
 290
-00:18:06,120 --> 00:18:11,120
-CD templates. Well,
-the templates are there.
+00:14:30,160 --> 00:14:31,595
+and we've been using these little
 
 291
-00:18:11,120 --> 00:18:14,470
-And as a matter of fact, in this one,
-I changed the default name of the
+00:14:31,595 --> 00:14:35,380
+Font Awesome creatures
+for a while now.
 
 292
-00:18:14,470 --> 00:18:15,120
-templates
+00:14:35,380 --> 00:14:39,140
+And so that's really
+all that is needed to
 
 293
-00:18:15,120 --> 00:18:18,540
-because I'm kind of tired of putting
-underscores in front of certain
+00:14:39,140 --> 00:14:43,125
+get this new bit of user
+interface into the output.
 
 294
-00:18:18,540 --> 00:18:19,120
-things.
+00:14:43,125 --> 00:14:46,760
+And so really the only
+thing left to show
 
 295
-00:18:19,120 --> 00:18:24,120
-But let me show you how I solve
-the problem of where are the views.
+00:14:46,760 --> 00:14:51,040
+you is the code where
+it handles the search.
 
 296
-00:18:24,120 --> 00:18:31,120
-They're actually fully in urls.py.
+00:14:51,040 --> 00:14:54,930
+So there is a filter.
 
 297
-00:18:31,120 --> 00:18:37,036
-So here is, so I import OwnerListView,
-OwnerDetailView, OwnerCreateView
+00:14:54,930 --> 00:15:01,230
+So post.objects.all order_by that's
 
 298
-00:18:37,036 --> 00:18:37,120
-,
+00:15:01,230 --> 00:15:02,830
+what happens if it's not searching.
 
 299
-00:18:37,120 --> 00:18:42,910
-and OwnerUpdateView. And so what
-I'm saying is map the post slash int
+00:15:02,830 --> 00:15:05,090
+So what you see here is all we've
 
 300
-00:18:42,910 --> 00:18:48,120
-pk, which of course is the
-detail file, right? Post int pk.
+00:15:05,090 --> 00:15:08,810
+done is instead of saying all,
+we say filter.
 
 301
-00:18:48,120 --> 00:18:53,427
-And I would like you to call
-OwnerDetailView, which is a class that's
+00:15:08,810 --> 00:15:12,485
+And there's a couple of
+ways you can do filters.
 
 302
-00:18:53,427 --> 00:18:54,120
-come from
+00:15:12,485 --> 00:15:14,770
+If you're doing one field,
 
 303
-00:18:54,120 --> 00:18:58,910
-minarts.owner, as view, and then
-you can put a series of key value
+00:15:14,770 --> 00:15:17,370
+this is a really funky syntax.
 
 304
-00:18:58,910 --> 00:18:59,120
-pairs in
+00:15:17,370 --> 00:15:19,470
+It uses two underscores.
 
 305
-00:18:59,120 --> 00:19:04,120
-that override the default values
-of say model and template name.
+00:15:19,470 --> 00:15:24,045
+Title is a field in models.py.
 
 306
-00:19:04,120 --> 00:19:08,120
-And so I'm saying models equals
-models.post. I know that.
+00:15:24,045 --> 00:15:31,290
+Double underscore contains
+that is like an operator,
 
 307
-00:19:08,120 --> 00:19:12,120
-That's the name of my model, right?
-And then template name equals,
+00:15:31,290 --> 00:15:33,650
+and then this is a string value,
 
 308
-00:19:12,120 --> 00:19:15,751
-and now I'm even saving, I'm taking
-the app name, which happens to be
+00:15:33,650 --> 00:15:36,260
+which is just a string
+here in our Python code.
 
 309
-00:19:15,751 --> 00:19:16,120
-sitting
+00:15:36,260 --> 00:15:38,530
+Now, I want to actually search
 
 310
-00:19:16,120 --> 00:19:21,120
-in a string here and concatenating
-it to detail slash HTML.
+00:15:38,530 --> 00:15:41,505
+through both the title and the text.
 
 311
-00:19:21,120 --> 00:19:24,906
-And so that is the view. And of course,
-name equals is just part of the
+00:15:41,505 --> 00:15:44,410
+So I'm going to have to make
+myself a combined search,
 
 312
-00:19:24,906 --> 00:19:25,120
-URLs
+00:15:44,410 --> 00:15:46,040
+so I'm going to make a query.
 
 313
-00:19:25,120 --> 00:19:30,560
-thing. And you'll notice that when
-I do the create view, I set the
+00:15:46,040 --> 00:15:48,210
+And I'm going to use
+this DB models Q,
 
 314
-00:19:30,560 --> 00:19:32,120
-success URL,
+00:15:48,210 --> 00:15:51,110
+which means I can create a query and
 
 315
-00:19:32,120 --> 00:19:37,610
-the model, the template. And now
-remember, I want to hide some of the
+00:15:51,110 --> 00:15:54,270
+I could do it in a really
+long yucky query there,
 
 316
-00:19:37,610 --> 00:19:41,120
-fields. I want to show which fields
-are there and which fields aren't.
+00:15:54,270 --> 00:15:56,330
+but I'm going to start with
 
 317
-00:19:41,120 --> 00:19:44,761
-And so if we look at this views, you
-see like which fields you actually
+00:15:56,330 --> 00:15:58,850
+a query that says the
+title contains the string,
 
 318
-00:19:44,761 --> 00:19:45,120
-want to
+00:15:58,850 --> 00:16:03,160
+and then I'm going to
+add to that an OR clause.
 
 319
-00:19:45,120 --> 00:19:48,420
-show, because I don't want to show
-the created at, et cetera, and
+00:16:03,160 --> 00:16:06,130
+We're stuck in Python. It's not SQL.
 
 320
-00:19:48,420 --> 00:19:52,120
-updated at, right? And the models,
-I don't want to put owner out.
+00:16:06,130 --> 00:16:07,330
+We're stuck in Python, so we
 
 321
-00:19:52,120 --> 00:19:56,120
-I don't want to put created at out.
-So I'm going to give a list.
+00:16:07,330 --> 00:16:09,440
+got to have this funky thing.
 
 322
-00:19:56,120 --> 00:19:58,120
-I'm going to give a list. Come back.
+00:16:09,630 --> 00:16:12,850
+These two things create
+a thing that basically
 
 323
-00:19:58,120 --> 00:20:01,120
-I'm going to give a list of the fields
-I want to show on my create form.
+00:16:12,850 --> 00:16:15,410
+says if the title
+contains that string,
 
 324
-00:20:01,120 --> 00:20:05,120
-So again, these are sort of class-wide
-variables that turn into object
+00:16:15,410 --> 00:16:16,630
+whatever it was, Zap,
 
 325
-00:20:05,120 --> 00:20:09,910
-instance variables when it makes
-this view, and it overrides all these
+00:16:16,630 --> 00:16:18,590
+if the title contains that string
 
 326
-00:20:09,910 --> 00:20:10,120
-things.
+00:16:18,590 --> 00:16:21,560
+or if the text contains
+that string, select it.
 
 327
-00:20:10,120 --> 00:20:16,300
-And so all the stuff that I was
-doing in views.py, I am now doing in
+00:16:21,560 --> 00:16:23,250
+And now instead of all,
 
 328
-00:20:16,300 --> 00:20:17,120
-urls.py
+00:16:23,250 --> 00:16:24,590
+I put filter query,
 
 329
-00:20:17,120 --> 00:20:23,840
-and just reusing OwnerCreateView. And
-you see in update, delete, they're
+00:16:24,590 --> 00:16:28,020
+so I pull the query in,
+and then select_related.
 
 330
-00:20:23,840 --> 00:20:24,120
-all
+00:16:28,020 --> 00:16:30,890
+This is an efficiency
+thing that says, Look,
 
 331
-00:20:24,120 --> 00:20:29,120
-kind of there, right? And so I don't
-actually need to put the views in.
+00:16:30,890 --> 00:16:33,430
+I'm going to actually
+look at all the data,
 
 332
-00:20:29,120 --> 00:20:32,900
-And this is really, it looks a little
-more complex, but I think it's a
+00:16:33,430 --> 00:16:35,810
+so run that whole filter,
 
 333
-00:20:32,900 --> 00:20:36,120
-lot prettier than putting these
-silly views in over and over.
+00:16:35,810 --> 00:16:38,210
+run the user name,
+do a bunch of stuff.
 
 334
-00:20:36,120 --> 00:20:41,120
-So that's a pattern that you may
-want to use. It made it easier for me
+00:16:38,210 --> 00:16:40,130
+So I got a comment toward
 
 335
-00:20:41,120 --> 00:20:42,120
-to rename
+00:16:40,130 --> 00:16:42,240
+the bottom of this that
+talks about select_related.
 
 336
-00:20:42,120 --> 00:20:47,379
-from well to something else if I
-wanted to, because really well is only
+00:16:42,240 --> 00:16:45,270
+And then the order by and then
+show me just the first 10.
 
 337
-00:20:47,379 --> 00:20:48,120
-hard-coded
+00:16:45,270 --> 00:16:46,910
+That's the same. And there we go.
 
 338
-00:20:48,120 --> 00:20:52,120
-one place in here.
-So that's kind of cool.
+00:16:46,910 --> 00:16:50,150
+And then we augment that
+and then away we go.
 
 339
-00:20:52,120 --> 00:20:58,120
-Okay? So there's a couple of
-lessons here. You know, one is this
+00:16:50,150 --> 00:16:52,730
+In this case, search is
 
 340
-00:20:58,120 --> 00:21:00,120
-searching.
+00:16:52,730 --> 00:16:53,970
+either the get request from
 
 341
-00:21:00,120 --> 00:21:04,791
-One is the search and how that works,
-but then also a new way to create
+00:16:53,970 --> 00:16:55,690
+the former GET is
 
 342
-00:21:04,791 --> 00:21:05,120
-views
+00:16:55,690 --> 00:16:57,770
+a Zap value in this
+particular instance,
 
 343
-00:21:05,120 --> 00:21:09,980
-that never really leave urls.py.
-And remember, we, I, built this
+00:16:57,770 --> 00:16:59,460
+or it is false.
 
 344
-00:21:09,980 --> 00:21:11,120
-OwnerDetailView
+00:16:59,460 --> 00:17:01,630
+And then that triggers, of course,
 
 345
-00:21:11,120 --> 00:21:16,120
-to meet my needs. So things like
-template view, that's something
+00:17:01,630 --> 00:17:04,870
+this bit of code in the template.
 
 346
-00:21:16,120 --> 00:21:20,120
-that is just a bunch
-of code somebody wrote.
+00:17:04,870 --> 00:17:07,910
+So that's pretty much it.
 
 347
-00:21:20,120 --> 00:21:24,849
-Okay. Well, I hope this walkthrough
-of the well sample application has
+00:17:07,910 --> 00:17:10,010
+I certainly probably overtalked it.
 
 348
-00:21:24,849 --> 00:21:25,120
-been
+00:17:10,010 --> 00:17:12,670
+It's not that complex.
 
 349
-00:21:25,120 --> 00:21:29,120
-useful to you. Cheers.
+00:17:12,670 --> 00:17:15,550
+So I want to show
+
+350
+00:17:15,550 --> 00:17:18,650
+you only one more thing for
+this before we wrap it up,
+
+351
+00:17:18,650 --> 00:17:21,080
+and that is a new pattern.
+
+352
+00:17:21,080 --> 00:17:23,890
+So you'll notice,
+if you look in here,
+
+353
+00:17:23,890 --> 00:17:25,930
+there is only one view.
+
+354
+00:17:25,930 --> 00:17:28,335
+There is just the PostListView.
+
+355
+00:17:28,335 --> 00:17:30,330
+And if we take a look at articles,
+
+356
+00:17:30,330 --> 00:17:33,010
+we've got these views,
+the detail view,
+
+357
+00:17:33,010 --> 00:17:35,850
+the create view, the update view,
+
+358
+00:17:35,850 --> 00:17:37,925
+and the delete view,
+and they all extend
+
+359
+00:17:37,925 --> 00:17:41,050
+OwnerCreateView and then
+just change these variables.
+
+360
+00:17:41,050 --> 00:17:44,590
+I overwrote this list view
+because I had a whole bunch of
+
+361
+00:17:44,590 --> 00:17:46,750
+other things I wanted
+to do that OwnerListView
+
+362
+00:17:46,750 --> 00:17:48,880
+wasn't going to do for me.
+
+363
+00:17:50,480 --> 00:17:55,270
+But you'll notice that in the well,
+I don't have those.
+
+364
+00:17:55,270 --> 00:17:56,810
+So let me show you how these
+
+365
+00:17:56,810 --> 00:17:59,160
+are and you'll notice
+I have edit views.
+
+366
+00:17:59,160 --> 00:18:01,200
+I got them.
+
+367
+00:18:01,200 --> 00:18:04,710
+They're still there.
+And there are templates.
+
+368
+00:18:05,300 --> 00:18:11,495
+Cd templates and well.
+Templates are there.
+
+369
+00:18:11,495 --> 00:18:13,260
+And as a matter of fact,
+in this one,
+
+370
+00:18:13,260 --> 00:18:15,580
+I changed the default name
+of the templates because
+
+371
+00:18:15,580 --> 00:18:17,100
+I'm tired of putting
+
+372
+00:18:17,100 --> 00:18:19,060
+underscores in front
+of certain things.
+
+373
+00:18:19,060 --> 00:18:21,540
+But let me show you how I solved
+
+374
+00:18:21,540 --> 00:18:24,385
+the problem of where are the views.
+
+375
+00:18:24,385 --> 00:18:30,630
+They're actually fully in urls.py.
+
+376
+00:18:32,740 --> 00:18:35,900
+So I import OwnerListView,
+
+377
+00:18:35,900 --> 00:18:38,740
+OwnerDetailView,
+OwnerCreateView and OwnerUpdateView.
+
+378
+00:18:38,740 --> 00:18:41,255
+And so what I'm saying is map the
+
+379
+00:18:41,255 --> 00:18:43,850
+post/int:pk which of course
+
+380
+00:18:43,850 --> 00:18:46,045
+is the detail file, post/int:pk.
+
+381
+00:18:46,045 --> 00:18:51,145
+And I would like you to
+call OwnerDetailView,
+
+382
+00:18:51,145 --> 00:18:55,470
+which is a class that's come
+from myarts.owner as view,
+
+383
+00:18:55,470 --> 00:18:58,330
+and then you can put a
+series of key value pairs
+
+384
+00:18:58,330 --> 00:19:01,230
+in that override the
+default values of say,
+
+385
+00:19:01,230 --> 00:19:03,125
+model and template name.
+
+386
+00:19:03,125 --> 00:19:06,220
+And so I'm saying
+model = models.Post.
+
+387
+00:19:06,220 --> 00:19:09,065
+I know that.
+That's the name of my model.
+
+388
+00:19:09,065 --> 00:19:11,430
+And then template name equals,
+
+389
+00:19:11,430 --> 00:19:14,450
+and now I'm taking the app name,
+
+390
+00:19:14,450 --> 00:19:16,730
+which happens to be sitting
+conveniently in a string here
+
+391
+00:19:16,730 --> 00:19:20,040
+and concatenating it to detail/html.
+
+392
+00:19:20,040 --> 00:19:22,590
+And so that is the view.
+
+393
+00:19:22,590 --> 00:19:26,170
+And, of course, name= is
+just part of the URLs thing.
+
+394
+00:19:26,180 --> 00:19:29,260
+And you'll notice that
+when I do the create view,
+
+395
+00:19:29,260 --> 00:19:31,620
+I set the success URL,
+
+396
+00:19:31,620 --> 00:19:34,060
+the model, the template.
+
+397
+00:19:34,060 --> 00:19:37,820
+And now remember,
+I want to hide some of the fields.
+
+398
+00:19:37,820 --> 00:19:38,940
+I want to show which fields
+
+399
+00:19:38,940 --> 00:19:40,620
+are there and which fields aren't.
+
+400
+00:19:40,620 --> 00:19:42,500
+And so if we look at these views,
+
+401
+00:19:42,500 --> 00:19:44,760
+you see which fields
+you actually want to
+
+402
+00:19:44,760 --> 00:19:47,545
+show because I don't want
+to show the created_at,
+
+403
+00:19:47,545 --> 00:19:49,395
+etc, and the updated_at.
+
+404
+00:19:49,395 --> 00:19:52,220
+And the models,
+I don't want to put owner_out,
+
+405
+00:19:52,220 --> 00:19:53,740
+I don't want to put created_out.
+
+406
+00:19:53,740 --> 00:19:58,060
+So I'm going to give
+a list. Come back.
+
+407
+00:19:58,060 --> 00:19:59,540
+I want to give a list of the fields
+
+408
+00:19:59,540 --> 00:20:01,380
+I want to show on my create form.
+
+409
+00:20:01,380 --> 00:20:04,260
+So again, these are
+class-wide variables that turn
+
+410
+00:20:04,260 --> 00:20:08,400
+into object instance variables
+when it makes this view,
+
+411
+00:20:08,400 --> 00:20:10,120
+and it overrides all these things.
+
+412
+00:20:10,120 --> 00:20:14,430
+And so all the stuff that
+I was doing in views.py,
+
+413
+00:20:14,430 --> 00:20:16,270
+I am now doing in
+
+414
+00:20:16,270 --> 00:20:20,140
+urls.py and just we're
+using OwnerCreateView.
+
+415
+00:20:20,140 --> 00:20:24,100
+And you see update and delete,
+
+416
+00:20:24,100 --> 00:20:25,875
+they're all kind of there.
+
+417
+00:20:25,875 --> 00:20:29,460
+And so I don't actually
+need to put the views in.
+
+418
+00:20:29,460 --> 00:20:32,340
+And this looks a
+little more complex,
+
+419
+00:20:32,340 --> 00:20:34,000
+but I think it's a lot
+prettier than putting
+
+420
+00:20:34,000 --> 00:20:36,260
+these silly views in over and over.
+
+421
+00:20:36,260 --> 00:20:39,820
+So that's a pattern that
+you may want to use.
+
+422
+00:20:39,820 --> 00:20:44,100
+It made it easier for
+me to rename from well
+
+423
+00:20:44,100 --> 00:20:46,850
+to something else if
+I wanted to because
+
+424
+00:20:46,850 --> 00:20:49,880
+really well is only
+hard-coded one place in here.
+
+425
+00:20:49,880 --> 00:20:57,295
+So that's cool.
+So there's a couple of lessons here.
+
+426
+00:20:57,295 --> 00:20:59,950
+One is this searching.
+
+427
+00:21:00,040 --> 00:21:03,025
+One is the search
+and how that works,
+
+428
+00:21:03,025 --> 00:21:05,450
+but then also a new way to create
+
+429
+00:21:05,450 --> 00:21:08,435
+views that never
+really leave urls.py.
+
+430
+00:21:08,435 --> 00:21:10,075
+And remember, we,
+
+431
+00:21:10,075 --> 00:21:13,770
+I built this OwnerDetailView
+to meet my needs.
+
+432
+00:21:13,770 --> 00:21:15,730
+So things like template view,
+
+433
+00:21:15,730 --> 00:21:17,790
+that's something
+that is just a bunch
+
+434
+00:21:17,790 --> 00:21:19,930
+of codes somebody wrote.
+
+435
+00:21:20,000 --> 00:21:23,410
+Well, I hope this walk-through of
+
+436
+00:21:23,410 --> 00:21:26,920
+the well sample application
+has been useful to you.
+
+437
+00:21:26,920 --> 00:21:31,360
+Cheers.

@@ -1,789 +1,821 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.540
-- Hello, and welcome to my
-lecture on cookies and sessions.
+00:00:00.000 --> 00:00:01.460
+>> Hello, and welcome to my lecture
 
-00:00:03.540 --> 00:00:07.700
-So taking a look at sort of
-how all this stuff works out,
+00:00:01.460 --> 00:00:03.220
+on cookies and sessions.
 
-00:00:07.700 --> 00:00:11.200
+00:00:03.220 --> 00:00:07.440
+So taking a look at how
+all this stuff works out,
+
+00:00:07.680 --> 00:00:10.840
 we're again in our application.
 
-00:00:11.200 --> 00:00:14.220
-So there's two distinct topics
-that we're going to cover,
+00:00:10.840 --> 00:00:12.680
+And so there's two distinct
 
-00:00:14.220 --> 00:00:17.640
+00:00:12.680 --> 00:00:14.340
+topics that we're going to cover,
+
+00:00:14.340 --> 00:00:17.460
 and it's really important
 to keep them clear.
 
-00:00:17.640 --> 00:00:20.700
+00:00:17.460 --> 00:00:20.440
 So there's cookies,
 which are a browser concept.
 
-00:00:20.700 --> 00:00:23.700
-And then there are sessions,
+00:00:20.440 --> 00:00:23.460
+And then there are sessions
 which are a server concept.
 
-00:00:23.700 --> 00:00:27.080
-When we write Python
-code in likeourviews.py,
+00:00:23.460 --> 00:00:26.840
+When we write Python code
+and like our views.py,
 
-00:00:27.080 --> 00:00:29.120
+00:00:26.840 --> 00:00:28.780
 we talk to the session.
 
-00:00:29.120 --> 00:00:32.080
+00:00:28.780 --> 00:00:31.960
 Cookies are essential to sessions.
 
-00:00:32.080 --> 00:00:35.240
-Cookies are used to look
-up which among the sessions
+00:00:31.960 --> 00:00:33.960
+Cookies are used to look up
 
-00:00:35.240 --> 00:00:36.860
+00:00:33.960 --> 00:00:36.460
+which among the sessions
 that we're going to use.
 
-00:00:36.860 --> 00:00:38.600
-So what we're gonna do is
-I'm gonna first talk about
+00:00:36.460 --> 00:00:38.260
+So we're going to do is,
+I'm going to talk
 
-00:00:38.600 --> 00:00:39.760
-really just the cookies.
+00:00:38.260 --> 00:00:39.800
+about really just the cookies,
 
-00:00:39.760 --> 00:00:43.260
-How cookies talk,
+00:00:39.800 --> 00:00:43.260
+how cookies talk,
 how the servers talk to the cookies,
 
-00:00:43.260 --> 00:00:45.500
-and then separately we'll
-talk about sessions.
+00:00:43.260 --> 00:00:45.520
+and then separately,
+we'll talk about sessions.
 
-00:00:45.500 --> 00:00:47.980
+00:00:45.520 --> 00:00:47.820
 So keep the two concepts the same.
 
-00:00:47.980 --> 00:00:50.260
-A lot of people tend
-to confuse the concept
+00:00:47.820 --> 00:00:49.400
+A lot of people tend to confuse
 
-00:00:50.260 --> 00:00:51.360
-of sessions and cookies,
+00:00:49.400 --> 00:00:51.360
+the concept of sessions and cookies
 
-00:00:51.360 --> 00:00:53.720
-'cause one of the most
-common use of cookies
+00:00:51.360 --> 00:00:52.960
+because one of the
+most common use of
 
-00:00:53.720 --> 00:00:56.080
-is to establish and
-maintain sessions.
+00:00:52.960 --> 00:00:56.500
+cookies is to establish
+and maintain sessions.
 
-00:00:57.260 --> 00:01:01.960
-So the first thing
-about the web in general
+00:00:56.500 --> 00:00:59.860
+So the first thing about
 
-00:01:01.960 --> 00:01:04.760
-is that you have a web server,
+00:00:59.860 --> 00:01:04.700
+the web in general is that
+you have a web server,
 
-00:01:04.760 --> 00:01:06.120
+00:01:04.700 --> 00:01:06.120
 and when you're just developing,
 
-00:01:06.120 --> 00:01:07.580
+00:01:06.120 --> 00:01:07.540
 you think there's only one person,
 
-00:01:07.580 --> 00:01:09.940
-which is you,
-talking to the web server.
+00:01:07.540 --> 00:01:09.740
+which is you talking
+to the web server.
 
-00:01:09.940 --> 00:01:12.320
-But in reality,
-when a web server's in production,
+00:01:09.740 --> 00:01:11.820
+But in reality, when a web servers
 
-00:01:12.320 --> 00:01:14.840
-connected to the internet,
+00:01:11.820 --> 00:01:13.260
+in production connected
+to the Internet,
+
+00:01:13.260 --> 00:01:14.820
 there could be 1,000 connections
 
-00:01:14.840 --> 00:01:16.840
+00:01:14.820 --> 00:01:16.540
 to 1,000 different browsers.
 
-00:01:16.840 --> 00:01:19.840
+00:01:16.540 --> 00:01:19.520
 And it's essential that
-the server can figure out
+the server can figure
 
-00:01:19.840 --> 00:01:23.720
-at any moment which
+00:01:19.520 --> 00:01:23.220
+out at any moment which
 browser it is talking to.
 
-00:01:23.720 --> 00:01:26.120
+00:01:23.220 --> 00:01:24.900
 We don't maintain a permanent
+
+00:01:24.900 --> 00:01:26.120
 connection to these browsers.
 
-00:01:26.120 --> 00:01:28.080
-That's one of the reasons
-that the internet scales
+00:01:26.120 --> 00:01:27.740
+That's one of the
+reasons that Internet
 
-00:01:28.080 --> 00:01:30.560
-as hard as high as it does, right?
+00:01:27.740 --> 00:01:30.825
+scales as high as it does.
 
-00:01:30.560 --> 00:01:34.360
-So we still have to have
-some way of distinguishing
+00:01:30.825 --> 00:01:34.600
+But we still have to have some
+way of distinguishing when
 
-00:01:34.360 --> 00:01:37.200
-when a request comes
-in from this server
+00:01:34.600 --> 00:01:36.200
+a request comes in from
 
-00:01:37.200 --> 00:01:39.200
-versus when it comes
-in from that server.
+00:01:36.200 --> 00:01:39.140
+this server versus when it
+comes in from that server.
 
-00:01:39.200 --> 00:01:41.360
-And so what we wanna
-do is we want a way
+00:01:39.140 --> 00:01:41.560
+And so what we want to
+do is we want a way to
 
-00:01:41.360 --> 00:01:44.360
-to basically put a little
-mark on each browser
+00:01:41.560 --> 00:01:44.520
+basically put a little mark
+on each browser and say,
 
-00:01:44.360 --> 00:01:45.920
-and say, oh, that's this browser.
+00:01:44.520 --> 00:01:45.920
+oh, that's this browser.
 
-00:01:45.920 --> 00:01:48.640
+00:01:45.920 --> 00:01:48.520
 And so when you log
 in from this browser,
 
-00:01:48.640 --> 00:01:50.560
+00:01:48.520 --> 00:01:50.480
 I can know that it's you.
 
-00:01:50.560 --> 00:01:53.360
-So marking the browser
-is different from saying,
+00:01:50.480 --> 00:01:52.840
+So marking the browser is different
 
-00:01:53.360 --> 00:01:57.000
-I have browser 41, 42, 43, 44.
+00:01:52.840 --> 00:01:55.360
+from saying I have Browser 41,
 
-00:01:57.000 --> 00:01:59.920
-And each browser
+00:01:55.360 --> 00:01:59.450
+42, 43, 44 and each browser
 ends up with a mark.
 
-00:01:59.920 --> 00:02:04.040
-In the early days, the web was
-pretty much a read-only medium.
+00:01:59.450 --> 00:02:01.230
+In the early days,
 
-00:02:04.040 --> 00:02:05.640
+00:02:01.230 --> 00:02:04.110
+the web was pretty much
+a read only medium.
+
+00:02:04.110 --> 00:02:05.630
 We didn't do a lot of logging in.
 
-00:02:05.640 --> 00:02:07.840
+00:02:05.630 --> 00:02:07.390
 We didn't do a lot of uploading.
 
-00:02:07.840 --> 00:02:09.200
+00:02:07.390 --> 00:02:09.230
 There were password mechanisms,
 
-00:02:09.200 --> 00:02:11.260
+00:02:09.230 --> 00:02:11.070
 but they were very, very clunky.
 
-00:02:11.260 --> 00:02:14.080
+00:02:11.070 --> 00:02:13.090
 And so all the browsers
+
+00:02:13.090 --> 00:02:15.050
 were pretty much reading
+the same information,
 
-00:02:14.080 --> 00:02:15.120
-the same information.
-
-00:02:15.120 --> 00:02:17.800
-And as long as you're not
+00:02:15.050 --> 00:02:17.650
+and as long as you're not
 logging in and modifying stuff,
 
-00:02:17.800 --> 00:02:19.360
+00:02:17.650 --> 00:02:19.800
 it just doesn't matter.
 
-00:02:20.460 --> 00:02:23.680
-So quickly, in the
+00:02:19.800 --> 00:02:23.190
+So quickly in the
 early days of the web,
 
-00:02:23.680 --> 00:02:25.420
-the idea of a cookie was created.
+00:02:23.190 --> 00:02:25.390
+the idea of cookie was created,
 
-00:02:25.420 --> 00:02:28.560
-And that was a way for the server
+00:02:25.390 --> 00:02:27.995
+and that was a way for
 
-00:02:28.560 --> 00:02:32.040
-to store a little bit of
+00:02:27.995 --> 00:02:29.550
+the server to store a little bit of
+
+00:02:29.550 --> 00:02:31.750
 data on each of the browsers.
 
-00:02:32.040 --> 00:02:33.680
-And they're just
-little pieces of data
+00:02:31.750 --> 00:02:33.310
+And they're just little pieces of
 
-00:02:33.680 --> 00:02:36.760
-written by the servers,
-read by the servers,
+00:02:33.310 --> 00:02:35.190
+data written by the servers,
 
-00:02:36.760 --> 00:02:40.000
-sent by the browsers,
-and read by the servers.
+00:02:35.190 --> 00:02:36.770
+read by the server,
 
-00:02:40.000 --> 00:02:41.920
-Now it has nothing to
-do with logging in.
+00:02:36.770 --> 00:02:39.530
+sent by the browsers
+and read by the server.
 
-00:02:41.920 --> 00:02:44.320
+00:02:39.530 --> 00:02:41.850
+Now, it has nothing
+to do with logging in.
+
+00:02:41.850 --> 00:02:44.530
 It has to do with writing a
 little mark on every browser
 
-00:02:44.320 --> 00:02:46.640
-and then getting that
-browser mark back
+00:02:44.530 --> 00:02:48.090
+then getting that browser mark
+back every time we ask it.
 
-00:02:46.640 --> 00:02:48.080
-every time we ask it.
-
-00:02:48.080 --> 00:02:52.680
+00:02:48.090 --> 00:02:51.150
 So often when a server
-gets a first request
 
-00:02:52.680 --> 00:02:55.560
-from a web page that doesn't
+00:02:51.150 --> 00:02:52.810
+gets a first request from
+
+00:02:52.810 --> 00:02:55.310
+a web page that doesn't
 have its little mark on it,
 
-00:02:55.560 --> 00:02:57.840
+00:02:55.310 --> 00:02:57.790
 it makes up a number and
 sends that cookie back.
 
-00:02:57.840 --> 00:03:01.440
-So it sets the cookie that
-there may be many interactions
+00:02:57.790 --> 00:02:59.555
+So it sets the cookie,
 
-00:03:01.440 --> 00:03:04.760
-between the time that you're
-starting to talk to a server
+00:02:59.555 --> 00:03:02.020
+there may be many
+interactions between
 
-00:03:04.760 --> 00:03:06.080
+00:03:02.020 --> 00:03:03.980
+the time you're starting
+
+00:03:03.980 --> 00:03:05.800
+to talk to a server
 and when you log in.
 
-00:03:06.080 --> 00:03:08.640
+00:03:05.800 --> 00:03:09.200
 But often the cookie
 is set immediately.
 
-00:03:08.640 --> 00:03:12.560
-But the key is,
-is that once I set that cookie,
+00:03:09.520 --> 00:03:12.560
+But the key is that
+once I set that cookie,
 
-00:03:12.560 --> 00:03:15.640
+00:03:12.560 --> 00:03:15.385
 it's like storage for my
-server on your browser.
+server on your browser,
 
-00:03:15.640 --> 00:03:19.200
-And each of the servers,
-and that can be sort of
+00:03:15.385 --> 00:03:21.520
+and that can be temporary
+or permanent storage.
 
-00:03:19.200 --> 00:03:22.020
-temporary or permanent storage.
+00:03:21.520 --> 00:03:23.700
+So they're marked in
 
-00:03:22.020 --> 00:03:26.000
-So they're marked in the browser by
-the web address as they came from.
+00:03:23.700 --> 00:03:25.840
+the browser by the web
+address as they came from.
 
-00:03:26.000 --> 00:03:27.120
+00:03:25.840 --> 00:03:27.940
 It's a security thing.
-
-00:03:27.120 --> 00:03:31.520
 You're not allowed to
+
+00:03:27.940 --> 00:03:31.080
 read cookies from a page.
 
-00:03:31.520 --> 00:03:33.360
+00:03:31.080 --> 00:03:33.280
 If your page comes from
 a particular server,
 
-00:03:33.360 --> 00:03:35.240
-it can only read the cookies
-associated with that server
+00:03:33.280 --> 00:03:34.760
+it can only read the
+cookies associated with
 
-00:03:35.240 --> 00:03:36.560
-and vice versa.
+00:03:34.760 --> 00:03:36.565
+that server and verses.
 
-00:03:36.560 --> 00:03:39.820
+00:03:36.565 --> 00:03:39.305
 So they're like a little stovepipe.
 
-00:03:39.820 --> 00:03:41.440
+00:03:39.305 --> 00:03:41.350
 Cookies have an expiration date.
 
-00:03:41.440 --> 00:03:43.440
-There is two kinds
-of expiration dates.
+00:03:41.350 --> 00:03:43.370
+There is two expiration dates.
 
-00:03:43.440 --> 00:03:46.160
-There's sort of a by a certain
-time or a number of seconds
+00:03:43.370 --> 00:03:45.690
+There's by a certain
+time or a number of
 
-00:03:46.160 --> 00:03:50.080
-or there is stay logged
-in or keep this cookie
+00:03:45.690 --> 00:03:48.730
+seconds or there is stay logged in
 
-00:03:50.080 --> 00:03:54.960
-until the browser is shut down.
+00:03:48.730 --> 00:03:54.790
+or keep this cookie until
+the browser is shut down.
 
-00:03:54.960 --> 00:03:56.800
-We call those session cookies.
+00:03:54.790 --> 00:03:56.470
+We call those session cookies,
 
-00:03:56.800 --> 00:03:58.760
-Which is kind of weird
-'cause we often use them.
+00:03:56.470 --> 00:03:58.490
+which is weird because we
 
-00:03:58.760 --> 00:04:01.280
-We often use session
+00:03:58.490 --> 00:04:01.230
+often use session
 cookies for sessions,
 
-00:04:01.280 --> 00:04:03.560
-but we still gotta keep 'em cookies.
+00:04:01.230 --> 00:04:03.410
+but we still got to
+keep them cookies.
 
-00:04:03.560 --> 00:04:05.520
+00:04:03.410 --> 00:04:06.210
 So here's a bit of sample code.
 
-00:04:05.520 --> 00:04:09.040
-So one of the things
-you can do is you can go
+00:04:06.470 --> 00:04:09.220
+So one of the things you
+can do is you can go into
 
-00:04:09.040 --> 00:04:11.000
-into your browser console
-and you find something
+00:04:09.220 --> 00:04:12.000
+your browser console and you
+find something like storage,
 
-00:04:11.000 --> 00:04:14.120
-like storage and you
-can see for the website
+00:04:12.000 --> 00:04:15.200
+and you can see for the
+website of the current page,
 
-00:04:14.120 --> 00:04:17.880
-of the current page,
+00:04:15.200 --> 00:04:17.560
 the current website that you're on,
 
-00:04:17.880 --> 00:04:20.120
+00:04:17.560 --> 00:04:20.100
 that website's cookies
 are stored here.
 
-00:04:20.120 --> 00:04:21.920
-And so I'm looking
-at the cookies here
+00:04:20.100 --> 00:04:21.380
+And so I'm looking at the cookies
 
-00:04:21.920 --> 00:04:25.480
-and I see there's only one cookie,
-this CFDUID.
+00:04:21.380 --> 00:04:23.940
+here and I see there's
+only one cookie,
 
-00:04:25.480 --> 00:04:30.480
-That's the server is using a
-proxy to help speed itself up
+00:04:23.940 --> 00:04:26.550
+this cfduid,
 
-00:04:30.480 --> 00:04:34.720
-and so that cookie's not
-really part of our application.
+00:04:26.660 --> 00:04:31.220
+server is using a proxy
+to help speed itself up,
 
-00:04:34.720 --> 00:04:36.840
-And so what happens
-is there is no cookie.
+00:04:31.220 --> 00:04:34.460
+and so that cookies not really
+part of our application.
 
-00:04:36.840 --> 00:04:38.080
-It's not set.
+00:04:34.460 --> 00:04:36.080
+And so what happens is there is
 
-00:04:38.080 --> 00:04:40.840
-And so we go in and click on this.
+00:04:36.080 --> 00:04:37.900
+no cookies, it's not set.
 
-00:04:40.840 --> 00:04:42.760
-If you give a browser a cookie.
+00:04:37.900 --> 00:04:39.840
+And so we go in
 
-00:04:42.760 --> 00:04:45.780
-And it's going to route
+00:04:39.840 --> 00:04:42.540
+and click on this if you
+give a browser a cookie,
+
+00:04:42.540 --> 00:04:45.460
+and it's going to route
 to this particular view.
 
-00:04:45.780 --> 00:04:49.920
-And so in this, we're gonna
-do a print of request.cookies.
+00:04:45.460 --> 00:04:46.760
+And so in this,
 
-00:04:49.920 --> 00:04:52.960
-So what happens is I
-mention that every time
+00:04:46.760 --> 00:04:48.890
+we're going to do a
+print(request.COOKIES).
 
-00:04:52.960 --> 00:04:56.120
-a web request comes in,
-all the cookies get sent in
+00:04:48.980 --> 00:04:51.360
+So what happens is, I mentioned
 
-00:04:56.120 --> 00:04:58.860
-with that web request that are
+00:04:51.360 --> 00:04:54.640
+that every time a
+web request comes in,
+
+00:04:54.640 --> 00:04:56.260
+all the cookies get sent in with
+
+00:04:56.260 --> 00:04:58.640
+that web requests that are
 associated with that server.
 
-00:04:58.860 --> 00:05:00.280
-So we're gonna print
-'em out and they come in
+00:04:58.640 --> 00:05:00.560
+So we're going to print them out,
+and they come in just
 
-00:05:00.280 --> 00:05:04.160
-just like request.get,
-request.post and request.cookies
+00:05:00.560 --> 00:05:02.900
+like request.GET, request.POST,
 
-00:05:04.160 --> 00:05:07.640
-is Django's way of handing
-us all that information.
+00:05:02.900 --> 00:05:05.600
+and request.COOKIES is Django's way
 
-00:05:08.820 --> 00:05:11.540
+00:05:05.600 --> 00:05:08.220
+of handing us all that information.
+
+00:05:08.220 --> 00:05:10.270
 And so in this case,
+
+00:05:10.270 --> 00:05:11.570
 I'm not actually going to send
 
-00:05:11.540 --> 00:05:13.880
+00:05:11.570 --> 00:05:13.890
 the response back
 in the return value.
 
-00:05:13.880 --> 00:05:15.600
-I'm actually gonna
+00:05:13.890 --> 00:05:15.630
+I'm actually going to
 create the response.
 
-00:05:15.600 --> 00:05:18.480
-That's RESPH2B
-response with a string.
+00:05:15.630 --> 00:05:18.510
+That's HttpResponse with a string,
 
-00:05:18.480 --> 00:05:20.480
-And then I'm gonna set some cookies.
+00:05:18.510 --> 00:05:20.530
+and then I'm going
+to set some cookies.
 
-00:05:20.480 --> 00:05:22.760
+00:05:20.530 --> 00:05:22.730
 So cookies are part of the response.
 
-00:05:22.760 --> 00:05:25.840
+00:05:22.730 --> 00:05:25.710
 They're actually part of
 the headers of the response.
 
-00:05:25.840 --> 00:05:28.280
-And I'm gonna just set one cookie.
+00:05:25.710 --> 00:05:27.450
+And I'm going to
+just set one cookie.
+
+00:05:27.450 --> 00:05:30.120
 They're my names.
+I set them, this application.
 
-00:05:28.280 --> 00:05:30.420
-I set 'em, this application.
+00:05:30.120 --> 00:05:31.930
+Cookie name Zap to 42
 
-00:05:30.420 --> 00:05:34.140
-Cookie name zap to 42 and
-then a cookie name Sakai car
+00:05:31.930 --> 00:05:35.850
+and then a cookie name
+sakaicar with a value of 42,
 
-00:05:34.140 --> 00:05:37.440
-with a value of 42 and
-I give it 1,000 seconds.
+00:05:35.850 --> 00:05:37.490
+and I give it 1,000 seconds.
 
-00:05:37.440 --> 00:05:40.800
-So that's, one is a session cookie
+00:05:37.490 --> 00:05:40.690
+So that's one is a session cookie,
 
-00:05:40.800 --> 00:05:43.440
+00:05:40.690 --> 00:05:43.450
 and the other is a cookie
 with a fixed expiration date.
 
-00:05:43.440 --> 00:05:46.160
-Now this 1,000 seconds,
-you can go much longer
+00:05:43.450 --> 00:05:44.850
+Now, there's 1,000 seconds.
 
-00:05:46.160 --> 00:05:48.640
-than 1,000 seconds if you
-start looking at the cookies
+00:05:44.850 --> 00:05:47.010
+You can go much longer
+than 1,000 seconds.
 
-00:05:48.640 --> 00:05:51.360
-that you're talking to
-on the various things.
+00:05:47.010 --> 00:05:49.090
+If you start looking at
+the cookies that you're
 
-00:05:51.360 --> 00:05:53.680
-These are year-long,
-multi-year cookies,
+00:05:49.090 --> 00:05:51.450
+talking to on the various things,
 
-00:05:53.680 --> 00:05:54.880
-et cetera, et cetera, et cetera.
+00:05:51.450 --> 00:05:55.090
+these are year long
+multi year cookies, etc.
 
-00:05:54.880 --> 00:05:56.920
+00:05:55.090 --> 00:05:56.990
 And so if you were
 to see the printout
 
-00:05:56.920 --> 00:05:59.160
+00:05:56.990 --> 00:05:59.080
 that is coming from
-that request.cookies,
+that request.COOKIES,
 
-00:05:59.160 --> 00:06:00.400
+00:05:59.080 --> 00:06:00.430
 you would see that it's basically
 
-00:06:00.400 --> 00:06:02.640
+00:06:00.430 --> 00:06:02.470
 a dictionary of key value pairs.
 
-00:06:02.640 --> 00:06:05.300
-Now that's after
+00:06:02.470 --> 00:06:05.780
+Now, that's after
 the second response.
 
-00:06:06.560 --> 00:06:09.120
+00:06:05.780 --> 00:06:10.150
 So if we go and we
-click on the cookie
+click on the cookie,
 
-00:06:09.120 --> 00:06:11.200
-and we start with no
-cookies whatsoever,
-
-00:06:11.200 --> 00:06:14.400
+00:06:11.360 --> 00:06:14.790
 if we start with no
 cookies whatsoever,
 
-00:06:14.400 --> 00:06:17.680
-we're gonna send this code out
+00:06:14.790 --> 00:06:17.390
+we're going to send this code out,
 
-00:06:17.680 --> 00:06:20.200
-and it's gonna send
-two cookies back.
+00:06:17.390 --> 00:06:20.010
+and it's going to
+send two cookies back.
 
-00:06:20.200 --> 00:06:22.440
-And so what you can
-see here is you can see
+00:06:20.010 --> 00:06:22.410
+And so what you can see
+here is you can see,
 
-00:06:22.440 --> 00:06:26.240
-if you look closely,
-and the response headers,
+00:06:22.410 --> 00:06:26.050
+if you look closely
+the response headers,
 
-00:06:26.240 --> 00:06:28.320
-two set cookie responses.
+00:06:26.050 --> 00:06:28.170
+two set-cookie responses.
 
-00:06:28.320 --> 00:06:31.800
-So the response headers
-are like the content type,
+00:06:28.170 --> 00:06:32.935
+So the response headers are
+like the Content-Type, etc.
 
-00:06:31.800 --> 00:06:32.840
-et cetera, et cetera, et cetera.
-
-00:06:32.840 --> 00:06:34.440
+00:06:32.935 --> 00:06:34.350
 They're not the actual page.
 
-00:06:34.440 --> 00:06:36.560
-The actual page is C is for
-cookie and it's good enough
+00:06:34.350 --> 00:06:36.070
+The actual page is C is for cookie,
 
-00:06:36.560 --> 00:06:40.480
-for me, but basically when
-this response came back,
+00:06:36.070 --> 00:06:37.230
+it's good enough for me.
 
-00:06:40.480 --> 00:06:43.260
+00:06:37.230 --> 00:06:40.230
+But basically,
+when this response came back,
+
+00:06:40.230 --> 00:06:41.630
 the server said, hey,
-set this key value pair
 
-00:06:43.260 --> 00:06:46.560
-and this key value pair and
+00:06:41.630 --> 00:06:43.370
+set this key value pair and
+
+00:06:43.370 --> 00:06:46.470
+this key value pair and
 have this second one expire,
 
-00:06:46.560 --> 00:06:50.040
+00:06:46.470 --> 00:06:49.735
 which is exactly what
 I did inside that code.
 
-00:06:50.040 --> 00:06:52.080
+00:06:49.735 --> 00:06:51.820
 And so now if we take a quick look
 
-00:06:52.080 --> 00:06:53.600
+00:06:51.820 --> 00:06:53.560
 and we take a look in our storage,
 
-00:06:53.600 --> 00:06:56.760
-what we're gonna see is
-that we now have two values.
+00:06:53.560 --> 00:06:55.680
+what we're going to
+see is that we now have
 
-00:06:56.760 --> 00:07:01.040
-Sakai car is 42, Zap is also 42,
+00:06:55.680 --> 00:06:59.190
+two values: sakaicar is 42,
 
-00:07:01.040 --> 00:07:03.560
-Sakai car is going to expire
-a certain amount of time
+00:06:59.190 --> 00:07:00.815
+Zap is also 42.
 
-00:07:03.560 --> 00:07:06.440
-in the future and Zap
-is a session cookie
+00:07:00.815 --> 00:07:02.300
+Sakaicar is going to
 
-00:07:06.440 --> 00:07:08.120
-'cause we gave it
+00:07:02.300 --> 00:07:04.280
+expire a certain amount
+of time in the future,
+
+00:07:04.280 --> 00:07:06.400
+and Zap is a session cookie
+
+00:07:06.400 --> 00:07:07.940
+because we gave it
 with no expiration,
 
-00:07:08.120 --> 00:07:10.320
-which means once I
-wanna close all the tabs
+00:07:07.940 --> 00:07:09.800
+which means once I want to close
 
-00:07:10.320 --> 00:07:12.020
-in my browser and close the browser,
+00:07:09.800 --> 00:07:11.860
+all the tabs in my browser
+and close the browser,
 
-00:07:12.020 --> 00:07:14.120
+00:07:11.860 --> 00:07:13.860
 then the browser
 will throw this away.
 
-00:07:14.120 --> 00:07:18.240
-The Sakai car will be persisted
-to disk or some other place
+00:07:13.860 --> 00:07:16.860
+The Sakaicar will
+be persisted to disk
 
-00:07:18.240 --> 00:07:22.160
-so that if I close all my
-browsers and open browsers up
+00:07:16.860 --> 00:07:20.435
+or some other place so that
+if I close all my browsers,
 
-00:07:22.160 --> 00:07:25.480
-and go back to this website,
+00:07:20.435 --> 00:07:23.505
+and open browsers up and
+go back to this website,
+
+00:07:23.505 --> 00:07:26.870
 samplesdj4e.com,
-
-00:07:25.480 --> 00:07:26.800
 it'll start sending that cookie.
 
-00:07:26.800 --> 00:07:30.000
+00:07:26.870 --> 00:07:28.770
 So that's a permanent cookie
+
+00:07:28.770 --> 00:07:30.010
 with an expiration date on it.
 
-00:07:30.000 --> 00:07:31.400
-Now that's pretty short expiration,
+00:07:30.010 --> 00:07:31.390
+Now, that's pretty short expiration,
 
-00:07:31.400 --> 00:07:35.200
-1,000 seconds is like what,
-20 minutes I think.
+00:07:31.390 --> 00:07:33.920
+1,000 seconds is like what?
 
-00:07:35.200 --> 00:07:36.720
-And so that's gonna go away.
+00:07:33.920 --> 00:07:36.510
+Twenty minutes, I think,
+so that's going to go away.
 
-00:07:36.720 --> 00:07:39.220
+00:07:36.510 --> 00:07:39.650
 But a lot of these
 cookies last much longer.
 
-00:07:39.220 --> 00:07:44.160
+00:07:39.650 --> 00:07:42.470
 So that's after the set cookie
+
+00:07:42.470 --> 00:07:44.430
 comes back from the server,
 
-00:07:44.160 --> 00:07:47.840
-then we can take a
-look and we can see
+00:07:44.430 --> 00:07:47.070
+then we can take a look and
 
-00:07:47.840 --> 00:07:50.720
-as we make another request,
-we're going to see
+00:07:47.070 --> 00:07:49.710
+we can see as we
+make another request,
 
-00:07:50.720 --> 00:07:54.840
-that the browser is going
-to look up the cookies
+00:07:49.710 --> 00:07:52.850
+we're going to see that the browser
 
-00:07:54.840 --> 00:07:57.440
-and we have this
-one here that's part
+00:07:52.850 --> 00:07:54.590
+is going to look up the cookies,
 
-00:07:57.440 --> 00:08:01.240
-of the hosting environment,
-but Zap equals 42 Sakai car.
+00:07:54.590 --> 00:07:56.610
+and we have this one here,
 
-00:08:01.240 --> 00:08:03.360
-So now in goes a get request
+00:07:56.610 --> 00:07:58.710
+that's part of the
+hosting environment,
 
-00:08:03.360 --> 00:08:05.680
+00:07:58.710 --> 00:08:01.145
+but Zap equals 42 sakaicar.
+
+00:08:01.145 --> 00:08:03.170
+So now in goes a GET request,
+
+00:08:03.170 --> 00:08:05.430
 and as part of the request headers,
 
-00:08:05.680 --> 00:08:08.040
+00:08:05.430 --> 00:08:07.890
 it's telling us all
 the cookie values
 
-00:08:08.040 --> 00:08:10.920
-for samples.dj4e.com.
+00:08:07.890 --> 00:08:10.765
+for samples..dj4e.com.
 
-00:08:10.920 --> 00:08:13.960
-And then when I look at my
-code and I say request.cookies,
+00:08:10.765 --> 00:08:12.170
+And then when I look in my code
 
-00:08:13.960 --> 00:08:16.760
-request.cookies contains
+00:08:12.170 --> 00:08:13.775
+and I say request.COOKIES,
+
+00:08:13.775 --> 00:08:16.550
+request.COOKIES contains
 the parsed versions
 
-00:08:16.760 --> 00:08:19.200
-of Zap 42 and Sakai car 42.
+00:08:16.550 --> 00:08:19.890
+of Zap 42 and sakicar 42.
+So I'm going to end up with
 
-00:08:19.200 --> 00:08:21.880
-So I'm gonna end up with a
-dictionary with two values in it
+00:08:19.890 --> 00:08:21.390
+a dictionary with two values in
 
-00:08:21.880 --> 00:08:24.040
-and Zap and Sakai car.
+00:08:21.390 --> 00:08:24.710
+it and Zap and sakaicar.
 
-00:08:24.040 --> 00:08:28.400
-And so the way to
-think about this is
+00:08:24.710 --> 00:08:29.390
+And so the way to think about
+this is when the browser
 
-00:08:28.400 --> 00:08:29.800
-when the browser first come in,
-
-00:08:29.800 --> 00:08:34.640
+00:08:29.390 --> 00:08:34.600
 first comes into the server,
-it looks for the cookie,
+it looks for the cookie.
 
-00:08:34.640 --> 00:08:36.680
-it might say do I have
-this cookie already set?
+00:08:34.600 --> 00:08:36.680
+It might say,
+do I have this cookie already set?
 
-00:08:36.680 --> 00:08:39.840
-Now my application that
-I wrote is real simple.
+00:08:36.680 --> 00:08:39.640
+Now, my application that
+I wrote is real simple,
 
-00:08:39.840 --> 00:08:42.340
-And then you are gonna
-send the cookie back
+00:08:39.640 --> 00:08:42.080
+and then you are going
+to send the cookie back,
 
-00:08:42.340 --> 00:08:45.880
+00:08:42.080 --> 00:08:43.700
 and then the browser stores
-the cookie inside the browser
 
-00:08:45.880 --> 00:08:48.000
-and then from that point forward,
+00:08:43.700 --> 00:08:45.700
+the cookie inside the browser.
 
-00:08:48.000 --> 00:08:51.160
-every time it makes a request,
-that comes in
+00:08:45.700 --> 00:08:47.820
+And then from that point forward,
 
-00:08:51.160 --> 00:08:53.920
-and we can see this in the variable
+00:08:47.820 --> 00:08:51.460
+every time it makes a
+request that comes in and
 
-00:08:53.920 --> 00:08:56.040
-request.cookies inside it.
+00:08:51.460 --> 00:08:53.480
+we can see this in the
 
-00:08:56.040 --> 00:08:58.120
+00:08:53.480 --> 00:08:56.020
+variable request.COOKIES inside it.
+
+00:08:56.020 --> 00:08:57.880
 So we really only
 have to set it once,
 
-00:08:58.120 --> 00:09:00.040
-although the code I
-wrote sets it every time,
+00:08:57.880 --> 00:08:59.480
+although the code I wrote sets
 
-00:09:00.040 --> 00:09:01.880
+00:08:59.480 --> 00:09:01.395
+it every time,
 but it doesn't matter.
 
-00:09:01.880 --> 00:09:04.680
+00:09:01.395 --> 00:09:04.490
 Until it expires or
 until the browser closes,
 
-00:09:04.680 --> 00:09:09.160
-the job of the browser is to
-send that cookie back, okay?
+00:09:04.490 --> 00:09:08.590
+the job of the browser is
+to send that cookie back.
 
-00:09:09.160 --> 00:09:11.800
-So remember what I said,
-I said we're gonna mark this
+00:09:08.590 --> 00:09:10.430
+So remember what I said.
 
-00:09:11.800 --> 00:09:13.680
-each browser with a different number
+00:09:10.430 --> 00:09:12.630
+I said, we're going to
+mark each browser with
 
-00:09:13.680 --> 00:09:15.280
-so we can know which
-browser is which.
+00:09:12.630 --> 00:09:15.270
+a different number so we can
+know which browser is which.
 
-00:09:15.280 --> 00:09:16.440
-That's exactly what it is.
+00:09:15.270 --> 00:09:16.630
+That's exactly what it is. Now, it
 
-00:09:16.440 --> 00:09:18.240
-Now it doesn't always set it to 42.
+00:09:16.630 --> 00:09:18.570
+doesn't always set it to 42.
 
-00:09:18.240 --> 00:09:21.180
+00:09:18.570 --> 00:09:21.230
 Usually it chooses a
 large random number,
 
-00:09:21.180 --> 00:09:23.160
+00:09:21.230 --> 00:09:22.950
 but we'll get to that in a second.
 
-00:09:23.160 --> 00:09:26.060
-So up next, we're gonna
-like make some sense of this
+00:09:22.950 --> 00:09:25.430
+So up next, we're going
+to make some sense
 
-00:09:26.060 --> 00:09:27.960
-by adding the backend part of this,
+00:09:25.430 --> 00:09:27.910
+of this by adding the
+backend part of this,
 
-00:09:27.960 --> 00:09:31.540
-which is the sessions,
-which stores all the data
+00:09:27.910 --> 00:09:29.650
+which is the sessions, which
 
-00:09:31.540 --> 00:09:32.880
+00:09:29.650 --> 00:09:33.230
+stores all the data
 from request to request.
-
-00:09:32.880 --> 00:09:35.460
-(upbeat music)

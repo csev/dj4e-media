@@ -1,0 +1,901 @@
+1
+00:00:00,000 --> 00:00:04,030
+Hello, now we're going to talk about
+the other half of the views, the
+
+2
+00:00:04,030 --> 00:00:09,020
+templates. So the templates are our
+way of creating HTML, and again,
+
+3
+00:00:09,020 --> 00:00:13,920
+just to ground everything that we've
+got here, you know, we're in the
+
+4
+00:00:13,920 --> 00:00:14,320
+views.
+
+5
+00:00:14,320 --> 00:00:17,270
+And the views are really sort of
+the code, the Python code that we
+
+6
+00:00:17,270 --> 00:00:17,680
+drive.
+
+7
+00:00:17,680 --> 00:00:21,400
+We're going to get the forms in a
+bit, but views kind of merge stuff
+
+8
+00:00:21,400 --> 00:00:22,360
+from the templates,
+
+9
+00:00:22,360 --> 00:00:26,430
+merge stuff from the models, put,
+you know, send stuff in and make
+
+10
+00:00:26,430 --> 00:00:27,600
+pages, right?
+
+11
+00:00:27,600 --> 00:00:30,160
+So this is going to
+look a lot like HTML.
+
+12
+00:00:30,160 --> 00:00:32,040
+It doesn't have to be HTML.
+
+13
+00:00:32,040 --> 00:00:37,360
+It can be things but other than HTML,
+but templates in our class will
+
+14
+00:00:37,360 --> 00:00:39,720
+mostly be HTML.
+
+15
+00:00:39,720 --> 00:00:43,320
+And so they're kind of the last
+little piece of the puzzle to start
+
+16
+00:00:43,320 --> 00:00:44,760
+building user interfaces.
+
+17
+00:00:44,760 --> 00:00:48,400
+And from this point on, we're
+going to be, you know, making user
+
+18
+00:00:48,400 --> 00:00:49,400
+interfaces rather than
+
+19
+00:00:49,400 --> 00:00:53,180
+introducing the parts of a Django
+application that have the user
+
+20
+00:00:53,180 --> 00:00:59,280
+interface. So this is the
+text from the Django website.
+
+21
+00:00:59,280 --> 00:01:03,240
+You know, it's about convenient
+ways to generate HTML dynamically.
+
+22
+00:01:03,240 --> 00:01:05,440
+And there's a couple of
+different templating engines.
+
+23
+00:01:05,440 --> 00:01:07,400
+We're using the default one.
+
+24
+00:01:07,400 --> 00:01:11,520
+And there is some data that
+we pass into the template.
+
+25
+00:01:11,520 --> 00:01:13,800
+There's a process
+that's called rendering.
+
+26
+00:01:13,800 --> 00:01:16,080
+And then we get the HTML back and
+
+27
+00:01:16,080 --> 00:01:20,010
+we return to the browser with that
+HTTP response, which we've already
+
+28
+00:01:20,010 --> 00:01:20,680
+been doing.
+
+29
+00:01:20,680 --> 00:01:24,240
+It's not, the request-response cycle
+is the same, the difference is,
+
+30
+00:01:24,240 --> 00:01:27,610
+instead of writing Python code
+to concatenate a bunch of things
+
+31
+00:01:27,610 --> 00:01:30,920
+together, we are going
+to use a template engine.
+
+32
+00:01:30,920 --> 00:01:33,280
+So this is the kind of stuff
+that we've been doing all along.
+
+33
+00:01:33,280 --> 00:01:37,840
+We have a class in a view,
+a view class,
+
+34
+00:01:37,840 --> 00:01:40,200
+rest main view that
+extends this view.
+
+35
+00:01:40,200 --> 00:01:43,570
+In comes perhaps the request
+object and then maybe even another
+
+36
+00:01:43,570 --> 00:01:45,280
+parameter. That's not changing.
+
+37
+00:01:45,280 --> 00:01:48,840
+What we're doing here is
+we're using concatenation.
+
+38
+00:01:48,840 --> 00:01:51,000
+Concatenation,
+these little plus signs.
+
+39
+00:01:51,000 --> 00:01:53,480
+Escaping, we're doing all the
+escaping and concatenating.
+
+40
+00:01:53,480 --> 00:01:55,920
+And then we are sending
+back a response.
+
+41
+00:01:55,920 --> 00:01:58,600
+So what goes back as a response,
+what comes in as a request,
+
+42
+00:01:58,600 --> 00:02:00,120
+what goes back as a response.
+
+43
+00:02:00,120 --> 00:02:03,960
+We're still gonna do that, we're
+just gonna get rid of that middle bit
+
+44
+00:02:03,960 --> 00:02:07,280
+and make it a little prettier
+and make it a little more sense.
+
+45
+00:02:07,280 --> 00:02:11,200
+If you look at that, if you,
+oops, if you look at that,
+
+46
+00:02:11,200 --> 00:02:13,600
+if you look at it, you gotta
+get it syntactically right.
+
+47
+00:02:13,600 --> 00:02:17,080
+You got indentation problems,
+that's three lines of Python.
+
+48
+00:02:17,080 --> 00:02:20,360
+I'm using triple quotes, I'm using
+plus, I gotta get all that matching
+
+49
+00:02:20,360 --> 00:02:25,800
+together. And then eventually I'm
+gonna be in, the HTML is going back,
+
+50
+00:02:25,800 --> 00:02:28,530
+I'll be using single quotes and
+double quotes and all those kinds of
+
+51
+00:02:28,530 --> 00:02:31,720
+things. And JavaScript's
+gonna look really ugly here.
+
+52
+00:02:31,720 --> 00:02:35,000
+Indenting of the HTML kind of will
+fight with the indenting of the
+
+53
+00:02:35,000 --> 00:02:39,280
+Python. So this is just general,
+I mean, I've only done short ones.
+
+54
+00:02:39,280 --> 00:02:41,640
+Cuz I only wanted to show you a
+little bit before we showed you
+
+55
+00:02:41,640 --> 00:02:47,360
+templates. So the basic
+process is a bit of software,
+
+56
+00:02:47,360 --> 00:02:49,880
+a template software
+that Django provides us.
+
+57
+00:02:49,880 --> 00:02:52,800
+We're using the built-in Django one.
+
+58
+00:02:52,800 --> 00:02:57,080
+And basically template is some HTML
+with some hotspots in it that says,
+
+59
+00:02:57,080 --> 00:03:00,640
+put data here, and then the
+rest of it is just HTML.
+
+60
+00:03:00,640 --> 00:03:06,000
+And then we pass the data in, in
+some kind of an object, dictionary,
+
+61
+00:03:06,000 --> 00:03:10,720
+etc. And then a bit of code
+pulls all that stuff together and
+
+62
+00:03:10,720 --> 00:03:14,960
+then produces the HTML with
+all the data placed in it.
+
+63
+00:03:14,960 --> 00:03:18,240
+Often the render data that we're
+passing in is coming from a model, for
+
+64
+00:03:18,240 --> 00:03:19,200
+example.
+
+65
+00:03:19,200 --> 00:03:23,430
+We might talk to a database, load
+up a bunch of rows, and then put it
+
+66
+00:03:23,430 --> 00:03:27,590
+in. But in the simplest form, what
+we've got is we've got like a little
+
+67
+00:03:27,590 --> 00:03:30,240
+dictionary. Call this the context.
+
+68
+00:03:30,240 --> 00:03:32,160
+You could call it the render data.
+
+69
+00:03:32,160 --> 00:03:34,240
+And then you have
+the render template.
+
+70
+00:03:34,240 --> 00:03:36,120
+So the render template
+is really HTML.
+
+71
+00:03:36,120 --> 00:03:38,880
+And that's what makes it
+a lot easier to look at.
+
+72
+00:03:38,880 --> 00:03:40,760
+Because you're not putting
+double quotes around anything.
+
+73
+00:03:40,760 --> 00:03:42,120
+There's no concatenation.
+
+74
+00:03:42,120 --> 00:03:44,400
+But there are special characters.
+
+75
+00:03:44,400 --> 00:03:49,400
+And what the double curly brace
+surrounding it says is instead of that,
+
+76
+00:03:49,400 --> 00:03:53,200
+take this bit out and replace it
+with whatever's in the variable dat
+
+77
+00:03:53,200 --> 00:03:54,680
+from the render data.
+
+78
+00:03:54,680 --> 00:03:58,520
+And so that's how, when it's all
+said and done, this is replaced.
+
+79
+00:03:58,520 --> 00:04:02,960
+And the fun stuff replaces curly
+brace, curly brace dat in the final
+
+80
+00:04:02,960 --> 00:04:03,800
+output.
+
+81
+00:04:03,800 --> 00:04:06,390
+And if you thought about it for a
+while, you could probably write a
+
+82
+00:04:06,390 --> 00:04:08,400
+render engine.
+They're not that hard.
+
+83
+00:04:08,400 --> 00:04:11,240
+Now you'll see they have some
+sophisticated features eventually, so
+
+84
+00:04:11,240 --> 00:04:13,520
+you probably don't want to
+write your own render engine.
+
+85
+00:04:13,520 --> 00:04:18,200
+But you could imagine a Python
+assignment where I say, write me a
+
+86
+00:04:18,200 --> 00:04:18,800
+function that
+
+87
+00:04:18,800 --> 00:04:23,470
+takes a dictionary that looks like
+that, and then key value dat fun
+
+88
+00:04:23,470 --> 00:04:24,280
+stuff.
+
+89
+00:04:24,280 --> 00:04:27,480
+And then take some text file, has
+curly brace, curly brace, dat, curly
+
+90
+00:04:27,480 --> 00:04:27,720
+brace,
+
+91
+00:04:27,720 --> 00:04:31,760
+curly brace, and then find that and
+then replace it with that string.
+
+92
+00:04:31,760 --> 00:04:33,280
+You could write that code.
+
+93
+00:04:33,280 --> 00:04:34,520
+You don't want to write that code.
+
+94
+00:04:34,520 --> 00:04:37,200
+Django has already
+written that code for you.
+
+95
+00:04:37,200 --> 00:04:38,760
+So here's the code in action.
+
+96
+00:04:38,760 --> 00:04:41,840
+And so this is,
+we're gonna call this.
+
+97
+00:04:41,840 --> 00:04:45,680
+We're in the application
+named tmpl, temple.
+
+98
+00:04:45,680 --> 00:04:51,000
+And so we have the application
+temple, we have the view game, and
+
+99
+00:04:51,000 --> 00:04:52,320
+then we have a number 200.
+
+100
+00:04:52,320 --> 00:04:57,400
+And that's what we put in our
+urls.py to route the game view and
+
+101
+00:04:57,400 --> 00:04:58,320
+take one parameter.
+
+102
+00:04:58,320 --> 00:05:02,120
+Remember that slugs are a special
+version of strings that are letters,
+
+103
+00:05:02,120 --> 00:05:04,120
+numbers, and dashes, I believe.
+
+104
+00:05:04,120 --> 00:05:07,800
+And so the entire request coming
+in from the browser is coming into
+
+105
+00:05:07,800 --> 00:05:09,200
+the variable request.
+
+106
+00:05:09,200 --> 00:05:13,920
+This number 200 is coming in the
+variable from the urls coming in the
+
+107
+00:05:13,920 --> 00:05:15,240
+variable guess.
+
+108
+00:05:15,240 --> 00:05:21,190
+And so instead of us concatenating
+together, we are going to create a
+
+109
+00:05:21,190 --> 00:05:21,920
+context.
+
+110
+00:05:21,920 --> 00:05:25,920
+What I call a context was just as
+a dictionary of key value pairs.
+
+111
+00:05:25,920 --> 00:05:29,520
+And the key for guess is g-u-e-s-s,
+it's a string.
+
+112
+00:05:29,520 --> 00:05:32,080
+That guess will matter
+inside the template.
+
+113
+00:05:32,080 --> 00:05:35,440
+And then we pull this number 200
+and we convert it to an integer and
+
+114
+00:05:35,440 --> 00:05:36,640
+then we pass it in.
+
+115
+00:05:36,640 --> 00:05:39,480
+And this render,
+we pass it the request object,
+
+116
+00:05:39,480 --> 00:05:44,240
+we pass it the name of a template,
+and then we pass the context,
+
+117
+00:05:44,240 --> 00:05:48,120
+the key value pairs to
+be substituted in that.
+
+118
+00:05:48,120 --> 00:05:49,800
+So let's take a look.
+
+119
+00:05:49,800 --> 00:05:54,900
+So if we look at this template, it
+has a series of curly brace like hot
+
+120
+00:05:54,900 --> 00:05:58,960
+spots, places where you
+would replace stuff.
+
+121
+00:05:58,960 --> 00:06:02,760
+And so the curly, double curly brace
+just says retrieve the string that
+
+122
+00:06:02,760 --> 00:06:04,800
+is under guess and put it in.
+
+123
+00:06:04,800 --> 00:06:09,440
+And so that's how we get your guess
+was 200 in the ultimate output.
+
+124
+00:06:09,440 --> 00:06:13,800
+And then we have curly brace percent
+all the way to percent curly brace.
+
+125
+00:06:13,800 --> 00:06:16,240
+And this is a series
+of if then else's.
+
+126
+00:06:16,240 --> 00:06:17,760
+So you can put logic in here too.
+
+127
+00:06:17,760 --> 00:06:21,240
+You don't have to just put,
+take this string and put it in.
+
+128
+00:06:21,240 --> 00:06:24,090
+So what we're doing is we're basically
+saying if the guess is less than
+
+129
+00:06:24,090 --> 00:06:26,080
+42, we print out too low.
+
+130
+00:06:26,080 --> 00:06:29,320
+If it's above 42, we print too high.
+
+131
+00:06:29,320 --> 00:06:32,240
+And of course, if it is 42,
+we print out just right.
+
+132
+00:06:32,240 --> 00:06:36,960
+And since our guess was 200,
+it prints out too high.
+
+133
+00:06:36,960 --> 00:06:41,840
+And so basically this makes
+this view code a lot simpler and
+
+134
+00:06:41,840 --> 00:06:45,640
+doesn't put a less than and
+greater than and concatenations.
+
+135
+00:06:45,640 --> 00:06:48,440
+It's all substituted
+by this render routine.
+
+136
+00:06:48,440 --> 00:06:52,000
+Now the render routine returns
+an HTTP response request.
+
+137
+00:06:52,000 --> 00:06:54,680
+So when we get that back,
+we just return it.
+
+138
+00:06:54,680 --> 00:06:58,120
+So we hand back to Django
+the HTTP response request and
+
+139
+00:06:58,120 --> 00:07:03,040
+then the page is
+displayed in our browser.
+
+140
+00:07:03,040 --> 00:07:05,080
+Remember that we have
+a Django project.
+
+141
+00:07:05,080 --> 00:07:06,600
+And this is the Django project.
+
+142
+00:07:06,600 --> 00:07:09,440
+In my case, the Django project is DJ4E Samples.
+
+143
+00:07:09,440 --> 00:07:13,080
+And I have a bunch of little
+applications, all these things.
+
+144
+00:07:13,080 --> 00:07:15,960
+As a matter of fact, Temple is the
+one we're working at right now.
+
+145
+00:07:15,960 --> 00:07:19,160
+Those are just the different pieces
+of sample source code that I've
+
+146
+00:07:19,160 --> 00:07:21,400
+built for this class to talk about.
+
+147
+00:07:21,400 --> 00:07:23,680
+And so those are applications.
+
+148
+00:07:23,680 --> 00:07:26,360
+So it's just that
+Django terminology.
+
+149
+00:07:26,360 --> 00:07:30,280
+Project made up of one or more
+applications and folders, okay?
+
+150
+00:07:30,280 --> 00:07:35,600
+And so the problem is these
+templates, when Django starts up,
+
+151
+00:07:35,600 --> 00:07:40,560
+based on the settings.py, it loads
+all these files up, loads them all
+
+152
+00:07:40,560 --> 00:07:46,680
+up. And so it loads them all up and
+the templates are actually global.
+
+153
+00:07:46,680 --> 00:07:47,800
+And we'll see this in a bit.
+
+154
+00:07:47,800 --> 00:07:51,040
+They're global across
+all of the applications.
+
+155
+00:07:51,040 --> 00:07:58,160
+And so the problem is that if you
+have a template name like detail.html
+
+156
+00:07:58,160 --> 00:08:01,840
+and you have a whole bunch of
+applications like I do, all of which wanna
+
+157
+00:08:01,840 --> 00:08:05,600
+have a template named detail.html,
+it doesn't work.
+
+158
+00:08:05,600 --> 00:08:10,720
+Cuz which detail.html, it'd be
+template/detail in two folders.
+
+159
+00:08:10,720 --> 00:08:12,640
+It's not clear which one
+you're talking about.
+
+160
+00:08:12,640 --> 00:08:17,880
+So we've adopted a convention that
+we take the application name and
+
+161
+00:08:17,880 --> 00:08:21,800
+we make a sub folder inside of
+templates that's the application name.
+
+162
+00:08:21,800 --> 00:08:25,960
+And then we use this
+fabs/detail.html or
+
+163
+00:08:25,960 --> 00:08:29,400
+pics/detail.html as the
+name of the template.
+
+164
+00:08:29,400 --> 00:08:32,240
+So in a sense we're
+introducing a sub folder.
+
+165
+00:08:32,240 --> 00:08:36,040
+It's a little jarring at first
+cuz you see it's the same.
+
+166
+00:08:36,040 --> 00:08:37,280
+It's a good convention.
+
+167
+00:08:37,280 --> 00:08:40,880
+I mean, it's unfortunate we
+have to have the convention.
+
+168
+00:08:40,880 --> 00:08:45,120
+But because these names end up
+being global across your entire
+
+169
+00:08:45,120 --> 00:08:51,480
+Django project in each application,
+and to get them properly named,
+
+170
+00:08:51,480 --> 00:08:55,360
+it's necessary to introduce
+this extra level of redirection.
+
+171
+00:08:55,360 --> 00:08:56,240
+We get the logins.
+
+172
+00:08:56,240 --> 00:08:59,800
+There's templates that are stored
+outside in other applications.
+
+173
+00:08:59,800 --> 00:09:02,760
+So sometimes you wanna get a
+template in some other application.
+
+174
+00:09:02,760 --> 00:09:07,040
+So there's all kind of
+reasons this is a great idea.
+
+175
+00:09:07,040 --> 00:09:08,880
+It just isn't the prettiest
+thing in the world.
+
+176
+00:09:08,880 --> 00:09:11,800
+So just when you see it,
+don't freak out.
+
+177
+00:09:11,800 --> 00:09:15,560
+I try to call it out in the slides.
+
+178
+00:09:15,560 --> 00:09:20,160
+And so we put these paths that
+includes the application name twice.
+
+179
+00:09:20,160 --> 00:09:25,400
+It's weird, but it is necessary to
+do this because of the notion that
+
+180
+00:09:25,400 --> 00:09:30,400
+all these template names are global
+across the entire application.
+
+181
+00:09:30,400 --> 00:09:33,160
+But if then we call this the
+template name with the name of the
+
+182
+00:09:33,160 --> 00:09:35,520
+application prefixed, away it goes.
+
+183
+00:09:35,520 --> 00:09:39,000
+Django could have made that a little
+easier for us, but they basically
+
+184
+00:09:39,000 --> 00:09:40,880
+didn't. And so we have to do this.
+
+185
+00:09:40,880 --> 00:09:43,680
+But everybody does it the same way.
+
+186
+00:09:43,680 --> 00:09:47,400
+So now what I wanna talk about is the
+actual templating language itself.
+
+187
+00:09:47,400 --> 00:09:49,880
+I showed you a couple examples,
+the double curly braces.
+
+188
+00:09:49,880 --> 00:09:52,520
+But it turns out there are lots of
+things that you can do with double
+
+189
+00:09:52,520 --> 00:09:53,680
+curly braces
+
+190
+00:09:53,680 --> 00:09:54,800
+in the template language.
+
+191
+00:09:54,800 --> 00:10:04,800
+[MUSIC]

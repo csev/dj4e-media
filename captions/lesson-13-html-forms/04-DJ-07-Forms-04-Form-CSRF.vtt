@@ -1,763 +1,802 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:02.700
-So now that we've introduced
-CSRF conceptually,
+>> So now that we've
+introduced CSRF conceptually,
 
-00:00:02.700 --> 00:00:05.080
-let's talk about how
-we actually implemented
+00:00:02.700 --> 00:00:04.175
+let's talk about how we actually
 
-00:00:05.080 --> 00:00:07.320
-running in Django.
+00:00:04.175 --> 00:00:06.705
+implement it running in Django.
 
-00:00:07.320 --> 00:00:11.060
-So if you remember, I didn't
-really point this out too much
+00:00:06.705 --> 00:00:08.660
+So if you remember,
 
-00:00:11.060 --> 00:00:15.360
-when we went through it. This was
-my first form where I showed you
+00:00:08.660 --> 00:00:10.240
+I didn't really point
 
-00:00:15.360 --> 00:00:19.640
-how data could be transported to
-the server using a POST request.
+00:00:10.240 --> 00:00:11.900
+this out too much when
+we went through it.
 
-00:00:19.640 --> 00:00:22.720
+00:00:11.900 --> 00:00:15.300
+This was my first
+form where I showed
+
+00:00:15.300 --> 00:00:16.540
+you how data could be
+
+00:00:16.540 --> 00:00:19.140
+transported to the server
+using a POST request.
+
+00:00:19.140 --> 00:00:22.470
 If you look at the top,
 I have this little annotation,
 
-00:00:22.720 --> 00:00:25.840
+00:00:22.470 --> 00:00:25.520
 @csrf_exempt,
-and there's a little import above it
+and there's a little import
 
-00:00:25.840 --> 00:00:27.920
-in the views file.
+00:00:25.520 --> 00:00:27.260
+above it in the views file.
 
-00:00:27.920 --> 00:00:30.040
-And what I was
-basically telling Django
+00:00:27.260 --> 00:00:29.480
+And what I was basically telling
 
-00:00:30.040 --> 00:00:34.800
-is don't blow this up because
-I'm not handling CSRF properly.
+00:00:29.480 --> 00:00:30.860
+Django is don't blow this
 
-00:00:34.800 --> 00:00:38.800
-So what we're gonna do is we're
-gonna do the exact same view
+00:00:30.860 --> 00:00:34.580
+up because I'm not
+handling CSRF properly.
 
-00:00:38.800 --> 00:00:41.240
-except we're just not gonna
-have that little thing.
+00:00:34.580 --> 00:00:37.020
+So what we're going to
+do is we're going to do
 
-00:00:41.240 --> 00:00:43.280
-And so we'll call
-this one fail_form.
+00:00:37.020 --> 00:00:38.480
+the exact same view
 
-00:00:43.280 --> 00:00:46.400
-And we're gonna throw out a form.
+00:00:38.480 --> 00:00:41.080
+except we're just not going
+to have that little thing.
 
-00:00:46.400 --> 00:00:47.840
-We're gonna press Submit.
+00:00:41.080 --> 00:00:43.040
+So we'll call this one fail form,
 
-00:00:47.840 --> 00:00:49.080
+00:00:43.040 --> 00:00:46.280
+and we're going to throw out a form.
+
+00:00:46.280 --> 00:00:48.940
+We're going to press Submit.
 Everything looks fine.
 
-00:00:49.080 --> 00:00:53.960
-The only difference is I did
-not turn off CSRF processing.
+00:00:48.940 --> 00:00:50.820
+The only difference is I did not
 
-00:00:53.960 --> 00:00:57.440
+00:00:50.820 --> 00:00:53.710
+turn off CSRF processing.
+
+00:00:53.710 --> 00:00:57.300
 So on a POST request,
 CSRF processing is on by default,
 
-00:00:57.440 --> 00:01:00.360
-which means that we have to
-do something explicitly when
+00:00:57.300 --> 00:00:58.940
+which means that we
+have to do something
 
-00:01:00.360 --> 00:01:01.840
-we're making POST forms.
+00:00:58.940 --> 00:01:01.820
+explicitly when we're
+making POST forms,
 
-00:01:01.840 --> 00:01:03.440
-But I didn't do it yet.
+00:01:01.820 --> 00:01:02.980
+but I didn't do it yet.
 
-00:01:03.440 --> 00:01:06.080
+00:01:02.980 --> 00:01:05.760
 So this is what happens
-if you don't do it.
+if you don't do.
 
-00:01:06.080 --> 00:01:11.520
-So you get a form,
-and you type some stuff in,
+00:01:05.760 --> 00:01:08.900
+So you get a form and
 
-00:01:11.520 --> 00:01:13.040
-and you hit Submit Query.
+00:01:08.900 --> 00:01:12.825
+you type some stuff in and
+you hit "Submit Query",
 
-00:01:13.040 --> 00:01:15.080
-And boom, you get this
+00:01:12.825 --> 00:01:15.060
+and boom, you get this
 forbidden message.
 
-00:01:15.080 --> 00:01:16.760
+00:01:15.060 --> 00:01:16.625
 That's a 403.
 
-00:01:16.760 --> 00:01:20.520
+00:01:16.625 --> 00:01:19.080
 So among all the HTTP responses,
-we've got 200, which is OK.
 
-00:01:20.520 --> 00:01:22.560
-We've got 302, which is moved.
+00:01:19.080 --> 00:01:20.450
+we've got 200, which is okay,
 
-00:01:22.560 --> 00:01:24.440
-And we've got 404,
+00:01:20.450 --> 00:01:22.340
+we got 302 which is moved,
+
+00:01:22.340 --> 00:01:24.285
+and we've got 404,
 which is not found.
 
-00:01:24.440 --> 00:01:26.740
-403 is you're not getting this page,
+00:01:24.285 --> 00:01:26.700
+403 is, you're not
+getting this page,
 
-00:01:26.740 --> 00:01:29.480
+00:01:26.700 --> 00:01:28.220
 but not because I don't have it,
-but because you're not
 
-00:01:29.480 --> 00:01:30.880
+00:01:28.220 --> 00:01:30.580
+but because you're not
 authorized to do it.
 
-00:01:30.880 --> 00:01:33.640
+00:01:30.580 --> 00:01:33.620
 So this is it aborting
-and stopping the POST.
+and stopping the post.
 
-00:01:33.640 --> 00:01:34.800
-So it comes in.
+00:01:33.620 --> 00:01:36.080
+So it comes in,
+it looked up the session,
 
-00:01:34.800 --> 00:01:36.280
-It looked up the session.
-
-00:01:36.280 --> 00:01:39.600
-And everything looked good,
+00:01:36.080 --> 00:01:39.610
+and everything looked good
 except the CSRF did not match.
 
-00:01:39.600 --> 00:01:43.040
-Now, we are a legit server.
+00:01:39.610 --> 00:01:43.010
+Now, we are a legit server,
 
-00:01:43.040 --> 00:01:46.680
-So what we've got to do is we've
-got to actually add the CSRF
+00:01:43.010 --> 00:01:45.450
+so what we've got to do is
+we've got to actually add
 
-00:01:46.680 --> 00:01:49.800
-to the POST on the way out.
+00:01:45.450 --> 00:01:49.130
+the CSRF to the POST on the way out.
 
-00:01:49.800 --> 00:01:53.160
-So this is the exact same POST.
+00:01:49.130 --> 00:01:52.965
+So this is the exact same POST,
 
-00:01:53.160 --> 00:01:55.360
-And I'm doing this
-kind of at a low level,
+00:01:52.965 --> 00:01:55.350
+and I'm doing this at a low-level,
 
-00:01:55.360 --> 00:01:58.000
-and I'll show you a much easier
+00:01:55.350 --> 00:01:57.970
+and will show you a much easier
 way to do it in a minute.
 
-00:01:58.000 --> 00:02:00.000
-So we have an input hidden.
+00:01:57.970 --> 00:01:59.790
+We have input hidden.
 
-00:02:00.000 --> 00:02:03.180
+00:01:59.790 --> 00:02:02.370
 I just happen to know
 that csrfmiddlewaretoken
 
-00:02:03.180 --> 00:02:04.500
-is the proper name for it.
+00:02:02.370 --> 00:02:04.590
+is the proper name for it,
 
-00:02:04.500 --> 00:02:06.420
-And I'm just going to
-have a placeholder, which
+00:02:04.590 --> 00:02:06.250
+and I'm just going
+to have a placeholder
 
-00:02:06.420 --> 00:02:08.260
-is __token.
+00:02:06.250 --> 00:02:08.055
+which is __token__.
 
-00:02:08.260 --> 00:02:10.480
-And so then what I'm going
-to do is I'm going to clock
+00:02:08.055 --> 00:02:10.410
+And then what I'm going
+to do is I'm going to talk
 
-00:02:10.480 --> 00:02:13.200
-to that middleware, CSRF, get token.
+00:02:10.410 --> 00:02:13.025
+to that middleware.csrf, get_token.
 
-00:02:13.200 --> 00:02:14.920
-Now, that token is
-probably just a number
+00:02:13.025 --> 00:02:14.430
+Now, that token is probably
 
-00:02:14.920 --> 00:02:16.240
-sitting in the session.
+00:02:14.430 --> 00:02:16.110
+just a number sitting
+in the session.
 
-00:02:16.240 --> 00:02:17.480
+00:02:16.110 --> 00:02:17.450
 But I don't need to know that.
 
-00:02:17.480 --> 00:02:20.360
-I just say, hey, give me the
-token for the current request.
+00:02:17.450 --> 00:02:18.830
+I just say, hey,
 
-00:02:20.360 --> 00:02:22.680
+00:02:18.830 --> 00:02:20.310
+give me the token for
+the current request.
+
+00:02:20.310 --> 00:02:22.630
 Request is, of course,
-all that data that's coming in.
+all that data that's coming in,
 
-00:02:22.680 --> 00:02:24.800
-It's got the sessions.
-It's got everything else in it.
+00:02:22.630 --> 00:02:24.620
+it's got the sessions,
+it's got everything else in it.
 
-00:02:24.800 --> 00:02:26.000
+00:02:24.620 --> 00:02:25.990
 So hey, give me that token.
 
-00:02:26.000 --> 00:02:28.640
+00:02:25.990 --> 00:02:27.850
 This is a big, long string,
-which is really
 
-00:02:28.640 --> 00:02:31.320
-just a big, long random number,
-a big, long random string.
+00:02:27.850 --> 00:02:29.190
+which is really just a big,
 
-00:02:31.320 --> 00:02:33.120
+00:02:29.190 --> 00:02:31.485
+long random number,
+big, long random string.
+
+00:02:31.485 --> 00:02:33.120
 And then what I'm going
 to do is take whatever
 
-00:02:33.120 --> 00:02:34.700
-that big, long random
-number is, and I'm
+00:02:33.120 --> 00:02:34.460
+that big, long random number is,
 
-00:02:34.700 --> 00:02:38.320
-going to replace this little bit
-with a stir, a simple replace,
+00:02:34.460 --> 00:02:35.940
+and I'm going to
+replace this little bit
 
-00:02:38.320 --> 00:02:40.840
+00:02:35.940 --> 00:02:38.220
+with a simple replace,
+
+00:02:38.220 --> 00:02:40.110
 and then I'm going to send that out.
 
-00:02:40.840 --> 00:02:44.800
+00:02:40.110 --> 00:02:44.560
 So this time,
 when we go to that page,
 
-00:02:44.800 --> 00:02:48.040
+00:02:44.560 --> 00:02:48.780
 you'll see that now we have
-an input type equals hidden,
+an input type="hidden",
 
-00:02:48.040 --> 00:02:50.400
-name equals csrfmiddlewaretoken,
-
-00:02:50.400 --> 00:02:52.640
+00:02:49.000 --> 00:02:51.100
+name="csrfmiddlewaretoken",
 and then the big,
-long middleware token, whatever
 
-00:02:52.640 --> 00:02:53.920
-that is.
+00:02:51.100 --> 00:02:53.460
+long middleware token,
+whatever that is.
 
-00:02:53.920 --> 00:02:56.280
-And then now when we submit it, it
+00:02:53.460 --> 00:02:55.760
+And then now when we submit it,
 
-00:02:56.280 --> 00:03:00.200
-bundles up both the guess
+00:02:55.760 --> 00:03:00.220
+it bundles up both the guess
 and the middleware token,
 
-00:03:00.200 --> 00:03:02.840
+00:03:00.220 --> 00:03:02.940
 and it actually bundles
-up the submit as well,
+up to submit as well if
 
-00:03:02.840 --> 00:03:06.200
-if it's got a name,
-and sends that in as post data.
+00:03:02.940 --> 00:03:05.960
+it's got a name and sends
+that in as POST data.
 
-00:03:06.200 --> 00:03:08.680
-So now when it dumps out,
-you see, oh, well,
+00:03:05.960 --> 00:03:07.920
+So now when it dumps out, you see,
 
-00:03:08.680 --> 00:03:11.920
-you've got guess equals
-42 and CSRF middleware.
+00:03:07.920 --> 00:03:11.845
+you got guess=42 and csrfmiddleware.
 
-00:03:11.920 --> 00:03:15.000
+00:03:11.845 --> 00:03:15.090
 Now, by the time it's
 got to this point,
 
-00:03:15.000 --> 00:03:16.700
+00:03:15.090 --> 00:03:16.710
 we're not really doing
 the checking here.
 
-00:03:16.700 --> 00:03:19.360
+00:03:16.710 --> 00:03:19.090
 The checking was done
 before the view started.
 
-00:03:19.360 --> 00:03:21.240
+00:03:19.090 --> 00:03:21.030
 And so if we go back
 to the view here,
 
-00:03:21.240 --> 00:03:25.200
+00:03:21.030 --> 00:03:24.990
 the checking is done
 before it gets to here.
 
-00:03:25.200 --> 00:03:29.280
-When you're dispatching
-from urls.py to this,
+00:03:24.990 --> 00:03:27.060
+When you're dispatching from
 
-00:03:29.280 --> 00:03:32.360
-and it says,
+00:03:27.060 --> 00:03:29.730
+urls.py to this, and it says,
+
+00:03:29.730 --> 00:03:32.350
 you didn't tell me not to do CSRF,
 
-00:03:32.360 --> 00:03:35.120
+00:03:32.350 --> 00:03:33.450
 and it's not done properly,
+
+00:03:33.450 --> 00:03:34.810
 so I'm going to blow you up.
 
-00:03:35.120 --> 00:03:37.120
+00:03:34.810 --> 00:03:37.150
 So if it's going to work,
 it's already worked.
 
-00:03:37.120 --> 00:03:39.800
-The fact that we've come in here
-and we're dumping this stuff out
+00:03:37.150 --> 00:03:38.670
+The fact that we've
+come in here and we're
 
-00:03:39.800 --> 00:03:42.520
-of the post,
-that's just sort of like we see it,
+00:03:38.670 --> 00:03:40.650
+dumping this stuff out of the POST,
 
-00:03:42.520 --> 00:03:45.360
-but it would have blown up
-before it would have even
+00:03:40.650 --> 00:03:42.350
+that's just like we see it,
 
-00:03:45.360 --> 00:03:46.960
-got to our code at that point.
+00:03:42.350 --> 00:03:44.430
+but it would have blown up before
 
-00:03:46.960 --> 00:03:49.160
+00:03:44.430 --> 00:03:46.950
+it would have even got to
+our code at that point.
+
+00:03:46.950 --> 00:03:49.330
 But we do get it and
-see it as post data.
+see it as POST data.
 
-00:03:49.160 --> 00:03:52.320
-We don't need to,
-because by the very fact
+00:03:49.330 --> 00:03:51.550
+We don't need to because by
 
-00:03:52.320 --> 00:03:55.720
-that our view is running
-means that the CSRF processing
+00:03:51.550 --> 00:03:53.070
+the very fact that our view is
 
-00:03:55.720 --> 00:03:58.000
+00:03:53.070 --> 00:03:54.410
+running means that
+
+00:03:54.410 --> 00:03:57.350
+the CSRF processing
 has been successful.
 
-00:03:58.000 --> 00:04:01.200
-And again, the rogue
-system has to somehow get
+00:03:57.350 --> 00:03:59.970
+And again, the rogue system has
 
-00:04:01.200 --> 00:04:04.320
-its hands on this,
-the actual number of the CSRF.
+00:03:59.970 --> 00:04:02.590
+to somehow get its hands on this,
 
-00:04:04.320 --> 00:04:06.120
-And that changes
-every time you log in.
+00:04:02.590 --> 00:04:04.370
+the actual number of the CSRF,
 
-00:04:06.120 --> 00:04:09.320
-And literally, it could change
+00:04:04.370 --> 00:04:05.950
+and that changes
+every time you log in,
+
+00:04:05.950 --> 00:04:07.310
+and literally it could change
+
+00:04:07.310 --> 00:04:09.210
 every hour or so or whatever.
 
-00:04:09.320 --> 00:04:11.200
-And so it's a hard number to guess,
+00:04:09.210 --> 00:04:10.830
+And so it's a hard number to
 
-00:04:11.200 --> 00:04:13.920
-and it's a hard number
-to get your hands on.
+00:04:10.830 --> 00:04:13.210
+guess and it's a hard
+number to get your hands on.
 
-00:04:13.920 --> 00:04:18.440
-Now, that manual thing is not
-the easiest way to put this in.
+00:04:13.210 --> 00:04:16.150
+Now, that manual thing
 
-00:04:18.440 --> 00:04:20.580
+00:04:16.150 --> 00:04:18.330
+is not the easiest
+way to put this in.
+
+00:04:18.330 --> 00:04:20.480
 There's an easy way in CSRF.
 
-00:04:20.580 --> 00:04:23.320
-You simply say, so here's our form.
+00:04:20.480 --> 00:04:24.585
+You simply say, so here's our form,
+here's our /form.
 
-00:04:23.320 --> 00:04:24.680
-Here's our slash form.
-
-00:04:24.680 --> 00:04:27.480
+00:04:24.585 --> 00:04:27.230
 I do all the stuff I want
 to do that I want to do.
 
-00:04:27.480 --> 00:04:29.000
-And I use the code.
+00:04:27.230 --> 00:04:29.110
+And then I use the code.
 
-00:04:29.000 --> 00:04:31.120
-It is called a template tag.
+00:04:29.110 --> 00:04:30.890
+This is called a template tag.
 
-00:04:31.120 --> 00:04:34.080
+00:04:30.890 --> 00:04:33.830
 When you have CSRF
 enabled in your Python,
 
-00:04:34.080 --> 00:04:37.040
+00:04:33.830 --> 00:04:36.530
 you have a template
-tag of CSRF_token.
+tag of csrf_token.
 
-00:04:37.040 --> 00:04:39.840
+00:04:36.530 --> 00:04:38.810
 And that emits the input,
-the type equals hidden,
 
-00:04:39.840 --> 00:04:41.640
-the write name, and all that stuff.
+00:04:38.810 --> 00:04:41.690
+the type="hidden", the right name,
+and all that stuff.
 
-00:04:41.640 --> 00:04:44.360
-So you, as the developer,
-are using templates.
+00:04:41.690 --> 00:04:44.410
+So you as the developer
+using templates,
 
-00:04:44.360 --> 00:04:48.360
-You don't have to know
+00:04:44.410 --> 00:04:47.795
+you don't have to know
 anything about that.
 
-00:04:48.360 --> 00:04:51.320
-And so that's how we do CSRF.
+00:04:47.795 --> 00:04:51.290
+And so that's how we do CSRF,
 
-00:04:51.320 --> 00:04:53.360
-And the only other thing
-we got is a guessing game.
+00:04:51.290 --> 00:04:53.350
+and the only thing we
+got is guessing game,
 
-00:04:53.360 --> 00:04:55.800
-And then we're going to
-pass a message into that.
+00:04:53.350 --> 00:04:55.470
+and then we're going
+to pass a message
 
-00:04:55.800 --> 00:04:58.080
-And we're going to do that in a bit.
+00:04:55.470 --> 00:04:57.950
+into that and we're going
+to do that in a bit.
 
-00:04:58.080 --> 00:05:00.760
-We're going to use this for a
-whole bunch of little examples.
+00:04:57.950 --> 00:04:59.290
+We're going to use this for a whole
 
-00:05:00.760 --> 00:05:04.480
-So kind of remember this
-particular guest.html template.
+00:04:59.290 --> 00:05:00.570
+bunch of little examples.
 
-00:05:04.480 --> 00:05:06.400
+00:05:00.570 --> 00:05:04.390
+So remember this particular
+guess.html template.
+
+00:05:04.390 --> 00:05:06.350
 But the key right now
 that we're talking about
 
-00:05:06.400 --> 00:05:09.040
+00:05:06.350 --> 00:05:08.950
 is the fact that we've
-got this CSRF_token in.
+got this CSRF token in.
 
-00:05:09.040 --> 00:05:11.120
+00:05:08.950 --> 00:05:11.110
 Now, I'm going to write a
-bunch of guessing games.
+bunch of guessing games,
 
-00:05:11.120 --> 00:05:12.660
-And these guessing games,
-I'm actually
+00:05:11.110 --> 00:05:12.770
+and these guessing games,
+I'm actually going
 
-00:05:12.660 --> 00:05:14.680
-going to start checking the guesses.
+00:05:12.770 --> 00:05:14.870
+to start checking the guesses.
 
-00:05:14.680 --> 00:05:16.680
+00:05:14.870 --> 00:05:16.810
 So I'm going to have a
 function in this view that's
 
-00:05:16.680 --> 00:05:18.280
-got a call to check guess.
+00:05:16.810 --> 00:05:19.150
+called checkguess,
+and it's pretty simple.
 
-00:05:18.280 --> 00:05:19.280
-And it's pretty simple.
-
-00:05:19.280 --> 00:05:21.400
+00:05:19.150 --> 00:05:21.110
 It returns a string or false.
 
-00:05:21.400 --> 00:05:24.120
+00:05:21.110 --> 00:05:23.990
 If the guess is an
 actual non-false thing,
 
-00:05:24.120 --> 00:05:28.000
+00:05:23.990 --> 00:05:25.950
 we check to see if it's too low,
-too high, or right on time.
 
-00:05:28.000 --> 00:05:34.640
-Or if it doesn't convert,
-if this guess throws a trace back,
+00:05:25.950 --> 00:05:27.670
+too high, or right on time,
 
-00:05:34.640 --> 00:05:37.000
+00:05:27.670 --> 00:05:32.130
+or if it doesn't convert,
+
+00:05:32.130 --> 00:05:34.390
+if this int(guess)
+throws a trace back,
+
+00:05:34.390 --> 00:05:36.995
 well, then we'll say
-badform int equals guess.
+bad format = guess.
 
-00:05:37.000 --> 00:05:39.400
+00:05:36.995 --> 00:05:39.210
 And then just because it
 probably came from the user,
 
-00:05:39.400 --> 00:05:41.360
+00:05:39.210 --> 00:05:41.170
 we're going to escape it
 and then send that back.
 
-00:05:41.360 --> 00:05:43.360
+00:05:41.170 --> 00:05:43.250
 So whatever it does,
 we're going to send back
 
-00:05:43.360 --> 00:05:47.360
+00:05:43.250 --> 00:05:46.385
 a nice little message going back.
 
-00:05:47.360 --> 00:05:51.560
-And so here is a simple guessing
-game that we're going to do.
+00:05:46.385 --> 00:05:48.520
+And so here is a
 
-00:05:51.560 --> 00:05:58.040
+00:05:48.520 --> 00:05:51.190
+simple guessing game
+that we're going to do.
+
+00:05:51.190 --> 00:05:57.620
 And so we're using a
 class-based view this time.
 
-00:05:58.040 --> 00:06:00.680
+00:05:57.620 --> 00:06:00.455
 Of course, we extend the class view.
 
-00:06:00.680 --> 00:06:03.360
-And remember how it works
-is it's not just a function.
+00:06:00.455 --> 00:06:02.480
+And remember how it works is
 
-00:06:03.360 --> 00:06:04.560
+00:06:02.480 --> 00:06:04.600
+it's not just a function.
 We actually have two methods.
 
-00:06:04.560 --> 00:06:05.720
-One is a get request.
+00:06:04.600 --> 00:06:05.720
+One is a GET request,
 
-00:06:05.720 --> 00:06:09.240
-And the get is called when
-we're receiving get requests.
+00:06:05.720 --> 00:06:08.980
+and the GET is called when
+we're receiving GET request,
 
-00:06:09.240 --> 00:06:10.680
-And the post is called when we're
+00:06:08.980 --> 00:06:10.340
+and the POST is called
 
-00:06:10.680 --> 00:06:12.320
-receiving a post request.
+00:06:10.340 --> 00:06:12.180
+when we're receiving a POST request.
 
-00:06:12.320 --> 00:06:15.520
+00:06:12.180 --> 00:06:15.400
 This alone is one of the
 nice reasons to do this.
 
-00:06:15.520 --> 00:06:17.520
+00:06:15.400 --> 00:06:17.920
 You don't actually have to say,
-if it's a get,
+if it's a GET,
 
-00:06:17.520 --> 00:06:20.120
-yes, do one thing,
-if it's a post, do another thing.
+00:06:17.920 --> 00:06:20.140
+do one thing, if it's a POST,
+do another thing.
 
-00:06:20.120 --> 00:06:21.600
-We just have two methods.
+00:06:20.140 --> 00:06:21.400
+We just have two methods,
 
-00:06:21.600 --> 00:06:26.320
-And Django properly
+00:06:21.400 --> 00:06:24.950
+and Django properly
 routes the requests in.
 
-00:06:26.320 --> 00:06:28.280
+00:06:24.950 --> 00:06:28.210
 And so this is going
-to be a form post.
+to be a form POST.
 
-00:06:28.280 --> 00:06:32.960
-So on the get,
-we just render with no messages.
+00:06:28.210 --> 00:06:29.440
+So on the GET,
 
-00:06:32.960 --> 00:06:36.200
-We render with no messages.
+00:06:29.440 --> 00:06:32.800
+we just render with no messages,
 
-00:06:36.200 --> 00:06:39.800
-And we have a CSRF token that
-goes out, so we just render it.
+00:06:32.800 --> 00:06:35.220
+we render with no messages.
 
-00:06:39.800 --> 00:06:42.600
-Then we'll click the button
-so that this render right here
+00:06:35.220 --> 00:06:37.520
+And we have a CRRF token
 
-00:06:42.600 --> 00:06:43.720
+00:06:37.520 --> 00:06:39.315
+that goes out, so we just render.
+
+00:06:39.315 --> 00:06:41.230
+Then we'll click the button.
+
+00:06:41.230 --> 00:06:43.670
+So this render right here
 will produce this page.
 
-00:06:43.720 --> 00:06:47.720
-Then we type in the guess of 42,
-and we hit Submit Query.
+00:06:43.670 --> 00:06:45.170
+Then we type in
 
-00:06:47.720 --> 00:06:51.000
-And then that bundles it all up,
-including CSRF,
+00:06:45.170 --> 00:06:47.545
+the guess of 42 and
+we hit "Submit Query",
 
-00:06:51.000 --> 00:06:52.280
-and goes to the post.
+00:06:47.545 --> 00:06:49.270
+and then that bundles it all up,
 
-00:06:52.280 --> 00:06:56.440
+00:06:49.270 --> 00:06:52.190
+including CSRF and goes to the POST.
+
+00:06:52.190 --> 00:06:56.130
 Now, the CSRF, as long as
 we put it in that template,
 
-00:06:56.440 --> 00:06:59.160
-we don't have to care,
-because before that post method gets
+00:06:56.130 --> 00:06:58.010
+we don't care because before
 
-00:06:59.160 --> 00:07:01.520
-activated, CSRF has been processed.
+00:06:58.010 --> 00:06:59.970
+that POST method gets activated,
 
-00:07:01.520 --> 00:07:04.360
-And we get a 403 if
+00:06:59.970 --> 00:07:01.510
+CSRF has been processed,
+
+00:07:01.510 --> 00:07:04.110
+and we get a 403 if
 the CSRF isn't right.
 
-00:07:04.360 --> 00:07:08.920
+00:07:04.110 --> 00:07:05.575
 So if we go back up here,
-and you don't put this in,
 
-00:07:08.920 --> 00:07:12.280
-and you run this code, this
-CSRF token, you don't put it in,
+00:07:05.575 --> 00:07:09.990
+and you don't put this
+in and you run this code,
 
-00:07:12.280 --> 00:07:15.960
-then it's never going
-to make it to the post.
+00:07:09.990 --> 00:07:11.950
+the CSRF token, you don't put it in,
 
-00:07:15.960 --> 00:07:19.040
-I mean, it blows up
-in route to the post
+00:07:11.950 --> 00:07:16.250
+then when it's never going
+to make it to the POST.
 
-00:07:19.040 --> 00:07:20.840
-if the CSRF doesn't happen.
+00:07:16.250 --> 00:07:18.210
+It blows up enroute to
 
-00:07:20.840 --> 00:07:23.040
+00:07:18.210 --> 00:07:20.670
+the POST if the CSRF doesn't happen.
+
+00:07:20.670 --> 00:07:23.010
 But we've got CSRF,
 and it's all automatic.
 
-00:07:23.040 --> 00:07:25.480
+00:07:23.010 --> 00:07:25.230
 We just throw that one
 line inside of our form,
 
-00:07:25.480 --> 00:07:27.120
+00:07:25.230 --> 00:07:26.950
 and that's all we've got to do.
 
-00:07:27.120 --> 00:07:30.240
-So we put 42 in.
+00:07:26.950 --> 00:07:30.200
+So we put 42 in,
 
-00:07:30.240 --> 00:07:31.400
-We hit Submit Query.
+00:07:30.200 --> 00:07:31.370
+we hit "Submit Query",
 
-00:07:31.400 --> 00:07:32.600
-Passes CSRF.
+00:07:31.370 --> 00:07:33.320
+passes CSRF, it comes in,
 
-00:07:32.600 --> 00:07:33.680
-It comes in.
+00:07:33.320 --> 00:07:35.080
+so we grab the POST data,
 
-00:07:33.680 --> 00:07:37.000
-So we grab the post data,
-the guess from the post data.
+00:07:35.080 --> 00:07:36.760
+the guess from the POST data.
 
-00:07:37.000 --> 00:07:39.160
+00:07:36.760 --> 00:07:38.725
 We call my little check message,
-check guess.
 
-00:07:39.160 --> 00:07:40.960
-That's going to give
-me that little message,
+00:07:38.725 --> 00:07:40.900
+checkguess that's going to
+give me that little message,
 
-00:07:40.960 --> 00:07:44.480
-whether it's too low, too high,
-or some kind of other mistake.
+00:07:40.900 --> 00:07:44.080
+whether it's too low,
+too high or some other mistake.
 
-00:07:44.480 --> 00:07:46.600
+00:07:44.080 --> 00:07:46.460
 And then I'm going
 to pass in a context.
 
-00:07:46.600 --> 00:07:49.880
+00:07:46.460 --> 00:07:50.305
 The string message has that string.
 
-00:07:49.880 --> 00:07:53.880
-And if then we go-- do I have it
-down here? No. Have it up here.
+00:07:50.305 --> 00:07:52.165
+I have it down here.
 
-00:07:53.880 --> 00:07:55.160
-So then the message comes out.
+00:07:52.165 --> 00:07:55.380
+No. I have it up here.
+Then the message comes out.
 
-00:07:55.160 --> 00:07:57.840
-So you'll notice I've
-surrounded this by an if,
+00:07:55.380 --> 00:07:57.800
+You'll notice I've
+surrounded this by an if
 
-00:07:57.840 --> 00:08:00.440
-so if the message is
+00:07:57.800 --> 00:08:00.200
+so that if message is
 false or not present,
 
-00:08:00.440 --> 00:08:01.920
+00:08:00.200 --> 00:08:01.720
 then it doesn't put anything out.
 
-00:08:01.920 --> 00:08:05.200
+00:08:01.720 --> 00:08:04.425
 But if it is,
 it actually puts the message out.
 
-00:08:05.200 --> 00:08:08.600
+00:08:04.425 --> 00:08:08.110
 And so out comes the guess.
 
-00:08:08.600 --> 00:08:11.320
-And so this is what
-it looks like when
+00:08:08.110 --> 00:08:10.470
+And so this is what it looks
 
-00:08:11.320 --> 00:08:12.720
-we do a get request, right?
-
-00:08:12.720 --> 00:08:13.880
+00:08:10.470 --> 00:08:13.510
+like when we do a GET request.
 We see this.
 
-00:08:13.880 --> 00:08:16.680
+00:08:13.510 --> 00:08:16.590
 Then we're going to
-see all this stuff.
+see all this stuff,
 
-00:08:16.680 --> 00:08:17.960
-We're going to type our number in.
+00:08:16.590 --> 00:08:17.850
+we're type our number in,
 
-00:08:17.960 --> 00:08:19.280
-We're going to hit Submit Query.
+00:08:17.850 --> 00:08:19.245
+we're going to hit "Submit Query",
 
-00:08:19.280 --> 00:08:22.240
-And then it's going to
-fire up a post request.
+00:08:19.245 --> 00:08:21.830
+and then it's going to
+fire up a POST request.
 
-00:08:22.240 --> 00:08:24.880
-And so then it's going to come
-back into the post request.
+00:08:21.830 --> 00:08:24.690
+And then it's going to come
+back into the POST request.
 
-00:08:24.880 --> 00:08:27.800
+00:08:24.690 --> 00:08:27.570
 It's going to get the
-guess from the post data.
+guess from the POST data.
 
-00:08:27.800 --> 00:08:29.160
-It's going to check it.
+00:08:27.570 --> 00:08:29.170
+It's going to check it, and
 
-00:08:29.160 --> 00:08:31.240
-And then it's going to
-pass the message in.
+00:08:29.170 --> 00:08:30.950
+then it's going to
+pass the message in,
 
-00:08:31.240 --> 00:08:34.960
-And so the message is
+00:08:30.950 --> 00:08:33.240
+and so the message is
 going to come out here.
 
-00:08:34.960 --> 00:08:38.320
+00:08:33.240 --> 00:08:38.030
 And then we're going
 to return that page.
 
-00:08:38.320 --> 00:08:40.960
+00:08:38.030 --> 00:08:39.530
 And so you're going to see
-something like, congratulations,
 
-00:08:40.960 --> 00:08:41.960
-42.
+00:08:39.530 --> 00:08:42.155
+something like congratulations 42.
 
-00:08:41.960 --> 00:08:44.400
-So that was part of the post.
+00:08:42.155 --> 00:08:44.370
+That was part of the POST.
 
-00:08:44.400 --> 00:08:49.280
+00:08:44.370 --> 00:08:49.450
 And so we now have made a
 successful guessing game.
 
-00:08:49.280 --> 00:08:52.120
-So next, we're going to talk about--
+00:08:51.410 --> 00:08:53.670
+Just when we get something working,
 
-00:08:52.120 --> 00:08:53.640
-just when we get something working,
-
-00:08:53.640 --> 00:08:57.400
+00:08:53.670 --> 00:08:56.450
 there's always something
-that we have to say, oh, but.
+that we have to say,
 
-00:08:57.400 --> 00:08:59.600
-There's a little detail
+00:08:56.450 --> 00:08:59.350
+But there's a little detail
 that we forgot about.
 
-00:08:59.600 --> 00:09:03.360
+00:08:59.350 --> 00:09:03.070
 So up next, we'll talk
-about post and refresh,
+about POST and refresh,
 
-00:09:03.360 --> 00:09:05.040
-which is a little
-problem that we're just
+00:09:03.070 --> 00:09:04.570
+which is a little problem
 
-00:09:05.040 --> 00:09:07.000
+00:09:04.570 --> 00:09:06.660
+that we're just
 going to have to fix.
+
+00:09:14.730 --> 00:09:17.049
+[MUSIC]

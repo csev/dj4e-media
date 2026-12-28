@@ -1,1087 +1,1310 @@
 1
-00:00:00,000 --> 00:00:04,300
-And so, the many-to-many is a
-situation where you have sort of
+00:00:00,000 --> 00:00:03,380
+>> And so the many-to-many
+is a situation where you
 
 2
-00:00:04,300 --> 00:00:07,360
-somewhere between one infinity and
-somewhere between one infinity on
+00:00:03,380 --> 00:00:05,740
+have somewhere between one infinity
 
 3
-00:00:07,360 --> 00:00:08,000
-both sides.
+00:00:05,740 --> 00:00:08,000
+and somewhere between one
+infinity on both sides.
 
 4
-00:00:08,000 --> 00:00:13,663
+00:00:08,000 --> 00:00:12,120
 Now, what we need to do to model
-this is we can't really model
 
 5
-00:00:13,663 --> 00:00:14,760
-many-to-many
+00:00:12,120 --> 00:00:13,880
+this is we can't really model
 
 6
-00:00:14,760 --> 00:00:15,000
-in
+00:00:13,880 --> 00:00:16,640
+many-to-many in a
+relational database.
 
 7
-00:00:15,000 --> 00:00:19,273
-a relational database, so what
-we do is we break it into two
+00:00:16,640 --> 00:00:20,195
+So what we do is we break
+it into two one-to-many.
 
 8
-00:00:19,273 --> 00:00:20,200
-one-to-many's
+00:00:20,195 --> 00:00:22,410
+And we have a junction table.
 
 9
-00:00:20,200 --> 00:00:23,020
-and we have a junction table.
-
-10
-00:00:23,020 --> 00:00:25,160
+00:00:22,410 --> 00:00:24,860
 You could call this
 the author book table.
 
+10
+00:00:24,860 --> 00:00:27,385
+Later, I'll call this
+the author table,
+
 11
-00:00:25,160 --> 00:00:28,980
-Later I'll call this the author
-table, like, you know, who are the
+00:00:27,385 --> 00:00:29,720
+like who are the authors of?
 
 12
-00:00:28,980 --> 00:00:29,840
-authors of?
+00:00:29,720 --> 00:00:30,920
+You could call it authors of.
 
 13
-00:00:29,840 --> 00:00:33,600
-You could call it authors of,
-and it's a table that's a very short
+00:00:30,920 --> 00:00:33,840
+And it's a table that's
+a very short table,
 
 14
-00:00:33,600 --> 00:00:34,080
-table and
+00:00:33,840 --> 00:00:36,940
+and it really just says,
+this author authored this book,
 
 15
-00:00:34,080 --> 00:00:37,422
-it really just says, this author
-authored this book, this author
+00:00:36,940 --> 00:00:38,320
+this author authored this book,
 
 16
-00:00:37,422 --> 00:00:37,840
-authored
+00:00:38,320 --> 00:00:39,680
+this author authored this book.
 
 17
-00:00:37,840 --> 00:00:40,160
-this book, this author
-authored this book.
+00:00:39,680 --> 00:00:41,000
+And then within that,
 
 18
-00:00:40,160 --> 00:00:43,010
-And then within that, you can say
-for this book, who are all the
+00:00:41,000 --> 00:00:42,420
+you can say for this book,
 
 19
-00:00:43,010 --> 00:00:46,440
-authors, or for this author,
-what are all the books, right?
+00:00:42,420 --> 00:00:43,720
+who are the the authors or for
 
 20
-00:00:46,440 --> 00:00:50,000
-So we call it a connection table,
-we call it a join table,
+00:00:43,720 --> 00:00:46,160
+this author, what are all the books.
 
 21
-00:00:50,000 --> 00:00:53,840
-we call it a junction table,
-and in Django terminology,
+00:00:46,160 --> 00:00:48,445
+So we call it a connection table.
 
 22
-00:00:53,840 --> 00:00:56,200
-we'll call this a through table.
+00:00:48,445 --> 00:00:49,840
+We call it a join table.
 
 23
-00:00:56,200 --> 00:01:00,600
-But its purpose is to have two
-outbound one-to-many relationships
+00:00:49,840 --> 00:00:51,840
+We call it a junction table.
 
 24
-00:01:00,600 --> 00:01:04,800
-instead, and that basically is just
-our way of capturing a one-to-many.
+00:00:51,840 --> 00:00:53,905
+And in Django terminology,
 
 25
-00:01:04,800 --> 00:01:09,560
-And that's why I said one-to-many
-plus one-to-many equals many-to-many.
+00:00:53,905 --> 00:00:56,020
+we'll call this a through table.
 
 26
-00:01:09,560 --> 00:01:13,120
-Two-to-many would sound good,
-but many-to-many.
+00:00:56,020 --> 00:00:57,880
+But its purpose is to have
 
 27
-00:01:13,120 --> 00:01:17,500
-So here we are, and here are our two
-many-to-many relationships in our
+00:00:57,880 --> 00:01:00,820
+two outbound one-to-many
+relationships
 
 28
-00:01:17,500 --> 00:01:19,120
-local library application.
+00:01:00,820 --> 00:01:02,920
+that basically is just our way
 
 29
-00:01:19,120 --> 00:01:23,400
-So a book can have many authors, and
-an author can have many books, and
+00:01:02,920 --> 00:01:04,820
+of capturing a one-to-many.
 
 30
-00:01:23,400 --> 00:01:26,700
-that's what we're characterizing with
-this little one dot dot star, one
+00:01:04,820 --> 00:01:06,500
+And that's why I said one-to-many
 
 31
-00:01:26,700 --> 00:01:28,360
-dot dot star.
+00:01:06,500 --> 00:01:09,435
+plus one-to-many
+equals many-to-many.
 
 32
-00:01:28,360 --> 00:01:32,960
-And the same is true, like a genre
-can be associated with many books.
+00:01:09,435 --> 00:01:10,880
+Two-to- many would sound good,
 
 33
-00:01:32,960 --> 00:01:36,120
-And interestingly, the zero
-dot dot star, that's special,
+00:01:10,880 --> 00:01:13,980
+but many-to-many. So here we are.
 
 34
-00:01:36,120 --> 00:01:40,110
-where the book connects to genre,
-and it's zero dot dot star coming out
+00:01:13,980 --> 00:01:17,060
+And here are our
+many-to-many relationships
 
 35
-00:01:40,110 --> 00:01:41,520
-of the book.
+00:01:17,060 --> 00:01:18,940
+in our local library application.
 
 36
-00:01:41,520 --> 00:01:44,200
-That means it's a minimum of zero.
+00:01:18,940 --> 00:01:21,100
+So a book can have
 
 37
-00:01:44,200 --> 00:01:49,640
-And all that's really capturing
-is that a book can have no genres,
+00:01:21,100 --> 00:01:23,960
+many authors and an author can have
+many books, and that's what we're
 
 38
-00:01:49,640 --> 00:01:52,260
+00:01:23,960 --> 00:01:26,630
+characterizing with
+this little 1..*, 1..*.
+
+39
+00:01:27,420 --> 00:01:30,060
+And the same is true. A genre
+
+40
+00:01:30,060 --> 00:01:32,760
+can be associated with many books.
+
+41
+00:01:32,760 --> 00:01:36,140
+And interestingly,
+this 0..*, that's special,
+
+42
+00:01:36,140 --> 00:01:38,100
+where the book connects to genre
+
+43
+00:01:38,100 --> 00:01:41,160
+and it's 0..* coming
+out of the book,
+
+44
+00:01:41,160 --> 00:01:43,960
+that means it's a minimum of zero.
+
+45
+00:01:43,960 --> 00:01:45,980
+And all that's really capturing is
+
+46
+00:01:45,980 --> 00:01:49,270
+that a book can have no genres,
+
+47
+00:01:49,270 --> 00:01:52,030
 but a book must have
 at least one author.
 
-39
-00:01:52,260 --> 00:01:55,440
-And whether that's true or not,
-that's what this data model is saying.
-
-40
-00:01:55,440 --> 00:01:59,660
-This data model is saying all
-books have at least one author, but
-
-41
-00:01:59,660 --> 00:02:03,400
-they have zero or more genres,
-but they have one or more authors.
-
-42
-00:02:03,400 --> 00:02:07,940
-And that's the subtle difference
-between zero dot dot star and one dot
-
-43
-00:02:07,940 --> 00:02:08,800
-dot star.
-
-44
-00:02:08,800 --> 00:02:14,560
-And that's the kinda clever little
-application features that these
-
-45
-00:02:14,560 --> 00:02:17,520
-applications can, these data
-models can capture beautifully.
-
-46
-00:02:17,520 --> 00:02:21,910
-And we'll see in a second how that
-turns into a Django model that is
-
-47
-00:02:21,910 --> 00:02:24,200
-then a business rule for the data.
-
 48
-00:02:24,200 --> 00:02:30,560
-And so this is how it works.
+00:01:52,030 --> 00:01:53,850
+And whether that's true or not,
 
 49
-00:02:30,560 --> 00:02:34,520
-We're gonna create two tables,
-the book table and the author table.
+00:01:53,850 --> 00:01:55,490
+that's what this
+data model is saying.
 
 50
-00:02:34,520 --> 00:02:37,720
-And every table's gonna,
-every row's gonna have an ID,
+00:01:55,490 --> 00:01:57,235
+This data model is saying,
 
 51
-00:02:37,720 --> 00:02:40,160
-auto increment, primary key column.
+00:01:57,235 --> 00:01:59,330
+all books have at least one author,
 
 52
-00:02:40,160 --> 00:02:44,080
-And then we're gonna have these
-outbound foreign keys from authored.
+00:01:59,330 --> 00:02:01,850
+but they have zero or more genres,
 
 53
-00:02:44,080 --> 00:02:47,940
-Again, the authored table is
-the start of the arrow, so
+00:02:01,850 --> 00:02:03,380
+but they have one or more authors.
 
 54
-00:02:47,940 --> 00:02:50,480
-it's the one that has the
-foreign key column in it.
+00:02:03,380 --> 00:02:08,280
+And that's the subtle difference
+between 0..* and 1..*.
 
 55
-00:02:50,480 --> 00:02:54,240
-And the destination of the arrow is
-a primary key in that other table.
+00:02:08,280 --> 00:02:13,050
+And that's the clever
+little application features
 
 56
-00:02:54,240 --> 00:02:58,000
-Now, what we're gonna do is,
-and we'll see how this works,
+00:02:13,050 --> 00:02:17,550
+that these data models
+can capture beautifully.
 
 57
-00:02:58,000 --> 00:03:03,160
-is that Django allows us to create
-these kind of virtual attributes.
+00:02:17,550 --> 00:02:20,110
+And we'll see in a second
+how that turns into
 
 58
-00:03:03,160 --> 00:03:06,500
-And we'll name them cleverly,
-the name of them doesn't matter.
+00:02:20,110 --> 00:02:25,150
+a Django model that is then
+a business rule for the data.
 
 59
-00:03:06,500 --> 00:03:09,400
-But we'll basically
-say inside of author,
+00:02:27,510 --> 00:02:30,110
+And so this is how it works.
 
 60
-00:03:09,400 --> 00:03:14,640
-we're going to have an attribute
-of books, which is automatically
+00:02:30,110 --> 00:02:32,530
+We're going to create two tables,
 
 61
-00:03:14,640 --> 00:03:17,720
-going to be populated by all
-the books the author wrote.
+00:02:32,530 --> 00:02:34,540
+the book table and the author table.
 
 62
-00:03:17,720 --> 00:03:20,640
-And in book, there'll be
-this little virtual thing.
+00:02:34,540 --> 00:02:38,510
+And every row is going to
+have an id, auto increment,
 
 63
-00:03:20,640 --> 00:03:24,200
-It's actually computed, it's not
-stored, it's actually computed
+00:02:38,510 --> 00:02:40,990
+primary key column,
+and then we're going to have
 
 64
-00:03:24,200 --> 00:03:26,680
-based on reading the authored table.
+00:02:40,990 --> 00:02:43,885
+these outbound foreign
+keys from author.
 
 65
-00:03:26,680 --> 00:03:29,540
+00:02:43,885 --> 00:02:47,610
+Again, the author table
+is the start of the arrow,
+
+66
+00:02:47,610 --> 00:02:50,270
+so it's the one that has the
+foreign key column in it,
+
+67
+00:02:50,270 --> 00:02:52,050
+and the destination of the arrow is
+
+68
+00:02:52,050 --> 00:02:54,805
+a primary key in that other table.
+
+69
+00:02:54,805 --> 00:02:56,900
+Now, what we're going to do and
+
+70
+00:02:56,900 --> 00:02:58,645
+we'll see how this works is that
+
+71
+00:02:58,645 --> 00:03:02,980
+Django allows us to create
+these virtual attributes,
+
+72
+00:03:02,980 --> 00:03:04,580
+and we'll name them cleverly.
+
+73
+00:03:04,580 --> 00:03:06,300
+The name of them doesn't matter.
+
+74
+00:03:06,300 --> 00:03:09,440
+But we'll basically say,
+inside of author,
+
+75
+00:03:09,440 --> 00:03:12,620
+we're going to have
+an attribute of books,
+
+76
+00:03:12,620 --> 00:03:15,040
+which is automatically going to
+
+77
+00:03:15,040 --> 00:03:17,540
+be populated by all the
+books the author wrote.
+
+78
+00:03:17,540 --> 00:03:18,840
+And in book, there'll be
+
+79
+00:03:18,840 --> 00:03:21,580
+this little virtual thing.
+It's actually computed.
+
+80
+00:03:21,580 --> 00:03:23,120
+It's not stored. It's actually
+
+81
+00:03:23,120 --> 00:03:26,220
+computed based on
+reading the author table.
+
+82
+00:03:26,220 --> 00:03:29,520
 It'll be authors,
 which is a list of all the authors.
 
-66
-00:03:29,540 --> 00:03:32,360
-And so this is a convenient way,
-because in Django,
+83
+00:03:29,520 --> 00:03:32,460
+And so this is a convenient
+way because in Django,
 
-67
-00:03:32,360 --> 00:03:35,880
-they kinda wanna hide this
-middle table, it exists.
+84
+00:03:32,460 --> 00:03:35,430
+they want to hide this
+middle table. It exists.
 
-68
-00:03:35,880 --> 00:03:42,600
-And as a matter of fact, you can
-write, drop my pen, drop my pen.
-
-69
-00:03:42,600 --> 00:03:44,400
+85
+00:03:35,430 --> 00:03:43,960
+Ooh, drop my pen.
 Pick the pen back up.
 
-70
-00:03:44,400 --> 00:03:46,120
+86
+00:03:43,960 --> 00:03:46,020
 Make sure the audio
 is still working.
 
-71
-00:03:46,120 --> 00:03:47,120
-Is the audio still working?
-
-72
-00:03:47,120 --> 00:03:49,040
-Yeah, it is, audio's still working.
-
-73
-00:03:49,040 --> 00:03:50,360
-Life's good.
-
-74
-00:03:50,360 --> 00:03:51,760
-Sorry about that
-slight interruption.
-
-75
-00:03:51,760 --> 00:03:57,280
-So Django tends to wanna
-hide this through table.
-
-76
-00:03:57,280 --> 00:03:59,910
-And you can actually define models
-where you don't even give that a
-
-77
-00:03:59,910 --> 00:04:01,040
-name and it makes one up.
-
-78
-00:04:01,040 --> 00:04:04,920
-It still exists, it exists
-exactly like it's shown here.
-
-79
-00:04:04,920 --> 00:04:08,440
-But I would rather, in my data
-model, show you this table so
-
-80
-00:04:08,440 --> 00:04:10,480
-you have a better understanding.
-
-81
-00:04:10,480 --> 00:04:14,000
-But if you see other data models
-where they don't explicitly mention
-
-82
-00:04:14,000 --> 00:04:14,880
-this and
-
-83
-00:04:14,880 --> 00:04:18,520
-just have a many to many, and it
-actually makes this table up for you.
-
-84
-00:04:18,520 --> 00:04:23,520
-So don't get all freaked out if
-you see a model that doesn't have
-
-85
-00:04:23,520 --> 00:04:27,400
-the through table explicitly
-modeled. I like to do it.
-
-86
-00:04:27,400 --> 00:04:28,640
-So here we go.
-
 87
-00:04:28,640 --> 00:04:30,400
-So here we have some models.
+00:03:46,020 --> 00:03:47,780
+Is the audio still working?
+Yeah, it is.
 
 88
-00:04:30,400 --> 00:04:34,040
-So we have the book field.
+00:03:47,780 --> 00:03:49,980
+Audio is still working. Life's good.
 
 89
-00:04:34,040 --> 00:04:35,600
-The title is just a bit of the book.
+00:03:49,980 --> 00:03:52,360
+Sorry about that slide interruption.
 
 90
-00:04:35,600 --> 00:04:41,160
-Then authors is a many to many
-field going toward the author table.
+00:03:52,360 --> 00:03:57,020
+So Django tends to want to
+hide this through table,
 
 91
-00:04:41,160 --> 00:04:43,040
-That's the far one.
+00:03:57,020 --> 00:03:58,420
+and you can actually define
 
 92
-00:04:43,040 --> 00:04:44,720
-But the through table is authored.
+00:03:58,420 --> 00:04:00,200
+models where you don't
+even give that a name,
 
 93
-00:04:44,720 --> 00:04:46,760
-So the intermediate table,
-the junction table,
+00:04:00,200 --> 00:04:02,240
+and it makes one up.
+It still exists.
 
 94
-00:04:46,760 --> 00:04:50,040
-the through table is
-the authored table.
+00:04:02,240 --> 00:04:04,680
+It exists exactly
+like it's shown here,
 
 95
-00:04:50,040 --> 00:04:51,640
-The author is on the other side.
+00:04:04,680 --> 00:04:07,320
+but I would rather,
+in my data model,
 
 96
-00:04:51,640 --> 00:04:54,880
-The author has a name and
-it has books, which is,
+00:04:07,320 --> 00:04:10,180
+show you this table so you
+have a better understanding.
 
 97
-00:04:54,880 --> 00:04:57,960
-this books is this kind of virtual
-set in there that's a many to many
+00:04:10,180 --> 00:04:12,940
+But if you see other data
+models where they don't
 
 98
-00:04:57,960 --> 00:04:59,080
-field
+00:04:12,940 --> 00:04:16,380
+explicitly mention this and
+just have a many-to-many,
 
 99
-00:04:59,080 --> 00:05:03,520
-derived pointing at the book table
-with a through table of authored.
+00:04:16,380 --> 00:04:18,585
+and it actually makes
+this table up for you.
 
 100
-00:05:03,520 --> 00:05:08,960
-So we mentioned the junction table
-the same in both of these, right?
+00:04:18,585 --> 00:04:22,090
+So don't get all freaked out if you
 
 101
-00:05:08,960 --> 00:05:12,600
-So this is going from one to the
-other and this is kind of going back.
+00:04:22,090 --> 00:04:23,470
+see a model that doesn't have
 
 102
-00:05:12,600 --> 00:05:14,960
-And these are like virtual.
+00:04:23,470 --> 00:04:26,210
+the through table
+explicitly modeled.
 
 103
-00:05:14,960 --> 00:05:21,440
-It's not data that's stored
-in each row of the book table.
+00:04:26,210 --> 00:04:28,310
+I like to do it. So here we go.
 
 104
-00:05:21,440 --> 00:05:25,200
-It is data which is derived
-for you if you ask for it.
+00:04:28,310 --> 00:04:30,170
+So here we have some models.
 
 105
-00:05:25,200 --> 00:05:28,050
-When you retrieve a book, you can
-say, what are the authors of this
+00:04:30,170 --> 00:04:33,690
+So we have the book field.
 
 106
-00:05:28,050 --> 00:05:30,680
-book? It's a convenience in a way.
+00:04:33,690 --> 00:04:35,590
+The title is just a bit of the book.
 
 107
-00:05:30,680 --> 00:05:33,440
+00:04:35,590 --> 00:04:38,550
+Then authors is a
+many-to-many field.
+
+108
+00:04:38,550 --> 00:04:42,670
+Going toward the author table.
+That's the far one.
+
+109
+00:04:42,670 --> 00:04:44,740
+But the through table is authored.
+
+110
+00:04:44,740 --> 00:04:45,890
+So the intermediate table,
+
+111
+00:04:45,890 --> 00:04:47,290
+the junction table, the through
+
+112
+00:04:47,290 --> 00:04:49,550
+table is the author table.
+
+113
+00:04:49,550 --> 00:04:51,790
+The author is on the other side.
+
+114
+00:04:51,790 --> 00:04:54,425
+The author has a name,
+and it has books,
+
+115
+00:04:54,425 --> 00:04:57,270
+his books is this virtual
+set in there that's
+
+116
+00:04:57,270 --> 00:05:00,470
+a many-to-many field
+derived pointing
+
+117
+00:05:00,470 --> 00:05:04,170
+at the book table with a
+through table of authors.
+
+118
+00:05:04,170 --> 00:05:06,310
+We mentioned the junction table the
+
+119
+00:05:06,310 --> 00:05:08,580
+same in both of these.
+
+120
+00:05:08,580 --> 00:05:10,990
+So this is going from
+one to the other,
+
+121
+00:05:10,990 --> 00:05:13,320
+and this is going back.
+
+122
+00:05:13,320 --> 00:05:16,930
+It's not data that's stored in
+
+123
+00:05:16,930 --> 00:05:20,990
+each row of the book table,
+
+124
+00:05:20,990 --> 00:05:24,970
+it is data which is derived
+for you if you ask for it.
+
+125
+00:05:24,970 --> 00:05:26,590
+When you retrieve a book,
+you can say,
+
+126
+00:05:26,590 --> 00:05:28,310
+what are the authors of this book?
+
+127
+00:05:28,310 --> 00:05:30,290
+It's a convenience, in a way.
+
+128
+00:05:30,290 --> 00:05:33,450
 And it also is telling Django
 about the foreign keys and
 
-108
-00:05:33,440 --> 00:05:35,990
-where to store the foreign keys and
-the fact that it's a many to many
-
-109
-00:05:35,990 --> 00:05:42,000
-field. That's all setting up
-this stuff so that Django,
-
-110
-00:05:42,000 --> 00:05:44,320
-when you start putting
-stuff in these tables,
-
-111
-00:05:44,320 --> 00:05:47,760
-Django automatically puts the
-right stuff into those tables.
-
-112
-00:05:47,760 --> 00:05:50,520
-And like I said, here's the
-through table I called authored.
-
-113
-00:05:50,520 --> 00:05:52,200
-I thought that was kind of clever.
-
-114
-00:05:52,200 --> 00:05:56,220
-And the through table is modeled as
-foreign key this way, foreign key
-
-115
-00:05:56,220 --> 00:05:58,840
-that way. So that's
-not a many to many.
-
-116
-00:05:58,840 --> 00:06:02,400
-It's a foreign key, but I've named
-these and I matched these things up.
-
-117
-00:06:02,400 --> 00:06:07,040
-Now the on delete cascade is
-the same as the other one.
-
-118
-00:06:07,040 --> 00:06:10,080
-These are now just,
-these are two one to many's, right?
-
-119
-00:06:10,080 --> 00:06:13,040
-The through table has a one to many
-going this way and a one to many
-
-120
-00:06:13,040 --> 00:06:13,560
-going that way.
-
-121
-00:06:13,560 --> 00:06:19,760
-And on delete cascade, and so just
-the whole idea of a book author
-
-122
-00:06:19,760 --> 00:06:25,200
-combination is if the authors are
-deleted, if you delete an author,
-
-123
-00:06:25,200 --> 00:06:28,120
-you wanna delete all the entries in
-the authored table that correspond
-
-124
-00:06:28,120 --> 00:06:29,120
-to that author.
-
-125
-00:06:29,120 --> 00:06:32,880
-If we do delete a book, you wanna
-delete automatically all the entries
-
-126
-00:06:32,880 --> 00:06:33,520
-in that.
-
-127
-00:06:33,520 --> 00:06:37,960
-And so that's what on delete cascade
-means in the authored table, and
-
-128
-00:06:37,960 --> 00:06:41,820
-that's clean this table up if things
-are deleted but from the outside
-
 129
-00:06:41,820 --> 00:06:42,320
-to table.
+00:05:33,450 --> 00:05:34,730
+where to store the foreign keys and
 
 130
-00:06:42,320 --> 00:06:46,280
-So that automatic cleanup is done
-for us, which is quite nice, and
+00:05:34,730 --> 00:05:36,530
+the fact that it's a
+many-to-many field.
 
 131
-00:06:46,280 --> 00:06:49,520
-we just request that with
-this on delete statement.
+00:05:36,530 --> 00:05:39,495
+That's all setting up
 
 132
-00:06:49,520 --> 00:06:54,000
-So, I don't know,
-that's a beautiful thing.
+00:05:39,495 --> 00:05:42,280
+this stuff so that when
 
 133
-00:06:54,000 --> 00:06:56,400
-That is a beautiful thing.
+00:05:42,280 --> 00:05:43,920
+you start putting
+stuff in these tables,
 
 134
-00:06:58,440 --> 00:07:00,440
-It's so pure and so simple.
+00:05:43,920 --> 00:05:46,240
+Django automatically
+puts the right stuff
 
 135
-00:07:00,440 --> 00:07:05,000
-And I don't like it when you don't
-put the authored table in there,
+00:05:46,240 --> 00:05:47,500
+into those tables.
 
 136
-00:07:05,000 --> 00:07:08,280
-cuz you can sort of do this and then
-it'll make the authored table up,
+00:05:47,500 --> 00:05:49,040
+And like I said, here's
 
 137
-00:07:08,280 --> 00:07:08,440
-but
+00:05:49,040 --> 00:05:50,530
+the through table I called authored.
 
 138
-00:07:08,440 --> 00:07:10,820
-then there's certain things that
-don't work as well, and I don't like
+00:05:50,530 --> 00:05:51,960
+I thought that was clever.
 
 139
-00:07:10,820 --> 00:07:17,040
-that. Okay, so let's just say
-we created this models.py file.
+00:05:51,960 --> 00:05:54,380
+And the through table is modeled
 
 140
-00:07:17,040 --> 00:07:20,603
-Of course, in dg4e samples,
-if you checked it out and you ran
+00:05:54,380 --> 00:05:56,720
+as foreign key this way,
+foreign key that way.
 
 141
-00:07:20,603 --> 00:07:21,480
-makemigrations,
+00:05:56,720 --> 00:05:58,625
+So that's not a many-to-many.
 
 142
-00:07:21,480 --> 00:07:23,040
-it run makes them all.
+00:05:58,625 --> 00:06:00,060
+It's a foreign key, but I've
 
 143
-00:07:23,040 --> 00:07:26,280
-But let's just say this is the
-first time you run makemigrations.
+00:06:00,060 --> 00:06:02,140
+named these and I
+match these things up.
 
 144
-00:07:26,280 --> 00:07:28,360
-And then you'd see that it's
-creating the migrations.
+00:06:02,140 --> 00:06:07,090
+Now, the on delete cascade
+is the same as the other one.
 
 145
-00:07:28,360 --> 00:07:31,600
-And then you'd do the migrate, which
-of course, as we talked about in
+00:06:07,090 --> 00:06:09,720
+These are two one-to-many.
 
 146
-00:07:31,600 --> 00:07:34,880
-the previous lecture, that is
-what takes from the migrations and
+00:06:09,720 --> 00:06:11,100
+The through table has
 
 147
-00:07:34,880 --> 00:07:36,380
-then upstates the database.
+00:06:11,100 --> 00:06:12,420
+a one-to-many going this
 
 148
-00:07:36,380 --> 00:07:40,320
-And both the make migrations and
+00:06:12,420 --> 00:06:14,310
+way and a one-to-many
+going that way.
 
 149
-00:07:40,320 --> 00:07:43,960
-the migrate are checking to see
-which ones have already been done.
+00:06:14,310 --> 00:06:18,890
+And so the whole idea of
 
 150
-00:07:43,960 --> 00:07:48,950
-So makemigrations is looking for
-changes or deltas in the models.py
+00:06:18,890 --> 00:06:25,030
+a book author combination
+is if you delete an author,
 
 151
-00:07:48,950 --> 00:07:52,800
-file. And the migrate is looking
-for deltas in the migrations.
+00:06:25,030 --> 00:06:26,710
+you want to delete
+all the entries in
 
 152
-00:07:52,800 --> 00:07:57,320
-And again, remember that the list
-of the things that both of these is
+00:06:26,710 --> 00:06:28,930
+the author table that
+correspond to that author.
 
 153
-00:07:57,320 --> 00:08:01,040
-looking at is based on
-the settings.py file.
+00:06:28,930 --> 00:06:30,230
+If we do delete a book,
 
 154
-00:08:01,040 --> 00:08:05,000
-And it's the installed apps
-variable in the settings.py file.
+00:06:30,230 --> 00:06:33,310
+you want to delete automatically
+all the entries in that.
 
 155
-00:08:05,000 --> 00:08:08,160
+00:06:33,310 --> 00:06:34,830
+And so that's what on
+
+156
+00:06:34,830 --> 00:06:37,870
+delete cascade means
+in the authored table.
+
+157
+00:06:37,870 --> 00:06:39,570
+And that cleans this table up
+
+158
+00:06:39,570 --> 00:06:42,410
+if things are deleted from
+the outside two tables.
+
+159
+00:06:42,410 --> 00:06:44,050
+So that automatic cleanup
+
+160
+00:06:44,050 --> 00:06:46,190
+is done for us, which is quite nice.
+
+161
+00:06:46,190 --> 00:06:49,530
+And we just request that with
+this on delete statement.
+
+162
+00:06:49,530 --> 00:06:54,920
+So I don't know.
+That's a beautiful thing.
+
+163
+00:06:57,440 --> 00:07:01,260
+It's so pure and so simple.
+
+164
+00:07:01,260 --> 00:07:03,420
+And I don't like it when you don't
+
+165
+00:07:03,420 --> 00:07:04,680
+put the authored table in there,
+
+166
+00:07:04,680 --> 00:07:06,540
+because you can do this,
+
+167
+00:07:06,540 --> 00:07:08,320
+and then it'll make
+the authored table up,
+
+168
+00:07:08,320 --> 00:07:09,540
+but then there's certain things that
+
+169
+00:07:09,540 --> 00:07:12,040
+don't work as well,
+and I don't like that.
+
+170
+00:07:12,710 --> 00:07:16,865
+So let's just say we
+created this model.py file.
+
+171
+00:07:16,865 --> 00:07:19,690
+Of course, in DJ4E samples,
+
+172
+00:07:19,690 --> 00:07:21,560
+if you checked it out and
+you ran makemigrations,
+
+173
+00:07:21,560 --> 00:07:22,720
+it run makes them all.
+
+174
+00:07:22,720 --> 00:07:24,200
+But let's just say this is
+
+175
+00:07:24,200 --> 00:07:26,140
+the first time you'd
+run makemigrations,
+
+176
+00:07:26,140 --> 00:07:28,300
+and then you'd see that it's
+creating the migrations,
+
+177
+00:07:28,300 --> 00:07:29,540
+and then you'd do the migrate,
+
+178
+00:07:29,540 --> 00:07:30,960
+which, of course, as we
+
+179
+00:07:30,960 --> 00:07:32,480
+talked about in the
+previous lecture,
+
+180
+00:07:32,480 --> 00:07:34,480
+that is what takes
+from the migrations
+
+181
+00:07:34,480 --> 00:07:37,080
+and then upstates the database.
+
+182
+00:07:37,080 --> 00:07:40,160
+And both makemigrations and
+
+183
+00:07:40,160 --> 00:07:42,040
+the migrate are checking
+
+184
+00:07:42,040 --> 00:07:43,940
+to see which ones have
+already been done.
+
+185
+00:07:43,940 --> 00:07:46,180
+So makemigrations is looking for
+
+186
+00:07:46,180 --> 00:07:49,100
+changes or Deltas in
+the models.py file,
+
+187
+00:07:49,100 --> 00:07:52,380
+and the migrate is looking
+for Deltas in the migrations.
+
+188
+00:07:52,380 --> 00:07:56,640
+And again, remember that
+the list of the things that
+
+189
+00:07:56,640 --> 00:07:58,360
+both of these are
+looking at is based on
+
+190
+00:07:58,360 --> 00:08:00,850
+the settings.py file,
+
+191
+00:08:00,850 --> 00:08:02,400
+and it's the installed
+
+192
+00:08:02,400 --> 00:08:05,060
+apps variable in the
+settings.py file.
+
+193
+00:08:05,060 --> 00:08:08,120
 So I put this note in because
 students are always saying,
 
-156
-00:08:08,160 --> 00:08:09,920
-my makemigrations
+194
+00:08:08,120 --> 00:08:09,880
+My makemigrations
 didn't do anything.
 
-157
-00:08:09,920 --> 00:08:11,200
+195
+00:08:09,880 --> 00:08:11,200
 Well, there's one of two reasons.
 
-158
-00:08:11,200 --> 00:08:16,040
+196
+00:08:11,200 --> 00:08:13,235
 It either is not in the settings.py
+
+197
+00:08:13,235 --> 00:08:15,840
 file or it's already done.
 
-159
-00:08:16,040 --> 00:08:19,330
-So I don't know which of those it
-is, but those are the two things to
+198
+00:08:15,840 --> 00:08:18,220
+So I don't know
+which of those it is,
 
-160
-00:08:19,330 --> 00:08:19,680
-look for.
+199
+00:08:18,220 --> 00:08:19,660
+but those are the two
+things to look for.
 
-161
-00:08:19,680 --> 00:08:23,680
-If you think you're running a make
-migrations and it's not running,
+200
+00:08:19,660 --> 00:08:21,900
+If you think you're
+running a makemigrations
 
-162
-00:08:23,680 --> 00:08:27,040
-it either already ran,
-which is fine, that's totally fine.
+201
+00:08:21,900 --> 00:08:23,600
+and it's not running,
 
-163
-00:08:27,040 --> 00:08:32,920
-Or you forgot to add it
-to settings.py, so, okay.
+202
+00:08:23,600 --> 00:08:24,960
+it either already ran, which
 
-164
-00:08:32,920 --> 00:08:36,960
-So here's just a few things that
-we can do in the shell, right?
+203
+00:08:24,960 --> 00:08:26,860
+is fine. That's totally fine.
 
-165
-00:08:36,960 --> 00:08:39,320
-Again, Python 3 manage.py shell.
+204
+00:08:26,860 --> 00:08:29,835
+Or you forgot to add
+it to settings.py.
 
-166
-00:08:39,320 --> 00:08:42,480
-You gotta run this from the
-folder that has manage.py in it,
+205
+00:08:29,835 --> 00:08:36,380
+So here's just a few things
+that we can do in the shell.
 
-167
-00:08:42,480 --> 00:08:45,640
+206
+00:08:36,380 --> 00:08:39,370
+Again, python3 manage.py shell.
+
+207
+00:08:39,370 --> 00:08:40,830
+You got to run this from the folder
+
+208
+00:08:40,830 --> 00:08:42,490
+that has manage.py in it,
+
+209
+00:08:42,490 --> 00:08:45,605
 which is the project folder.
 
-168
-00:08:45,640 --> 00:08:48,160
+210
+00:08:45,605 --> 00:08:47,700
 Projects have many applications.
 
-169
-00:08:48,160 --> 00:08:52,440
-And so because the manage.py shell
-starts up in preloads, again,
+211
+00:08:47,700 --> 00:08:49,580
+And so, because the
 
-170
-00:08:52,440 --> 00:08:57,540
-the manage.py shell reads all of
-the apps that are in settings.py,
+212
+00:08:49,580 --> 00:08:52,745
+manage.py shell starts
+up in pre loads, again,
 
-171
-00:08:57,540 --> 00:09:01,480
-loads their models, and a few other
-things from those preloads them.
+213
+00:08:52,745 --> 00:08:54,820
+manage.py shell reads all of
 
-172
-00:09:01,480 --> 00:09:07,160
+214
+00:08:54,820 --> 00:08:57,400
+the apps that are in setting.py,
+
+215
+00:08:57,400 --> 00:08:58,780
+loads their models, and
+
+216
+00:08:58,780 --> 00:09:01,280
+a few other things from those,
+pre loads them.
+
+217
+00:09:01,280 --> 00:09:04,090
 And so that's why bookmany.models
-exists at the very first line here.
 
-173
-00:09:07,160 --> 00:09:09,960
-Because Django,
-in a sense, has woke up and
+218
+00:09:04,090 --> 00:09:06,540
+exist at the very first line
 
-174
-00:09:09,960 --> 00:09:13,320
-preloaded all of the classes
-and things that are there.
+219
+00:09:06,540 --> 00:09:08,860
+here because Django in a sense,
 
-175
-00:09:13,320 --> 00:09:17,720
+220
+00:09:08,860 --> 00:09:10,600
+has woke up and pre loaded
+
+221
+00:09:10,600 --> 00:09:13,080
+all of the classes and
+things that are there.
+
+222
+00:09:13,080 --> 00:09:15,600
 So it's in a Django application,
+
+223
+00:09:15,600 --> 00:09:18,580
 not just in a Python shell.
 
-176
-00:09:20,120 --> 00:09:24,480
-So we import bookmany as the
-name of the application, and
+224
+00:09:19,140 --> 00:09:24,200
+So we import bookmany as
+the name of the application,
 
-177
-00:09:24,480 --> 00:09:27,240
-the models are book
+225
+00:09:24,200 --> 00:09:26,880
+and the models are book
 author and authored.
 
-178
-00:09:27,240 --> 00:09:30,800
-So some of this hopefully is
-starting to look familiar to you.
+226
+00:09:26,880 --> 00:09:28,520
+So some of this
 
-179
-00:09:30,800 --> 00:09:36,200
+227
+00:09:28,520 --> 00:09:30,520
+hopefully is starting
+to look familiar to you.
+
+228
+00:09:30,520 --> 00:09:33,280
 We create an object of type book,
-book model, the title's networking.
 
-180
-00:09:36,200 --> 00:09:37,120
-And then we save it.
+229
+00:09:33,280 --> 00:09:37,040
+book model, the titles networking,
+and then we save it.
 
-181
-00:09:37,120 --> 00:09:40,600
-Remember, save is a thing that
-transmits the in-memory object into the
+230
+00:09:37,040 --> 00:09:39,040
+Remember, save is a
+thing that transmits
 
-182
-00:09:40,600 --> 00:09:41,840
-database and
+231
+00:09:39,040 --> 00:09:40,560
+the in memory object into
 
-183
-00:09:41,840 --> 00:09:43,800
-populates that ID field.
+232
+00:09:40,560 --> 00:09:43,500
+the database and
+populates that id field.
 
-184
-00:09:43,800 --> 00:09:45,960
+233
+00:09:43,500 --> 00:09:45,780
 And when you start
 linking these together,
 
-185
-00:09:45,960 --> 00:09:48,520
-populating the ID field
+234
+00:09:45,780 --> 00:09:48,125
+populating the id field
 is very important.
 
-186
-00:09:48,520 --> 00:09:51,520
-We do a Raspberry Pi book,
+235
+00:09:48,125 --> 00:09:51,135
+You do a Raspberry Pi
+book and we save that.
+
+236
+00:09:51,135 --> 00:09:53,540
+And now we're going
+to make an author for
+
+237
+00:09:53,540 --> 00:09:55,220
+Kristen and save that
+
+238
+00:09:55,220 --> 00:09:57,280
+and an author for me,
 and we save that.
 
-187
-00:09:51,520 --> 00:09:55,360
-And now we're gonna make an
-author for Kristen, and save that.
+239
+00:09:57,280 --> 00:10:01,020
+And so at this point,
+we have made two authors,
 
-188
-00:09:55,360 --> 00:09:57,600
-And author for me, and we save that.
+240
+00:10:01,020 --> 00:10:02,720
+and we've made two books,
 
-189
-00:09:57,600 --> 00:10:02,920
-And so at this point, we have made
-two authors, and we made two books.
+241
+00:10:02,720 --> 00:10:06,010
+but now we have to
+connect them together.
 
-190
-00:10:02,920 --> 00:10:06,600
-But now we have to connect
-them together, okay?
+242
+00:10:06,010 --> 00:10:08,100
+And so what we're
+going to basically say
 
-191
-00:10:06,600 --> 00:10:09,680
-And so what we're gonna basically
-say is we're gonna create an authored
+243
+00:10:08,100 --> 00:10:10,400
+is we're going to create
+an authored record,
 
-192
-00:10:09,680 --> 00:10:10,680
-record,
+244
+00:10:10,400 --> 00:10:12,800
+a record and author with a book
 
-193
-00:10:10,680 --> 00:10:15,060
-a record and author, with a book of
-B connecting book B1 with author A2
+245
+00:10:12,800 --> 00:10:15,770
+connecting Book b1 with
+author a2 and save.
 
-194
-00:10:15,060 --> 00:10:16,080
-and save it.
+246
+00:10:15,770 --> 00:10:17,235
+Then book b2,
 
-195
-00:10:16,080 --> 00:10:19,440
-Then book B2 connected with
-author A1 and save that.
+247
+00:10:17,235 --> 00:10:19,300
+connected with author
+a1 and save that.
 
-196
-00:10:19,440 --> 00:10:22,240
-Book B2 connected with
-author A1 and save that.
+248
+00:10:19,300 --> 00:10:22,040
+Book b2, connected with
+author a1 and save that.
 
-197
-00:10:22,240 --> 00:10:25,280
+249
+00:10:22,040 --> 00:10:25,040
 So that's throwing three
-records into the authored table,
+records into the author table,
 
-198
-00:10:25,280 --> 00:10:28,320
+250
+00:10:25,040 --> 00:10:28,620
 making those connections,
 setting the foreign keys.
 
-199
-00:10:28,320 --> 00:10:34,440
-So like it's just reading the ID
-field from these A1, A2, and B1, B2.
+251
+00:10:28,620 --> 00:10:32,405
+So it's just reading the
+id field from these a1,
 
-200
-00:10:34,440 --> 00:10:39,360
-And it's like inserting records into
-the authored table in the book_id
+252
+00:10:32,405 --> 00:10:34,340
+a2 and b1, b2.
 
-201
-00:10:39,360 --> 00:10:41,200
-and the author_id, right?
+253
+00:10:34,340 --> 00:10:37,400
+And that's like inserting
+records into the author table
 
-202
-00:10:42,800 --> 00:10:46,840
-Now, remember that in book, we have
-this virtual set called authors, and
+254
+00:10:37,400 --> 00:10:41,835
+in the book_id and the author_id.
 
-203
-00:10:46,840 --> 00:10:50,000
-in author, we have this
+255
+00:10:41,835 --> 00:10:44,400
+Now, remember that in book,
+
+256
+00:10:44,400 --> 00:10:46,600
+we have this virtual
+set called authors,
+
+257
+00:10:46,600 --> 00:10:49,520
+and in author, we have this
 virtual set called books.
 
-204
-00:10:50,000 --> 00:10:53,160
-Again, that's not actually stored in
-the book table or the books table.
+258
+00:10:49,520 --> 00:10:51,240
+Again, that's not actually
 
-205
-00:10:53,160 --> 00:10:57,580
-It is generated by reading through
-the appropriate things in the author
+259
+00:10:51,240 --> 00:10:53,140
+stored in the book table
+or the books table.
 
-206
-00:10:57,580 --> 00:10:59,200
-table. That's how it's generated.
+260
+00:10:53,140 --> 00:10:55,017
+It is generated by
+myStudents.Add(newStudent);
 
-207
-00:10:59,200 --> 00:11:09,720
-So if we say for book1.authors, this
-is like that little virtual thing.
+261
+00:10:55,017 --> 00:10:56,980
+reading through the
+appropriate things
 
-208
-00:11:09,720 --> 00:11:14,100
-And it reads all of the corresponding
-authors from the authored table
+262
+00:10:56,980 --> 00:10:57,980
+in the author table.
 
-209
-00:11:14,100 --> 00:11:16,720
-and then values just says
+263
+00:10:57,980 --> 00:11:00,035
+That's how it's generated.
+
+264
+00:11:00,035 --> 00:11:07,210
+So if we say for b1.authors,
+
+265
+00:11:07,210 --> 00:11:09,270
+this is like that
+little virtual thing,
+
+266
+00:11:09,270 --> 00:11:10,890
+and it reads all of
+
+267
+00:11:10,890 --> 00:11:13,950
+the corresponding authors
+from the author table,
+
+268
+00:11:13,950 --> 00:11:15,310
+and then values just says,
+
+269
+00:11:15,310 --> 00:11:16,550
 actually go retrieve them.
 
-210
-00:11:16,720 --> 00:11:22,000
-And so now we see that the authors
-for book1 is a list of just one
+270
+00:11:16,550 --> 00:11:19,225
+And so now we see that
+the authors for book
 
-211
-00:11:22,000 --> 00:11:23,440
+271
+00:11:19,225 --> 00:11:23,190
+1 is a list of just one
 author named Severance.
 
-212
-00:11:23,440 --> 00:11:28,240
-Book2.authors_values is a
-list with Kristen and me.
+272
+00:11:23,190 --> 00:11:27,655
+Book 2, authors values is
+a list with Kristen and me.
 
-213
-00:11:28,240 --> 00:11:31,440
-And then author1, who's that?
+273
+00:11:27,655 --> 00:11:30,850
+And then author 1,
 
-214
-00:11:31,440 --> 00:11:33,680
-Author1 is Kristen.
+274
+00:11:30,850 --> 00:11:33,360
+author 1 is Kristen.
 
-215
-00:11:33,680 --> 00:11:35,040
+275
+00:11:33,360 --> 00:11:35,020
 What books did she write?
 
-216
-00:11:35,040 --> 00:11:38,480
-Well, she wrote the Raspberry
-Pi book, we co-wrote that book.
+276
+00:11:35,020 --> 00:11:37,060
+Well, she wrote the
+Raspberry Pi book.
 
-217
-00:11:38,480 --> 00:11:40,840
-And then author2,
+277
+00:11:37,060 --> 00:11:38,280
+We co-wrote that book.
+
+278
+00:11:38,280 --> 00:11:40,880
+And then author 2,
 what books did he write?
 
-218
-00:11:40,840 --> 00:11:43,560
-Well, he wrote the networking
-book by himself, and
+279
+00:11:40,880 --> 00:11:43,160
+Well, he wrote the
+Networking book by himself,
 
-219
-00:11:43,560 --> 00:11:46,400
-he's a co-author with
+280
+00:11:43,160 --> 00:11:46,300
+and he's a co-author with
 Kristen on this other book.
 
-220
-00:11:46,400 --> 00:11:49,240
-And there's all kind of other things
-that you can do, but you kinda get
+281
+00:11:46,300 --> 00:11:48,540
+And there's all kinds of
+other things that you can do,
 
-221
-00:11:49,240 --> 00:11:50,400
-this idea
+282
+00:11:48,540 --> 00:11:51,425
+but you get this idea that
 
-222
-00:11:50,400 --> 00:11:57,720
-that you don't have to do too
-much with the authored table.
+283
+00:11:51,425 --> 00:11:57,070
+you don't have to do too
+much with the author table.
 
-223
-00:11:57,720 --> 00:12:00,780
-And then once you got things all set
-up, you can sort of like walk the
+284
+00:11:57,070 --> 00:11:59,490
+And then once you got
+things all set up,
 
-224
-00:12:00,780 --> 00:12:03,600
-authored table without
-actually knowing it.
+285
+00:11:59,490 --> 00:12:01,790
+you can walk the authored table
 
-225
-00:12:03,600 --> 00:12:09,920
-Because we preset these things
-when we made the data model and
+286
+00:12:01,790 --> 00:12:04,770
+without actually knowing
+it because we preset
 
-226
-00:12:09,920 --> 00:12:11,320
-said what the through table was.
+287
+00:12:04,770 --> 00:12:07,530
+these things when we made
 
-227
-00:12:11,320 --> 00:12:16,360
-And so the through table is sort
-of a magic thing that's useful, but
+288
+00:12:07,530 --> 00:12:11,270
+the data model and said
+what the through table was.
 
-228
-00:12:16,360 --> 00:12:19,480
-we don't really explicitly
+289
+00:12:11,270 --> 00:12:16,110
+And so the through table is
+a magic thing that's useful,
+
+290
+00:12:16,110 --> 00:12:19,470
+but we don't really explicitly
 deal with it too much.
 
-229
-00:12:19,480 --> 00:12:22,800
-Now up next, I'm gonna show you a
-different example of many to many,
+291
+00:12:19,470 --> 00:12:22,110
+Now next, I'm going to show
+you a different example
 
-230
-00:12:22,800 --> 00:12:24,800
-just to sort of bring
-this home a bit.
-
-231
-00:12:24,800 --> 00:12:34,800
-[MUSIC]
+292
+00:12:22,110 --> 00:12:25,770
+of many-to-many just to
+bring this home a bit.

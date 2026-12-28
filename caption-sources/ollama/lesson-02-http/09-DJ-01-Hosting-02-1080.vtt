@@ -1,0 +1,324 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.080
+So now I want to talk about a
+concept called virtual hosting.
+
+00:00:03.080 --> 00:00:07.000
+Like I said, this doesn't really
+affect you directly, but I want to
+
+00:00:07.000 --> 00:00:07.640
+sort of show you a
+
+00:00:07.640 --> 00:00:11.890
+little bit about how an organization
+like PythonAnywhere can have a
+
+00:00:11.890 --> 00:00:18.180
+very small amount of resources and
+support a very large number of hosts.
+
+00:00:18.180 --> 00:00:21.010
+And this is the idea that they have
+one piece of hardware or a very few
+
+00:00:21.010 --> 00:00:25.500
+pieces of hardware and many different
+domains running on that system.
+
+00:00:25.500 --> 00:00:29.010
+And this also kind of helps you
+understand why you have to configure
+
+00:00:29.010 --> 00:00:30.140
+PythonAnywhere the
+
+00:00:30.140 --> 00:00:34.400
+way you do to help them route the
+request not just to the server, but
+
+00:00:34.400 --> 00:00:35.780
+to your application
+
+00:00:35.780 --> 00:00:39.000
+within the server where
+your application is running.
+
+00:00:39.000 --> 00:00:43.650
+So if you recall with the request
+response cycle, HTTP, it makes a
+
+00:00:43.650 --> 00:00:45.240
+connection to a domain
+
+00:00:45.240 --> 00:00:49.080
+and then it sends a GET request
+with the domain in the GET request.
+
+00:00:49.080 --> 00:00:55.250
+And so here we have a little sample,
+we say telnet data.pr4e.org, that's
+
+00:00:55.250 --> 00:00:56.200
+the host, and
+
+00:00:56.200 --> 00:00:59.560
+port 80 which is to say let's talk
+to the web server, and then we
+
+00:00:59.560 --> 00:01:00.600
+connect and then we
+
+00:01:00.600 --> 00:01:02.040
+send the GET request.
+
+00:01:02.040 --> 00:01:04.480
+And the GET request has a
+couple of pieces, right?
+
+00:01:04.480 --> 00:01:08.050
+The GET request has, you know, the
+name of the document including the
+
+00:01:08.050 --> 00:01:12.160
+server that it's going to and then
+the protocol and then a blank line.
+
+00:01:12.160 --> 00:01:15.640
+The key thing is they don't
+just say get me any document.
+
+00:01:15.640 --> 00:01:18.540
+You actually tell it the
+host that you're looking for.
+
+00:01:18.540 --> 00:01:22.560
+And by looking at this, that's
+how the virtual hosting works.
+
+00:01:22.560 --> 00:01:26.790
+And so it says oh, I'm one host
+really, but I can pretend to be many
+
+00:01:26.790 --> 00:01:28.300
+hosts and know which
+
+00:01:28.300 --> 00:01:32.240
+host I'm being asked for
+with that information.
+
+00:01:32.240 --> 00:01:34.080
+And so that's how the
+virtual hosting works.
+
+00:01:34.080 --> 00:01:37.940
+So when a GET request comes into
+a server, it can say I have many
+
+00:01:37.940 --> 00:01:39.380
+virtual hosts inside
+
+00:01:39.380 --> 00:01:41.640
+myself and I'll pick the right one.
+
+00:01:41.640 --> 00:01:47.108
+And so if we look at the browser's
+debugger console, we can see that
+
+00:01:47.108 --> 00:01:47.430
+it's
+
+00:01:47.430 --> 00:01:48.440
+asking and doing
+
+00:01:48.440 --> 00:01:53.130
+a GET request to have particular
+Python Anywhere URL and with a
+
+00:01:53.130 --> 00:01:55.320
+particular domain name, and
+
+00:01:55.320 --> 00:01:59.840
+the domain name is part of the request,
+which is what makes the virtual
+
+00:01:59.840 --> 00:02:01.140
+hosting happen.
+
+00:02:01.140 --> 00:02:04.310
+And so this is where in the web tab
+of Python Anywhere, you've got to
+
+00:02:04.310 --> 00:02:05.440
+give this thing about
+
+00:02:05.440 --> 00:02:07.760
+where are you at?
+
+00:02:07.760 --> 00:02:11.360
+And you have to say within this server,
+I'm running at this home folder.
+
+00:02:11.360 --> 00:02:15.230
+And so that's your home directory, you know, django_projects, local
+
+00:02:15.230 --> 00:02:16.600
+library, your working
+
+00:02:16.600 --> 00:02:20.880
+directory where it's supposed to go
+when it receives a request for you.
+
+00:02:20.880 --> 00:02:25.070
+And then it has this one configuration
+file and you'll notice that that
+
+00:02:25.070 --> 00:02:26.360
+file doesn't belong
+
+00:02:26.360 --> 00:02:33.680
+that www.mdntutorial_pythonanywhere.com_wsgi, the WSGI configuration
+
+00:02:33.680 --> 00:02:35.360
+file is not in your
+
+00:02:35.360 --> 00:02:36.960
+data space.
+
+00:02:36.960 --> 00:02:41.020
+So that's actually in the system and
+that's the place where the system
+
+00:02:41.020 --> 00:02:42.040
+can look up where
+
+00:02:42.040 --> 00:02:43.080
+you're going.
+
+00:02:43.080 --> 00:02:46.250
+And then that file, and again, if
+you read that file, you'll see it's
+
+00:02:46.250 --> 00:02:47.160
+telling where it's
+
+00:02:47.160 --> 00:02:50.800
+supposed to go in the overall system
+to start in a directory and load
+
+00:02:50.800 --> 00:02:51.920
+the configuration
+
+00:02:51.920 --> 00:02:55.320
+for a particular
+application and up you go.
+
+00:02:55.320 --> 00:02:57.840
+And so this is kind of the
+picture of how it all works.
+
+00:02:57.840 --> 00:03:02.240
+You know, you got a browser out
+here and the browser is making many
+
+00:03:02.240 --> 00:03:04.080
+requests to this server,
+
+00:03:04.080 --> 00:03:06.910
+which is one piece of physical hardware
+and then there's a little piece
+
+00:03:06.910 --> 00:03:07.800
+of software, often
+
+00:03:07.800 --> 00:03:12.500
+it's a open source software called
+NGINX and it has a whole bunch of
+
+00:03:12.500 --> 00:03:14.080
+configuration files
+
+00:03:14.080 --> 00:03:18.720
+that you put in in their user interface
+and it has little instances of
+
+00:03:18.720 --> 00:03:19.840
+Django, one for
+
+00:03:19.840 --> 00:03:22.480
+each of the domains
+in those systems.
+
+00:03:22.480 --> 00:03:25.385
+And so you're isolated from all
+the other ones, whether it's
+
+00:03:25.385 --> 00:03:27.080
+www.mdntutorial_pythonanywhere.com,
+
+00:03:27.080 --> 00:03:30.760
+www.dj4epythonanywhere.com or
+just some other kind of thing.
+
+00:03:30.760 --> 00:03:33.720
+It doesn't even have to be Django,
+it can be just about anything.
+
+00:03:33.720 --> 00:03:37.000
+And so there are these configuration
+files that allow, and all this
+
+00:03:37.000 --> 00:03:38.120
+really accomplishes
+
+00:03:38.120 --> 00:03:41.900
+is reusing some of the server hardware
+so that you don't have to have a
+
+00:03:41.900 --> 00:03:46.880
+dedicated piece of hardware for
+every single piece of software.
+
+00:03:46.880 --> 00:03:51.200
+And then within that is what I
+showed you before and that is how the
+
+00:03:51.200 --> 00:03:52.340
+request works in
+
+00:03:52.340 --> 00:03:56.360
+your settings file, but the goal of
+NGINX is getting it to your front
+
+00:03:56.360 --> 00:03:57.480
+door so that your
+
+00:03:57.480 --> 00:04:01.400
+application gets the requests
+that are destined for it.
+
+00:04:01.400 --> 00:04:05.660
+So this is both how these applications
+are combined into one server
+
+00:04:05.660 --> 00:04:07.160
+using virtual hosting
+
+00:04:07.160 --> 00:04:09.400
+but also how applications
+work internally.
+
+00:04:09.400 --> 00:04:12.880
+And so I just wanted to give you a
+really short overview of how this
+
+00:04:12.880 --> 00:04:13.840
+all works so that
+
+00:04:13.840 --> 00:04:18.230
+you can build the picture a little
+bit at a time over the next few
+
+00:04:18.230 --> 00:04:20.280
+weeks as you learn this material.

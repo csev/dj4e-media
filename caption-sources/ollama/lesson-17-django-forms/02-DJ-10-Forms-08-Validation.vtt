@@ -1,0 +1,725 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.860
+So now we're going to talk
+about data validation.
+
+00:00:01.860 --> 00:00:04.860
+Data validation is what happens
+when you hit the Submit button
+
+00:00:04.860 --> 00:00:07.960
+and then that data is
+sent to the server.
+
+00:00:07.960 --> 00:00:10.420
+And what the server does
+is it checks that post data
+
+00:00:10.420 --> 00:00:14.500
+that it's getting to see if it's
+proper according to its rules.
+
+00:00:14.500 --> 00:00:16.500
+So if you go back to
+this picture I showed you
+
+00:00:16.500 --> 00:00:19.920
+in the create form,
+the part we're talking about now
+
+00:00:19.920 --> 00:00:22.400
+is really this part right here,
+
+00:00:22.400 --> 00:00:24.460
+where the user has
+entered their data,
+
+00:00:24.460 --> 00:00:26.100
+they've hit the Submit button,
+
+00:00:26.100 --> 00:00:28.800
+and we in the server are
+going to look at that data.
+
+00:00:28.800 --> 00:00:31.600
+And then we are going to
+decide if it's an error,
+
+00:00:31.600 --> 00:00:34.600
+send back a form, or store the data,
+
+00:00:34.600 --> 00:00:36.600
+and we're actually sort
+of just have a comment
+
+00:00:36.600 --> 00:00:38.700
+say store the data,
+and then go to the success.
+
+00:00:38.700 --> 00:00:41.460
+So we're really looking
+at this part right here
+
+00:00:41.460 --> 00:00:43.840
+of receiving and validating the data
+
+00:00:43.840 --> 00:00:46.520
+and then taking all
+those actions, okay?
+
+00:00:46.520 --> 00:00:52.700
+So the idea of data errors
+is you're typing in a form
+
+00:00:52.700 --> 00:00:54.700
+and you forget your zip code.
+
+00:00:54.700 --> 00:00:57.200
+And you hit the button and
+a little red box pops up
+
+00:00:57.200 --> 00:00:59.440
+and says zip code is required.
+
+00:00:59.440 --> 00:01:02.020
+Now you can also tell
+the fields in the browser
+
+00:01:02.020 --> 00:01:03.600
+that they're required
+so that the browser
+
+00:01:03.600 --> 00:01:05.040
+won't even send the data.
+
+00:01:05.040 --> 00:01:07.960
+That's different,
+and not all browsers do that.
+
+00:01:07.960 --> 00:01:10.740
+So you still have to check if
+you really want the zip code.
+
+00:01:10.740 --> 00:01:14.240
+You've got to check to make
+sure the zip code is there.
+
+00:01:14.240 --> 00:01:16.940
+Now in this one I made it
+just to generate errors.
+
+00:01:16.940 --> 00:01:21.720
+I made a validator on that form,
+if you recall,
+
+00:01:21.720 --> 00:01:23.720
+that said that all
+the titles have to be
+
+00:01:23.720 --> 00:01:25.900
+at least two characters.
+And here's a little message.
+
+00:01:25.900 --> 00:01:28.360
+Please enter two or more
+characters if that's not true.
+
+00:01:28.360 --> 00:01:31.980
+'Cause otherwise the fact
+that it's not a string
+
+00:01:31.980 --> 00:01:34.320
+or a number or whatever
+because the browser
+
+00:01:34.320 --> 00:01:35.600
+is a little too smart for us.
+
+00:01:35.600 --> 00:01:37.820
+So I had to come up with a validator
+
+00:01:37.820 --> 00:01:41.040
+that would fail in the server
+and not fail in the browser.
+
+00:01:41.040 --> 00:01:43.680
+You still need to validate
+data in the server.
+
+00:01:43.680 --> 00:01:48.720
+So you type some stuff in,
+you make a mistake,
+
+00:01:48.720 --> 00:01:50.880
+like in this case the
+title was only one letter.
+
+00:01:50.880 --> 00:01:53.640
+I hit the submit button
+and now what I want to see
+
+00:01:53.640 --> 00:01:56.520
+is a thing that tells
+me what the errors are
+
+00:01:56.520 --> 00:01:58.760
+and gives me a chance to fix it,
+
+00:01:58.760 --> 00:02:02.120
+including putting the old data
+that I just posted, right?
+
+00:02:02.120 --> 00:02:04.360
+So it gives me my post data back.
+
+00:02:04.360 --> 00:02:08.080
+And then I get a chance to resubmit.
+
+00:02:08.080 --> 00:02:14.000
+So again, here's the data form
+
+00:02:14.000 --> 00:02:17.320
+and the validator there,
+it's a min-length validator.
+
+00:02:17.320 --> 00:02:18.760
+If you go look at the documentation,
+
+00:02:18.760 --> 00:02:21.360
+there's a jillion validators.
+
+00:02:21.360 --> 00:02:24.000
+This was really simple
+and it fits on a slide.
+
+00:02:24.000 --> 00:02:26.320
+So basically in
+addition to whatever,
+
+00:02:26.320 --> 00:02:27.980
+the fact that it's gotta
+be a character field,
+
+00:02:27.980 --> 00:02:30.400
+I want it to be at
+least two characters.
+
+00:02:30.400 --> 00:02:34.120
+And that's not a crazy
+validator to have
+
+00:02:34.120 --> 00:02:37.160
+because you might have
+a post that says look,
+
+00:02:37.160 --> 00:02:38.840
+you're not gonna have a
+title of one character
+
+00:02:38.840 --> 00:02:41.200
+when you're doing a blog post
+or something like that, right?
+
+00:02:41.200 --> 00:02:44.200
+You might say look,
+at least five characters.
+
+00:02:44.200 --> 00:02:47.080
+So now we're gonna walk
+through that process.
+
+00:02:47.080 --> 00:02:50.120
+And so if you take a look
+at this code from the form,
+
+00:02:51.160 --> 00:02:54.280
+in comes a get request
+and that get request
+
+00:02:54.280 --> 00:02:56.400
+is gonna show up with some old data.
+
+00:02:56.400 --> 00:02:59.880
+It's going to create the form
+with the initial settings.
+
+00:02:59.880 --> 00:03:01.940
+It's gonna build a context
+that it's gonna pass
+
+00:03:01.940 --> 00:03:05.780
+into the render, same render
+form that just makes the thing
+
+00:03:05.780 --> 00:03:09.240
+with the table tags
+and CSRF and form post.
+
+00:03:09.240 --> 00:03:11.920
+And so at this point,
+we are a get request,
+
+00:03:11.920 --> 00:03:14.960
+we are returning 200,
+which is returning the HTML
+
+00:03:14.960 --> 00:03:17.120
+for that page, right?
+
+00:03:17.120 --> 00:03:19.840
+So that's the first part of it.
+
+00:03:19.840 --> 00:03:23.900
+And that is in the edit process,
+get the old data,
+
+00:03:23.900 --> 00:03:27.400
+show it to the user and
+give the user an opportunity
+
+00:03:27.400 --> 00:03:29.040
+to change the data.
+
+00:03:29.040 --> 00:03:31.820
+So now we changed the data, right?
+
+00:03:31.820 --> 00:03:34.800
+And let's just say we
+didn't make any mistakes.
+
+00:03:34.800 --> 00:03:37.000
+You changed a few numbers,
+you hit the post,
+
+00:03:37.000 --> 00:03:38.960
+which gathers up all
+this stuff and sends it
+
+00:03:38.960 --> 00:03:41.520
+as a post request to the server.
+
+00:03:41.520 --> 00:03:43.920
+So then what happens is it
+comes into the post method.
+
+00:03:43.920 --> 00:03:49.100
+See how these class based views are
+so dang pretty, right? So pretty.
+
+00:03:50.640 --> 00:03:53.640
+And so request post,
+right, all that data coming
+
+00:03:53.640 --> 00:03:55.780
+from the form comes
+into request post.
+
+00:03:55.780 --> 00:03:57.800
+And you just construct
+the basic form and say,
+
+00:03:57.800 --> 00:04:01.800
+hey, basic form,
+your old data is from the post.
+
+00:04:01.800 --> 00:04:04.780
+And all the fields are
+named the right way
+
+00:04:04.780 --> 00:04:06.880
+and the key value pairs,
+I mean this is basically
+
+00:04:06.880 --> 00:04:11.540
+a dictionary, but the form
+made the key value pairs,
+
+00:04:11.540 --> 00:04:14.120
+it knew what names to
+name all the forms,
+
+00:04:14.120 --> 00:04:16.940
+so it named them and
+so it's not surprising,
+
+00:04:16.940 --> 00:04:20.120
+it knows exactly what to
+expect in there, right?
+
+00:04:20.120 --> 00:04:22.340
+And so it takes a
+look at the post data
+
+00:04:22.340 --> 00:04:26.080
+and then it constructs
+us a form object, right?
+
+00:04:26.080 --> 00:04:29.840
+It constructs us a form
+object and basically says,
+
+00:04:29.840 --> 00:04:33.380
+if there was a validation failure,
+
+00:04:33.380 --> 00:04:37.380
+if not form is valid,
+then we're gonna do one thing.
+
+00:04:37.380 --> 00:04:40.660
+But in this case,
+I didn't make any changes,
+
+00:04:40.660 --> 00:04:42.960
+so form is valid, so it drops down.
+
+00:04:42.960 --> 00:04:44.800
+This is where we would
+normally store the data
+
+00:04:44.800 --> 00:04:48.260
+off to the model,
+but I'm keeping this really simple.
+
+00:04:48.260 --> 00:04:52.560
+And then I'm gonna redirect
+with a 302 to form success.
+
+00:04:52.560 --> 00:04:55.260
+The other thing I might do is
+put a message in the session
+
+00:04:55.260 --> 00:04:57.820
+so that the message
+makes it into here,
+
+00:04:57.820 --> 00:05:00.180
+but I'm keeping it simple.
+
+00:05:00.180 --> 00:05:01.640
+And the browser
+immediately comes back
+
+00:05:01.640 --> 00:05:04.380
+and does a get to /form/success,
+
+00:05:04.380 --> 00:05:06.580
+and then I return,
+thank you very much.
+
+00:05:06.580 --> 00:05:08.160
+I might have pulled a message out,
+
+00:05:08.160 --> 00:05:11.080
+as we've seen in an
+example, where I,
+
+00:05:11.080 --> 00:05:13.840
+from the post method
+to the next get,
+
+00:05:13.840 --> 00:05:16.640
+I drop a flash message
+into something,
+
+00:05:16.640 --> 00:05:18.180
+but there's better ways to do that,
+
+00:05:18.180 --> 00:05:22.720
+and I'll show you that in
+an upcoming lecture series.
+
+00:05:22.720 --> 00:05:26.780
+And so that's the success flow,
+and it works great.
+
+00:05:26.780 --> 00:05:29.320
+Now, let's take a look
+at what goes wrong.
+
+00:05:29.320 --> 00:05:31.940
+So in this case, I've got my form,
+
+00:05:31.940 --> 00:05:34.480
+I put in the wrong kind of title,
+it's too short,
+
+00:05:34.480 --> 00:05:36.640
+I send a post,
+it gathers up all this data,
+
+00:05:36.640 --> 00:05:38.200
+sends it along with the post,
+
+00:05:38.200 --> 00:05:40.600
+that comes in in request.post.
+
+00:05:40.600 --> 00:05:43.840
+And so now, the form comes back,
+
+00:05:43.840 --> 00:05:46.520
+and now, form is valid as false,
+
+00:05:46.520 --> 00:05:50.160
+because I've violated a rule.
+
+00:05:50.160 --> 00:05:53.700
+Now the interesting thing is,
+in this form object,
+
+00:05:53.700 --> 00:05:57.440
+is not only the old data,
+but also all the error messages,
+
+00:05:57.440 --> 00:06:00.940
+because at this moment,
+it has constructed a form object,
+
+00:06:00.940 --> 00:06:06.180
+and part of the form object
+is error messages. Okay?
+
+00:06:06.180 --> 00:06:11.420
+So, if it's not valid,
+let's make a little context, okay?
+
+00:06:11.420 --> 00:06:16.720
+Let's make a little context,
+and pass that in,
+
+00:06:16.720 --> 00:06:20.220
+and then out it comes,
+and at that point,
+
+00:06:20.220 --> 00:06:27.800
+that Formas table is gonna
+print out all of this stuff,
+
+00:06:27.800 --> 00:06:29.900
+all those error messages come back.
+
+00:06:29.900 --> 00:06:33.600
+So I render it back,
+now, I render it back,
+
+00:06:33.600 --> 00:06:35.100
+and then of course
+you can submit it,
+
+00:06:35.100 --> 00:06:36.960
+and maybe get to a success.
+
+00:06:36.960 --> 00:06:39.380
+Now there is one sort
+of interesting question
+
+00:06:39.380 --> 00:06:42.060
+about this page, which I have asked
+
+00:06:42.060 --> 00:06:44.440
+a Stack Overflow question about,
+
+00:06:44.440 --> 00:06:49.320
+and I'm not sure I'm
+ecstatically happy about it,
+
+00:06:49.320 --> 00:06:52.040
+and that is, this pattern is exactly
+
+00:06:52.040 --> 00:06:53.480
+how Django wants you to write it.
+
+00:06:53.480 --> 00:06:55.020
+It wants you to write this.
+
+00:06:55.020 --> 00:06:57.120
+And if you'll notice,
+I'm doing something
+
+00:06:57.120 --> 00:06:58.980
+I told you not to do.
+
+00:06:58.980 --> 00:07:00.840
+Django is telling me to do something
+
+00:07:00.840 --> 00:07:02.820
+that I don't wanna do, and that is,
+
+00:07:02.820 --> 00:07:06.620
+return a 200 at the
+result of a post.
+
+00:07:06.620 --> 00:07:08.040
+So I got a post.
+
+00:07:08.980 --> 00:07:11.540
+Now the key thing is,
+the thing that everyone
+
+00:07:11.540 --> 00:07:14.520
+will agree on is,
+once you store data,
+
+00:07:14.520 --> 00:07:16.260
+you have to return a redirect.
+
+00:07:16.260 --> 00:07:20.120
+And so the Django people,
+who've done this for years,
+
+00:07:20.120 --> 00:07:23.540
+they consider it okay
+to return the 200
+
+00:07:23.540 --> 00:07:27.720
+on a page after a post,
+if no data was changed.
+
+00:07:27.720 --> 00:07:30.460
+Now the problem is,
+if you hit refresh on this,
+
+00:07:30.460 --> 00:07:32.620
+you're gonna get the
+weird funky message.
+
+00:07:32.620 --> 00:07:34.740
+But this is how Django works.
+
+00:07:34.740 --> 00:07:38.620
+And so, I don't know
+what to tell you.
+
+00:07:38.620 --> 00:07:40.480
+I can write my forms differently.
+
+00:07:40.480 --> 00:07:42.060
+It's a few more lines
+of code in here,
+
+00:07:42.060 --> 00:07:44.720
+and I've written that,
+and I've made it so that
+
+00:07:44.720 --> 00:07:47.580
+I pass the error message
+and I serialize the form
+
+00:07:47.580 --> 00:07:51.380
+and put it in the
+session and do something.
+
+00:07:51.380 --> 00:07:53.300
+But I'm not gonna fight
+City Hall on that one.
+
+00:07:53.300 --> 00:07:56.780
+I'm just gonna say,
+if Django thinks it's fine,
+
+00:07:56.780 --> 00:07:59.280
+the thing we do agree on is,
+
+00:07:59.280 --> 00:08:02.540
+if you're gonna return a 200,
+don't return a 200
+
+00:08:02.540 --> 00:08:03.880
+after you've saved data, 'cause then
+
+00:08:03.880 --> 00:08:05.780
+you'll double save the data.
+
+00:08:05.780 --> 00:08:07.900
+Like, you'll double
+commit a transaction,
+
+00:08:07.900 --> 00:08:10.060
+you'll double do a transfer,
+you'll double order,
+
+00:08:10.060 --> 00:08:11.180
+you'll do whatever.
+
+00:08:11.180 --> 00:08:14.040
+But in this case,
+all we did is looked at the data,
+
+00:08:14.040 --> 00:08:16.380
+came back, and then sent
+back an error message.
+
+00:08:16.380 --> 00:08:20.820
+So, you can look at
+the Stack Overflow,
+
+00:08:20.820 --> 00:08:22.960
+where I sort of argue
+for a little bit.
+
+00:08:22.960 --> 00:08:26.380
+So, this has been a
+long lecture series.
+
+00:08:26.380 --> 00:08:29.100
+We talked about HTML,
+we talked about HTTP,
+
+00:08:29.100 --> 00:08:31.500
+how get and post are
+different ways of doing it.
+
+00:08:31.500 --> 00:08:34.180
+We've talked about
+the idea of you can't,
+
+00:08:34.180 --> 00:08:35.940
+how to fix the refresh.
+
+00:08:35.940 --> 00:08:40.940
+We talked about cross-site
+request forgery, CSRF,
+
+00:08:40.940 --> 00:08:44.580
+and how Django handles CSRF.
+
+00:08:44.580 --> 00:08:45.700
+And then, toward the end here,
+
+00:08:45.700 --> 00:08:48.020
+we've talked about how
+to define forms in Django
+
+00:08:48.020 --> 00:08:51.320
+to sort of outsource all
+that HTML generation,
+
+00:08:51.320 --> 00:08:53.020
+and how we do validation.
+
+00:08:53.020 --> 00:08:55.200
+Now, there's much
+more to learn on this,
+
+00:08:55.200 --> 00:08:57.900
+and we're going to learn
+more of the features
+
+00:08:57.900 --> 00:08:59.980
+of form objects as we go forward
+
+00:08:59.980 --> 00:09:02.480
+and build increasingly
+complex applications.
+
+00:09:02.480 --> 00:09:05.060
+(upbeat music)
+
+00:09:05.940 --> 00:09:08.520
+(upbeat music)
+
+00:09:08.520 --> 00:09:11.100
+(upbeat music)
+
+00:09:11.100 --> 00:09:12.400
+(upbeat music)

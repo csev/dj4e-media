@@ -1,0 +1,1298 @@
+1
+00:00:00,000 --> 00:00:03,600
+So now we're going to talk about
+how you use JavaScript in a browser,
+
+2
+00:00:03,600 --> 00:00:04,440
+and as I said before,
+
+3
+00:00:04,440 --> 00:00:08,480
+this is just only one of the possible
+ways that you might use Java.
+
+4
+00:00:08,480 --> 00:00:12,670
+But this is pretty much what we'd
+call vanilla Java or basic Java or
+
+5
+00:00:12,670 --> 00:00:16,520
+Java without View or Java without
+jQuery or Java without Node.
+
+6
+00:00:16,520 --> 00:00:22,650
+This was the original JavaScript
+purpose, right? It was to be in the
+
+7
+00:00:22,650 --> 00:00:24,700
+browser, augment HTML.
+
+8
+00:00:24,700 --> 00:00:28,640
+So here we have a
+happy little bit of
+
+9
+00:00:29,420 --> 00:00:33,300
+HTML. We got some HTML, you got a
+body, you got a paragraph tag, and we
+
+10
+00:00:33,300 --> 00:00:34,280
+got this script tag.
+
+11
+00:00:34,280 --> 00:00:39,610
+So the script tag says we're moving
+out of HTML as syntax, and we are
+
+12
+00:00:39,610 --> 00:00:41,700
+then writing some JavaScript code.
+
+13
+00:00:41,700 --> 00:00:44,240
+And we are talking to the document.
+
+14
+00:00:44,240 --> 00:00:49,110
+Document, the DOM, is in a sense
+that part of your browser that's like
+
+15
+00:00:49,110 --> 00:00:50,760
+the pixels that you're seeing.
+
+16
+00:00:50,760 --> 00:00:55,490
+So this JavaScript code can write
+to what you're seeing on the screen
+
+17
+00:00:55,490 --> 00:00:56,680
+by going through this
+
+18
+00:00:57,160 --> 00:01:00,800
+const, or this variable called,
+document. Document.write
+
+19
+00:01:00,800 --> 00:01:06,130
+writes onto the screen. And so if
+you take a look at this code, it's
+
+20
+00:01:06,130 --> 00:01:07,440
+coming down,
+
+21
+00:01:07,440 --> 00:01:11,410
+the title out comes to the body, the
+paragraph comes out, then it drops
+
+22
+00:01:11,410 --> 00:01:12,240
+into JavaScript,
+
+23
+00:01:12,240 --> 00:01:15,520
+and then this little string gets
+written out, then it goes back in.
+
+24
+00:01:15,520 --> 00:01:19,040
+The no script tag is in case there's
+no JavaScript, which is really
+
+25
+00:01:19,040 --> 00:01:21,400
+rare these days,
+and then the paragraph comes out.
+
+26
+00:01:21,520 --> 00:01:25,960
+So the point is is that this has
+created a three line web page, the
+
+27
+00:01:25,960 --> 00:01:28,400
+first and the third line come from
+
+28
+00:01:28,400 --> 00:01:32,590
+HTML, and the second line comes
+from JavaScript. Not that this is a
+
+29
+00:01:32,590 --> 00:01:34,040
+particularly useful example.
+
+30
+00:01:34,040 --> 00:01:36,880
+It just points out that
+
+31
+00:01:36,880 --> 00:01:42,210
+JavaScript has access to the screen
+when it's running inside of a web
+
+32
+00:01:42,210 --> 00:01:46,440
+page. That's powerful, and we're
+gonna drive a truck through all that.
+
+33
+00:01:46,440 --> 00:01:49,890
+So whenever I learn a new programming
+language, the first thing I got
+
+34
+00:01:49,890 --> 00:01:51,360
+to do is print a debug statement.
+
+35
+00:01:51,560 --> 00:01:55,040
+And the debug statement
+is called alert, and
+
+36
+00:01:55,040 --> 00:01:58,920
+you say alert, you put a string
+in it, and it stops, it stops the
+
+37
+00:01:58,920 --> 00:02:02,480
+program, and you have to press OK,
+then it continues on.
+
+38
+00:02:02,480 --> 00:02:05,000
+So that way I'm like,
+did that code run or not?
+
+39
+00:02:05,000 --> 00:02:07,870
+And I just put a little alert hello
+world in there, and then poof, up
+
+40
+00:02:07,870 --> 00:02:08,840
+it goes, and then just
+
+41
+00:02:08,840 --> 00:02:12,720
+pops up a little dialog, and you
+press OK, and it continues. So that's
+
+42
+00:02:12,720 --> 00:02:13,880
+really quite nice.
+
+43
+00:02:13,880 --> 00:02:15,880
+And so here's a
+little example of that
+
+44
+00:02:15,880 --> 00:02:18,840
+where we're cruising along,
+
+45
+00:02:19,480 --> 00:02:23,040
+the paragraph is written out, and
+one of the things that you'll notice
+
+46
+00:02:23,040 --> 00:02:26,800
+is that this alert box
+actually stops the JavaScript.
+
+47
+00:02:26,800 --> 00:02:28,120
+So we switch into JavaScript.
+
+48
+00:02:28,120 --> 00:02:32,430
+The browser is still parsing the
+page, and you'll see sometimes a
+
+49
+00:02:32,430 --> 00:02:34,680
+little spinner is still spinning.
+
+50
+00:02:34,680 --> 00:02:39,320
+So it stops, it puts up the
+alert dialog box, here I am, and
+
+51
+00:02:39,320 --> 00:02:43,890
+waits until you press OK. And in
+a sense, your browser is paused at
+
+52
+00:02:43,890 --> 00:02:44,580
+that point.
+
+53
+00:02:44,920 --> 00:02:47,900
+Because literally it doesn't know
+what you're going to do, and this
+
+54
+00:02:47,900 --> 00:02:51,100
+JavaScript has every right to change
+every bit of this page, because the
+
+55
+00:02:51,100 --> 00:02:53,320
+JavaScript is in the page
+
+56
+00:02:53,320 --> 00:02:55,840
+using a document.
+
+57
+00:02:55,840 --> 00:03:00,040
+So it pauses until you press OK, and
+then it picks back up, and then it
+
+58
+00:03:00,040 --> 00:03:03,560
+will write hello world,
+and the second paragraph will come.
+
+59
+00:03:03,560 --> 00:03:06,940
+But alert, you just stick it in
+your JavaScript, and whatever's
+
+60
+00:03:06,940 --> 00:03:10,520
+happening, bang, it stops right
+there, and everything stops.
+
+61
+00:03:11,840 --> 00:03:17,560
+And so that's a pretty cool thing.
+And so you can't use it too much,
+
+62
+00:03:17,560 --> 00:03:20,450
+you can't use it in a loop,
+and if you do it too many times your
+
+63
+00:03:20,450 --> 00:03:21,000
+browser will be like,
+
+64
+00:03:21,000 --> 00:03:24,960
+"Why is this page throwing up so many
+alert boxes?" But in a pinch, it's
+
+65
+00:03:24,960 --> 00:03:26,440
+the simplest thing.
+
+66
+00:03:26,440 --> 00:03:32,843
+So there's three ways to get
+JavaScript into your web page. One is
+
+67
+00:03:32,843 --> 00:03:33,620
+inlining
+
+68
+00:03:33,620 --> 00:03:34,600
+the document,
+
+69
+00:03:34,600 --> 00:03:37,320
+and that's what I just showed you
+with a da-da-da-da script, da-da-da-da
+
+70
+00:03:37,320 --> 00:03:37,960
+slash script.
+
+71
+00:03:38,240 --> 00:03:41,910
+It can be, we've done, and we've
+done this before, it's part of an
+
+72
+00:03:41,910 --> 00:03:43,120
+event and an HTML tag.
+
+73
+00:03:43,120 --> 00:03:46,790
+I'll show you that. Or you can put
+the JavaScript in its own little
+
+74
+00:03:46,790 --> 00:03:48,840
+file, usually ending in .js.
+
+75
+00:03:48,840 --> 00:03:51,960
+So here's the second one.
+This is the one
+
+76
+00:03:51,960 --> 00:03:56,530
+where we're putting in an onClick
+method. And so we've been doing this,
+
+77
+00:03:56,530 --> 00:03:56,880
+right?
+
+78
+00:03:56,880 --> 00:04:00,774
+We've been doing onClick methods
+where we'll have an href, and then
+
+79
+00:04:00,774 --> 00:04:01,240
+onClick,
+
+80
+00:04:01,240 --> 00:04:02,880
+and then say something.
+And in this one,
+
+81
+00:04:03,240 --> 00:04:06,670
+this part here in the middle, that
+is just JavaScript, and that's what
+
+82
+00:04:06,670 --> 00:04:08,560
+has semicolons to end each line.
+
+83
+00:04:08,560 --> 00:04:11,360
+White space doesn't matter.
+This isn't Python.
+
+84
+00:04:11,360 --> 00:04:14,320
+Don't need new lines, etc.
+
+85
+00:04:14,320 --> 00:04:18,730
+So when we click on this click
+me button, that is going to start
+
+86
+00:04:18,730 --> 00:04:21,320
+running this code.
+Now the page is already fully
+
+87
+00:04:21,320 --> 00:04:27,160
+rendered, and the click me button is
+waiting to be clicked. And onClick,
+
+88
+00:04:27,160 --> 00:04:30,760
+that's when a click happens, event-driven
+programming, then it runs the
+
+89
+00:04:30,760 --> 00:04:32,160
+alert, pauses,
+
+90
+00:04:32,760 --> 00:04:34,760
+better change the color there.
+
+91
+00:04:34,760 --> 00:04:37,400
+It runs it, runs the alert.
+
+92
+00:04:37,400 --> 00:04:41,400
+How come I can't
+get it to be yellow?
+
+93
+00:04:41,400 --> 00:04:44,280
+There it's yellow.
+
+94
+00:04:44,280 --> 00:04:45,720
+Clear it,
+
+95
+00:04:45,720 --> 00:04:48,280
+go back up, and be yellow.
+
+96
+00:04:48,280 --> 00:04:53,840
+Thank you for being yellow. So you
+click on it, it runs this JavaScript,
+
+97
+00:04:53,840 --> 00:04:54,520
+which runs the alert,
+
+98
+00:04:54,520 --> 00:04:58,400
+which pops the box up, then you press
+the OK, and then it continues on
+
+99
+00:04:58,400 --> 00:05:00,000
+this code. Now the return false
+
+100
+00:05:01,440 --> 00:05:05,320
+is telling the anchor tag
+not to follow the link,
+
+101
+00:05:05,320 --> 00:05:09,720
+right? And so that basically says,
+"I, the onClick method, have
+
+102
+00:05:09,720 --> 00:05:11,440
+processed this particular click."
+
+103
+00:05:11,440 --> 00:05:16,720
+And so that's what the return false
+does. So we are basically just have
+
+104
+00:05:16,720 --> 00:05:21,090
+JavaScript in the middle of a tag
+that's triggered when an event
+
+105
+00:05:21,090 --> 00:05:24,160
+happens, so event-based programming.
+
+106
+00:05:24,160 --> 00:05:30,290
+The other thing we can do is we can
+make this in a completely separate
+
+107
+00:05:30,290 --> 00:05:30,640
+file.
+
+108
+00:05:30,640 --> 00:05:34,520
+So we're gonna have this file called
+script.js. Now, it doesn't need a
+
+109
+00:05:34,520 --> 00:05:36,760
+script tag because it
+knows that it's JavaScript,
+
+110
+00:05:36,760 --> 00:05:39,256
+so that's just code. This happens
+to be one line that's got a
+
+111
+00:05:39,256 --> 00:05:40,280
+document.writeHelloWorld,
+
+112
+00:05:40,280 --> 00:05:43,880
+and now we embed it with a
+script tag and a slash script,
+
+113
+00:05:43,880 --> 00:05:47,300
+but now we just say source equals
+script. It pulls it in, it loads and
+
+114
+00:05:47,300 --> 00:05:49,520
+runs and parses that
+whole thing, and
+
+115
+00:05:49,520 --> 00:05:54,120
+as a side effect, it writes out, you
+know, one paragraph "Hello world"
+
+116
+00:05:54,120 --> 00:05:56,080
+and the second paragraph.
+And of course,
+
+117
+00:05:56,720 --> 00:06:00,170
+usually this isn't doing work.
+Usually this is defining a bunch of
+
+118
+00:06:00,170 --> 00:06:02,200
+functions that we're
+going to use later,
+
+119
+00:06:02,200 --> 00:06:05,580
+and so usually this is script.js
+is a function, function, function,
+
+120
+00:06:05,580 --> 00:06:06,080
+function,
+
+121
+00:06:06,080 --> 00:06:09,980
+so we're kind of loading a library
+of functions that we're going to use
+
+122
+00:06:09,980 --> 00:06:10,320
+later,
+
+123
+00:06:10,320 --> 00:06:13,590
+but I just put this document right
+so you can kind of see when it's
+
+124
+00:06:13,590 --> 00:06:16,640
+happening as the
+document is loading.
+
+125
+00:06:16,640 --> 00:06:22,480
+So in any programming language,
+we can make errors as a programmer,
+
+126
+00:06:22,480 --> 00:06:24,400
+right? We can make syntax errors.
+
+127
+00:06:24,960 --> 00:06:26,960
+The problem is
+
+128
+00:06:26,960 --> 00:06:31,030
+when you're looking at a web page,
+and in that web page there's a
+
+129
+00:06:31,030 --> 00:06:32,960
+JavaScript syntax error,
+
+130
+00:06:32,960 --> 00:06:38,290
+they decided a long time ago not
+to bother the poor user with a
+
+131
+00:06:38,290 --> 00:06:39,720
+JavaScript syntax error,
+
+132
+00:06:39,720 --> 00:06:43,720
+because really the person, unless
+you're writing it in the first place,
+
+133
+00:06:43,720 --> 00:06:45,920
+the person looking at the screen of,
+
+134
+00:06:45,920 --> 00:06:50,400
+you know, amazon.com or drchuck.com,
+
+135
+00:06:51,320 --> 00:06:54,890
+if I got a syntax error in drchuck.com,
+why tell you that there's a
+
+136
+00:06:54,890 --> 00:06:58,480
+syntax error? So what it
+actually does is it's just like,
+
+137
+00:06:58,480 --> 00:07:02,790
+"Well, I guess I'll stop running
+the JavaScript because it's got a
+
+138
+00:07:02,790 --> 00:07:03,440
+problem,
+
+139
+00:07:03,440 --> 00:07:05,980
+but I'm not going to tell the user,
+which means my page is broken and I
+
+140
+00:07:05,980 --> 00:07:07,000
+don't even know that."
+
+141
+00:07:07,000 --> 00:07:11,620
+So it stops, and so syntax errors
+happen, and it just stops the
+
+142
+00:07:11,620 --> 00:07:12,760
+execution.
+
+143
+00:07:12,760 --> 00:07:18,090
+So let's take a look at a little
+example here, a little example where
+
+144
+00:07:18,090 --> 00:07:19,880
+we have two chunks of JavaScript.
+
+145
+00:07:19,880 --> 00:07:23,560
+We come in, we got the first one, and
+this first one has a syntax error,
+
+146
+00:07:23,560 --> 00:07:28,520
+okay, and that means the alert's not
+going to work. Now what happens is,
+
+147
+00:07:28,520 --> 00:07:29,560
+is it in effect
+
+148
+00:07:29,560 --> 00:07:33,750
+ignores everything after that point.
+If it's executing through a script
+
+149
+00:07:33,750 --> 00:07:33,960
+file,
+
+150
+00:07:33,960 --> 00:07:37,080
+it might be defining a bunch of
+functions. If it finds a syntax error a
+
+151
+00:07:37,080 --> 00:07:38,040
+third of the way through,
+
+152
+00:07:38,040 --> 00:07:41,960
+the other two-thirds don't matter
+because it has stopped parsing that
+
+153
+00:07:41,960 --> 00:07:42,720
+file
+
+154
+00:07:42,720 --> 00:07:46,720
+until the end of the script tag. And
+then when it sees a new script tag,
+
+155
+00:07:46,720 --> 00:07:51,170
+hope springs eternal, and it starts
+parsing it again. And so that's why
+
+156
+00:07:51,170 --> 00:07:52,400
+when this page runs,
+
+157
+00:07:52,400 --> 00:07:59,760
+when this page runs, you see first
+paragraph, this goes, blows up,
+
+158
+00:07:59,760 --> 00:08:01,920
+which means it skips down to here,
+
+159
+00:08:01,920 --> 00:08:05,800
+then you see two paragraph come out,
+and then you see the alert second
+
+160
+00:08:05,800 --> 00:08:07,360
+time. You never see any of
+
+161
+00:08:07,360 --> 00:08:11,710
+these alerts because that error is
+on the first line of the JavaScript,
+
+162
+00:08:11,710 --> 00:08:14,560
+which invalidates the rest
+
+163
+00:08:14,560 --> 00:08:18,570
+of the JavaScript, but until another
+script tag. And sometimes what
+
+164
+00:08:18,570 --> 00:08:18,930
+you're
+
+165
+00:08:18,930 --> 00:08:21,120
+doing, you're like
+
+166
+00:08:21,120 --> 00:08:23,480
+including one library, another
+library, and another library, and
+
+167
+00:08:23,480 --> 00:08:24,240
+another library.
+
+168
+00:08:24,240 --> 00:08:27,900
+If you have a syntax error in that
+library that you're including, most
+
+169
+00:08:27,900 --> 00:08:28,640
+of that library
+
+170
+00:08:28,640 --> 00:08:34,000
+won't actually be activated, right?
+But it doesn't mean if you have
+
+171
+00:08:34,000 --> 00:08:34,800
+like five libraries
+
+172
+00:08:34,800 --> 00:08:37,220
+that you're loading with five
+script tags, just because the first
+
+173
+00:08:37,220 --> 00:08:38,320
+library has a syntax error,
+
+174
+00:08:38,320 --> 00:08:43,040
+it can still load the other four
+libraries. But it's just, it pumps,
+
+175
+00:08:43,040 --> 00:08:44,880
+there could be hundreds of
+
+176
+00:08:44,880 --> 00:08:49,580
+lines of code here, and it all is
+for naught because it saw a syntax
+
+177
+00:08:49,580 --> 00:08:50,640
+error and ignored the
+
+178
+00:08:50,640 --> 00:08:55,970
+rest of it up to the end of that
+script tag. Now, the end user can't
+
+179
+00:08:55,970 --> 00:08:58,400
+see the error, so when
+
+180
+00:08:58,400 --> 00:09:01,380
+you're doing software development,
+you've got to put in extra effort,
+
+181
+00:09:01,380 --> 00:09:02,800
+because when you're like
+
+182
+00:09:02,800 --> 00:09:05,760
+writing code and hitting refresh,
+writing code and hitting refresh,
+
+183
+00:09:05,760 --> 00:09:06,000
+well,
+
+184
+00:09:06,960 --> 00:09:09,850
+yeah, that's the user hitting the
+refresh in the browser, but if you're
+
+185
+00:09:09,850 --> 00:09:10,800
+writing JavaScript,
+
+186
+00:09:10,800 --> 00:09:14,680
+you want to see what's wrong. And
+so we have places that we have to
+
+187
+00:09:14,680 --> 00:09:16,080
+look to see if there are
+
+188
+00:09:16,080 --> 00:09:19,280
+actually JavaScript errors in our
+code. And once we start developing
+
+189
+00:09:19,280 --> 00:09:21,360
+JavaScript, I assure you that
+
+190
+00:09:21,360 --> 00:09:24,320
+there will be errors in your code.
+There's always errors in my code.
+
+191
+00:09:24,320 --> 00:09:28,080
+And so all of these situations,
+
+192
+00:09:28,080 --> 00:09:32,130
+whether it's all these browsers,
+Firefox, Chrome, Safari, they all have
+
+193
+00:09:32,130 --> 00:09:33,680
+some kind of a web developer
+
+194
+00:09:33,680 --> 00:09:37,580
+console that you unlock. And then
+you can go, there's always one of
+
+195
+00:09:37,580 --> 00:09:39,520
+these tabs that says console,
+
+196
+00:09:39,520 --> 00:09:43,610
+and console is all the error messages
+that are coming out. And so if
+
+197
+00:09:43,610 --> 00:09:45,200
+you made that same bit of
+
+198
+00:09:45,200 --> 00:09:49,120
+code and you had the console turned
+on, you would see a happy little
+
+199
+00:09:49,120 --> 00:09:50,880
+error that says syntax error
+
+200
+00:09:50,880 --> 00:09:55,070
+on line three of that file. I mean,
+it would just run the okays later
+
+201
+00:09:55,070 --> 00:09:57,200
+in the file, but it will tell
+
+202
+00:09:57,200 --> 00:10:01,526
+us that. So you'll find that once
+you start developing JavaScript,
+
+203
+00:10:01,526 --> 00:10:01,920
+you're
+
+204
+00:10:01,920 --> 00:10:03,120
+making a big mistake
+
+205
+00:10:03,120 --> 00:10:07,310
+if you don't have this little
+developer console open almost all the
+
+206
+00:10:07,310 --> 00:10:09,200
+time, at least to the JavaScript
+
+207
+00:10:09,200 --> 00:10:13,770
+console, because that's how you debug
+your JavaScript. It'll literally
+
+208
+00:10:13,770 --> 00:10:14,960
+just like silently,
+
+209
+00:10:14,960 --> 00:10:18,010
+you're like, hmm, I changed something
+and nothing happened. I changed
+
+210
+00:10:18,010 --> 00:10:19,200
+something and nothing happened.
+
+211
+00:10:19,200 --> 00:10:23,080
+I'm going crazy. Well, look at the
+console. You changed something, but
+
+212
+00:10:23,080 --> 00:10:24,160
+there was a syntax error
+
+213
+00:10:24,160 --> 00:10:26,950
+above it. And so it didn't matter
+what you said after that. It really
+
+214
+00:10:26,950 --> 00:10:28,080
+ignores everything after
+
+215
+00:10:28,080 --> 00:10:32,650
+that. So that's why it's so important
+to have a debugger console doing
+
+216
+00:10:32,650 --> 00:10:34,480
+all the time. Thankfully,
+
+217
+00:10:34,480 --> 00:10:37,470
+all modern browsers have a good
+debugger console. In the old days,
+
+218
+00:10:37,470 --> 00:10:38,800
+Firefox was the only one that had
+
+219
+00:10:38,800 --> 00:10:42,040
+a thing called Firebug, which was
+this console, which had to install it
+
+220
+00:10:42,040 --> 00:10:43,760
+and add it. And it's a
+
+221
+00:10:43,760 --> 00:10:48,330
+person wrote it as an open source
+project. And it got so popular that
+
+222
+00:10:48,330 --> 00:10:49,360
+people just put it into the
+
+223
+00:10:49,360 --> 00:10:52,980
+browsers rather than making you
+install it. So it was pretty cool. So
+
+224
+00:10:52,980 --> 00:10:56,720
+back to debugging, there is a
+
+225
+00:10:57,760 --> 00:11:01,640
+function called console.log, and
+it allows you to log variables and
+
+226
+00:11:01,640 --> 00:11:03,440
+strings and whatever. And
+
+227
+00:11:03,440 --> 00:11:09,030
+unlike the alert, it just shows up
+in that console. So you can put it
+
+228
+00:11:09,030 --> 00:11:11,200
+inside of a loop. You don't have
+
+229
+00:11:11,200 --> 00:11:16,530
+to press OK. It doesn't stop
+anything. It's really more of a debug
+
+230
+00:11:16,530 --> 00:11:19,760
+print. And so in this particular
+
+231
+00:11:19,760 --> 00:11:24,700
+example, it just runs. It doesn't
+stop. The alert stops everything. And
+
+232
+00:11:24,700 --> 00:11:26,400
+so I use the alert like,
+
+233
+00:11:26,400 --> 00:11:30,080
+what is going on? But if I'm really
+debugging something, like in a loop,
+
+234
+00:11:30,080 --> 00:11:31,440
+I'll use console.log.
+
+235
+00:11:31,440 --> 00:11:35,680
+So it comes in. Console.log comes
+out. It says alert. I clicked on it.
+
+236
+00:11:35,680 --> 00:11:36,960
+So you don't see that.
+
+237
+00:11:36,960 --> 00:11:40,840
+The second log comes out. And away
+you go. And so this is a better
+
+238
+00:11:40,840 --> 00:11:42,160
+debugging mechanism.
+
+239
+00:11:42,160 --> 00:11:45,320
+And if you look at systems that I've
+built when I have a really complex
+
+240
+00:11:45,320 --> 00:11:46,080
+JavaScript,
+
+241
+00:11:46,080 --> 00:11:50,400
+I will sometimes leave console.log
+statements in it. So if you use Sakai
+
+242
+00:11:50,400 --> 00:11:52,640
+and you're at a school
+
+243
+00:11:52,640 --> 00:11:56,110
+that uses Sakai and you do console.log,
+you will see error messages in
+
+244
+00:11:56,110 --> 00:11:57,440
+your production system
+
+245
+00:11:57,440 --> 00:12:01,520
+that I left in there because of the
+parts of the code that were so--
+
+246
+00:12:01,520 --> 00:12:03,440
+the JavaScript was so tricky.
+
+247
+00:12:03,440 --> 00:12:07,630
+I'm like, I want to be able to talk
+to you if your stuff breaks. And I
+
+248
+00:12:07,630 --> 00:12:08,720
+want any developer to
+
+249
+00:12:08,720 --> 00:12:11,960
+be able to pop this window open and
+get a clue as to why some of the
+
+250
+00:12:11,960 --> 00:12:13,440
+JavaScript stuff is breaking,
+
+251
+00:12:13,440 --> 00:12:16,700
+because there's just so much complex
+JavaScript in it. And so I leave a
+
+252
+00:12:16,700 --> 00:12:18,960
+few little debugging clues.
+
+253
+00:12:18,960 --> 00:12:24,290
+And if you go into the autograder,
+you can watch this. And I just like
+
+254
+00:12:24,290 --> 00:12:25,360
+debugging. And it's sort of
+
+255
+00:12:25,360 --> 00:12:28,780
+not all that costly. I don't put
+a ton of them in, because then it
+
+256
+00:12:28,780 --> 00:12:30,400
+looks a little sloppy. But
+
+257
+00:12:30,400 --> 00:12:37,400
+I do put a few console.logs in.
+So you can use a debugger. It's a
+
+258
+00:12:37,400 --> 00:12:38,800
+full-featured
+
+259
+00:12:38,800 --> 00:12:39,280
+debugger.
+
+260
+00:12:39,280 --> 00:12:42,440
+You can view the source. You can
+inspect. You probably by now have
+
+261
+00:12:42,440 --> 00:12:44,000
+figured out how to inspect
+
+262
+00:12:44,000 --> 00:12:46,070
+elements. So you can look through
+the-- and what you're looking through
+
+263
+00:12:46,070 --> 00:12:46,960
+there is the document
+
+264
+00:12:46,960 --> 00:12:50,860
+object model. But they also have
+the full-featured debugger, where if
+
+265
+00:12:50,860 --> 00:12:52,480
+you're looking in the source
+
+266
+00:12:52,480 --> 00:12:57,160
+code, you can go onto the line that
+you're interested in and click. And
+
+267
+00:12:57,160 --> 00:12:58,400
+then that will set
+
+268
+00:12:58,400 --> 00:13:05,760
+a breakpoint. But usually, the code's
+already executed. So you have to
+
+269
+00:13:05,760 --> 00:13:06,480
+set the breakpoint.
+
+270
+00:13:06,480 --> 00:13:08,780
+Then you've got to refresh the page.
+And it remembers where you set the
+
+271
+00:13:08,780 --> 00:13:09,600
+breakpoint. And then
+
+272
+00:13:09,600 --> 00:13:14,400
+it stops it. And so you kind of set
+the breakpoint and then hit refresh.
+
+273
+00:13:14,400 --> 00:13:16,160
+You'll figure it out.
+
+274
+00:13:16,160 --> 00:13:20,820
+Because by the time it's all done,
+it can't go back in time. It's past
+
+275
+00:13:20,820 --> 00:13:22,080
+that line. So you have
+
+276
+00:13:22,080 --> 00:13:25,610
+to see the line, set the breakpoint,
+refresh the page. Then it knows to
+
+277
+00:13:25,610 --> 00:13:26,400
+breakpoint,
+
+278
+00:13:26,400 --> 00:13:32,530
+catch the breakpoint as it's going
+by, rather than going back in time.
+
+279
+00:13:32,530 --> 00:13:32,880
+Because it doesn't
+
+280
+00:13:32,880 --> 00:13:38,210
+remember. It can't run time backwards,
+just forwards. So that gives you
+
+281
+00:13:38,210 --> 00:13:39,920
+a little sense of
+
+282
+00:13:39,920 --> 00:13:44,110
+what it is like to do JavaScript in
+the browser. And now we're going to
+
+283
+00:13:44,110 --> 00:13:45,520
+just look at JavaScript
+
+284
+00:13:45,520 --> 00:13:49,020
+as if it were a regular programming
+language. And this applies, whether
+
+285
+00:13:49,020 --> 00:14:02,080
+it's in the browser,
+in the server, in Vue, or whatever.

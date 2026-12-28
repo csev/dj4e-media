@@ -1,0 +1,592 @@
+Hello, and welcome to another code walkthrough for Django for Everybody.
+In this, we're going to walk through the how to handle pictures, and in
+our DJ Free samples, I'm going to walk through the code.
+So first, let's walk through just how it basically works.
+It's a CRUD application.
+This is CRUD.
+And now we have this browsing to upload a file.
+And so we'll upload that file.
+And then when we look at it, we're going to see it.
+If I click on the picture, I get kind of this overlay view.
+That's all JavaScript, and then I hide it, and I can upload it.
+I can edit and delete it.
+So let me kind of walk through how this works.
+So first off, let's take a look at urls.py.
+There's nothing particularly special.
+The whole pattern is kind of the same.
+I'll come back to this particular URL, the actual picture, the thing
+that, in a sense, serves the picture.
+So if I open this, view the image in a new tab, well, it's this URL
+that's actually serving the image.
+This image is stored in the database.
+And so we'll come back to that particular one.
+It's the stream file view.
+So let's go back to all pics.
+And let's start taking a look first.
+Let's go at the model first, because this is where everything starts.
+Sure, let's go put the model here, put the views there, and the forms
+there. OK, so let's start the model. We'll start from the back forwards.
+So if we were to go look at the admin, I think I've got the admin
+hidden in this particular one.
+Let's take a look at admin.py.
+Yeah, so this is one of the things. Let me show you how the admin works.
+I hope I got admin going. I probably don't have my admin account.
+Oh, there we are. We have admin.
+So if I'm to take a look at the pics.
+So it turned out that I didn't want either of these two things to show
+up,
+because it turned out it made it difficult, because I couldn't update
+things.
+So you won't see picture or content type here in admin, and I do that
+by excluding this.
+Instead of doing the shortcut, I'm going to register for the model pic
+this particular class,
+and it allows me to have this class-wide variable called exclude, so
+that I don't show those things.
+So that's just a little trick on admin, so that when you see it, when
+they're in the database,
+they're just not there, because the admin interface is not smart enough
+to update these pictures the way I want to update them.
+So let's try that.
+So in the model, we've got a binary field, which is like a blob if
+you're
+into databases, and I'm allowing it to be null and blank and editable.
+And then there is this thing called the content type.
+And the content type is -- I'm going to open this in a new window, and
+I copy this location.
+So if I were to do a view developer console network, one of the things
+when you're serving images
+is that you've got to set the MIME type.
+So this is a GET request, and it's sent a bunch of data.
+But if I look at the headers here, the response header includes this
+header called the content type.
+Oh, no, that was the icon. What am I doing? Persist Logs.
+I'll clear this. It's not the icon. That was the icon, but let me
+retrash
+this. And so this is the actual PNG, and then the icon comes as well.
+Of course, the icon's that little picture, but the content type is
+image/PNG, and that's really important.
+When you're uploading the file, you get to have it, and then you have
+to send it back out.
+Otherwise, the browser will not know how to properly format this.
+So that is what is here. That's the content type. It's just a string
+field.
+The content type is just a string, but it's very important to track it.
+So when I am in an ad, when I upload the file and I pick it,
+it's actually communicated to me as part of the uploaded data, but I've
+got to remember it.
+I've got actual pixels go in here, and the content type goes in its own
+character field.
+The pixels of the picture, the actual colors and stuff, go into this
+binary field.
+And I'm going to use the owner, so we did this before.
+We have an owner, and that's just going to be automatically created.
+There's owners.py, and that gets all taken care of in the views.
+So all we've got is pretty much a standard thing, except we've got
+these two things, and those are hidden from the admin.
+So now let's take a look at the views, and so we're going to use the
+owner views again,
+and those are automatically handling all of the detail of setting the
+owner field,
+and there is just not a single line of code in here that has anything
+to do with setting the owner field.
+I have this owner field in my model, and then I just extend for all of
+my other views.
+So I extend that.
+So I have an owner list view, an owner detail view, and you'll notice
+those do not require login.
+I'm going to specify the template name.
+I'm getting a little tired of just remembering I don't necessarily like
+their naming conventions,
+and so I'm going to have my own template names here.
+And create view, this one you're going to make one.
+We're going to have a get request, just like going back because I can't
+quite make this one complete,
+and my post request, and so the post request.
+So this I might have been able to extend something or put inside, but
+I'm
+just going to do all the work.
+You'll notice I'll walk through this.
+This will be a good review of that.
+So let's just look at the pick create view next.
+So let's take a look at forms.html.
+So now let's look at forms.py.
+So the create form.
+So if you think about it, if you recall, right, there is the views in
+the middle, views,
+and then the thing that talks to the browser that really controls our
+relationship with the browser is the form,
+and the thing that controls our relationship with the database is the
+model, right?
+So the view is interacting with the form to get what it needs to do,
+and then it kind of transports it to the model.
+So that would be kind of like a controller function if we're thinking a
+model view controller.
+This would be, but that's okay.
+So the form is what determines all of what's going on on this screen,
+and then the model is what is going on back here.
+And so you can think of the view as like manipulating both the form and
+the model.
+So it's interacting with them.
+And so you'll see when it's doing things in the beginning, like clear,
+escape, okay.
+So you'll see that in the view, when it's doing its work, it's working
+with the form,
+and then eventually it's working with the model toward the end.
+And so to some degree, this POST request is to get data from the form
+and handle everything when it's doing it.
+So let's avoid to some degree the hardest bits.
+We'll come back to that in a second.
+So let's go and hit cancel, and then add a PIC.
+Add a PIC basically runs this GET request.
+So we're going to grab the form.
+It's the create form, and there's a little bit of work in here.
+There's the create form, and we're going to jack into just
+object-oriented
+ways. We're going to jack into the clean.
+We're going to jack into the save.
+But for now, all it's doing is this bit right here that you've been
+using for a while.
+And so we're going to tell it what-- we're going to make a picture form.
+And so here's a thing.
+So there is a file field.
+And so we're asking the form to include a file field, okay.
+And so that's what puts out this file to upload less than or equal to
+megabytes.
+We've got a little bit of code to both have a numeric limit of the size,
+max upload limit. That's just a class-wide variable.
+And then the max upload limit text, which is that in text.
+And that little file to upload less than or equal to 2 megabytes,
+that's because I'm doing this in the form.
+So I've got a little bit of logic in the form.
+And it is a model form, which means that it takes its input from--
+I don't have to put these things in there,
+but I do have to tell it which things I actually want to do.
+And so I want the title and the text.
+I don't want the owner and create it at an update or kind of
+automatically.
+So that's why I've got the fact that inherit from the PIC model, which
+is this model,
+inherit from the PIC model, and include title, text, and picture.
+Now, title and text come from the model, and picture comes from right
+here. So we're not-- if Django were our friend,
+it would understand this would be a file field, but it's not.
+And so we have to actually manipulate it and convert it.
+It's not hard, but in between the view-- I mean, the form and the model,
+we got to do a bit of work, and we do it here in forms.py.
+OK, so meta-- OK, so this part here in the top is all that is affected
+to create this screen, right?
+So that's what the get is doing.
+So if we look at the get, it makes a form,
+and then it renders it to self-template, which is pics.form.html.
+And here we go.
+It's pretty straightforward now.
+We upload our Crispy form tag, extend our base bootstrap,
+put out the CSRF token, pretty up the form in Crispy,
+and that's sort of everything from title and to file upload.
+And then we have a submit button and a cancel button.
+So one of the things that we're going to do is we are going to add some
+jQuery, and that is we're going to connect into this form.
+And when the submit button is pressed, we're going to run this
+JavaScript code. So this line right here, upload form submit function,
+that makes it so that whenever the submit button,
+whenever this submit button here is pressed on this form,
+this jQuery is going to run.
+And so we will do a web developer-- well, it's not going to do us much
+good, because actually we can.
+So I'll show you how that works.
+So what we're going to do here is this is a bit of code.
+I've got this off-stack overflow right there.
+And what I'm going to do basically is I'm going to read
+whether or not this file is greater than or equal to 2 megabytes.
+So if it's greater than 2 megabytes,
+I'm going to stop and complain with an alert statement.
+So this is JavaScript.
+And returning false here says I'm not going to upload it.
+So let me create one with some stuff, and let me browse.
+Let me find a really large file.
+OK, so now I'm going to do a web developer JavaScript console.
+Oh, and by the way, let me do a view source on this
+so you can kind of see that.
+You can see all this stuff that came from Base Bootstrap.
+And you can see there's the CSRF token.
+There is the file input types, and then here's submit,
+and then here's the JavaScript at the bottom.
+And this JavaScript is running code out of jQuery.
+And we'll talk about jQuery right now.
+We'll just look at it as JavaScript,
+and we happen to be using the jQuery library.
+OK, so now what I'm going to do is I'm going to press Submit,
+and I'm going to watch this console.
+I'm going to press the Submit button, and code is going to run,
+and you're going to see the JavaScript run,
+and it's not going to be happy with this file,
+ladies of Sakai, because it's too big, I think.
+OK, so there you go.
+Look, it said checking file size,
+and it complained that this ladies of Sakai camp type
+must be less than two megabytes,
+which is exactly what I wanted.
+And so I enforced that rule right here.
+Now, it turns out that I've got to also enforce it in the server
+because somebody could easily just override that
+and force it to be uploaded.
+But you see that the JavaScript is running in this browser,
+and it's kind of protecting it.
+Other than that, this looks pretty much like a standard CRUD thing,
+except, very importantly, if you're uploading files,
+you've got to say enc-type equals multipart/form-data,
+and that has to do with the format that the data is sent.
+If you just have like a few text fields, then you don't need this,
+but if you have longer things like files, you need that.
+And so that is how we get through the GET request.
+Okay, so now let me pick a better file.
+Pong, my favorite.
+Where's my pong?
+That's dangerous.
+One of my earliest-- I don't know.
+I've got so many little files.
+Oh, Apple iPhone, Sakai JPEG, whatever.
+So this one's nice less than two, and I'm going to hit the post.
+So I'm going to hit the submit.
+Now the post is going to come through,
+and it's going to run this code right here.
+And this is probably the trickiest part of this code.
+So if you recall, we can construct a create form
+and get it back, and we pull the data, request.post.
+Now it turns out that these little attached files,
+like Apple iPhone, Sakai JPEG, comes in in request.files,
+or none, just in case it's not there.
+And so what happens is this is where we're going to do some of our work.
+We're going to actually pull data from this request.files.
+And so we're going to jack into the clean.
+So clean is one of the life cycles of a model form,
+meaning once the data comes in, it's going to ask to be cleaned.
+So what we do is we call the super, call the super class,
+the model form class, and do the clean there.
+It doesn't know anything about picture,
+because we're the one that added that.
+But then we get the data in cleaned data,
+and it's a dictionary at that point.
+And so I can get the picture.
+So remember that the form is the part that's coming in from the browser.
+And then I can make the picture.
+I can get it from there.
+If I got no picture, I don't need to do anything special, right?
+If I am checking to see if the amount of data that I got from that
+upload is greater than that upload limit, it's good.
+So this is mostly here to check to make sure I'm cleaning the data.
+I'm not actually saving it.
+But I am grabbing the picture from the form,
+and I'm checking to see if it's greater than two megabytes.
+And then I'm going to add-- this is what you do in clean.
+Clean is just to say a nasty message.
+Now, in this case, the nasty message I showed you before came from
+JavaScript. But if you somehow tricked my JavaScript and sent it,
+this clean would catch it.
+And so from my view here, clean is happening right now.
+Form is valid happens afterwards.
+So as a side effect of clean, you're saying, is the form valid?
+And if there was an error from this,
+or if there was an error like my title was too short, right?
+Then it would come back and say, title is greater than two characters.
+Oh, we love crispy forms.
+Look how pretty errors are in crispy forms.
+That is running this little bit of code right here.
+If the form is not valid, and it could have been-- and in that
+particular case,
+the super got upset, right?
+Because this min length validator triggered.
+And so the super got upset, and set form was not valid.
+Now, mine looked good, right?
+But now the picture's gone, so I can make a slightly longer title here
+and browse a completely-- I don't know what I'm doing.
+These are really old pictures of mine.
+So now it's going to pass.
+It's going to pass.
+This is going to pass.
+And I'm going to grab this, and I'm going to do my own check.
+That's sort of a double check on this less than two megabytes,
+because even though the client protects you--
+and that's more user friendly, because this is catching it
+after the upload happened, and that might be long.
+Two megabytes doesn't take that long.
+But now it's going to come, and it's going to pass this and skip,
+and then it's going to come here.
+Boop.
+And it worked.
+So here's what's happening.
+So you've got the form.
+The form has like took all that data, including the file, right,
+and cleaned it all up.
+And I'm going to call form.save commit equals false.
+And then I'm going to set the owner field, because I'm not extending
+owner view here.
+So I've got to set that owner view, because I'm going to ultimately
+override both this post and the get.
+And I wasn't going to get much help out of owner at that point.
+And then I'm going to save the model.
+So form.save gives me back a model.
+If I don't say commit equals false, it actually does the pick.save also.
+So if you save the form without commit equals false, commit equals false
+means don't store it in the database.
+OK?
+So let's take a look at what's going on here in form.save.
+So I have also overridden form.save.
+And I'm just behaving-- commit equals true is a default.
+But when I say commit equals false, then commit will be false.
+And so I have got to call the super, right?
+Actually, this is really not right.
+Oh, I want-- oh, no, actually, no matter what the commit is--
+this is the end user's wish for commit--
+I am going to do a super.
+And I'm going to run a save with commit false.
+No matter what this person wants it to give me commit true or not,
+I'm going to run commit false.
+Then what I've got to do is I've got to grab the picture.
+The picture from the form.
+I'm in a form.
+And I check to see if this is an in-memory uploaded file.
+And there's all kind of cool magic that's happening right here.
+It's got this-- oh, it's in memory.
+It's got this thing.
+It's an object.
+It's really nice.
+And then what I say is give me all the data, the byte array,
+which reads all of the pixels of the file.
+And then f.content type is that image/png.
+And I then need to put that in the instance, which is the model.
+I've got to add to it the byte array of the text and the content type.
+I've got to store both of those things.
+And now I'm talking to the database.
+The picture and the content type are being set as part of the save.
+Then what I do is if commit is true--
+now I'm trying to mimic the save behavior.
+Now I'm only using this one way, right, with commit equals false.
+But someone might leave this out and call my form.
+I'm supposed to actually save the model if commit is true.
+But in this case, commit will be false.
+So I'm just going to return the instance.
+At this point, I have an object model.
+An object model and in that object model,
+these two fields are exactly the way they want to be.
+And the only thing I've got to do is set the owner field,
+which I'm doing right there.
+And then I'm storing it in the database.
+And then I redirect.
+And that's how it works.
+It's pretty cool.
+You've got to kind of get your object oriented zen thing going.
+And pretty awesome.
+So I'll just go through the update view
+because it's not that different than the create view.
+So it looks the same on the get.
+We're going to go grab the old copy out of the database.
+And then we're going to make a form and inherit all the old data.
+Now in this one, it's not going to put the picture out there.
+It'll just put out a new one.
+So if I'm in the edit right here, it's not going to put the picture
+here.
+But it'll let me put a new picture here because that's in the form.
+But all the old data is sitting right here.
+And then that renders the update form.
+And then I make my changes, blah, blah, blah, blah, blah.
+Actually, blah, blah, blah.
+Right?
+Blah, blah, blah.
+And then when I post it, it's going to do this create form.
+And the difference is it's going to do a get object or 404
+so that it pulls that old data from the database.
+And then it does the validation automatically.
+It calls this clean to do that validation.
+Then we save it, et cetera.
+And so that's how it actually updates all of this stuff.
+So the only thing left to take a look at is the detail page.
+And so some of these things, we don't have detail pages.
+And some we do.
+So let's take a look at this one.
+So this detail page looks just about like every detail page.
+Let's go take a look at the view.
+And so it's pretty good.
+We're using the same code that we've used for everything.
+And we're using owner detail view.
+We're telling it with model to use.
+And I'm going to use pics detail.
+And most of this, again, humanizes
+to make times and dates look better.
+I'll get back to that CSS in a bit.
+Here you have-- we'll come back to this too in a second.
+I'm just showing you the parts that are like the way you've been doing
+it.
+It's got the buttons for the update.
+This is part of the owner code.
+If the owner is the user, we're going to write a pencil on a trash
+little icon.
+And then print out the title and then the text.
+And then some all, some all stuff.
+So that's what's familiar.
+Let's now talk about what's different.
+So let's first talk about the HTML that generates this little picture.
+So if I do an inspect element, we'll see that what we've got here
+is image style, float right, max width, that's some CSS.
+But the source here is pics pic picture 3.
+And so if you look, what I'm doing here is I'm going to the pics pic
+picture view and then the pic ID.
+And that pic ID is just the pic that came in.
+And if we go back to URLs now, that's this one.
+And it goes into stream, view stream file.
+And it passes in an integer number as the variable pk.
+So let's go take a look at that.
+So that's this one.
+And you'll notice that this is not a class-based one.
+It's an old school one.
+Mostly because, hey, I'm just going to do a get.
+With class-based ones, we can do def get and def post.
+But this one, I'm just going to do an old school thing.
+Passes in the request and the first parameter, which, of course, is
+that number 3.
+That's the primary key of the image that we're trying to see.
+So I'm going to do a get object or 404 of type pic.
+And I'm going to look it up by its primary key, which is that 3.
+And now I have it.
+And so I'm going to send an HTTP response.
+But this is not a text response, nor is it HTML response.
+This is where that content type-- going back to the model.
+Remember, this is the MIME type, that image/png.
+And so-- oops, come back.
+So as part of the response-- so now if I can get this guy to open in a
+new-- can I make that guy open?
+Come on.
+Open in a new page.
+Can I do that?
+Come on.
+Open in a new page.
+View image.
+Is that going to work?
+Well, OK.
+I guess it sort of worked.
+I want to view image in-- OK, there we go.
+That's what I wanted.
+I'll just go back and put this in by itself.
+So now I can see that this is the URL that generates the picture.
+So the picture is sitting in my database, right?
+But if I do view web developer and go into network and clear the
+network,
+and make sure I've got-- oh, it's already cleared.
+Persist logs and disable cache.
+Now if I hit refresh, we're going to see that it's coming back.
+And the response content type is image/png.
+So to set that, to set this, and that's essential so
+that when the browser is seeing the pixels, it knows that this is a PNG,
+not a JPEG or a GIF or an MPG or a PDF or whatever.
+So this content type is something that we stored.
+We got it when we were doing the post.
+And we pulled it in.
+We took all that stuff.
+And if you look at forms.py, it was grabbing it here in the save method.
+And we got it from the form, and then we stored it in the database.
+And now we've got it back from the database.
+And so we're just saying the content type, which is a header,
+is pic.content type.
+That's a string.
+And then we also have to tell it how long it is.
+But pic.picture is the actual pixels that are the picture.
+And you have to tell it how long it is.
+So if you look at content length, right there, 470,152.
+Yeah, 470,152.
+So that's content length.
+We knew that from the database.
+And then we actually write the pixels.
+And the place you see this is when you click on response.
+Now it's basically showing you, yeah, that's a picture.
+But if you really looked at it, it's just bits and bytes and complete
+gibberish. And so that's what it takes to send that stream out.
+And so that's what makes it so that when I have this image tag,
+I can source.
+But I'm actually feeding that picture.
+So that's how the picture gets there.
+But then I'm going to show you how, when I click on this picture,
+I get this overlay.
+And then when I click on the overlay, it goes away.
+Now there's all kinds of fancy things.
+And Bootstrap has modals.
+I did this with the simplest and crudest of CSS and JavaScript tricks.
+So let's take a look at how I did that.
+At that point, now we're in JavaScript.
+So first thing I've got is a CSS.
+And it's this overlay position fixed.
+And you'll see that I have a div tag that has the picture in it.
+And it's got a whole bunch of CSS in it.
+The width is 90%, the margin top, the border's 3 pixel with a solid
+black. So you'll see this.
+It's 90% of the width.
+It's got a 3 pixel margin.
+The margin top is 50 pixels.
+So there's 50 pixels here.
+And so that picture is there.
+But because this class equals overlay, all this other stuff is there as
+well. So that's not the picture.
+That's the rest of it.
+So you can see that this is fixed, which means it overlaps.
+This div and the rest of the page, this div right here and the rest of
+the page, are like two layers.
+Z index is 10, puts it on top.
+100% width, 100% height.
+Display none means it starts out hidden.
+And then I've got kind of this little gray.
+You see this little gray bit?
+And then the image has this style, the width 90% margin top, 50 pixels.
+That's giving me the border and the margin and making it 90% wide.
+Well, let me get rid of it or hit refresh.
+So it's not there.
+It's not there.
+But if I do a view page source, view page source, it is there.
+It is there.
+It's just hidden, right?
+It's hidden because I told it to be hidden here.
+So it starts out hidden.
+So how does it unhide?
+Well, if I look, I've got this image here.
+This is the actual image.
+That's this image that's really showing on the page.
+And I've got an onclick, a bit of JavaScript.
+So onclick.
+So what I'm doing is I've got an onclick there.
+And then I say document.getElementById overlay,
+which is looking for whatever tag has ID equals overlay.
+And then I'm changing its display from hidden to block.
+So when that onclick happens, when I click on-- goodbye.
+Goodbye.
+So when I click on this image, I've got an onclick event anywhere in
+this image
+that is going to show this other div.
+So this other div, poof, pops out.
+Now what I've got is an onclick method on that div so that I can click
+anywhere, anywhere in here, including the picture or the background,
+because that's part of the overlay.
+The overlay is the entire div in the background.
+So I can click anywhere.
+I click, and then that triggers this document.getElementById style
+display none.
+So it's still there.
+It's hidden.
+So I can bring it up.
+I can hide it.
+I can bring it up.
+I can hide it.
+I can bring it up.
+I can hide it.
+And I tried to make this one as simple as possible.
+There are prettier ways.
+And people put a little x up here, and it hides it.
+They make a whole modal.
+They use bootstrap.
+They use all kinds of clever things.
+This is like the least clever way to make a full screen,
+semi-full screen pop-up of an image using a bit of JavaScript here
+and a bit of JavaScript here, and then some just slightly clever CSS.
+And I'm sure I found most of this on Stack Overflow somewhere.
+So I hope that you found this particular walkthrough of how to add
+images to a CRUD application useful.
+So I hope you found it useful.
+Cheers.

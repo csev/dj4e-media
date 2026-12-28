@@ -1,0 +1,1109 @@
+1
+00:00:00,000 --> 00:00:01,960
+Hello, and welcome
+to Python Objects.
+
+2
+00:00:01,960 --> 00:00:04,800
+I'm Charles Severance,
+and we're well on our way
+
+3
+00:00:04,800 --> 00:00:08,720
+to getting through all this
+material in the Python.
+
+4
+00:00:08,720 --> 00:00:10,820
+So this lecture is in a weird place.
+
+5
+00:00:10,820 --> 00:00:14,720
+I even debated where
+to put it in the book.
+
+6
+00:00:14,720 --> 00:00:16,740
+I don't really want to
+teach you how to write
+
+7
+00:00:16,740 --> 00:00:18,300
+a lot of object-oriented
+programming,
+
+8
+00:00:18,300 --> 00:00:20,560
+but we're going to
+start using objects,
+
+9
+00:00:20,560 --> 00:00:23,400
+and I want to be able
+to use the terminology.
+
+10
+00:00:23,400 --> 00:00:27,000
+And so as much as anything,
+this lecture is about terminology
+
+11
+00:00:27,000 --> 00:00:30,200
+and understanding the words,
+things like methods
+
+12
+00:00:30,200 --> 00:00:34,000
+and method signatures and
+variables and inheritance.
+
+13
+00:00:34,000 --> 00:00:36,280
+And so think of this as
+a terminology lecture
+
+14
+00:00:36,280 --> 00:00:39,800
+rather than a learn how to
+program or learn how to use this.
+
+15
+00:00:39,800 --> 00:00:42,680
+It's not something you're
+going to figure out right away,
+
+16
+00:00:42,680 --> 00:00:45,100
+and there'll come a time
+when you as a programmer
+
+17
+00:00:45,100 --> 00:00:47,060
+really want to start using
+object-oriented programming.
+
+18
+00:00:47,060 --> 00:00:49,840
+It's really a powerful
+and wonderful technique,
+
+19
+00:00:49,840 --> 00:00:53,200
+but I think it's too early
+as a beginning programmer
+
+20
+00:00:53,200 --> 00:00:55,400
+to really say, oh,
+let's write a bunch of objects.
+
+21
+00:00:55,400 --> 00:01:00,400
+So just relax and enjoy
+and learn this material
+
+22
+00:01:00,400 --> 00:01:03,700
+and think of it as sort
+of a theoretical thing
+
+23
+00:01:03,700 --> 00:01:06,140
+rather than a how to program thing.
+
+24
+00:01:06,140 --> 00:01:11,840
+And so part of this is
+we're going to start reading
+
+25
+00:01:11,840 --> 00:01:16,200
+data structures,
+and I mean data on how to use
+
+26
+00:01:16,200 --> 00:01:18,040
+all these libraries, et cetera,
+
+27
+00:01:18,040 --> 00:01:19,920
+and we're going to see
+the word objects, right?
+
+28
+00:01:19,920 --> 00:01:21,760
+And then we're going
+to start hearing them,
+
+29
+00:01:21,760 --> 00:01:24,060
+and I want you to be able to
+read the Python documentation
+
+30
+00:01:24,060 --> 00:01:26,080
+so that you understand
+what's going on.
+
+31
+00:01:26,080 --> 00:01:29,600
+And so the word objects
+should make sense to you
+
+32
+00:01:29,600 --> 00:01:31,000
+even though you're
+not going to write
+
+33
+00:01:31,000 --> 00:01:32,480
+a lot of object-oriented
+programming.
+
+34
+00:01:32,480 --> 00:01:35,680
+And so page upon page upon page,
+
+35
+00:01:35,680 --> 00:01:37,740
+database stuff which we're
+going to talk about soon
+
+36
+00:01:37,740 --> 00:01:40,240
+is uses objects all over the place.
+
+37
+00:01:40,240 --> 00:01:43,740
+And the beautiful soup
+talks about uses objects.
+
+38
+00:01:43,740 --> 00:01:45,120
+We've kind of been using them,
+
+39
+00:01:45,120 --> 00:01:47,000
+and I've been waving my hands,
+
+40
+00:01:47,000 --> 00:01:49,240
+and I use the word method
+without defining it,
+
+41
+00:01:49,240 --> 00:01:53,680
+but now it's really time
+to define it and go to it.
+
+42
+00:01:53,680 --> 00:01:58,680
+So I want to review
+from the very beginning
+
+43
+00:01:58,680 --> 00:02:00,600
+what we think of as a program.
+
+44
+00:02:00,600 --> 00:02:03,600
+So the classic program,
+my favorite little minimum program
+
+45
+00:02:03,600 --> 00:02:06,360
+is our little elevator
+floor converter
+
+46
+00:02:06,360 --> 00:02:09,280
+which converts from
+European elevator floors
+
+47
+00:02:09,280 --> 00:02:11,200
+to United States elevator floors.
+
+48
+00:02:11,200 --> 00:02:14,760
+And the key to this is that
+it's input, processing,
+
+49
+00:02:14,760 --> 00:02:18,720
+and output, and this is a
+good way to model any program.
+
+50
+00:02:18,720 --> 00:02:22,820
+And in that process
+we've got variables,
+
+51
+00:02:22,820 --> 00:02:25,400
+and we've got logic,
+we've got algorithms,
+
+52
+00:02:25,400 --> 00:02:26,600
+we've got loops that we write,
+
+53
+00:02:26,600 --> 00:02:27,920
+we've got all kinds of things.
+
+54
+00:02:27,920 --> 00:02:32,600
+And we construct a series of
+steps to achieve some goal.
+
+55
+00:02:32,600 --> 00:02:36,440
+In object-oriented, and frankly,
+
+56
+00:02:36,440 --> 00:02:39,000
+you've been using
+object-oriented all along,
+
+57
+00:02:39,000 --> 00:02:41,880
+the program has lots of objects,
+
+58
+00:02:41,880 --> 00:02:43,820
+and we're sort of putting
+stuff into these objects,
+
+59
+00:02:43,820 --> 00:02:45,200
+taking stuff out of one object,
+
+60
+00:02:45,200 --> 00:02:46,720
+and putting it into another object.
+
+61
+00:02:46,720 --> 00:02:48,600
+And you've actually been
+doing this all along.
+
+62
+00:02:48,600 --> 00:02:50,900
+As soon as you're looking
+at dictionaries and lists,
+
+63
+00:02:50,900 --> 00:02:52,820
+you're doing objects.
+
+64
+00:02:52,820 --> 00:02:56,920
+And so an object is
+quite a little thing,
+
+65
+00:02:56,920 --> 00:03:00,000
+it's sort of its own little
+space inside of a program
+
+66
+00:03:00,000 --> 00:03:02,400
+that contains code and data.
+
+67
+00:03:02,400 --> 00:03:05,760
+And so we're working together,
+
+68
+00:03:05,760 --> 00:03:07,460
+all these objects are
+now working together.
+
+69
+00:03:07,460 --> 00:03:09,720
+It's a bit of self-contained
+code and data,
+
+70
+00:03:09,720 --> 00:03:13,960
+and it is one way to take
+a very complex problem
+
+71
+00:03:13,960 --> 00:03:17,560
+and make it easier by
+breaking into separate things
+
+72
+00:03:17,560 --> 00:03:19,800
+that can be engineered
+and developed separately.
+
+73
+00:03:19,800 --> 00:03:21,960
+And so you've been
+using string objects,
+
+74
+00:03:21,960 --> 00:03:24,200
+or maybe you'd use
+Beautiful Soup or something.
+
+75
+00:03:24,200 --> 00:03:25,700
+These are powerful capabilities,
+
+76
+00:03:25,700 --> 00:03:27,880
+and if you had to
+look at all of them,
+
+77
+00:03:27,880 --> 00:03:29,940
+it's just, hey, here's a thing,
+use this object,
+
+78
+00:03:29,940 --> 00:03:31,180
+it'll do these things for you,
+
+79
+00:03:31,180 --> 00:03:33,440
+and there's lots of
+details inside of it.
+
+80
+00:03:33,440 --> 00:03:35,680
+Just don't look at it,
+don't worry about it.
+
+81
+00:03:35,680 --> 00:03:38,280
+And so there's boundaries,
+the things that you can use,
+
+82
+00:03:38,280 --> 00:03:39,680
+things that you can look at,
+
+83
+00:03:39,680 --> 00:03:41,640
+and things that really you
+don't bother looking at,
+
+84
+00:03:41,640 --> 00:03:44,000
+you go read the
+documentation and use it,
+
+85
+00:03:44,000 --> 00:03:45,640
+and away it goes.
+
+86
+00:03:45,640 --> 00:03:47,080
+But then someone had to write that,
+
+87
+00:03:47,080 --> 00:03:48,880
+and so they built an object.
+
+88
+00:03:48,880 --> 00:03:50,560
+So what we're gonna do
+is look a little bit
+
+89
+00:03:50,560 --> 00:03:51,960
+under the covers of what it takes
+
+90
+00:03:51,960 --> 00:03:54,460
+to build some of these objects.
+
+91
+00:03:54,460 --> 00:03:59,760
+And so if we think of this program
+
+92
+00:03:59,760 --> 00:04:02,140
+that originally just
+sort of did processing,
+
+93
+00:04:02,140 --> 00:04:05,340
+we can think of it as having
+some kind of an input, right,
+
+94
+00:04:05,340 --> 00:04:06,880
+coming into our program.
+
+95
+00:04:06,880 --> 00:04:09,280
+And we have a string object,
+a dictionary object,
+
+96
+00:04:09,280 --> 00:04:11,840
+maybe eventually some objects
+like a database object
+
+97
+00:04:11,840 --> 00:04:14,000
+or an object that we
+eventually define.
+
+98
+00:04:14,000 --> 00:04:16,160
+And you can think of us,
+we're receiving data,
+
+99
+00:04:16,160 --> 00:04:18,400
+it comes in an object
+which is a string object,
+
+100
+00:04:18,400 --> 00:04:21,240
+so we start putting the
+strings in dictionaries
+
+101
+00:04:21,240 --> 00:04:23,480
+and do whatever,
+we pull out a list of them,
+
+102
+00:04:23,480 --> 00:04:27,080
+and so you can think of data as
+moving between these objects.
+
+103
+00:04:27,080 --> 00:04:30,700
+And like I say, even strings,
+in the first week,
+
+104
+00:04:30,700 --> 00:04:33,680
+first lecture, first week,
+first everything,
+
+105
+00:04:33,680 --> 00:04:38,560
+we were using objects,
+we've been using them all along.
+
+106
+00:04:38,560 --> 00:04:41,480
+And so you can think of every
+string and every dictionary
+
+107
+00:04:41,480 --> 00:04:44,320
+as a little program all by itself
+
+108
+00:04:44,320 --> 00:04:48,280
+that has a bit of code
+and a bit of data.
+
+109
+00:04:48,280 --> 00:04:49,720
+And so a string has the data
+
+110
+00:04:49,720 --> 00:04:51,920
+which includes all the characters
+that make up the string,
+
+111
+00:04:51,920 --> 00:04:54,520
+but then there is a
+method called upper
+
+112
+00:04:54,520 --> 00:04:57,800
+that does uppercase,
+or rstrip that strips off the right,
+
+113
+00:04:57,800 --> 00:04:59,320
+a white space from the right.
+
+114
+00:04:59,320 --> 00:05:01,620
+And so it's like they're
+almost little programs
+
+115
+00:05:01,620 --> 00:05:03,940
+that have inputs and
+outputs themselves,
+
+116
+00:05:03,940 --> 00:05:05,120
+and we can make lots of them.
+
+117
+00:05:05,120 --> 00:05:07,080
+And there's lots of
+cooperating objects
+
+118
+00:05:07,080 --> 00:05:08,860
+that make up an application.
+
+119
+00:05:08,860 --> 00:05:13,840
+And one of the nice things about
+the object-oriented pattern
+
+120
+00:05:13,840 --> 00:05:17,060
+is that they form boundaries,
+
+121
+00:05:17,060 --> 00:05:19,760
+and within the boundary,
+if you're inside the object,
+
+122
+00:05:19,760 --> 00:05:22,760
+you can say, look,
+I'm gonna build you a string object
+
+123
+00:05:22,760 --> 00:05:25,080
+or a database object or
+a beautiful soup object,
+
+124
+00:05:25,080 --> 00:05:26,640
+and I'm gonna build this capability,
+
+125
+00:05:26,640 --> 00:05:29,240
+and I'm gonna give it to you
+in the form of an interface,
+
+126
+00:05:29,240 --> 00:05:31,340
+and I'm not really gonna
+care how you use it.
+
+127
+00:05:31,340 --> 00:05:34,240
+And so we have this
+sort of visibility wall
+
+128
+00:05:34,240 --> 00:05:37,280
+where I'm gonna make an object
+and I'm gonna let you use it,
+
+129
+00:05:37,280 --> 00:05:39,160
+and the maker of the
+object doesn't necessarily
+
+130
+00:05:39,160 --> 00:05:41,240
+have to know every single thing
+
+131
+00:05:41,240 --> 00:05:43,280
+about the use of that object.
+
+132
+00:05:43,280 --> 00:05:45,720
+But so just like inside the object,
+
+133
+00:05:45,720 --> 00:05:47,120
+you don't have to worry
+about what you're doing
+
+134
+00:05:47,120 --> 00:05:48,720
+with the object outside of it,
+
+135
+00:05:48,720 --> 00:05:49,840
+when you're outside the object,
+
+136
+00:05:49,840 --> 00:05:52,080
+you don't have to worry about
+what's going on inside of it.
+
+137
+00:05:52,080 --> 00:05:55,460
+We, as the user of the object,
+we talk to its interface,
+
+138
+00:05:55,460 --> 00:05:57,420
+and we get things from
+it and give things to it
+
+139
+00:05:57,420 --> 00:05:59,740
+and use functionality
+within that object,
+
+140
+00:05:59,740 --> 00:06:01,440
+but we don't have to
+look inside of this.
+
+141
+00:06:01,440 --> 00:06:04,140
+We can just say, oh,
+it's a nice little magical thing.
+
+142
+00:06:04,140 --> 00:06:06,200
+We read the documentation,
+we read a webpage,
+
+143
+00:06:06,200 --> 00:06:08,880
+and it told us to do this,
+this, and this, and away you go.
+
+144
+00:06:08,880 --> 00:06:12,240
+And so it is sort of
+this isolation boundary
+
+145
+00:06:12,240 --> 00:06:16,340
+that works both for the programmer
+who's writing the object
+
+146
+00:06:16,340 --> 00:06:19,040
+and the programmer
+who's using the object.
+
+147
+00:06:19,040 --> 00:06:21,800
+And so it's a very nice pattern,
+
+148
+00:06:21,800 --> 00:06:25,580
+and so you'll see how
+we're gonna build code
+
+149
+00:06:25,580 --> 00:06:26,600
+and we're gonna group it together
+
+150
+00:06:26,600 --> 00:06:27,740
+and then we're gonna be using it
+
+151
+00:06:27,740 --> 00:06:30,320
+sort of as a big blob of stuff.
+
+152
+00:06:30,320 --> 00:06:34,680
+So, some definitions in this space,
+
+153
+00:06:34,680 --> 00:06:37,680
+words that I want you to understand.
+
+154
+00:06:37,680 --> 00:06:41,720
+When we're gonna create
+one of these things,
+
+155
+00:06:41,720 --> 00:06:44,200
+one of these objects, instances,
+
+156
+00:06:44,200 --> 00:06:47,200
+that has some data in
+it and some code in it,
+
+157
+00:06:47,200 --> 00:06:49,820
+we have to be able to define
+the shape of this object.
+
+158
+00:06:49,820 --> 00:06:52,000
+What code will each
+object have in it
+
+159
+00:06:52,000 --> 00:06:54,600
+and what data will
+each object have in it?
+
+160
+00:06:54,600 --> 00:06:56,640
+And that's called a class.
+
+161
+00:06:56,640 --> 00:06:58,560
+The key to a class,
+and this little picture
+
+162
+00:06:58,560 --> 00:07:01,460
+that I've got up here in
+all these slides, is a key.
+
+163
+00:07:01,460 --> 00:07:02,800
+The class is a template.
+
+164
+00:07:02,800 --> 00:07:04,000
+It's not the thing itself.
+
+165
+00:07:04,000 --> 00:07:05,260
+So it's a cookie cutter.
+
+166
+00:07:05,260 --> 00:07:08,040
+It knows a lot about
+how cookies are made.
+
+167
+00:07:08,040 --> 00:07:10,640
+And if you have cookie
+dough and you hit the thing,
+
+168
+00:07:10,640 --> 00:07:12,700
+then you make as many
+cookies as you want.
+
+169
+00:07:12,700 --> 00:07:15,400
+And so, this nice
+little cookie picture
+
+170
+00:07:15,400 --> 00:07:18,820
+is a great mental
+model of how it works.
+
+171
+00:07:18,820 --> 00:07:21,260
+The class, oops.
+
+172
+00:07:21,260 --> 00:07:28,720
+The class is the template.
+
+173
+00:07:28,720 --> 00:07:32,600
+And then the object
+are all of the cookies
+
+174
+00:07:32,600 --> 00:07:34,180
+that are made from that template.
+
+175
+00:07:34,180 --> 00:07:36,520
+But the template defines the shape
+
+176
+00:07:36,520 --> 00:07:37,600
+and the nature of the class.
+
+177
+00:07:37,600 --> 00:07:41,780
+So the code that we write
+is of each of the objects.
+
+178
+00:07:41,780 --> 00:07:44,360
+The code we write is the class code.
+
+179
+00:07:44,360 --> 00:07:46,700
+And then later we say, oh,
+let's take that template
+
+180
+00:07:46,700 --> 00:07:49,940
+and make ourselves an
+object or an instance.
+
+181
+00:07:49,940 --> 00:07:53,000
+Now, as we're defining a class,
+
+182
+00:07:53,000 --> 00:07:55,640
+we have two basic things
+that we put in the class.
+
+183
+00:07:55,640 --> 00:07:58,000
+And there's a couple of
+different terminologies for this.
+
+184
+00:07:58,000 --> 00:07:59,760
+One is method, which is code.
+
+185
+00:07:59,760 --> 00:08:02,080
+It's like a function that
+lives inside of a class.
+
+186
+00:08:02,080 --> 00:08:04,740
+Not a function that lives
+inside your program,
+
+187
+00:08:04,740 --> 00:08:06,280
+but one that lives
+inside of a class.
+
+188
+00:08:06,280 --> 00:08:08,000
+And so, this is a scoping thing.
+
+189
+00:08:08,000 --> 00:08:10,780
+A method is really just a function.
+
+190
+00:08:10,780 --> 00:08:13,200
+But it lives inside the class.
+
+191
+00:08:13,200 --> 00:08:16,420
+And then fields or attributes are
+data items that are in the class.
+
+192
+00:08:16,420 --> 00:08:19,180
+And so, they're variables
+that are defined in the class.
+
+193
+00:08:19,180 --> 00:08:21,780
+You can define variables outside the
+class that you use in your program,
+
+194
+00:08:21,780 --> 00:08:23,200
+and you've been
+doing that all along.
+
+195
+00:08:23,200 --> 00:08:25,140
+But if you're saying,
+I'm gonna build this capability,
+
+196
+00:08:25,140 --> 00:08:27,940
+and it's gonna have data inside
+of it and code inside of it,
+
+197
+00:08:27,940 --> 00:08:30,800
+the code is the method or
+message and field or attribute.
+
+198
+00:08:30,800 --> 00:08:32,800
+And they're just, oops.
+
+199
+00:08:34,680 --> 00:08:39,360
+There are just two different
+sets of terminology.
+
+200
+00:08:39,360 --> 00:08:41,060
+Method is what I'll probably use.
+
+201
+00:08:41,060 --> 00:08:42,960
+If you look in some
+object-oriented patterns,
+
+202
+00:08:42,960 --> 00:08:47,320
+like Smalltalk or Apple, they
+often don't call these messages.
+
+203
+00:08:47,320 --> 00:08:50,680
+So you can either access
+a method inside of a class
+
+204
+00:08:50,680 --> 00:08:54,000
+or an object, or you can
+send a message to the object.
+
+205
+00:08:54,000 --> 00:08:55,720
+The same is true for
+field and attribute.
+
+206
+00:08:55,720 --> 00:08:57,640
+It's just a chunk of
+data that's in the object
+
+207
+00:08:57,640 --> 00:09:01,720
+that you may or may not
+have the right to access.
+
+208
+00:09:03,360 --> 00:09:06,000
+So, like I said,
+a class is a template.
+
+209
+00:09:06,000 --> 00:09:08,200
+It defines the
+characteristics of the objects
+
+210
+00:09:08,200 --> 00:09:09,600
+that we're gonna use to make it.
+
+211
+00:09:09,600 --> 00:09:11,600
+It is the cookie cutter.
+
+212
+00:09:11,600 --> 00:09:17,720
+So, dog is sort of the exemplar.
+
+213
+00:09:17,720 --> 00:09:20,440
+Lassie is a particular dog,
+and so dog has fur,
+
+214
+00:09:20,440 --> 00:09:22,580
+and dog barks,
+and dogs do all these things.
+
+215
+00:09:22,580 --> 00:09:24,780
+And so we know something about dogs,
+
+216
+00:09:24,780 --> 00:09:27,220
+but it doesn't mean
+we have a dog, right?
+
+217
+00:09:27,220 --> 00:09:29,800
+And the class is a
+more abstract concept
+
+218
+00:09:29,800 --> 00:09:31,900
+that when it's time to get a dog,
+
+219
+00:09:31,900 --> 00:09:34,800
+we know certain things about dogs.
+
+220
+00:09:34,800 --> 00:09:38,920
+Instances, or objects,
+are once we say,
+
+221
+00:09:38,920 --> 00:09:41,940
+oh, time to make a
+cookie from the template,
+
+222
+00:09:41,940 --> 00:09:44,820
+time to get a dog,
+we know something about dogs.
+
+223
+00:09:44,820 --> 00:09:46,960
+That's the creation of an object,
+
+224
+00:09:46,960 --> 00:09:50,000
+and we call them instances,
+instance of a class.
+
+225
+00:09:50,000 --> 00:09:53,800
+So the class doesn't
+exist, but we say,
+
+226
+00:09:53,800 --> 00:09:57,480
+make me a new object using
+this class as its template.
+
+227
+00:09:57,480 --> 00:09:58,640
+Oh, and now make me another one.
+
+228
+00:09:58,640 --> 00:10:01,720
+And so we can have many,
+many objects from one class.
+
+229
+00:10:01,720 --> 00:10:06,620
+So, just like many cookies
+from one cookie cutter.
+
+230
+00:10:06,620 --> 00:10:10,600
+Method is a bit of code that
+lives inside of an object.
+
+231
+00:10:10,600 --> 00:10:14,040
+It's like a function, but it's
+scoped to within the object,
+
+232
+00:10:14,040 --> 00:10:16,240
+or within the class.
+
+233
+00:10:16,240 --> 00:10:18,080
+Okay, so that kind
+of gets us started
+
+234
+00:10:18,080 --> 00:10:20,480
+on some of the terminology,
+and we'll come back
+
+235
+00:10:20,480 --> 00:10:23,680
+and we'll take a look
+at how we write code
+
+236
+00:10:23,680 --> 00:10:25,520
+that's object-oriented.
+
+237
+00:10:31,960 --> 00:10:34,880
+(soft piano music)

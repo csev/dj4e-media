@@ -1,1588 +1,1788 @@
 1
-00:00:00,000 --> 00:00:05,560
-Hello, and welcome to my virtual
-office hours, where I try to help you
+00:00:00,000 --> 00:00:02,120
+>> Hello, and welcome to
 
 2
-00:00:05,560 --> 00:00:08,640
-work through various
-kinds of Django,
+00:00:02,120 --> 00:00:04,120
+my virtual office hours
 
 3
-00:00:08,640 --> 00:00:12,540
-broken Django applications that
-you're running on PythonAnywhere as
+00:00:04,120 --> 00:00:06,740
+where I try to help you work through
 
 4
-00:00:12,540 --> 00:00:15,840
-part of my Django
-for Everybody effort.
+00:00:06,740 --> 00:00:09,010
+various kinds of broken
 
 5
-00:00:15,840 --> 00:00:22,040
-So, there's two basic
-errors that you run into.
+00:00:09,010 --> 00:00:10,980
+Django applications
+that you're running
 
 6
-00:00:22,040 --> 00:00:27,260
-And you run into them because you're
-coding along in your thing, you
+00:00:10,980 --> 00:00:12,880
+on PythonAnywhere as part
 
 7
-00:00:27,260 --> 00:00:29,400
-save a file,
-you hit the reload button,
+00:00:12,880 --> 00:00:16,760
+of my Django fo Everybody effort.
 
 8
-00:00:29,400 --> 00:00:34,080
+00:00:16,760 --> 00:00:21,540
+So there's two basic
+errors that you run
+
+9
+00:00:21,540 --> 00:00:23,970
+into and you run into
+
+10
+00:00:23,970 --> 00:00:26,970
+them because you're coding
+along in your thing,
+
+11
+00:00:26,970 --> 00:00:29,590
+you save a file,
+you hit the reload button,
+
+12
+00:00:29,590 --> 00:00:33,850
 and then something's not
 working the way you expect it.
 
-9
-00:00:34,080 --> 00:00:38,440
-The sort of most frustrating
-thing is the startup failure.
-
-10
-00:00:38,440 --> 00:00:42,490
-And this is where you see the something
-went wrong when you navigate to
-
-11
-00:00:42,490 --> 00:00:44,640
-your application on PythonAnywhere.
-
-12
-00:00:44,640 --> 00:00:48,810
-What this really said is we're trying
-to get your application started,
-
 13
-00:00:48,810 --> 00:00:51,240
-and we have failed in doing that.
+00:00:33,850 --> 00:00:38,310
+The most frustrating thing
+is the startup failure,
 
 14
-00:00:51,240 --> 00:00:54,850
-And we don't know what to do. We
-can't show your application because it
+00:00:38,310 --> 00:00:40,790
+and this is where you
+see something went
 
 15
-00:00:54,850 --> 00:00:55,800
-doesn't run.
+00:00:40,790 --> 00:00:42,430
+wrong when you navigate
 
 16
-00:00:55,800 --> 00:01:01,800
-Your application is so broken that
-PythonAnywhere can't even start it.
+00:00:42,430 --> 00:00:44,520
+to your application
+on PythonAnywhere.
 
 17
-00:01:01,800 --> 00:01:06,980
-So, you can start an application,
-and if you start it, you can still
+00:00:44,520 --> 00:00:46,150
+What this really said is we're
 
 18
-00:01:06,980 --> 00:01:09,240
-have bugs or problems
-in your application.
+00:00:46,150 --> 00:00:47,730
+trying to get your application
 
 19
-00:01:09,240 --> 00:01:13,490
-And those are these yellow screens,
-the traceback, and you'll get used
+00:00:47,730 --> 00:00:49,850
+started and we have failed
 
 20
-00:01:13,490 --> 00:01:15,280
-to learning these yellow screens.
+00:00:49,850 --> 00:00:52,450
+in doing that,
+and we don't know what to do.
 
 21
-00:01:15,280 --> 00:01:19,560
+00:00:52,450 --> 00:00:55,530
+We can't show your application
+because it doesn't run.
+
+22
+00:00:55,530 --> 00:00:58,105
+Your application is so broken that
+
+23
+00:00:58,105 --> 00:01:01,265
+PythonAnywhere can't even start.
+
+24
+00:01:01,265 --> 00:01:04,820
+So you can start an application,
+
+25
+00:01:04,820 --> 00:01:06,620
+and if you start it, you can
+
+26
+00:01:06,620 --> 00:01:09,020
+still bugs or problems
+in your application.
+
+27
+00:01:09,020 --> 00:01:12,380
+And those are these yellow
+screens with a trace back.
+
+28
+00:01:12,380 --> 00:01:15,180
+And you'll get used to
+learning these yellow screens.
+
+29
+00:01:15,180 --> 00:01:19,245
 Some of them are easier
 to solve than others.
 
-22
-00:01:19,560 --> 00:01:24,030
-And sometimes the answer is right
-there in front of you, like it is in
-
-23
-00:01:24,030 --> 00:01:24,800
-this one that says,
-
-24
-00:01:24,800 --> 00:01:29,750
-"Hey, line 6 in views.py is wrong,"
-and it tells you what's wrong, that
-
-25
-00:01:29,750 --> 00:01:33,040
-HTTPS response is not defined.
-
-26
-00:01:33,040 --> 00:01:36,600
-And then, sort of other times,
-you've got to scroll up and down, and
-
-27
-00:01:36,600 --> 00:01:38,680
-you've got to pass tracebacks,
-
-28
-00:01:38,680 --> 00:01:42,560
-and ignore the stuff,
-and kind of read between the lines.
-
-29
-00:01:42,560 --> 00:01:47,140
-It's part of programming, these
-things called tracebacks, especially
-
 30
-00:01:47,140 --> 00:01:51,040
-when you're using a
-library like Django.
+00:01:19,245 --> 00:01:22,040
+And sometimes the answer
 
 31
-00:01:51,040 --> 00:01:54,150
-There's a bunch of library code
-that it's deep in a light piece of
+00:01:22,040 --> 00:01:23,460
+is right there in front of
 
 32
-00:01:54,150 --> 00:01:56,680
-library code using
-something you've given it,
+00:01:23,460 --> 00:01:24,880
+you like it is in
+this one that says,
 
 33
-00:01:56,680 --> 00:02:01,810
-and it blows up, and you kind of
-got to figure out where it is that
+00:01:24,880 --> 00:01:27,705
+Hey, line 6 views.py is wrong.
 
 34
-00:02:01,810 --> 00:02:04,800
-your part starts
-and their part ends.
+00:01:27,705 --> 00:01:29,370
+And it tells you what's wrong that
 
 35
-00:02:04,800 --> 00:02:09,080
-And it's a little bit tricky. So,
-we'll do a couple of these things.
+00:01:29,370 --> 00:01:32,230
+HTPS response is not defined.
 
 36
-00:02:09,080 --> 00:02:13,320
-So, let's start with
-Startup Failure.
+00:01:32,230 --> 00:01:36,270
+And then other times you
+got to scroll up and down,
 
 37
-00:02:13,320 --> 00:02:16,520
-So, let's go ahead and take
-a look at my application.
+00:01:36,270 --> 00:01:38,670
+and you got to pass tracebacks
 
 38
-00:02:16,520 --> 00:02:19,940
-This is the application, so while
-students are running this at this
+00:01:38,670 --> 00:01:42,990
+and ignore the stuff and
+read between the lines.
 
 39
-00:02:19,940 --> 00:02:20,760
-exact moment,
+00:01:42,990 --> 00:01:46,210
+It's part of programming.
+These things called tracebacks,
 
 40
-00:02:20,760 --> 00:02:24,930
-they're a little confused because
-my sample application is currently
+00:01:46,210 --> 00:01:50,955
+especially when you're
+using a library like Django,
 
 41
-00:02:24,930 --> 00:02:30,680
-broken. So, here we are, my sample
-Django tutorial polls application.
+00:01:50,955 --> 00:01:53,030
+there's a bunch of library
+code that it's deep
 
 42
-00:02:30,680 --> 00:02:35,080
-Hit Refresh, and it says,
-"Something went wrong."
+00:01:53,030 --> 00:01:56,400
+in piece of library code using
+something you've given it.
 
 43
-00:02:35,080 --> 00:02:39,300
-Now, it says, "If this is your site,
-you should check the logs to
+00:01:56,400 --> 00:02:00,230
+And it blows up,
+and you got to figure out where
 
 44
-00:02:39,300 --> 00:02:41,720
-determine what the problem is."
+00:02:00,230 --> 00:02:04,550
+it is that your part
+starts and their part ends.
 
 45
-00:02:41,720 --> 00:02:47,000
-Okay, now, that's not the easy way,
-that's the hard way.
+00:02:04,550 --> 00:02:06,750
+And it's a little bit tricky.
 
 46
-00:02:47,000 --> 00:02:51,960
-I would say, "If it's your site, you
-should check your logs or go into
+00:02:06,750 --> 00:02:08,930
+So we'll do a couple
+of these things.
 
 47
-00:02:51,960 --> 00:02:58,360
-your folder and run python managepy
-check to see what the problem is."
+00:02:08,930 --> 00:02:13,110
+So let's start with Startup failure.
 
 48
-00:02:58,360 --> 00:03:01,600
-So, usually, this happens when
-you press the Reload button.
+00:02:13,110 --> 00:02:16,600
+So let's go ahead and take
+a look at my application.
 
 49
-00:03:01,600 --> 00:03:07,160
-You can press the Reload
-button either in your files.
+00:02:16,600 --> 00:02:18,310
+This is the application. So while
 
 50
-00:03:07,160 --> 00:03:09,590
-You know, when you're editing a file
-and you hit the Reload button in
+00:02:18,310 --> 00:02:20,570
+students are running this
+at this exact moment,
 
 51
-00:03:09,590 --> 00:03:11,560
-the file, that's the fast way.
+00:02:20,570 --> 00:02:22,070
+they're a little confused because
 
 52
-00:03:11,560 --> 00:03:16,250
-But this Reload, now, the key thing
-is, is that your application, when
+00:02:22,070 --> 00:02:24,210
+my sample application is
 
 53
-00:03:16,250 --> 00:03:17,160
-it's running,
+00:02:24,210 --> 00:02:26,530
+currently broken. So here we are.
 
 54
-00:03:17,160 --> 00:03:20,720
-is sitting on one of the
-PythonAnywhere servers ready to receive
+00:02:26,530 --> 00:02:30,330
+My sample Django tutorial
+polls application.
 
 55
-00:03:20,720 --> 00:03:21,320
-requests.
+00:02:30,330 --> 00:02:34,725
+I hit refresh,
+and it says something wind wrong.
 
 56
-00:03:21,320 --> 00:03:24,980
-And when you make a change, you
-want your changes to reflect in that
+00:02:34,725 --> 00:02:37,750
+Now it says, if this is your site,
 
 57
-00:03:24,980 --> 00:03:27,480
-application, so you reload it.
+00:02:37,750 --> 00:02:38,870
+you should check the logs to
 
 58
-00:03:27,480 --> 00:03:29,400
-Now, see this spinny thing?
+00:02:38,870 --> 00:02:41,410
+determine what the problem is.
 
 59
-00:03:29,400 --> 00:03:34,210
-There's actually a lot of things
-that are going on when that spinny
+00:02:41,410 --> 00:02:44,990
+Now that's not the easy way.
 
 60
-00:03:34,210 --> 00:03:36,080
-thing has happened.
+00:02:44,990 --> 00:02:48,390
+That's the hard way.
+I would say, if it's your site,
 
 61
-00:03:36,080 --> 00:03:38,560
-So, I'll just show you
-some of the things.
+00:02:48,390 --> 00:02:51,930
+you should check
+your logs or go into
 
 62
-00:03:38,560 --> 00:03:45,580
-This web page is configuring the
-interface between your application and
+00:02:51,930 --> 00:02:53,590
+your folder and run
 
 63
-00:03:45,580 --> 00:03:49,240
-PythonAnywhere. And you should
-never need to change this.
+00:02:53,590 --> 00:02:57,730
+Python managed.py check to
+see what the problem is.
 
 64
-00:03:49,240 --> 00:03:54,620
-But I'll just point out some of the
-things that are happening as you're
+00:02:57,730 --> 00:03:01,710
+So usually this happens when
+you press reload button.
 
 65
-00:03:54,620 --> 00:03:55,720
-starting.
+00:03:01,710 --> 00:03:03,510
+You can press reload
+button either in
 
 66
-00:03:55,720 --> 00:04:01,700
-So, first, to start your application,
-it changes into your source code
+00:03:03,510 --> 00:03:07,660
+your files when you're
 
 67
-00:04:01,700 --> 00:04:04,760
-folder. Because that's
-where manage.py is.
+00:03:07,660 --> 00:03:08,900
+editing a file and you hit
 
 68
-00:04:04,760 --> 00:04:07,400
-That's where, you know, views.py is.
+00:03:08,900 --> 00:03:11,300
+the reload button in the file,
+that's the fast way.
 
 69
-00:04:07,400 --> 00:04:09,240
-That's where all your stuff is at.
+00:03:11,300 --> 00:03:14,020
+But this reload,
+now the key thing is
 
 70
-00:04:09,240 --> 00:04:13,080
+00:03:14,020 --> 00:03:17,060
+that your application
+when it's running,
+
+71
+00:03:17,060 --> 00:03:19,260
+is sitting on one of the
+PythonAnywhere servers
+
+72
+00:03:19,260 --> 00:03:21,000
+ready to receive requests.
+
+73
+00:03:21,000 --> 00:03:23,460
+And when you make a change, you want
+
+74
+00:03:23,460 --> 00:03:24,740
+your changes to reflect in
+
+75
+00:03:24,740 --> 00:03:27,100
+that application, so you reload it.
+
+76
+00:03:27,100 --> 00:03:29,000
+Now, see this spinny thing,
+
+77
+00:03:29,000 --> 00:03:31,720
+there's actually a lot
+of things that are going
+
+78
+00:03:31,720 --> 00:03:35,375
+on when that spinny
+thing has happened.
+
+79
+00:03:35,375 --> 00:03:38,510
+So I'll just show you
+some of the things.
+
+80
+00:03:38,510 --> 00:03:41,090
+This web page is
+
+81
+00:03:41,090 --> 00:03:43,910
+configuring the interface between
+
+82
+00:03:43,910 --> 00:03:46,320
+your application and PythonAnywhere.
+
+83
+00:03:46,320 --> 00:03:49,070
+And you should never
+need to change this.
+
+84
+00:03:49,070 --> 00:03:51,450
+But I'll just point out some of
+
+85
+00:03:51,450 --> 00:03:54,850
+the things that are
+happening as you're starting.
+
+86
+00:03:54,850 --> 00:03:58,450
+So first to start your application,
+
+87
+00:03:58,450 --> 00:04:02,350
+it changes into your
+source code folder
+
+88
+00:04:02,350 --> 00:04:04,805
+because that's where managed.py is.
+
+89
+00:04:04,805 --> 00:04:07,430
+That's where views.py is,
+
+90
+00:04:07,430 --> 00:04:08,950
+that's where all your stuff is at.
+
+91
+00:04:08,950 --> 00:04:12,730
 And then it changes into
 the working directory.
 
-71
-00:04:13,080 --> 00:04:17,280
-And the key to that directory is
-that's where your, like, db.sqlite
+92
+00:04:12,730 --> 00:04:14,890
+And the key to that
+directory is that's where
 
-72
-00:04:17,280 --> 00:04:21,560
-file is. And all you need
-to do is to get these right.
+93
+00:04:14,890 --> 00:04:17,670
+your db.sqlite file is.
 
-73
-00:04:21,560 --> 00:04:23,600
+94
+00:04:17,670 --> 00:04:20,830
+And all you need to do
+is to get these right.
+
+95
+00:04:20,830 --> 00:04:23,390
 The other thing that's important,
-and I wish this was in slightly
+I wish this was in
 
-74
-00:04:23,600 --> 00:04:25,800
-different order,
+96
+00:04:23,390 --> 00:04:26,135
+slightly different order
 is the virtual environment.
 
-75
-00:04:25,800 --> 00:04:30,270
-Now, right now, we're working with
-Django 2 4.2, and so you have to
+97
+00:04:26,135 --> 00:04:29,405
+Right now, we're
+working with Django 4.2,
 
-76
-00:04:30,270 --> 00:04:31,080
-know this.
+98
+00:04:29,405 --> 00:04:31,050
+and so you have to know this.
 
-77
-00:04:31,080 --> 00:04:34,640
-The very first assignment goes through
-in great detail how to set this
+99
+00:04:31,050 --> 00:04:32,650
+The very first assignment goes
 
-78
-00:04:34,640 --> 00:04:36,720
-up. You shouldn't have to change it.
+100
+00:04:32,650 --> 00:04:34,750
+through in great detail
+how to set this up.
 
-79
-00:04:36,720 --> 00:04:40,680
-It might have some error saying,
-"Oh, that's not there," or something.
+101
+00:04:34,750 --> 00:04:36,710
+You shouldn't have to change it.
 
-80
-00:04:40,680 --> 00:04:44,640
-And in each of these, you've got to
-put your own name in this, right?
+102
+00:04:36,710 --> 00:04:38,235
+It might have some error
 
-81
-00:04:44,640 --> 00:04:47,360
-"DJ4E" is my account name.
+103
+00:04:38,235 --> 00:04:40,390
+saying that's not
+there or something.
 
-82
-00:04:47,360 --> 00:04:50,520
+104
+00:04:40,390 --> 00:04:42,010
+And in each of these, you got to put
+
+105
+00:04:42,010 --> 00:04:44,760
+your own name in this, right?
+
+106
+00:04:44,760 --> 00:04:46,950
+dj4e is my account name.
+
+107
+00:04:46,950 --> 00:04:50,010
 And then once it goes into
 the virtual environment,
 
-83
-00:04:50,520 --> 00:04:55,720
-it runs this WSGI
+108
+00:04:50,010 --> 00:04:55,370
+it runs this wsgi
 configuration file.
 
-84
-00:04:55,720 --> 00:05:03,880
+109
+00:04:55,370 --> 00:05:03,830
 This is the equivalent of
-Python manage.py runserver.
+Python manage Pi Run server.
 
-85
-00:05:03,880 --> 00:05:08,240
+110
+00:05:03,830 --> 00:05:05,810
 That's the command you're never
+
+111
+00:05:05,810 --> 00:05:07,970
 supposed to run in the command line.
 
-86
-00:05:08,240 --> 00:05:10,880
-And I'll go ahead and run it in the
-command line, and you'll see what
+112
+00:05:07,970 --> 00:05:09,930
+I'll go ahead and run
+it in the command line,
 
-87
-00:05:10,880 --> 00:05:15,400
-happens. And again, we set this
-up in the very first assignment,
+113
+00:05:09,930 --> 00:05:11,250
+and you'll see what happens.
 
-88
-00:05:15,400 --> 00:05:17,600
+114
+00:05:11,250 --> 00:05:15,390
+And again, we set this up in
+the very first assignment,
+
+115
+00:05:15,390 --> 00:05:17,410
 and you shouldn't have to change it.
 
-89
-00:05:17,600 --> 00:05:22,240
+116
+00:05:17,410 --> 00:05:19,730
 So if you made a few changes to
-your code inside your application,
 
-90
-00:05:22,240 --> 00:05:26,320
-and it's blowing up, you generally
-don't suspect any of this.
+117
+00:05:19,730 --> 00:05:23,290
+your code inside your
+application and it's blowing up,
 
-91
-00:05:26,320 --> 00:05:30,800
-You suspect that it's the
-code in your application,
+118
+00:05:23,290 --> 00:05:26,210
+you generally don't
+suspect any of this.
 
-92
-00:05:30,800 --> 00:05:35,040
-because this web app setup
+119
+00:05:26,210 --> 00:05:29,290
+You suspect that it's the code in
+
+120
+00:05:29,290 --> 00:05:32,690
+your application because
+this web app setup
+
+121
+00:05:32,690 --> 00:05:34,870
 is outside your application,
 
-93
-00:05:35,040 --> 00:05:39,600
+122
+00:05:34,870 --> 00:05:38,900
 guiding PythonAnywhere
 to get things started.
 
-94
-00:05:39,600 --> 00:05:44,920
-Now, once PythonAnywhere is
+123
+00:05:38,900 --> 00:05:44,600
+Now once PythonAnywhere is
 starting in your application,
 
-95
-00:05:44,920 --> 00:05:48,200
+124
+00:05:44,600 --> 00:05:48,295
 it is starting in your settings.py.
 
-96
-00:05:48,200 --> 00:05:55,920
-So the next thing that runs as it
-attempts to start is settings.py.
-
-97
-00:05:55,920 --> 00:06:00,920
-And then it runs urls.py.
-
-98
-00:06:00,920 --> 00:06:03,000
-And you see mine are a little
-more complex than yours
-
-99
-00:06:03,000 --> 00:06:05,360
-and has different versions in it,
-because I've been building all this
-
-100
-00:06:05,360 --> 00:06:06,880
-stuff for a long time.
-
-101
-00:06:06,880 --> 00:06:11,880
-And then within settings.py, you
-have these installed applications.
-
-102
-00:06:11,880 --> 00:06:15,920
-And then that tells it to go
-through each of the folders here
-
-103
-00:06:15,920 --> 00:06:22,640
-and fire those up so you can have a
-mistake in your polls application.
-
-104
-00:06:22,640 --> 00:06:24,560
-And so that's what's going on.
-
-105
-00:06:24,560 --> 00:06:32,920
-And if at the end of-- if somehow
-in the middle of settings.py,
-
-106
-00:06:32,920 --> 00:06:39,640
-it's failing,
-if it gets through here OK,
-
-107
-00:06:39,640 --> 00:06:45,640
-and you don't have errors in your
-code, that's so bad, it runs.
-
-108
-00:06:45,640 --> 00:06:47,320
-Doesn't mean you have no bugs.
-
-109
-00:06:47,320 --> 00:06:51,160
-It just means that you don't get
-the something went wrong error.
-
-110
-00:06:51,160 --> 00:06:56,160
-So it has to have made it
-through the end of settings.py
-
-111
-00:06:56,160 --> 00:06:59,800
-and through the end
-of your urls.py polls.
-
-112
-00:06:59,800 --> 00:07:01,480
-It's going to load views.
-
-113
-00:07:01,480 --> 00:07:03,080
-It's going to load URLs.
-
-114
-00:07:03,080 --> 00:07:05,760
-It's going to load models,
-admin, and apps.
-
-115
-00:07:05,760 --> 00:07:08,240
-You can make a typo in
-any one of these things
-
-116
-00:07:08,240 --> 00:07:11,400
-that is fatal to the startup.
-
-117
-00:07:11,400 --> 00:07:16,000
-And so the key thing is,
-wow, that's a lot to look at.
-
-118
-00:07:16,000 --> 00:07:19,120
-And so we got to save ourselves.
-
-119
-00:07:19,120 --> 00:07:21,560
-And all we know is that
-something went wrong.
-
-120
-00:07:21,560 --> 00:07:25,960
-So what I tell you is to go into
-consoles and create a bash console.
-
-121
-00:07:25,960 --> 00:07:29,000
-You can-- if you end up with extra
-consoles, you can just wipe them out.
-
-122
-00:07:29,000 --> 00:07:30,480
-You're only allowed to have two.
-
-123
-00:07:30,480 --> 00:07:32,760
-So I'm going to
-start a bash console.
-
-124
-00:07:32,760 --> 00:07:35,920
-Every time you start
-a bash console, you've
-
 125
-00:07:35,920 --> 00:07:39,400
-got a few things that you just got
-to check over and over and over
+00:05:48,295 --> 00:05:51,540
+So the next thing that
+runs as it attempts to
 
 126
-00:07:39,400 --> 00:07:43,240
-again. First is-- here it comes,
-here it comes, there we go.
+00:05:51,540 --> 00:05:55,525
+start is settings.py,
 
 127
-00:07:43,240 --> 00:07:47,320
-First is, are you in the
-correct virtual environment?
+00:05:55,525 --> 00:06:00,260
+and then it urls.py.
 
 128
-00:07:47,320 --> 00:07:50,440
-And again, depending on the course--
-when you're taking the course,
+00:06:00,260 --> 00:06:01,980
+And you see mine are a little
 
 129
-00:07:50,440 --> 00:07:51,720
-this may change.
+00:06:01,980 --> 00:06:03,320
+more complex than yours and has
 
 130
-00:07:51,720 --> 00:07:55,720
-But the virtual environment sets the
-Python version, the Django version,
+00:06:03,320 --> 00:06:04,520
+different versions in it because
 
 131
-00:07:55,720 --> 00:07:57,640
-and all of the dependencies.
+00:06:04,520 --> 00:06:06,540
+I've been building all
+this stuff for a long time.
 
 132
-00:07:57,640 --> 00:08:00,720
-Now, that was set up in
-the very first assignment.
+00:06:06,540 --> 00:06:09,160
+And then within settings.py,
 
 133
-00:08:00,720 --> 00:08:04,080
-And also in the very first
-assignment, it sets you up
+00:06:09,160 --> 00:06:11,540
+you have these
+installed applications.
 
 134
-00:08:04,080 --> 00:08:06,760
-to automatically go into that.
+00:06:11,540 --> 00:06:13,560
+And then that tells it to go
 
 135
-00:08:06,760 --> 00:08:11,080
-Now, you can do things like
-Python minus minus version
+00:06:13,560 --> 00:06:16,160
+through each of the folders here and
 
 136
-00:08:11,080 --> 00:08:12,800
-to see what version you're at.
+00:06:16,160 --> 00:06:17,760
+fire those up so you can have
 
 137
-00:08:12,800 --> 00:08:15,920
-So the virtual environment-- now,
-the interesting thing
+00:06:17,760 --> 00:06:22,020
+a mistake in your polls
+application, right?
 
 138
-00:08:15,920 --> 00:08:19,440
-is, that virtual
-environment is matched here.
+00:06:22,020 --> 00:06:24,300
+And so that's what's going on.
 
 139
-00:08:19,440 --> 00:08:22,240
-That Django 4.2 is the name
-of your virtual environment.
+00:06:24,300 --> 00:06:30,360
+And if somehow in
 
 140
-00:08:22,240 --> 00:08:25,880
+00:06:30,360 --> 00:06:35,740
+the middle of settings.py
+it's failing, right?
+
+141
+00:06:35,740 --> 00:06:38,100
+If it gets through here,
+
+142
+00:06:38,100 --> 00:06:41,000
+okay and you don't have errors in
+
+143
+00:06:41,000 --> 00:06:45,580
+your code that's so bad, it runs.
+
+144
+00:06:45,580 --> 00:06:47,160
+Doesn't mean you have no bugs,
+
+145
+00:06:47,160 --> 00:06:48,800
+it just means that you don't
+
+146
+00:06:48,800 --> 00:06:50,920
+get the something went wrong error.
+
+147
+00:06:50,920 --> 00:06:54,915
+So it has to have made it
+through the end of setting
+
+148
+00:06:54,915 --> 00:06:59,780
+settings.py and through the
+end of your urls.py polls.
+
+149
+00:06:59,780 --> 00:07:01,420
+It's going to load views,
+
+150
+00:07:01,420 --> 00:07:02,920
+and it's going to load urls.
+
+151
+00:07:02,920 --> 00:07:05,800
+It's going to load
+models admin and apps.
+
+152
+00:07:05,800 --> 00:07:07,640
+You can make a typo in any one of
+
+153
+00:07:07,640 --> 00:07:10,955
+these things that is
+fatal to the startup.
+
+154
+00:07:10,955 --> 00:07:15,710
+And so the key thing is
+that's a lot to look at.
+
+155
+00:07:15,710 --> 00:07:18,930
+And so we got to save ourselves,
+
+156
+00:07:18,930 --> 00:07:21,330
+and all we know is that
+something went wrong.
+
+157
+00:07:21,330 --> 00:07:23,370
+So what I tell you is to go into
+
+158
+00:07:23,370 --> 00:07:26,290
+consoles and create a Bash console.
+
+159
+00:07:26,290 --> 00:07:28,990
+If you end up with extra consoles,
+you can just wipe them out.
+
+160
+00:07:28,990 --> 00:07:30,730
+You're only allowed
+to have two. So I'm
+
+161
+00:07:30,730 --> 00:07:32,230
+going to start a bash console.
+
+162
+00:07:32,230 --> 00:07:35,330
+Now every time you
+start a bash console,
+
+163
+00:07:35,330 --> 00:07:37,570
+you've got a few
+things that you just
+
+164
+00:07:37,570 --> 00:07:40,780
+got to check over and over again.
+
+165
+00:07:41,090 --> 00:07:43,930
+There we go. First is,
+
+166
+00:07:43,930 --> 00:07:47,250
+are you in the correct
+virtual environment?
+
+167
+00:07:47,250 --> 00:07:48,870
+And again, depending on
+
+168
+00:07:48,870 --> 00:07:51,530
+when you're taking the course,
+this may change.
+
+169
+00:07:51,530 --> 00:07:54,430
+But the virtual environment
+sets the Python version,
+
+170
+00:07:54,430 --> 00:07:57,150
+the Django version and
+all of the dependencies.
+
+171
+00:07:57,150 --> 00:08:00,550
+Now that was set up in
+the very first assignment.
+
+172
+00:08:00,550 --> 00:08:02,670
+And also in the very
+first assignment,
+
+173
+00:08:02,670 --> 00:08:06,410
+it sets you up to
+automatically go into that.
+
+174
+00:08:06,410 --> 00:08:08,160
+Now, you can do things like
+
+175
+00:08:08,160 --> 00:08:12,630
+Python- version to see
+what version you're at,
+
+176
+00:08:12,630 --> 00:08:14,840
+so the virtual environment.
+
+177
+00:08:14,840 --> 00:08:16,200
+Now, the interesting thing is
+
+178
+00:08:16,200 --> 00:08:18,140
+that virtual environment is
+
+179
+00:08:18,140 --> 00:08:19,960
+matched here that Django
+
+180
+00:08:19,960 --> 00:08:22,040
+4.2 is the name of your
+virtual environment.
+
+181
+00:08:22,040 --> 00:08:25,520
 So it's important that this
 string match this string.
 
-141
-00:08:25,880 --> 00:08:29,400
-Then the other thing that
-you see in this bash prompt
+182
+00:08:25,520 --> 00:08:27,880
+Then the other thing that you see
 
-142
-00:08:29,400 --> 00:08:32,000
-is the tilt,
+183
+00:08:27,880 --> 00:08:30,140
+in this Bash prompt is the tilt,
+
+184
+00:08:30,140 --> 00:08:31,820
 which means home directory.
 
-143
-00:08:32,000 --> 00:08:35,920
+185
+00:08:31,820 --> 00:08:33,360
 So if I do pwd,
+
+186
+00:08:33,360 --> 00:08:35,450
 you see that I'm in home dj4e.
 
-144
-00:08:35,920 --> 00:08:38,320
-So this is where you have to type
-over and over and over again,
+187
+00:08:35,450 --> 00:08:38,340
+So this is where you have
+to type over and over again,
 
-145
-00:08:38,320 --> 00:08:40,640
-tilt slash Django.
+188
+00:08:38,340 --> 00:08:43,280
+Tilt Django and we set this
+all up in the very first
 
-146
-00:08:40,640 --> 00:08:44,600
-And we set this all
-up in the very first.
+189
+00:08:43,640 --> 00:08:48,110
+Django_pjects mysite and so
 
-147
-00:08:44,600 --> 00:08:47,800
-Django projects my site.
+190
+00:08:48,110 --> 00:08:51,210
+then that's where so
+if you look at pwd now,
 
-148
-00:08:47,800 --> 00:08:51,120
-And so then that's where--
-so if you look at pwd now,
+191
+00:08:51,210 --> 00:08:54,595
+you see it's in Home dj4e
+Django_projects/mysite.
 
-149
-00:08:51,120 --> 00:08:54,800
-you see it's in home dj4e,
-Django projects my site.
-
-150
-00:08:54,800 --> 00:08:57,280
+192
+00:08:54,595 --> 00:08:57,110
 Well, if you look at web,
 it's matching.
 
-151
-00:08:57,280 --> 00:08:59,680
+193
+00:08:57,110 --> 00:08:59,410
 So that's where all
 your source code is.
 
-152
-00:08:59,680 --> 00:09:01,360
+194
+00:08:59,410 --> 00:09:01,330
 That's where your
 working directory is.
 
-153
-00:09:01,360 --> 00:09:05,720
+195
+00:09:01,330 --> 00:09:05,555
 So if I go into here
-and I do ls minus l,
+and I do ls - l,
 
-154
-00:09:05,720 --> 00:09:08,680
-you see that my db.sqlite3 is here.
+196
+00:09:05,555 --> 00:09:08,475
+you see that my db.sqlite here.
 
-155
-00:09:08,680 --> 00:09:12,080
-So web app setup, working directory
+197
+00:09:08,475 --> 00:09:11,230
+So web app setup, right?
 
-156
-00:09:12,080 --> 00:09:15,880
-says that's-- it should say
-the working directory where
+198
+00:09:11,230 --> 00:09:13,130
+Working Directory says that's
 
-157
-00:09:15,880 --> 00:09:17,760
-you will read my sqlite.
+199
+00:09:13,130 --> 00:09:15,510
+I should say the working directory,
 
-158
-00:09:17,760 --> 00:09:21,280
-Now, again, you
+200
+00:09:15,510 --> 00:09:17,760
+where you will read my sqlite.
+
+201
+00:09:17,760 --> 00:09:21,010
+Now again, you
 shouldn't suspect this.
 
-159
-00:09:21,280 --> 00:09:25,800
-You just probably made a change
-in one of your other files.
+202
+00:09:21,010 --> 00:09:22,530
+You just probably made
 
-160
-00:09:25,800 --> 00:09:31,160
-So the short answer is you
-get to something went wrong.
+203
+00:09:22,530 --> 00:09:25,030
+a change in one of your other files.
 
-161
-00:09:31,160 --> 00:09:32,960
-You go into get bash console.
+204
+00:09:25,030 --> 00:09:29,170
+So the short answer is,
 
-162
-00:09:32,960 --> 00:09:38,600
-You change directory into
-Django projects my site.
+205
+00:09:29,170 --> 00:09:30,910
+you get to something went wrong,
 
-163
-00:09:38,600 --> 00:09:41,320
-And then you type Python.
+206
+00:09:30,910 --> 00:09:32,750
+you go in to get Bash console,
 
-164
-00:09:41,320 --> 00:09:48,760
-So you'll notice manage.py is
-in this folder, managepy check.
+207
+00:09:32,750 --> 00:09:38,385
+you change directory into
+Django_projects/mysite,
 
-165
-00:09:48,760 --> 00:09:51,920
-So what managepy check is
-doing is it's literally
+208
+00:09:38,385 --> 00:09:40,870
+and then you type Python.
 
-166
-00:09:51,920 --> 00:09:57,600
-going through the exact
-same set of steps of reload
+209
+00:09:40,870 --> 00:09:44,270
+So you'll notice managed.py
+is in this folder.
 
-167
-00:09:57,600 --> 00:10:01,520
-django-tutorial.gjfree.com.
+210
+00:09:44,270 --> 00:09:47,795
+Manage.py check.
 
-168
-00:10:01,520 --> 00:10:03,280
-You're already in the folder.
+211
+00:09:47,795 --> 00:09:50,360
+So what managed.py check is
 
-169
-00:10:03,280 --> 00:10:05,680
-You're seeing the settings.py.
+212
+00:09:50,360 --> 00:09:52,940
+doing is it's
+literally going through
 
-170
-00:10:05,680 --> 00:10:07,320
-So this is loading the settings.
+213
+00:09:52,940 --> 00:09:58,805
+the exact same set of steps
+of reload Django tutorial.
 
-171
-00:10:07,320 --> 00:10:11,800
-This is-- if I go in here,
-right, go back.
+214
+00:09:58,805 --> 00:10:03,040
+dj4e.com. You're
+already in the folder.
 
-172
-00:10:11,800 --> 00:10:16,640
-Check is inside your application,
-loading settings,
+215
+00:10:03,040 --> 00:10:05,670
+You're seeing the settings.py,
 
-173
-00:10:16,640 --> 00:10:20,040
-loading URLs,
+216
+00:10:05,670 --> 00:10:07,535
+so this is loading the settings.
+
+217
+00:10:07,535 --> 00:10:09,460
+If I go in here,
+
+218
+00:10:09,460 --> 00:10:15,400
+I go back, check is
+inside your application,
+
+219
+00:10:15,400 --> 00:10:18,075
+loading settings, loading urls,
+
+220
+00:10:18,075 --> 00:10:19,800
 and then based on settings,
 
-174
-00:10:20,040 --> 00:10:23,120
+221
+00:10:19,800 --> 00:10:22,060
 it is then loading all
-of the applications
 
-175
-00:10:23,120 --> 00:10:24,920
-that are listed in settings.
+222
+00:10:22,060 --> 00:10:24,500
+of the applications that
+are listed in settings.
 
-176
-00:10:24,920 --> 00:10:27,920
-If you have a folder here and
-there's no application listed
+223
+00:10:24,500 --> 00:10:26,440
+Now, if you have a folder here
 
-177
-00:10:27,920 --> 00:10:33,960
-for it in settings,
-models.py won't load, et cetera.
+224
+00:10:26,440 --> 00:10:29,060
+and there's no application
+listed for it in settings,
 
-178
-00:10:33,960 --> 00:10:38,520
-So Python manage.py
+225
+00:10:29,060 --> 00:10:33,085
+models.py won't load etc..
+
+226
+00:10:33,085 --> 00:10:38,460
+So Python managed.py
 check loads and parses
 
-179
-00:10:38,520 --> 00:10:44,160
+227
+00:10:38,460 --> 00:10:43,610
 and looks for errors in
 all that Python code.
 
-180
-00:10:44,160 --> 00:10:50,920
+228
+00:10:43,610 --> 00:10:49,710
 Now what we see here is it's
 blowing up, and that's good.
 
-181
-00:10:50,920 --> 00:10:54,760
+229
+00:10:49,910 --> 00:10:52,620
 PythonAnywhere can't start us,
-and I can't start it manually.
 
-182
-00:10:54,760 --> 00:10:56,700
-Because as it's loading things up,
+230
+00:10:52,620 --> 00:10:54,580
+and I can't start it manually
 
-183
-00:10:56,700 --> 00:11:00,080
+231
+00:10:54,580 --> 00:10:56,580
+because as it's loading things up,
+
+232
+00:10:56,580 --> 00:10:59,720
 as it's going through all
 those files, it's blowing up.
 
-184
-00:11:00,080 --> 00:11:04,160
-Now here, it's a traceback,
-and I apologize
+233
+00:10:59,720 --> 00:11:02,420
+Now, here it's a traceback.
 
-185
-00:11:04,160 --> 00:11:06,720
-for how hard these
-tracebacks are to read.
+234
+00:11:02,420 --> 00:11:04,260
+And I apologize for
 
-186
-00:11:06,720 --> 00:11:10,960
-But there's some patterns
+235
+00:11:04,260 --> 00:11:06,480
+how hard these
+tracebacks are to read,
+
+236
+00:11:06,480 --> 00:11:09,600
+but there's some patterns
 to look at, right?
 
-187
-00:11:10,960 --> 00:11:12,560
-That's a Django library file.
+237
+00:11:09,600 --> 00:11:12,540
+This that's a Django library file.
 
-188
-00:11:12,560 --> 00:11:15,480
+238
+00:11:12,540 --> 00:11:15,220
 You probably can ignore
 most of the stuff.
 
-189
-00:11:15,480 --> 00:11:16,760
-It's Django.
+239
+00:11:15,220 --> 00:11:19,640
+It's Django, now here we go.
 
-190
-00:11:16,760 --> 00:11:17,920
-It's Django.
+240
+00:11:19,640 --> 00:11:25,060
+We are running the import
+of urls.py and myite.
 
-191
-00:11:17,920 --> 00:11:19,920
-And like, OK, now here we go.
+241
+00:11:25,060 --> 00:11:26,700
+That's fine. That doesn't
 
-192
-00:11:19,920 --> 00:11:25,200
-We are running the import of
-urls.py in my site, my site.
+242
+00:11:26,700 --> 00:11:28,600
+mean this is necessarily
+broken, right?
 
-193
-00:11:25,200 --> 00:11:26,320
-That's fine.
-
-194
-00:11:26,320 --> 00:11:29,000
-That doesn't mean this is
-necessarily broken, right?
-
-195
-00:11:29,000 --> 00:11:31,160
+243
+00:11:28,600 --> 00:11:30,820
 Because it's in the
 middle of importing that,
 
-196
-00:11:31,160 --> 00:11:35,760
+244
+00:11:30,820 --> 00:11:35,445
 and now it's trying to
 import the views.py,
 
-197
-00:11:35,760 --> 00:11:39,760
-import the URLs from my polls,
-import the views from my polls.
+245
+00:11:35,445 --> 00:11:37,560
+import the urls from my pools,
 
-198
-00:11:39,760 --> 00:11:43,520
+246
+00:11:37,560 --> 00:11:39,440
+import the views from my pools.
+
+247
+00:11:39,440 --> 00:11:41,220
 And now at the very end,
-this is like, chances are good,
 
-199
-00:11:43,520 --> 00:11:45,520
-this is what's really wrong.
+248
+00:11:41,220 --> 00:11:43,380
+this is like, chances are good.
 
-200
-00:11:45,520 --> 00:11:50,440
-So it says line one in module,
-polls, views.py.
+249
+00:11:43,380 --> 00:11:45,180
+This is what's really wrong.
 
-201
-00:11:50,440 --> 00:11:52,640
+250
+00:11:45,180 --> 00:11:49,650
+So it says Line 1 in
+module polls views.py.
+
+251
+00:11:49,650 --> 00:11:51,880
 This is the line of code,
+
+252
+00:11:51,880 --> 00:11:54,855
 and it says,
+no module name Django.https.
 
-202
-00:11:52,640 --> 00:11:54,920
-no module named Django HTTPS.
+253
+00:11:54,855 --> 00:11:56,860
+So let's go in there.
 
-203
-00:11:54,920 --> 00:11:57,200
-So like, oh, OK, let's go in there.
+254
+00:11:56,860 --> 00:12:01,475
+So let's go into polls views.py,
 
-204
-00:11:57,200 --> 00:12:01,640
-So let's go into polls, views.py.
+255
+00:12:01,475 --> 00:12:04,160
+and I must have pasted this wrong.
 
-205
-00:12:01,640 --> 00:12:04,520
-And I must have pasted this wrong.
+256
+00:12:04,160 --> 00:12:06,200
+So it's not really Django.http,
 
-206
-00:12:04,520 --> 00:12:06,240
-So it's not really Django HTTP.
+257
+00:12:06,200 --> 00:12:10,360
+it's Django.https. So now I save it.
 
-207
-00:12:06,240 --> 00:12:08,680
-It's Django HTTPS.
+258
+00:12:10,360 --> 00:12:13,620
+Now, a lot of you will be tempted to
 
-208
-00:12:08,680 --> 00:12:11,320
-So now I save it.
+259
+00:12:13,620 --> 00:12:16,320
+just hit the reload here
+and then go test it again,
 
-209
-00:12:11,320 --> 00:12:13,520
-Now, a lot of you will be tempted
+260
+00:12:16,320 --> 00:12:17,880
+right? And that's not a bad thing.
 
-210
-00:12:13,520 --> 00:12:16,680
-to just hit the reload here and
-then go test it again, right?
+261
+00:12:17,880 --> 00:12:19,660
+But the way I like to do it is I
 
-211
-00:12:16,680 --> 00:12:18,200
-And that's not a bad thing.
+262
+00:12:19,660 --> 00:12:22,420
+like to run the check again.
 
-212
-00:12:18,200 --> 00:12:21,560
-But the way I like to do it is
-I like to run the check again.
+263
+00:12:23,280 --> 00:12:25,670
+And then when the check works,
 
-213
-00:12:21,560 --> 00:12:26,160
-And then when the
-check works, then I
+264
+00:12:25,670 --> 00:12:27,640
+then I feel really confident
 
-214
-00:12:26,160 --> 00:12:28,680
-feel really confident,
+265
+00:12:27,640 --> 00:12:30,420
 because sometimes you've
-
-215
-00:12:28,680 --> 00:12:30,760
 made more than one mistake.
 
-216
-00:12:30,760 --> 00:12:34,440
+266
+00:12:30,420 --> 00:12:33,465
 So it's really quick to run check,
-edit a file,
 
-217
-00:12:34,440 --> 00:12:37,760
-save it, run check,
-edit a file, and save it.
+267
+00:12:33,465 --> 00:12:35,205
+edit a file, save it,
 
-218
-00:12:37,760 --> 00:12:42,120
+268
+00:12:35,205 --> 00:12:37,580
+run check, edit a file, save it.
+
+269
+00:12:37,580 --> 00:12:41,400
 And when you get to the
 point where check is happy,
 
-219
-00:12:42,120 --> 00:12:47,400
+270
+00:12:41,400 --> 00:12:46,955
 then you can go and reload
 your entire application.
 
-220
-00:12:47,400 --> 00:12:49,920
-So now it's running
-and running and running
+271
+00:12:46,955 --> 00:12:49,070
+So now it's running and running
 
-221
-00:12:49,920 --> 00:12:54,000
+272
+00:12:49,070 --> 00:12:51,190
 and reloading that application,
-wzgi-config, settingspy,
 
-222
-00:12:54,000 --> 00:12:55,480
-URLs, et cetera.
+273
+00:12:51,190 --> 00:12:55,335
+wsgi fig, settings.py, urls, etc..
 
-223
-00:12:55,480 --> 00:13:00,080
-So now I go back here and I
-hit Refresh, and it works.
+274
+00:12:55,335 --> 00:12:57,170
+So now I go back here and I hit
 
-224
-00:13:00,080 --> 00:13:02,120
-And so I'm fine.
+275
+00:12:57,170 --> 00:13:01,405
+''Refresh'' and it works,
+and so I'm fine.
 
-225
-00:13:02,120 --> 00:13:06,720
+276
+00:13:01,405 --> 00:13:06,110
 So there is one other place.
 
-226
-00:13:06,720 --> 00:13:09,720
+277
+00:13:06,110 --> 00:13:09,190
 So I'm going to go back and
 make that mistake again.
 
-227
-00:13:09,720 --> 00:13:17,000
+278
+00:13:09,190 --> 00:13:11,850
 I'll just put that mistake back in,
+
+279
+00:13:11,850 --> 00:13:16,390
 save it, and then reload it.
 
-228
-00:13:17,000 --> 00:13:20,680
-So sometimes it's just like 1 in 20.
+280
+00:13:16,390 --> 00:13:20,290
+So sometimes,
+it's just like one and 20.
 
-229
-00:13:20,680 --> 00:13:24,520
+281
+00:13:20,290 --> 00:13:22,570
 There's something so subtle
-that Python manage.py checks.
 
-230
-00:13:24,520 --> 00:13:26,360
-This one manage.py would check.
+282
+00:13:22,570 --> 00:13:24,450
+that Python managed.py checks.
 
-231
-00:13:26,360 --> 00:13:28,920
-But if you get to the
-point where you're still
+283
+00:13:24,450 --> 00:13:26,110
+This one managed.py would kick.
 
-232
-00:13:28,920 --> 00:13:34,240
-getting the error, there is
-a place that you can look at.
+284
+00:13:26,110 --> 00:13:28,210
+But if you get to the point where
 
-233
-00:13:34,240 --> 00:13:38,040
+285
+00:13:28,210 --> 00:13:30,510
+you're still getting the error,
+
+286
+00:13:30,510 --> 00:13:33,480
+there is a place
+that you can look at.
+
+287
+00:13:33,480 --> 00:13:37,605
 So there are two logs that
 we can find interesting.
 
-234
-00:13:38,040 --> 00:13:41,840
+288
+00:13:37,605 --> 00:13:41,470
 So I'm going to start by
 looking at the error log.
 
-235
-00:13:41,840 --> 00:13:44,680
-And the key to the
-error log is these
+289
+00:13:41,470 --> 00:13:44,010
+And the key to the error log is,
 
-236
-00:13:44,680 --> 00:13:46,320
-are anything that's gone wrong.
+290
+00:13:44,010 --> 00:13:46,170
+these are anything
+that's gone wrong,
 
-237
-00:13:46,320 --> 00:13:48,600
-But for a very long time, there's
+291
+00:13:46,170 --> 00:13:48,050
+but for a very long time,
 
-238
-00:13:48,600 --> 00:13:51,520
-all kinds of things that are
-going wrong in this application.
+292
+00:13:48,050 --> 00:13:49,410
+there's all kinds of things that
 
-239
-00:13:51,520 --> 00:13:54,520
-And so this is in sort
-of chronological order.
+293
+00:13:49,410 --> 00:13:51,090
+are going wrong in this application.
 
-240
-00:13:54,520 --> 00:13:56,480
-So you've got to go to the bottom
+294
+00:13:51,090 --> 00:13:54,530
+And so this is in
+chronological order,
 
-241
-00:13:56,480 --> 00:13:58,480
+295
+00:13:54,530 --> 00:13:56,270
+so you've got to go to the bottom
+
+296
+00:13:56,270 --> 00:13:58,030
 to see the most recent one.
 
-242
-00:13:58,480 --> 00:14:01,800
+297
+00:13:58,030 --> 00:13:59,790
 And so what you'll notice is that
+
+298
+00:13:59,790 --> 00:14:01,530
 what we're seeing in this error log
 
-243
-00:14:01,800 --> 00:14:05,400
+299
+00:14:01,530 --> 00:14:06,470
 is exactly the same
 output that we saw here.
 
-244
-00:14:05,400 --> 00:14:11,400
+300
+00:14:06,830 --> 00:14:10,650
 And it's just less convenient.
 
-245
-00:14:11,400 --> 00:14:13,160
+301
+00:14:10,650 --> 00:14:13,830
 And so what are we
 complaining about?
 
-246
-00:14:13,160 --> 00:14:18,760
-Line 1, it tells us
+302
+00:14:15,220 --> 00:14:18,430
+Line one it tells us
 that's the problem.
 
-247
-00:14:18,760 --> 00:14:21,760
+303
+00:14:18,430 --> 00:14:21,310
 It's in that file,
 which we already saw that.
 
-248
-00:14:21,760 --> 00:14:24,120
-And so we've got all these
-exceptions. There we go.
+304
+00:14:21,310 --> 00:14:23,320
+And so we've got all
+these exceptions.
 
-249
-00:14:24,120 --> 00:14:27,920
-So that's a little
-bit different order.
+305
+00:14:23,320 --> 00:14:26,990
+There we go. So that's a
+little bit different order.
 
-250
-00:14:27,920 --> 00:14:29,680
+306
+00:14:26,990 --> 00:14:29,470
 It's showing the
 things that are wrong.
 
-251
-00:14:29,680 --> 00:14:32,920
-So now let me go ahead
-and fix it and reload it.
+307
+00:14:29,470 --> 00:14:37,240
+So now let me go ahead and
+fix it and reload it. Fix it.
 
-252
-00:14:32,920 --> 00:14:46,520
-Fix it, reload it,
-save it, reload it.
+308
+00:14:37,920 --> 00:14:45,280
+Reload it. Save it, reload it.
 
-253
-00:14:46,520 --> 00:14:54,400
-OK, so that's our first
-walkthrough of a startup failure.
+309
+00:14:47,240 --> 00:14:53,800
+So that's our first walk
+through of a start off failure.
 
-254
-00:14:54,400 --> 00:14:58,680
+310
+00:14:53,800 --> 00:14:58,300
 So now we're going to
-make another mistake.
+make another mistake,
 
-255
-00:14:58,680 --> 00:15:04,800
-And then we're going to blow it
-up to see a traceback screen.
+311
+00:14:58,300 --> 00:15:01,400
+and then we're going to blow it up.
 
-256
-00:15:04,800 --> 00:15:08,520
+312
+00:15:01,400 --> 00:15:04,380
+And to see a traceback screen.
+
+313
+00:15:04,380 --> 00:15:07,320
 So now I've made a
-different mistake, a mistake
+different mistake,
 
-257
-00:15:08,520 --> 00:15:12,280
-that is a traceback error.
+314
+00:15:07,320 --> 00:15:11,410
+a mistake that is a traceback error.
 
-258
-00:15:12,280 --> 00:15:15,480
+315
+00:15:11,410 --> 00:15:13,990
 So let's go back and
+
+316
+00:15:13,990 --> 00:15:16,550
 take a look at the status
+of our application,
 
-259
-00:15:15,480 --> 00:15:16,720
-of our application.
+317
+00:15:16,550 --> 00:15:20,910
+and now miraculously
+it comes up, right?
 
-260
-00:15:16,720 --> 00:15:21,120
-And now miraculously, it comes up.
-
-261
-00:15:21,120 --> 00:15:24,080
+318
+00:15:20,910 --> 00:15:23,850
 So the previous error
-was it just won't start.
+was it just won't start,
 
-262
-00:15:24,080 --> 00:15:27,400
-But now it won't start,
-and it's got a bug in your code.
+319
+00:15:23,850 --> 00:15:27,090
+but now it won't start and
+it's got a bug in your code.
 
-263
-00:15:27,400 --> 00:15:30,000
-What's nice about
-that is when you're
+320
+00:15:27,090 --> 00:15:29,550
+What's nice about that is
 
-264
-00:15:30,000 --> 00:15:32,760
-seeing one of these
-yellow traceback screens,
+321
+00:15:29,550 --> 00:15:32,510
+when you're seeing one of
+these yellow traceback screens,
 
-265
-00:15:32,760 --> 00:15:37,240
-it means pretty much everything
-that's on this web page
+322
+00:15:32,510 --> 00:15:35,530
+it means pretty much
+everything that's
 
-266
-00:15:37,240 --> 00:15:39,200
-worked flawlessly.
+323
+00:15:35,530 --> 00:15:38,830
+on this webpage worked flawlessly,
 
-267
-00:15:39,200 --> 00:15:41,520
-And it got to your application.
+324
+00:15:38,830 --> 00:15:41,300
+and it got to your application,
 
-268
-00:15:41,520 --> 00:15:43,880
-It got to your files.
+325
+00:15:41,300 --> 00:15:43,740
+it got to your files,
 
-269
-00:15:43,880 --> 00:15:46,640
-It got through your
-settings and your URLs.
+326
+00:15:43,740 --> 00:15:46,670
+it got through your
+settings and you urls,
 
-270
-00:15:46,640 --> 00:15:49,880
-Doesn't mean there's
+327
+00:15:46,670 --> 00:15:48,955
+doesn't mean there's
 not bugs in them.
 
-271
-00:15:49,880 --> 00:15:53,400
-But it means that it's running code.
+328
+00:15:48,955 --> 00:15:53,070
+But it means that it's running code,
 
-272
-00:15:53,400 --> 00:15:57,000
-And as it's running code,
+329
+00:15:53,070 --> 00:15:56,755
+and as it's running code
 something is failing.
 
-273
-00:15:57,000 --> 00:15:58,880
-So it's not failing during loading.
+330
+00:15:56,755 --> 00:15:58,680
+So it's not failing during loading,
 
-274
-00:15:58,880 --> 00:16:02,360
-It's failing because
+331
+00:15:58,680 --> 00:16:01,870
+it's failing because
 it's executing a request.
 
-275
-00:16:02,360 --> 00:16:06,840
-So now it's making it into my view.
+332
+00:16:01,870 --> 00:16:06,005
+So now it's making it into myview.
 
-276
-00:16:06,840 --> 00:16:09,040
-And so these are called tracebacks.
+333
+00:16:06,005 --> 00:16:08,950
+And so these are called tracebacks,
 
-277
-00:16:09,040 --> 00:16:12,760
-And there are sometimes
+334
+00:16:08,950 --> 00:16:12,410
+and there are sometimes
 quite a bit of information.
 
-278
-00:16:12,760 --> 00:16:16,200
-It tries as hard as it
-can for the simplest ones
+335
+00:16:12,410 --> 00:16:14,750
+It tries as hard as it can for
 
-279
-00:16:16,200 --> 00:16:20,240
-to summarize here in this
-yellow part what's going on.
+336
+00:16:14,750 --> 00:16:16,370
+the simplest ones to
 
-280
-00:16:20,240 --> 00:16:24,880
-And I made a really
-simple error, OK?
+337
+00:16:16,370 --> 00:16:19,730
+summarize here in this yellow part,
+what's going on.
 
-281
-00:16:24,880 --> 00:16:25,880
+338
+00:16:19,730 --> 00:16:22,780
+And I made a really simple error.
+
+339
+00:16:23,850 --> 00:16:26,750
 And so it's right here.
+But sometimes you got to
 
-282
-00:16:25,880 --> 00:16:27,800
-But sometimes,
-you've got to look down here.
+340
+00:16:26,750 --> 00:16:29,050
+look down here and you
+got to find your way.
 
-283
-00:16:27,800 --> 00:16:29,080
-And you've got to find your way.
+341
+00:16:29,050 --> 00:16:31,590
+And sometimes these
+tracebacks are a lot longer.
 
-284
-00:16:29,080 --> 00:16:31,840
-And sometimes,
-these tracebacks are a lot longer.
-
-285
-00:16:31,840 --> 00:16:36,160
-But eventually, you kind of work
+342
+00:16:31,590 --> 00:16:35,725
+But eventually, you work
 your way through the errors.
 
-286
-00:16:36,160 --> 00:16:39,200
+343
+00:16:35,725 --> 00:16:39,025
 These aren't really
 errors in Django.
 
-287
-00:16:39,200 --> 00:16:43,040
+344
+00:16:39,025 --> 00:16:42,850
 These are places where the
 error is happening in Django.
 
-288
-00:16:43,040 --> 00:16:47,120
-And eventually, you find the line
+345
+00:16:42,850 --> 00:16:44,590
+And eventually, you find
 
-289
-00:16:47,120 --> 00:16:49,160
-that's causing your problem.
+346
+00:16:44,590 --> 00:16:46,470
+the variable that are
 
-290
-00:16:49,160 --> 00:16:51,480
-So then you go like, oh, OK, cool.
+347
+00:16:46,470 --> 00:16:48,830
+the line that's
+causing your problem.
 
-291
-00:16:51,480 --> 00:16:56,920
+348
+00:16:48,830 --> 00:16:51,110
+So then you go like okay, cool.
+
+349
+00:16:51,110 --> 00:16:55,610
 I'm going to go edit that
 views.py in polls, right?
 
-292
-00:16:56,920 --> 00:17:02,120
-My site, polls, views.py.
+350
+00:16:55,930 --> 00:17:03,815
+My site polls views.py
+and it's line 6.
 
-293
-00:17:02,120 --> 00:17:04,120
-And it's line six.
-
-294
-00:17:04,120 --> 00:17:08,480
+351
+00:17:03,815 --> 00:17:07,400
 Now, before I fix this,
-you'll notice
 
-295
-00:17:08,480 --> 00:17:13,400
-that there are these
-little yellow triangles.
+352
+00:17:07,400 --> 00:17:08,900
+you'll notice that there are
 
-296
-00:17:13,400 --> 00:17:14,840
+353
+00:17:08,900 --> 00:17:12,750
+these little yellow triangles.
+
+354
+00:17:12,750 --> 00:17:14,820
 And these little yellow triangles
 
-297
-00:17:14,840 --> 00:17:16,840
+355
+00:17:14,820 --> 00:17:16,440
 are from your text editor.
 
-298
-00:17:16,840 --> 00:17:20,920
-And they're kind of pre-parsing
+356
+00:17:16,440 --> 00:17:20,670
+And they're pre parsing
 this and looking for errors.
 
-299
-00:17:20,920 --> 00:17:23,800
+357
+00:17:20,670 --> 00:17:23,440
 And it's found two errors
 in what we're doing.
 
-300
-00:17:23,800 --> 00:17:27,240
-The first error is I took this
-import HTTP response, which
+358
+00:17:23,440 --> 00:17:26,980
+The first error is,
+I took this import HTTP response,
 
-301
-00:17:27,240 --> 00:17:30,000
-is from the sample code.
-And I import.
+359
+00:17:26,980 --> 00:17:28,680
+which is from the sample code,
 
-302
-00:17:30,000 --> 00:17:32,960
-It says, it's for
-imported but not used.
+360
+00:17:28,680 --> 00:17:30,580
+and I import it says,
 
-303
-00:17:32,960 --> 00:17:34,520
+361
+00:17:30,580 --> 00:17:32,640
+It's imported but not used.
+
+362
+00:17:32,640 --> 00:17:34,480
 And then if I go on
 line six, it says,
 
-304
-00:17:34,520 --> 00:17:36,800
+363
+00:17:34,480 --> 00:17:36,760
 there is no name HTTPS response.
 
-305
-00:17:36,800 --> 00:17:41,640
+364
+00:17:36,760 --> 00:17:39,160
 Well, that's because I put
-this s in just to mess it up.
 
-306
-00:17:41,640 --> 00:17:43,480
+365
+00:17:39,160 --> 00:17:43,140
+this S in just to mess it up.
 But here's the thing.
 
-307
-00:17:43,480 --> 00:17:46,920
-These files all loaded.
+366
+00:17:48,950 --> 00:17:53,330
+So it's like everything
+worked, right?
 
-308
-00:17:46,920 --> 00:17:50,440
-But in the code when it executes
-is when this is getting so--
+367
+00:17:53,330 --> 00:17:57,925
+The urls.py found its way,
+the views loaded.
 
-309
-00:17:50,440 --> 00:17:52,200
-so it's like all--
-
-310
-00:17:52,200 --> 00:17:53,600
-everything worked, right?
-
-311
-00:17:53,600 --> 00:17:56,680
-The urls.py found its way.
-
-312
-00:17:56,680 --> 00:17:58,200
-The views loaded.
-
-313
-00:17:58,200 --> 00:18:04,080
-They had enough-- few enough
+368
+00:17:57,925 --> 00:18:03,880
+They had few enough
 problems that they loaded.
 
-314
-00:18:04,080 --> 00:18:10,280
-It made it through here, loading,
+369
+00:18:03,880 --> 00:18:06,330
+It made it through here loading,
+
+370
+00:18:06,330 --> 00:18:10,285
 and it made it through views.py.
 
-315
-00:18:10,280 --> 00:18:12,480
-If you look at the previous one,
-it didn't load.
+371
+00:18:10,285 --> 00:18:12,260
+If you look at the previous
+one it didn't load,
 
-316
-00:18:12,480 --> 00:18:13,960
-I just changed one thing here.
+372
+00:18:12,260 --> 00:18:13,900
+I just changed one thing here,
 
-317
-00:18:13,960 --> 00:18:17,880
-And it made it all the way to my
-application before it blew up.
+373
+00:18:13,900 --> 00:18:15,320
+and it made it all the way to
 
-318
-00:18:17,880 --> 00:18:22,360
+374
+00:18:15,320 --> 00:18:17,660
+my application before it blew up.
+
+375
+00:18:17,660 --> 00:18:20,580
 Now it's running the application
-where I have to do a request.
 
-319
-00:18:22,360 --> 00:18:24,880
+376
+00:18:20,580 --> 00:18:22,060
+or I have to do a request.
+
+377
+00:18:22,060 --> 00:18:24,600
 Blowing up with the
 something went wrong,
 
-320
-00:18:24,880 --> 00:18:28,080
+378
+00:18:24,600 --> 00:18:27,740
 before you even send it a request,
 it's already broken.
 
-321
-00:18:28,080 --> 00:18:31,080
+379
+00:18:27,740 --> 00:18:30,105
 So I'm going to just fix this.
 
-322
-00:18:31,080 --> 00:18:34,360
+380
+00:18:30,105 --> 00:18:33,930
 So you'll notice that when
-I hit the Save button,
+I hit the save button,
 
-323
-00:18:34,360 --> 00:18:39,600
+381
+00:18:33,930 --> 00:18:36,930
 all the little upside down arrows,
-the little yellow triangles go away.
 
-324
-00:18:39,600 --> 00:18:40,760
-So that's a good sign.
+382
+00:18:36,930 --> 00:18:38,850
+the little yellow triangles go
 
-325
-00:18:40,760 --> 00:18:42,000
-Not a guarantee.
+383
+00:18:38,850 --> 00:18:40,650
+away. So that's a good sign.
 
-326
-00:18:42,000 --> 00:18:45,200
-But it's trying to help
-you avoid mistakes.
+384
+00:18:40,650 --> 00:18:42,670
+Not a guarantee, but it's trying
 
-327
-00:18:45,200 --> 00:18:47,680
+385
+00:18:42,670 --> 00:18:44,910
+to help you avoid mistakes.
+
+386
+00:18:44,910 --> 00:18:47,330
 Sometimes you're cutting
 and pasting things in here.
 
-328
-00:18:47,680 --> 00:18:51,800
-You've cut and pasted something twice,
-et cetera, et cetera, et cetera.
+387
+00:18:47,330 --> 00:18:50,170
+You've cut and pasted
+something twice,
 
-329
-00:18:58,200 --> 00:19:02,160
-And hit Reload on this,
-and there it works.
+388
+00:18:50,210 --> 00:18:58,950
+etc.. And hit ''Reload''
 
-330
-00:19:02,160 --> 00:19:06,240
-That basically is the kinds of
-things when you see a traceback.
+389
+00:18:58,950 --> 00:19:01,780
+on this, and there it works.
 
-331
-00:19:06,240 --> 00:19:09,080
+390
+00:19:01,780 --> 00:19:04,300
+That basically is the kinds
+
+391
+00:19:04,300 --> 00:19:06,100
+of things when you see a traceback.
+
+392
+00:19:06,100 --> 00:19:07,540
 There are all kinds of things that
-can go wrong with a traceback.
 
-332
-00:19:09,080 --> 00:19:11,120
+393
+00:19:07,540 --> 00:19:08,960
+can go wrong with a trace back.
+
+394
+00:19:08,960 --> 00:19:11,060
 You can have a
 missing template file.
 
-333
-00:19:11,120 --> 00:19:13,920
+395
+00:19:11,060 --> 00:19:13,600
 You can have a syntax
-error in a template file.
+error and a template file.
 
-334
-00:19:13,920 --> 00:19:17,400
-You can have an include that
-wasn't included the right way.
+396
+00:19:13,600 --> 00:19:16,960
+You can include that wasn't
+included the right way.
 
-335
-00:19:17,400 --> 00:19:19,880
+397
+00:19:16,960 --> 00:19:19,660
 Your database migrations
-may not have been.
+may not have been,
 
-336
-00:19:19,880 --> 00:19:27,440
-And you just got to read all this
-stuff at the top and get used to it.
+398
+00:19:19,660 --> 00:19:21,640
+and you just got to read
 
-337
-00:19:27,440 --> 00:19:32,600
+399
+00:19:21,640 --> 00:19:26,500
+all this stuff at the
+top and get used to it.
+
+400
+00:19:26,500 --> 00:19:32,000
 And so I hope that
 this has been helpful
 
-338
-00:19:32,600 --> 00:19:37,400
-and helps you to be able to
-debug some of your applications.
+401
+00:19:32,000 --> 00:19:34,620
+and helps you to be able
 
-339
-00:19:37,400 --> 00:19:38,960
-Cheers.
+402
+00:19:34,620 --> 00:19:38,740
+to debug some of your
+applications. Cheers.

@@ -1,0 +1,2496 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.280
+Hello and welcome to my lecture on
+the mini Django web server. So why
+
+00:00:05.280 --> 00:00:05.600
+did I
+
+00:00:05.600 --> 00:00:10.070
+build this mini Django web server?
+Well, the first part of my Django
+
+00:00:10.070 --> 00:00:10.560
+for Everybody
+
+00:00:10.560 --> 00:00:15.340
+course is always about getting
+students to understand the nature of
+
+00:00:15.340 --> 00:00:15.840
+Django.
+
+00:00:15.840 --> 00:00:19.620
+If you know how to use Django and you
+know how it works internally, it's
+
+00:00:19.620 --> 00:00:20.280
+easy to
+
+00:00:20.280 --> 00:00:24.240
+write web applications because Django
+takes care of all the details of
+
+00:00:24.240 --> 00:00:30.600
+hypertext transfer protocol, HTTP,
+and you can read documents, tons of
+
+00:00:30.600 --> 00:00:31.080
+documents,
+
+00:00:31.080 --> 00:00:35.090
+hundreds and thousands of pages,
+and write your own Python code to
+
+00:00:35.090 --> 00:00:36.140
+handle the
+
+00:00:36.140 --> 00:00:41.520
+HTTP. The problem though is, while
+Django makes it so you don't have to
+
+00:00:41.520 --> 00:00:45.520
+read any of that, you do have to
+understand Django, and Django to give
+
+00:00:45.520 --> 00:00:50.650
+you the kind of flexibility that
+you need uses a very object-oriented
+
+00:00:50.650 --> 00:00:51.040
+inversion of
+
+00:00:51.040 --> 00:00:54.400
+control, a whole bunch of design
+patterns that make it so you don't
+
+00:00:54.400 --> 00:00:54.960
+have to write
+
+00:00:54.960 --> 00:01:00.460
+the whole application, but you need
+to plug your work into Django. So
+
+00:01:00.460 --> 00:01:04.850
+it's important for you to understand
+what the framework is and how it is
+
+00:01:04.850 --> 00:01:11.360
+that your work fits into it. So
+mini Django is the simplest possible
+
+00:01:11.360 --> 00:01:16.880
+Django that I could write. It's
+under 200 lines. The mini Django
+
+00:01:16.880 --> 00:01:17.640
+framework itself
+
+00:01:17.640 --> 00:01:20.890
+is only 200 lines of Python,
+meaning you can read it, you can
+
+00:01:20.890 --> 00:01:21.840
+understand it, and
+
+00:01:21.840 --> 00:01:26.290
+you can even change it and explore
+supporting additional features of
+
+00:01:26.290 --> 00:01:27.040
+HTTP.
+
+00:01:27.040 --> 00:01:31.613
+So we're gonna build both have a
+mini Django and a really simple
+
+00:01:31.613 --> 00:01:32.400
+Django-like
+
+00:01:32.400 --> 00:01:37.450
+application. So why do we use Django
+in the first place? Like I said,
+
+00:01:37.450 --> 00:01:37.960
+do you
+
+00:01:37.960 --> 00:01:44.520
+really want to read RFC 7231? It is
+pages that's over a hundred pages
+
+00:01:44.520 --> 00:01:45.360
+and it's
+
+00:01:45.360 --> 00:01:49.000
+detail upon detail upon detail.
+If you start reading it, you will
+
+00:01:49.000 --> 00:01:50.000
+realize it's
+
+00:01:50.000 --> 00:01:55.050
+really well defined how browsers
+and web servers talk, but you really
+
+00:01:55.050 --> 00:01:55.840
+don't want
+
+00:01:55.840 --> 00:01:59.520
+to read it, especially when someone
+else has written all the code. And
+
+00:01:59.520 --> 00:01:59.680
+all you
+
+00:01:59.680 --> 00:02:04.920
+have to do is import HTTP request
+and response from Django.http and
+
+00:02:04.920 --> 00:02:05.560
+then write
+
+00:02:05.560 --> 00:02:10.590
+a four-line function that takes
+as its input an HTTP request and
+
+00:02:10.590 --> 00:02:11.000
+returns an
+
+00:02:11.000 --> 00:02:16.010
+HTTP response and then in your code
+you create the HTTP response and
+
+00:02:16.010 --> 00:02:16.240
+put some
+
+00:02:16.240 --> 00:02:20.040
+text in it and you return it and
+then Django literally outside of your
+
+00:02:20.040 --> 00:02:20.400
+code
+
+00:02:20.400 --> 00:02:28.141
+does everything else. So Django takes
+this super complex task and hides
+
+00:02:28.141 --> 00:02:28.360
+it
+
+00:02:28.360 --> 00:02:32.040
+behind an abstraction. An abstraction
+is something you're sort of
+
+00:02:32.040 --> 00:02:36.680
+not supposed to look past. You're
+supposed to just look at the interface
+
+00:02:36.680 --> 00:02:39.830
+that it gives to you and you're
+supposed to express your logic and then
+
+00:02:39.830 --> 00:02:45.300
+plug it in at the right place to
+create a rich and HTTP compliant web
+
+00:02:45.300 --> 00:02:45.920
+application.
+
+00:02:45.920 --> 00:02:49.400
+Django handles all the details and
+there's lots of them, thousands and
+
+00:02:49.400 --> 00:02:54.460
+thousands of little detail. But with
+all abstractions it's a good idea
+
+00:02:54.460 --> 00:02:54.640
+to
+
+00:02:54.640 --> 00:02:57.790
+understand the shape of the abstraction
+that you're dealing with so you
+
+00:02:57.790 --> 00:02:58.320
+can kind
+
+00:02:58.320 --> 00:03:02.410
+of have some predictability as to
+when you make a change to your code,
+
+00:03:02.410 --> 00:03:03.040
+how is
+
+00:03:03.040 --> 00:03:08.070
+that? And then Django says do this,
+override this method, you know
+
+00:03:08.070 --> 00:03:08.240
+override
+
+00:03:08.240 --> 00:03:13.480
+the query method, all that stuff.
+You have to kind of understand what's
+
+00:03:13.480 --> 00:03:18.530
+going on behind the scenes and
+so my hope is is that if you can
+
+00:03:18.530 --> 00:03:18.840
+understand
+
+00:03:18.840 --> 00:03:22.820
+mini Django you'll better have a
+chance, it'll have a much better
+
+00:03:22.820 --> 00:03:23.600
+chance of
+
+00:03:23.600 --> 00:03:29.320
+understanding the real Django. So
+in my class I use this thing I call
+
+00:03:29.320 --> 00:03:29.640
+it the big
+
+00:03:29.640 --> 00:03:34.070
+picture and on the left side is a
+browser with a document object model
+
+00:03:34.070 --> 00:03:34.240
+that
+
+00:03:34.240 --> 00:03:40.470
+deals with HTML and CSS and JavaScript
+and intercepts user actions and
+
+00:03:40.470 --> 00:03:41.100
+then
+
+00:03:41.100 --> 00:03:44.800
+sends the request response cycle into
+a server running somewhere on the
+
+00:03:44.800 --> 00:03:45.160
+internet.
+
+00:03:45.160 --> 00:03:51.520
+There's Django and Linux and there's
+urls.py and views.py and forms.py
+
+00:03:51.520 --> 00:03:51.760
+and
+
+00:03:51.760 --> 00:03:57.320
+templates.py and literally the first
+half of any Django class I teach
+
+00:03:57.320 --> 00:03:57.840
+really
+
+00:03:57.840 --> 00:04:03.970
+is designed to understand this
+picture and it's a little complex. So
+
+00:04:03.970 --> 00:04:04.800
+what I like
+
+00:04:04.800 --> 00:04:09.080
+to do is I'd like to take mini Django
+which I've written and the HTTP
+
+00:04:09.080 --> 00:04:09.360
+server
+
+00:04:09.360 --> 00:04:13.250
+part of mini Django is under a
+hundred lines of code meaning you can
+
+00:04:13.250 --> 00:04:13.960
+look at it.
+
+00:04:13.960 --> 00:04:18.490
+It's a web server that responds to
+a request and sends back a response
+
+00:04:18.490 --> 00:04:24.520
+and then we have pseudo application
+code the urls.py which handles the
+
+00:04:24.520 --> 00:04:24.920
+routing
+
+00:04:24.920 --> 00:04:30.040
+activity chooses the right view and
+then sends the request to the right
+
+00:04:30.040 --> 00:04:31.160
+view gets
+
+00:04:31.160 --> 00:04:35.080
+a response back from that view and
+then urls.py forwards that back to
+
+00:04:35.080 --> 00:04:35.840
+HTTP server
+
+00:04:35.840 --> 00:04:39.280
+which then formats it in the right
+way for the network protocol and
+
+00:04:39.280 --> 00:04:39.760
+sends it
+
+00:04:39.760 --> 00:04:45.920
+back to the browser. And if you
+look at how Django itself works it's
+
+00:04:45.920 --> 00:04:47.240
+just a more
+
+00:04:47.240 --> 00:04:52.200
+flexible and more rich and more
+intricate version of this little thing
+
+00:04:52.200 --> 00:04:57.400
+that I call mini Django. So if you
+check out mini Django you'll see
+
+00:04:57.400 --> 00:04:57.720
+that it
+
+00:04:57.720 --> 00:05:03.360
+really is just four files and some
+documentation. The run server.py
+
+00:05:03.360 --> 00:05:08.850
+loads the mini Django library and
+loads the path router and urls.py and
+
+00:05:08.850 --> 00:05:09.360
+starts the
+
+00:05:09.360 --> 00:05:15.390
+HTTP server. There always has to be
+a process listening on the port to
+
+00:05:15.390 --> 00:05:15.840
+accept
+
+00:05:15.840 --> 00:05:21.431
+the connections. The web server
+is the library the framework it is
+
+00:05:21.431 --> 00:05:21.940
+Django
+
+00:05:21.940 --> 00:05:26.680
+it's just tiny so I call it mini
+Django. It listens for incoming service
+
+00:05:26.680 --> 00:05:27.240
+requests in
+
+00:05:27.240 --> 00:05:32.290
+a Linux process or a Windows process.
+Then when it gets a request it
+
+00:05:32.290 --> 00:05:32.600
+parses
+
+00:05:32.600 --> 00:05:36.160
+the network protocol part of that
+request then when it's got it right it
+
+00:05:36.160 --> 00:05:41.220
+passes the request to urls.yoururls.py
+for routing between the views
+
+00:05:41.220 --> 00:05:41.800
+then
+
+00:05:41.800 --> 00:05:47.320
+the view produces the HTTP response
+object and then urls.py sends that
+
+00:05:47.320 --> 00:05:47.640
+back
+
+00:05:47.640 --> 00:05:53.280
+to the HTTP server and then it sends
+it back to the browser when the
+
+00:05:53.280 --> 00:05:53.760
+HTTP
+
+00:05:53.760 --> 00:05:58.280
+server sends it back to the browser
+using the HTTP protocol correctly.
+
+00:05:58.280 --> 00:06:03.840
+The urls.py much like any Django
+applications urls.py it looks at a
+
+00:06:03.840 --> 00:06:08.040
+path and their HTTP request object
+and then chooses a view function and
+
+00:06:08.040 --> 00:06:09.360
+views.py
+
+00:06:09.360 --> 00:06:14.640
+is a set of functions that capture
+the functionality of your web
+
+00:06:14.640 --> 00:06:14.880
+application
+
+00:06:14.880 --> 00:06:21.440
+each function takes an HTTP request
+as its input and produces an HTTP
+
+00:06:21.440 --> 00:06:21.880
+response
+
+00:06:21.880 --> 00:06:27.120
+for the output. So to get started
+you can download the source code from
+
+00:06:27.120 --> 00:06:27.520
+GitHub
+
+00:06:27.520 --> 00:06:32.650
+into a folder using either get or
+zip GitHub if you look at the code
+
+00:06:32.650 --> 00:06:32.960
+button
+
+00:06:32.960 --> 00:06:36.480
+and GitHub it gives you an option to
+download a zip which means you don't
+
+00:06:36.480 --> 00:06:40.340
+have to install git you don't have
+to do get checkout and then you can
+
+00:06:40.340 --> 00:06:40.920
+just file
+
+00:06:40.920 --> 00:06:43.490
+the readme instructions you if
+you have Python installed on your
+
+00:06:43.490 --> 00:06:44.160
+computer you
+
+00:06:44.160 --> 00:06:50.360
+say python run server.py and then
+you navigate to the localhost colon
+
+00:06:50.360 --> 00:06:53.990
+nine thousand in your browsers and
+you're interacting with this little
+
+00:06:53.990 --> 00:06:54.440
+server
+
+00:06:54.440 --> 00:07:00.100
+that's running on a process on
+your computer. Taking a look at the
+
+00:07:00.100 --> 00:07:00.600
+source
+
+00:07:00.600 --> 00:07:07.860
+code the views.py looks a lot like
+Django's views.py at least in the
+
+00:07:07.860 --> 00:07:11.950
+beginning in the simplest views where
+each view is a function takes as
+
+00:07:11.950 --> 00:07:12.240
+its
+
+00:07:12.240 --> 00:07:17.560
+first parameter a variable I call it
+req in this situation of type HTTP
+
+00:07:17.560 --> 00:07:18.000
+request
+
+00:07:18.000 --> 00:07:24.640
+and is expected to return an HTTP
+response. So if you look at it it
+
+00:07:24.640 --> 00:07:25.080
+creates
+
+00:07:25.080 --> 00:07:29.400
+the HTTP response object again the
+definition of HTTP response came from
+
+00:07:29.400 --> 00:07:34.480
+minijango and the res.headers allows
+us to set headers then res.write
+
+00:07:34.480 --> 00:07:40.840
+creates the body of the response and
+then we return that response which
+
+00:07:40.840 --> 00:07:41.280
+then
+
+00:07:41.280 --> 00:07:47.880
+we turn back over to minijango to
+send back the URLs.py and minijango
+
+00:07:47.880 --> 00:07:48.720
+looks a
+
+00:07:48.720 --> 00:07:53.770
+little bit different than the
+URLs.py in a real Django application
+
+00:07:53.770 --> 00:07:54.840
+because I
+
+00:07:54.840 --> 00:07:58.900
+didn't want to create if you look
+at the URLs.py in a real application
+
+00:07:58.900 --> 00:07:59.080
+it's
+
+00:07:59.080 --> 00:08:03.760
+really a table of routes and I just
+made it an if then else so that you
+
+00:08:03.760 --> 00:08:04.200
+can see
+
+00:08:04.200 --> 00:08:07.250
+it's not that different than what
+the table of routes really is and you
+
+00:08:07.250 --> 00:08:11.390
+might decide in your mind that this
+is a little cleaner and elegant. The
+
+00:08:11.390 --> 00:08:12.000
+purpose of
+
+00:08:12.000 --> 00:08:18.120
+URLs.py in Django and in minijango
+is to look at the path and choose a
+
+00:08:18.120 --> 00:08:18.480
+view
+
+00:08:18.480 --> 00:08:22.530
+and then cause that view to be
+executed and you see at the end if it
+
+00:08:22.530 --> 00:08:23.360
+can't find
+
+00:08:23.360 --> 00:08:29.656
+a view it sends back a failure view
+with a 404 not found. So up next
+
+00:08:29.656 --> 00:08:30.120
+we're
+
+00:08:30.120 --> 00:08:30.320
+going
+
+00:08:30.320 --> 00:08:36.480
+to do a simple demo of downloading
+installing and running minijango. So
+
+00:08:36.480 --> 00:08:42.160
+here's the demonstration of minijango
+for my Django for everybody class.
+
+00:08:42.160 --> 00:08:42.280
+We've
+
+00:08:42.280 --> 00:08:46.800
+got to start by going into github
+and taking a look at my minijango
+
+00:08:46.800 --> 00:08:55.480
+repository you see
+github.com/csev/mini_jango is where we find
+
+00:08:55.480 --> 00:09:02.240
+the code and in here we have a
+readme and then four source files and
+
+00:09:02.240 --> 00:09:04.960
+this readme tells us where we're
+going to do we're going to start by
+
+00:09:04.960 --> 00:09:06.160
+downloading this
+
+00:09:06.160 --> 00:09:12.050
+code and then running it and we'll
+go go through this in a bit. So
+
+00:09:12.050 --> 00:09:13.000
+there are two
+
+00:09:13.000 --> 00:09:18.200
+ways that you can install this if
+you have git find some folder do a
+
+00:09:18.200 --> 00:09:18.600
+git clone
+
+00:09:18.600 --> 00:09:22.930
+and grab minijango. If you don't
+want to install git or you don't know
+
+00:09:22.930 --> 00:09:23.320
+how to use
+
+00:09:23.320 --> 00:09:26.876
+git you can just grab a zip file
+because github is really nice and
+
+00:09:26.876 --> 00:09:27.200
+that's
+
+00:09:27.200 --> 00:09:30.520
+how we're going to do it under this
+code button there's a thing called
+
+00:09:30.520 --> 00:09:31.200
+download
+
+00:09:31.200 --> 00:09:35.160
+zip and so that's just going to
+download it and it just downloaded it
+
+00:09:35.160 --> 00:09:36.040
+into my
+
+00:09:36.040 --> 00:09:39.710
+downloads folder so I'm going to
+click and see here's my downloads
+
+00:09:39.710 --> 00:09:40.920
+folder and
+
+00:09:40.920 --> 00:09:44.400
+on Windows it's a little trickier
+when you go into your downloads
+
+00:09:44.400 --> 00:09:45.600
+folder it
+
+00:09:45.600 --> 00:09:53.211
+hides this dot zip the Mac is pretty
+easy I think on on the windows you
+
+00:09:53.211 --> 00:09:53.640
+kind
+
+00:09:53.640 --> 00:09:57.900
+of to right click and extract it
+but on Mac you just double click it
+
+00:09:57.900 --> 00:09:58.360
+and it
+
+00:09:58.360 --> 00:10:03.520
+extracts it into real files so now
+we see the actual files and so these
+
+00:10:03.520 --> 00:10:04.240
+files
+
+00:10:04.240 --> 00:10:08.310
+minijango readme run server they're
+all the same files that work you
+
+00:10:08.310 --> 00:10:08.680
+got on
+
+00:10:08.680 --> 00:10:14.010
+github is so now you're kind of done
+with with github okay so there's
+
+00:10:14.010 --> 00:10:19.450
+the downloads file and now I'm going
+to start a terminal and in Windows
+
+00:10:19.450 --> 00:10:20.160
+this is
+
+00:10:20.160 --> 00:10:25.320
+like a command shell in Windows you
+would type CD to see the current
+
+00:10:25.320 --> 00:10:25.600
+working
+
+00:10:25.600 --> 00:10:29.980
+directory and in Mac and Linux you
+say PWD to see the current working
+
+00:10:29.980 --> 00:10:35.680
+directory and my downloads are just
+in a subfolder underneath my home
+
+00:10:35.680 --> 00:10:40.960
+directory users CSEV and if I do
+an LS - L you'll see that I've got
+
+00:10:40.960 --> 00:10:41.440
+that zip
+
+00:10:41.440 --> 00:10:47.090
+file that was downloaded and then
+a folder folder with minijango main
+
+00:10:47.090 --> 00:10:47.520
+so I'm
+
+00:10:47.520 --> 00:10:51.440
+going to go into minijango - main
+and so now if you look at the working
+
+00:10:51.440 --> 00:10:54.600
+directory you see them in my downloads
+folder I'm in minijango dot main
+
+00:10:54.600 --> 00:10:55.280
+and as
+
+00:10:55.280 --> 00:10:59.630
+a matter of fact if I do an LS - L
+in this folder you see I see you see
+
+00:10:59.630 --> 00:11:03.840
+the exact same files that you see
+here in downloads and so I'm going to
+
+00:11:03.840 --> 00:11:04.400
+minimize
+
+00:11:04.400 --> 00:11:10.760
+that for now and away you go and so
+if we go back to the readme now it
+
+00:11:10.760 --> 00:11:11.720
+says
+
+00:11:11.720 --> 00:11:23.070
+Python run server dot py so I'm
+gonna copy that and so what this does
+
+00:11:23.070 --> 00:11:23.320
+is it
+
+00:11:23.320 --> 00:11:28.370
+starts the minijango server if this
+was Django on your laptop you'd say
+
+00:11:28.370 --> 00:11:28.560
+Python
+
+00:11:28.560 --> 00:11:34.440
+manage py run server if this was
+Django on Python anywhere you would go
+
+00:11:34.440 --> 00:11:34.800
+and
+
+00:11:34.800 --> 00:11:38.680
+reload your web server whatever this
+does is it causes it to start up
+
+00:11:38.680 --> 00:11:39.120
+and
+
+00:11:39.120 --> 00:11:45.080
+listen on a server port so I have
+this thing starting on nine thousand
+
+00:11:45.080 --> 00:11:46.000
+higher
+
+00:11:46.000 --> 00:11:49.760
+numbers are definitely tend to be
+used for development lower numbers
+
+00:11:49.760 --> 00:11:50.360
+like 80 or
+
+00:11:50.360 --> 00:11:57.840
+443 are using for production and now
+I can go and grab this URL localhost
+
+00:11:57.840 --> 00:12:03.800
+9000 and I can start a browser
+here's a little baby browser now I'm
+
+00:12:03.800 --> 00:12:04.160
+gonna keep
+
+00:12:04.160 --> 00:12:11.270
+these up at the same time I'll
+come back okay let's go back to my
+
+00:12:11.270 --> 00:12:13.800
+browser go back
+
+00:12:13.800 --> 00:12:17.800
+to this window and I'm gonna go to
+localhost 9000 as a matter of fact
+
+00:12:17.800 --> 00:12:18.000
+before
+
+00:12:18.000 --> 00:12:23.660
+I do that I am going to turn on the
+web developer tools and watch the
+
+00:12:23.660 --> 00:12:24.440
+network
+
+00:12:24.440 --> 00:12:31.680
+tab and now I'm gonna go to localhost
+9000 okay it's all clear oh wait a
+
+00:12:31.680 --> 00:12:37.360
+sec I don't need all that stuff okay
+so what we have here is we have a
+
+00:12:37.360 --> 00:12:38.640
+what
+
+00:12:38.640 --> 00:12:45.680
+something went wrong I don't know
+what went wrong maybe it's doing a
+
+00:12:45.680 --> 00:12:50.980
+head request for all you know okay
+so I've played around too long and
+
+00:12:50.980 --> 00:12:51.440
+something
+
+00:12:51.440 --> 00:12:55.660
+went wrong I'll figure that bug out
+later okay so now I go over here
+
+00:12:55.660 --> 00:12:55.840
+and I
+
+00:12:55.840 --> 00:13:01.880
+hit ask for localhost 9000 and it
+does a request you can see it down
+
+00:13:01.880 --> 00:13:03.280
+here let's
+
+00:13:03.280 --> 00:13:06.800
+move this up a bit so I can see it
+better so it does a request and the
+
+00:13:06.800 --> 00:13:12.300
+response is this HTML and I can see
+it in source code form or I can see
+
+00:13:12.300 --> 00:13:12.720
+it in
+
+00:13:12.720 --> 00:13:20.920
+rendered form and I can look at the
+headers it sent these headers in the
+
+00:13:20.920 --> 00:13:25.270
+request headers so the interesting
+thing is is you can see this debug
+
+00:13:25.270 --> 00:13:26.360
+let's make
+
+00:13:26.360 --> 00:13:31.700
+this a little just a little bigger
+there we go this thing just waits
+
+00:13:31.700 --> 00:13:32.680
+right oh
+
+00:13:32.680 --> 00:13:36.840
+let's go up to here it wait started
+the server and now there's a
+
+00:13:36.840 --> 00:13:37.720
+process running
+
+00:13:37.720 --> 00:13:43.400
+on my computer that's hooked up to
+server 9000 waiting for something to
+
+00:13:43.400 --> 00:13:46.700
+happen I'll show you this code in
+a minute so it's just debugging I
+
+00:13:46.700 --> 00:13:47.240
+wait for
+
+00:13:47.240 --> 00:13:55.240
+the next request I receive a get and
+that's the same as this get there
+
+00:13:55.240 --> 00:13:55.960
+we go
+
+00:13:55.960 --> 00:14:06.610
+that's this get to slash it's an
+HTTP 1 1 it's a get request and then
+
+00:14:06.610 --> 00:14:07.920
+these are
+
+00:14:07.920 --> 00:14:11.240
+all of the headers that are being
+sent and if you look down here request
+
+00:14:11.240 --> 00:14:15.630
+headers you see all of them every
+one of them cookie pragma those are
+
+00:14:15.630 --> 00:14:16.720
+being sent
+
+00:14:16.720 --> 00:14:21.340
+to the web server the web servers
+receiving them on a socket connection
+
+00:14:21.340 --> 00:14:28.390
+and then parsing that and so then it
+runs the code and this router we'll
+
+00:14:28.390 --> 00:14:32.500
+talk about the router in a second it
+says oh I got a slash path which is
+
+00:14:32.500 --> 00:14:33.120
+slash is
+
+00:14:33.120 --> 00:14:37.400
+there's nothing here after the
+9000 there's nothing after the 9000
+
+00:14:37.400 --> 00:14:37.560
+there's
+
+00:14:37.560 --> 00:14:42.570
+slash path then it goes to the
+view and then it gets back from the
+
+00:14:42.570 --> 00:14:42.640
+viewer
+
+00:14:42.640 --> 00:14:46.920
+response then it sends the response
+headers the only one we're really
+
+00:14:46.920 --> 00:14:47.240
+changing is the
+
+00:14:47.240 --> 00:14:51.480
+fact that this is an HTML request
+and then it sends 217 carries
+
+00:14:51.480 --> 00:14:52.520
+characters of
+
+00:14:52.520 --> 00:14:58.590
+the body output so this is the body
+output and the web server sent 200
+
+00:14:58.590 --> 00:14:58.920
+I'm
+
+00:14:58.920 --> 00:15:03.680
+guessing that's 217 characters and
+then it goes back up and waits for
+
+00:15:03.680 --> 00:15:04.080
+the next
+
+00:15:04.080 --> 00:15:09.560
+request now it turns out the next
+request is rapidly forthcoming and
+
+00:15:09.560 --> 00:15:16.160
+that's because it's requesting the
+favicon okay and the favicon is it's
+
+00:15:16.160 --> 00:15:20.180
+trying to figure out what this icon
+is supposed to be so if you look at
+
+00:15:20.180 --> 00:15:28.080
+like let's go back to this here you
+can see this DJ is a favicon and the
+
+00:15:28.080 --> 00:15:28.320
+little
+
+00:15:28.320 --> 00:15:32.160
+octocat that's a favicon and it's
+trying to figure out what favicon to
+
+00:15:32.160 --> 00:15:32.400
+put on
+
+00:15:32.400 --> 00:15:37.600
+localhost 9000 but I don't have the
+capability to serve a favicon so the
+
+00:15:37.600 --> 00:15:44.120
+favicon is a 404 not found so it's
+like hey I want a favicon give me a
+
+00:15:44.120 --> 00:15:44.600
+favicon
+
+00:15:44.600 --> 00:15:50.180
+my browser is sending to my server
+give me the favicon and I route the
+
+00:15:50.180 --> 00:15:50.640
+path to
+
+00:15:50.640 --> 00:15:58.960
+favicon and it blows up with a 404
+and if you look at the response you
+
+00:15:58.960 --> 00:15:59.520
+see the
+
+00:15:59.520 --> 00:16:03.280
+response is this 404 the risk let's
+look at the headers look at the
+
+00:16:03.280 --> 00:16:03.720
+response
+
+00:16:03.720 --> 00:16:10.230
+headers we got a response status
+of 404 and we got that it's an HTML
+
+00:16:10.230 --> 00:16:10.920
+page and
+
+00:16:10.920 --> 00:16:15.990
+those are the response headers but
+the 404 is the thing that tells the
+
+00:16:15.990 --> 00:16:16.640
+browser
+
+00:16:16.640 --> 00:16:21.180
+that I don't know I can't find this
+path that's the path I've asked for
+
+00:16:21.180 --> 00:16:24.920
+and I can't get it and the browser
+is perfectly happy with that and just
+
+00:16:24.920 --> 00:16:29.320
+doesn't put up a favicon for us okay
+so now what we're going to do is
+
+00:16:29.320 --> 00:16:29.480
+we're
+
+00:16:29.480 --> 00:16:36.700
+going to do another request and it
+tells us to add slash DJ free and
+
+00:16:36.700 --> 00:16:38.600
+now it's
+
+00:16:38.600 --> 00:16:43.583
+still this keeps asking for the
+favicon wish it would stop but it
+
+00:16:43.583 --> 00:16:44.120
+doesn't
+
+00:16:44.120 --> 00:16:44.840
+maybe
+
+00:16:44.840 --> 00:16:49.360
+I'll add favicon or maybe I'll have
+you add favicon support for it so we
+
+00:16:49.360 --> 00:16:53.270
+receive the headers we've got a get
+for slash DJ free so if you look
+
+00:16:53.270 --> 00:16:54.320
+here let's
+
+00:16:54.320 --> 00:17:01.360
+go back to this get request this
+is a get with a path of DJ free and
+
+00:17:01.360 --> 00:17:01.920
+and then
+
+00:17:01.920 --> 00:17:05.530
+all the headers of course and we
+have a valid route which you'll see
+
+00:17:05.530 --> 00:17:06.120
+this code
+
+00:17:06.120 --> 00:17:10.340
+in a second for the routing it sends
+response headers it says this is a
+
+00:17:10.340 --> 00:17:11.240
+this
+
+00:17:11.240 --> 00:17:17.620
+is a text slash plane so if we look
+at the response headers come back
+
+00:17:17.620 --> 00:17:18.240
+if we
+
+00:17:18.240 --> 00:17:23.250
+look at the response headers this
+is text slash plane slash utf-8 so
+
+00:17:23.250 --> 00:17:24.440
+this web server on
+
+00:17:24.440 --> 00:17:28.590
+the left and the browser on the
+right are participating in a protocol
+
+00:17:28.590 --> 00:17:29.440
+and again
+
+00:17:29.440 --> 00:17:41.400
+there's all kinds of rules about the
+protocol HTTP protocol we keep RFC
+
+00:17:41.400 --> 00:17:47.480
+RFC stands for a request for cunt
+okay this 72 31 so this protocol this
+
+00:17:47.480 --> 00:17:48.200
+document
+
+00:17:48.200 --> 00:17:54.330
+right here tells us like let's go
+in this document search for get the
+
+00:17:54.330 --> 00:17:54.760
+get
+
+00:17:54.760 --> 00:17:59.780
+request and the rules for what the
+get request looks like are here so
+
+00:17:59.780 --> 00:18:00.160
+let's
+
+00:18:00.160 --> 00:18:03.640
+take a look the head I think the head
+is what when I when it blew up it
+
+00:18:03.640 --> 00:18:03.920
+was
+
+00:18:03.920 --> 00:18:07.330
+sending a head request because I
+was sort of typing and it was trying
+
+00:18:07.330 --> 00:18:07.760
+to look
+
+00:18:07.760 --> 00:18:14.540
+ahead yeah it might be that I have
+to check what the head is if it was
+
+00:18:14.540 --> 00:18:14.800
+a head
+
+00:18:14.800 --> 00:18:23.813
+but let's let's keep looking for get
+let's look for an example get put
+
+00:18:23.813 --> 00:18:24.200
+put
+
+00:18:24.200 --> 00:18:33.490
+put so again I'm already on page
+26 it doesn't make any sense it's a
+
+00:18:33.490 --> 00:18:34.200
+mess we
+
+00:18:34.200 --> 00:18:39.260
+don't want to learn how to do that
+but somebody had to know how to do
+
+00:18:39.260 --> 00:18:39.560
+it now
+
+00:18:39.560 --> 00:18:43.140
+I've been working with some of this
+long enough that I wrote this code
+
+00:18:43.140 --> 00:18:43.680
+without
+
+00:18:43.680 --> 00:18:47.620
+having to read this the the format
+of the headers everybody kind of
+
+00:18:47.620 --> 00:18:48.280
+knows and
+
+00:18:48.280 --> 00:18:51.370
+the format of the body everybody
+kind of knows and so I I wrote this
+
+00:18:51.370 --> 00:18:51.880
+code which
+
+00:18:51.880 --> 00:18:54.540
+I'm going to show you in a second
+that knows how to do this so let's
+
+00:18:54.540 --> 00:18:55.000
+get back
+
+00:18:55.000 --> 00:18:59.440
+and so the body output it sent 13
+characters of body output let's take a
+
+00:18:59.440 --> 00:19:03.590
+look at the response the response is
+a plain text it's not HTML so it's
+
+00:19:03.590 --> 00:19:03.800
+not
+
+00:19:03.800 --> 00:19:08.508
+formatted that's just that's why
+it's in courier format here and so
+
+00:19:08.508 --> 00:19:08.860
+let's
+
+00:19:08.860 --> 00:19:10.440
+go back
+
+00:19:10.440 --> 00:19:19.880
+and go to let me clear this temporarily
+go to JS free now this returns
+
+00:19:19.880 --> 00:19:20.760
+neither
+
+00:19:20.760 --> 00:19:25.890
+it returns a different status code
+it returns a 302 status code which
+
+00:19:25.890 --> 00:19:28.720
+is a
+
+00:19:28.720 --> 00:19:34.180
+headers and so the 302 is the status
+code and that's called a redirect
+
+00:19:34.180 --> 00:19:34.520
+and
+
+00:19:34.520 --> 00:19:42.470
+then it has this additional location
+header and so that location header
+
+00:19:42.470 --> 00:19:42.840
+says
+
+00:19:42.840 --> 00:19:53.820
+go somewhere else okay gotta go back
+where am I here gotta find so this
+
+00:19:53.820 --> 00:19:59.100
+is where's JS free yeah okay so this
+is this is the JS free so it did a
+
+00:19:59.100 --> 00:19:59.240
+get
+
+00:19:59.240 --> 00:20:05.070
+request for JS free boom routed all
+the right places route to this path
+
+00:20:05.070 --> 00:20:05.440
+of deep
+
+00:20:05.440 --> 00:20:09.560
+JS for E in my views and then it
+sent a response header which says I'm
+
+00:20:09.560 --> 00:20:09.840
+gonna
+
+00:20:09.840 --> 00:20:16.400
+send you a 302 and I'm gonna send
+this additional location that says go
+
+00:20:16.400 --> 00:20:20.200
+immediately grab this and so the
+browser without what instantaneously
+
+00:20:20.200 --> 00:20:20.720
+went and
+
+00:20:20.720 --> 00:20:28.040
+grabbed the the DJ for E and retrieve
+that and that's what that found so
+
+00:20:28.040 --> 00:20:33.050
+let's go back to the root again
+clear our our browser and now let's
+
+00:20:33.050 --> 00:20:33.480
+look at an
+
+00:20:33.480 --> 00:20:40.790
+error so let's just go to a URL that
+is just junk and broken and like
+
+00:20:40.790 --> 00:20:41.840
+Django oh
+
+00:20:41.840 --> 00:20:47.380
+what happened did I blow up my code
+oh I was typing too long well let's
+
+00:20:47.380 --> 00:20:47.840
+run it
+
+00:20:47.840 --> 00:20:56.400
+again address already in use you
+have to wait a little bit you got to
+
+00:20:56.400 --> 00:20:56.560
+wait
+
+00:20:56.560 --> 00:21:01.910
+because the process was connected to
+the port and then the process died
+
+00:21:01.910 --> 00:21:03.240
+and tried
+
+00:21:03.240 --> 00:21:07.030
+to close it but now it still can't
+get it sometimes it takes a few
+
+00:21:07.030 --> 00:21:07.520
+seconds to
+
+00:21:07.520 --> 00:21:10.950
+get it back don't worry about address
+already in use don't worry about
+
+00:21:10.950 --> 00:21:12.120
+it there
+
+00:21:12.120 --> 00:21:17.130
+we go we're back so now I got to go
+and I got to say missing and now we
+
+00:21:17.130 --> 00:21:17.300
+get a
+
+00:21:17.300 --> 00:21:22.920
+404 we're sending it we got it we
+sent a 404 and this looks kind of
+
+00:21:22.920 --> 00:21:23.200
+like the
+
+00:21:23.200 --> 00:21:29.320
+Django but the key thing here is it
+returns a header of a 404 which is I
+
+00:21:29.320 --> 00:21:33.280
+didn't know how to route this path
+missing blah blah blah blah blah blah
+
+00:21:33.280 --> 00:21:37.600
+and Django does kind of the same
+basic thing right and I put a dump of
+
+00:21:37.600 --> 00:21:38.040
+all this
+
+00:21:38.040 --> 00:21:42.460
+stuff just for for yucks and then I
+have a broken view which I'll show
+
+00:21:42.460 --> 00:21:42.760
+you in a
+
+00:21:42.760 --> 00:21:49.280
+moment broken and this has a this
+has a logic error in the Python and
+
+00:21:49.280 --> 00:21:50.040
+it blows
+
+00:21:50.040 --> 00:21:56.160
+up and the 500 error is the way that
+the server indicates to us that it
+
+00:21:56.160 --> 00:21:56.800
+did not
+
+00:21:56.800 --> 00:22:03.320
+get the right kind of response from
+the router or the view okay so that
+
+00:22:03.320 --> 00:22:04.280
+is our
+
+00:22:04.280 --> 00:22:10.840
+widget and let me take a look and
+show you some of the source code
+
+00:22:10.840 --> 00:22:11.800
+guess I'll
+
+00:22:11.800 --> 00:22:17.923
+make this bigger now so again I
+am in my users CSEV downloads mini
+
+00:22:17.923 --> 00:22:18.480
+Django
+
+00:22:18.480 --> 00:22:18.720
+main
+
+00:22:18.720 --> 00:22:24.870
+and it's got the source code and so
+let's start with the simplest file
+
+00:22:24.870 --> 00:22:31.910
+and this is in a sense kind of like
+if you're developing Django locally
+
+00:22:31.910 --> 00:22:32.340
+Python
+
+00:22:32.340 --> 00:22:36.160
+manage py run server if you're
+developing in Python anywhere this is
+
+00:22:36.160 --> 00:22:39.740
+like the reload application button
+and we have to start this this is a
+
+00:22:39.740 --> 00:22:40.280
+process
+
+00:22:40.280 --> 00:22:44.450
+that's going to listen on a port
+and you do this by saying Python run
+
+00:22:44.450 --> 00:22:45.280
+server dot
+
+00:22:45.280 --> 00:22:49.496
+py you can switch to a different
+port with a parameter and then if
+
+00:22:49.496 --> 00:22:49.880
+you're
+
+00:22:49.880 --> 00:22:52.624
+going to autograde this in Django
+for everybody you got to turn on
+
+00:22:52.624 --> 00:22:53.040
+autograder
+
+00:22:53.040 --> 00:22:59.400
+support it adds a little extra line
+in there for autograder support and
+
+00:22:59.400 --> 00:22:59.680
+and so
+
+00:22:59.680 --> 00:23:05.120
+you've got to add this Python run
+server pi 9000 autograder but if you
+
+00:23:05.120 --> 00:23:05.360
+look at
+
+00:23:05.360 --> 00:23:09.630
+this it's sort of taking that
+first parameter for the port and it
+
+00:23:09.630 --> 00:23:10.240
+prints a
+
+00:23:10.240 --> 00:23:15.700
+print statement and then it's imported
+mini Django okay in mini Django
+
+00:23:15.700 --> 00:23:16.360
+there is
+
+00:23:16.360 --> 00:23:21.410
+a method which we will see in a
+minute called HTTP server and that
+
+00:23:21.410 --> 00:23:22.000
+starts the
+
+00:23:22.000 --> 00:23:28.240
+server and we pass into it the URLs
+URLs dot py we've imported URLs and
+
+00:23:28.240 --> 00:23:29.080
+that is
+
+00:23:29.080 --> 00:23:39.910
+our URL writer router that is our
+URL router that is our URL router and
+
+00:23:39.910 --> 00:23:43.070
+so we're gonna run the web server
+and then in the middle of that web
+
+00:23:43.070 --> 00:23:43.720
+server it's
+
+00:23:43.720 --> 00:23:48.600
+going to route the URLs to our
+application so let's take a look at the
+
+00:23:48.600 --> 00:23:56.210
+web server the mini Django itself
+you'll notice it's 174 lines okay so
+
+00:23:56.210 --> 00:23:56.560
+in this
+
+00:23:56.560 --> 00:24:00.280
+we've got a couple of things we
+create some data classes which these
+
+00:24:00.280 --> 00:24:00.640
+are just
+
+00:24:00.640 --> 00:24:04.870
+really lightweight objects we have
+a some just some data in here the
+
+00:24:04.870 --> 00:24:05.400
+method
+
+00:24:05.400 --> 00:24:10.460
+which is get the path which is like
+slash DJ free the headers which is
+
+00:24:10.460 --> 00:24:10.600
+being
+
+00:24:10.600 --> 00:24:14.720
+incoming headers that's going to be
+in a dictionary and then the body
+
+00:24:14.720 --> 00:24:15.560
+which is you
+
+00:24:15.560 --> 00:24:20.190
+know if it was a post or whatever
+the response which is what we're
+
+00:24:20.190 --> 00:24:20.600
+supposed to
+
+00:24:20.600 --> 00:24:24.920
+produce and send back we have an
+error code which is 200 okay normally
+
+00:24:24.920 --> 00:24:25.920
+we have
+
+00:24:25.920 --> 00:24:29.940
+some response headers and then we
+have a response body we make a little
+
+00:24:29.940 --> 00:24:30.520
+method in
+
+00:24:30.520 --> 00:24:35.000
+here that basically is going to
+append to a list so we're accumulating
+
+00:24:35.000 --> 00:24:35.320
+the
+
+00:24:35.320 --> 00:24:40.930
+lines which we will then send back
+to so these objects are the things
+
+00:24:40.930 --> 00:24:41.920
+that views
+
+00:24:41.920 --> 00:24:47.320
+will work with the HTTP request
+response and etc so the first thing we
+
+00:24:47.320 --> 00:24:47.600
+have to do
+
+00:24:47.600 --> 00:24:52.790
+is take the incoming request and and
+so the parsing of the request has
+
+00:24:52.790 --> 00:24:57.230
+to do with what the headers look like
+what the body looks like and it's
+
+00:24:57.230 --> 00:24:58.200
+pretty simple
+
+00:24:58.200 --> 00:25:04.550
+the headers are a bunch of key value
+pairs with this colon pattern and
+
+00:25:04.550 --> 00:25:04.640
+it
+
+00:25:04.640 --> 00:25:10.950
+followed by a blank line followed by
+the body so the code splits splits
+
+00:25:10.950 --> 00:25:18.440
+the the incoming text that we've read
+from the from the input your parse
+
+00:25:18.440 --> 00:25:19.160
+request the
+
+00:25:19.160 --> 00:25:24.260
+read input we break it into head and
+body and then we split the header
+
+00:25:24.260 --> 00:25:24.800
+lines
+
+00:25:24.800 --> 00:25:33.280
+based on the rule and then we we
+send the headers back and we put them
+
+00:25:33.280 --> 00:25:33.640
+in the
+
+00:25:33.640 --> 00:25:38.700
+object and then we return the HTTP
+request object response send we'll
+
+00:25:38.700 --> 00:25:43.240
+come back to that here's a little
+patch autograder stuff here's the HTTP
+
+00:25:43.240 --> 00:25:43.720
+server
+
+00:25:43.720 --> 00:25:49.220
+okay so what you see here is web
+servers have a thing where it makes a
+
+00:25:49.220 --> 00:25:49.880
+socket
+
+00:25:49.880 --> 00:25:53.240
+that's like a file handle to the
+operating system that says we're going
+
+00:25:53.240 --> 00:25:57.230
+to exchange network traffic it's
+going to connect it to local host on
+
+00:25:57.230 --> 00:25:58.320
+port 9000
+
+00:25:58.320 --> 00:26:02.174
+and then we're going to have listen
+this five is the queue so while
+
+00:26:02.174 --> 00:26:02.520
+you're
+
+00:26:02.520 --> 00:26:07.570
+processing one the operating system
+if another one arrives in that
+
+00:26:07.570 --> 00:26:08.680
+moment the
+
+00:26:08.680 --> 00:26:13.000
+it'll queue up five of them and
+after it gets five that you haven't
+
+00:26:13.000 --> 00:26:13.400
+processed
+
+00:26:13.400 --> 00:26:20.440
+yet but then what it does is we're
+going to have a loop an infinite loop
+
+00:26:20.440 --> 00:26:23.940
+basically we say waiting for the
+next response and then we say accept
+
+00:26:23.940 --> 00:26:24.320
+it and
+
+00:26:24.320 --> 00:26:28.770
+we get a socket which is a readable
+bit of data like a file handle at
+
+00:26:28.770 --> 00:26:29.520
+that point
+
+00:26:29.520 --> 00:26:34.540
+one that you can both read and write
+and then the address which we're
+
+00:26:34.540 --> 00:26:34.800
+not going
+
+00:26:34.800 --> 00:26:39.860
+to really use so once we it sits in
+this for a long time that's waiting
+
+00:26:39.860 --> 00:26:44.060
+for the next request and then it reads
+up to 5,000 characters decodes it
+
+00:26:44.060 --> 00:26:44.780
+because it's
+
+00:26:44.780 --> 00:26:50.080
+UTF-8 coming from the internet and
+then gives us that in a big string
+
+00:26:50.080 --> 00:26:50.600
+and we
+
+00:26:50.600 --> 00:26:54.060
+print the received headers which
+is just a string at this point and
+
+00:26:54.060 --> 00:26:54.680
+then we call
+
+00:26:54.680 --> 00:26:58.000
+parse request which we just looked
+at which breaks it into headers
+
+00:26:58.000 --> 00:26:58.560
+turns the
+
+00:26:58.560 --> 00:27:03.200
+headers into a dictionary and has
+the body figures out the method and
+
+00:27:03.200 --> 00:27:03.480
+figures
+
+00:27:03.480 --> 00:27:11.090
+out the path and returns us an object
+of type HTTP request now remember
+
+00:27:11.090 --> 00:27:11.720
+that 500
+
+00:27:11.720 --> 00:27:19.240
+error if we didn't get something
+a parse request I had that error
+
+00:27:19.240 --> 00:27:20.680
+happen if if
+
+00:27:20.680 --> 00:27:23.730
+we don't have the request that we
+got back from parse request like a
+
+00:27:23.730 --> 00:27:24.440
+false or
+
+00:27:24.440 --> 00:27:28.040
+something went wrong we're going
+to just go to the 500 error because
+
+00:27:28.040 --> 00:27:28.440
+that's the
+
+00:27:28.440 --> 00:27:32.710
+view fail it says I couldn't parse
+it I'm going to give up otherwise we
+
+00:27:32.710 --> 00:27:33.120
+got a
+
+00:27:33.120 --> 00:27:36.480
+good request and so we're going to
+take the router which is the first
+
+00:27:36.480 --> 00:27:37.040
+parameter
+
+00:27:37.040 --> 00:27:40.750
+to HTTP server and that is a
+function and we're going to pass the
+
+00:27:40.750 --> 00:27:41.360
+request
+
+00:27:41.360 --> 00:27:46.420
+object into the function and expect
+to get a response object back from
+
+00:27:46.420 --> 00:27:46.720
+the
+
+00:27:46.720 --> 00:27:53.320
+router now if we're not getting a
+response object from the router then
+
+00:27:53.320 --> 00:27:56.540
+we're going to blow up with a 500
+and this is what happens when you see
+
+00:27:56.540 --> 00:28:00.810
+the broken and we'll see that in the
+view in a moment and now we got a
+
+00:28:00.810 --> 00:28:02.160
+response back
+
+00:28:02.160 --> 00:28:05.580
+and it's got all the headers response
+headers it's got the response
+
+00:28:05.580 --> 00:28:06.120
+body and
+
+00:28:06.120 --> 00:28:11.180
+then we send her back and then we
+shut down the socket and then we go
+
+00:28:11.180 --> 00:28:11.800
+back up
+
+00:28:11.800 --> 00:28:15.870
+and wait for the next socket so it
+says waiting for next request so it
+
+00:28:15.870 --> 00:28:16.240
+spends a
+
+00:28:16.240 --> 00:28:19.910
+lot of time waiting then it gets
+some data reads it really quick
+
+00:28:19.910 --> 00:28:20.960
+processes it
+
+00:28:20.960 --> 00:28:25.080
+really quick and then goes back and
+waits for the next request now if we
+
+00:28:25.080 --> 00:28:31.260
+take a look at response send this
+is again doing the HTTP protocol we
+
+00:28:31.260 --> 00:28:31.920
+send the
+
+00:28:31.920 --> 00:28:36.090
+headers in the right format then we
+send a blank line and then we then
+
+00:28:36.090 --> 00:28:36.480
+we go
+
+00:28:36.480 --> 00:28:40.730
+through and read the body and send
+all that out and then we close it
+
+00:28:40.730 --> 00:28:41.280
+all out
+
+00:28:41.280 --> 00:28:47.840
+okay so that's response send HTTP
+server response send and then the
+
+00:28:47.840 --> 00:28:48.240
+last thing
+
+00:28:48.240 --> 00:28:52.560
+we've got is there's a view fail
+method and that's called for like a 404
+
+00:28:52.560 --> 00:28:57.930
+or a 500 and it's got the request
+in case we need to look at it we're
+
+00:28:57.930 --> 00:28:58.260
+dumping the
+
+00:28:58.260 --> 00:29:03.320
+request actually and then a failure
+string which is kind of a you know
+
+00:29:03.320 --> 00:29:06.360
+that's just some debugging additional
+clue as to what might have gone
+
+00:29:06.360 --> 00:29:06.720
+wrong
+
+00:29:06.720 --> 00:29:09.720
+we're printing now we're logging this
+you'll notice that we always have
+
+00:29:09.720 --> 00:29:13.060
+this logging so we're seeing all these
+print statements coming out to us
+
+00:29:13.060 --> 00:29:13.640
+that makes
+
+00:29:13.640 --> 00:29:17.190
+it easy for us to debug it and you
+might even blow this code up once in
+
+00:29:17.190 --> 00:29:17.400
+a while
+
+00:29:17.400 --> 00:29:24.520
+and you get trace backs in here and
+so all this does is it prints out
+
+00:29:24.520 --> 00:29:25.320
+the page
+
+00:29:25.320 --> 00:29:31.920
+let's go back to the page if you
+say missing you get a 404 not found
+
+00:29:31.920 --> 00:29:32.920
+and this
+
+00:29:32.920 --> 00:29:36.770
+is just pat printing that whole
+thing what the response code is the
+
+00:29:36.770 --> 00:29:37.920
+dumping it
+
+00:29:37.920 --> 00:29:41.920
+making it pretty and so this is a
+way for you to debug when things are
+
+00:29:41.920 --> 00:29:42.400
+going
+
+00:29:42.400 --> 00:29:49.160
+badly and you can either get a 404
+error or if your view is broken you
+
+00:29:49.160 --> 00:29:49.840
+get a 500
+
+00:29:49.840 --> 00:30:01.550
+error okay so now let's take a look
+at is router okay so router is a
+
+00:30:01.550 --> 00:30:02.120
+parameter
+
+00:30:02.120 --> 00:30:06.680
+it is in the file URLs and it's the
+as the function called router so
+
+00:30:06.680 --> 00:30:07.360
+let's take
+
+00:30:07.360 --> 00:30:13.670
+a look at the file URLs and so this
+is similar to Python's Django URLs
+
+00:30:13.670 --> 00:30:14.280
+dot py
+
+00:30:14.280 --> 00:30:19.780
+and we get the print statement routing
+to path right so that it has got
+
+00:30:19.780 --> 00:30:25.140
+the path out of the incoming request
+if it's a slash we're gonna run a
+
+00:30:25.140 --> 00:30:25.400
+function out
+
+00:30:25.400 --> 00:30:28.740
+of views see it doesn't import a
+views there's a function named root in
+
+00:30:28.740 --> 00:30:29.160
+views
+
+00:30:29.160 --> 00:30:35.360
+and if it starts with slash DJ free
+we're gonna call the DJ very view
+
+00:30:35.360 --> 00:30:35.840
+if it
+
+00:30:35.840 --> 00:30:39.560
+start if it's equal to JS free we're
+gonna call that view and if it's
+
+00:30:39.560 --> 00:30:39.800
+slash
+
+00:30:39.800 --> 00:30:43.652
+broken we're kind of gonna call
+the broken view now if you look at
+
+00:30:43.652 --> 00:30:44.120
+Django's
+
+00:30:44.120 --> 00:30:50.880
+URLs dot py they put all this into
+an array of tuples basically and in
+
+00:30:50.880 --> 00:30:51.020
+that
+
+00:30:51.020 --> 00:30:54.810
+array of tuples it's more complex
+than this but I figured I would just
+
+00:30:54.810 --> 00:30:54.920
+make
+
+00:30:54.920 --> 00:31:00.880
+this a simple pattern of if LF LF LF
+just because that's all that array
+
+00:31:00.880 --> 00:31:05.560
+is doing if we're gonna be very simple
+now if we don't see one of these
+
+00:31:05.560 --> 00:31:06.440
+paths that
+
+00:31:06.440 --> 00:31:10.600
+our application knows about we
+drop into this else and then that's
+
+00:31:10.600 --> 00:31:11.520
+where we send
+
+00:31:11.520 --> 00:31:22.880
+the 404 not found okay and so let's
+take a look now at views dot py and
+
+00:31:22.880 --> 00:31:24.160
+this is
+
+00:31:24.160 --> 00:31:28.740
+a views and we're gonna import mini
+Django and that's the HTTP request
+
+00:31:28.740 --> 00:31:28.880
+and
+
+00:31:28.880 --> 00:31:34.570
+response that is these two data
+classes oops which are really kind of
+
+00:31:34.570 --> 00:31:34.760
+very
+
+00:31:34.760 --> 00:31:39.820
+lightweight objects so lightweight
+syntax to build objects quickly and
+
+00:31:39.820 --> 00:31:40.480
+so
+
+00:31:40.480 --> 00:31:45.640
+the parameter to our view is an HTTP
+request because the framework has
+
+00:31:45.640 --> 00:31:46.000
+built
+
+00:31:46.000 --> 00:31:54.000
+an HTTP request and has passed it to
+us right and we are expected so if
+
+00:31:54.000 --> 00:31:57.540
+you haven't been if you've been newbie
+to Python or been doing Python a
+
+00:31:57.540 --> 00:31:57.960
+long time
+
+00:31:57.960 --> 00:32:03.020
+this is Python type extensions I
+think it came in Python 3.5 the
+
+00:32:03.020 --> 00:32:03.440
+parameter
+
+00:32:03.440 --> 00:32:07.560
+name is request colon and then the
+type name this is the expected type
+
+00:32:07.560 --> 00:32:08.600
+and then
+
+00:32:08.600 --> 00:32:12.980
+the return name that's just says that
+when we return from this function
+
+00:32:12.980 --> 00:32:13.160
+we're
+
+00:32:13.160 --> 00:32:17.890
+supposed to send back an HTTP
+response so you could do this without
+
+00:32:17.890 --> 00:32:19.120
+this sort of
+
+00:32:19.120 --> 00:32:25.430
+syntactic fluff but boy it sure helps
+for me to talk to you about what
+
+00:32:25.430 --> 00:32:25.840
+the
+
+00:32:25.840 --> 00:32:29.550
+parameter and return value are
+supposed to be because that's what that
+
+00:32:29.550 --> 00:32:30.020
+line is
+
+00:32:30.020 --> 00:32:38.400
+really saying okay so our contract
+is we're supposed to return an HTTP
+
+00:32:38.400 --> 00:32:42.050
+response and again that's an object
+defined by the framework so we're
+
+00:32:42.050 --> 00:32:45.900
+gonna create one we're gonna set
+the headers the headers are just a
+
+00:32:45.900 --> 00:32:47.040
+dictionary so
+
+00:32:47.040 --> 00:32:49.790
+they're key value pair and we're
+gonna tell it the content type and
+
+00:32:49.790 --> 00:32:50.240
+again you
+
+00:32:50.240 --> 00:32:53.690
+can go look up what content type is
+in the documentation and then we do
+
+00:32:53.690 --> 00:32:57.690
+a series of writes and at this point
+in response object if you go back
+
+00:32:57.690 --> 00:32:58.200
+and look
+
+00:32:58.200 --> 00:33:01.860
+at it that's accumulating a list
+of strings and we're not actually
+
+00:33:01.860 --> 00:33:02.440
+sending
+
+00:33:02.440 --> 00:33:06.800
+the data at this moment we are
+accumulating a list of strings and then
+
+00:33:06.800 --> 00:33:11.860
+we were stern we have constructed
+and filled up this response object
+
+00:33:11.860 --> 00:33:12.320
+and we
+
+00:33:12.320 --> 00:33:20.270
+send it back okay and so if you go
+in here it's also being returned
+
+00:33:20.270 --> 00:33:20.920
+back up
+
+00:33:20.920 --> 00:33:28.600
+through urls.py back up into where's
+the router come back there we go
+
+00:33:28.600 --> 00:33:29.640
+it the
+
+00:33:29.640 --> 00:33:34.960
+router is urls.py we are getting
+back an HTTP response we're checking
+
+00:33:34.960 --> 00:33:35.280
+to see if
+
+00:33:35.280 --> 00:33:42.000
+it's a good one if it's not good
+we send a 500 if it is good we
+
+00:33:42.000 --> 00:33:43.060
+actually I
+
+00:33:43.060 --> 00:33:47.600
+should make that be okay so I think
+I got to put a little extra line
+
+00:33:47.600 --> 00:33:48.000
+code in
+
+00:33:48.000 --> 00:33:53.030
+here so by the time you're looking
+at it I think this is supposed to
+
+00:33:53.030 --> 00:33:56.000
+yeah I'll
+
+00:33:56.000 --> 00:34:02.070
+put some code in here okay so then
+we send that response back so we're
+
+00:34:02.070 --> 00:34:06.880
+here in the views we are returning
+the response it works its way back up
+
+00:34:06.880 --> 00:34:12.290
+through the URLs back into the
+Django itself we get the response and
+
+00:34:12.290 --> 00:34:12.800
+then we
+
+00:34:12.800 --> 00:34:18.840
+send it back to the browser we're
+almost done so we have a series this
+
+00:34:18.840 --> 00:34:19.160
+is our
+
+00:34:19.160 --> 00:34:24.180
+application code right the URLs is
+just kind of to get us where we want
+
+00:34:24.180 --> 00:34:24.680
+the DJ
+
+00:34:24.680 --> 00:34:30.680
+free is sending back a single line
+of text the JS free is sending a
+
+00:34:30.680 --> 00:34:31.200
+redirect
+
+00:34:31.200 --> 00:34:34.800
+and so we're telling it to send a
+code of 302 that's called a temporary
+
+00:34:34.800 --> 00:34:35.360
+direct
+
+00:34:35.360 --> 00:34:38.800
+and we're adding a header called the
+location which is where we want to
+
+00:34:38.800 --> 00:34:41.800
+redirect to so we return this it
+goes to the browser and the browser
+
+00:34:41.800 --> 00:34:42.400
+immediately
+
+00:34:42.400 --> 00:34:47.130
+comes back and comes back to this
+DJ free and that's what you see when
+
+00:34:47.130 --> 00:34:47.560
+you go
+
+00:34:47.560 --> 00:34:54.070
+to slash J here let me hide this
+boom that's what you see when you go
+
+00:34:54.070 --> 00:34:55.120
+to JS
+
+00:34:55.120 --> 00:35:02.570
+for eat so first you see a 302 which
+sends back a location to DJ free
+
+00:35:02.570 --> 00:35:02.760
+and
+
+00:35:02.760 --> 00:35:06.240
+then the browser in a blink of an
+eye without doing without waiting for
+
+00:35:06.240 --> 00:35:06.440
+you
+
+00:35:06.440 --> 00:35:10.890
+does a get request to DJ free because
+that's what it was told to do so
+
+00:35:10.890 --> 00:35:11.560
+you
+
+00:35:11.560 --> 00:35:15.160
+return this goes all the way back
+to the browser the browser sees the
+
+00:35:15.160 --> 00:35:15.820
+302
+
+00:35:15.820 --> 00:35:20.840
+redirect sees the location and then
+comes back in and reads this code
+
+00:35:20.840 --> 00:35:25.200
+and that's how that works the only
+remaining view is there is the broken
+
+00:35:25.200 --> 00:35:26.320
+and in this
+
+00:35:26.320 --> 00:35:31.380
+it it's not going to return an HTTB
+response all these other ones make
+
+00:35:31.380 --> 00:35:31.840
+HTTB
+
+00:35:31.840 --> 00:35:35.820
+responses and return them this is
+just returning a string by mistake it
+
+00:35:35.820 --> 00:35:36.520
+turns
+
+00:35:36.520 --> 00:35:39.360
+out I think in Django you can return
+a string and it kind of makes an
+
+00:35:39.360 --> 00:35:39.680
+HTTB
+
+00:35:39.680 --> 00:35:44.760
+request for you but I was more
+interested in causing a 500 or return a
+
+00:35:44.760 --> 00:35:52.100
+string the path returns that to the
+framework the framework receives a
+
+00:35:52.100 --> 00:35:58.280
+string as the response and then it's
+not an HTTB response so we get a
+
+00:35:58.280 --> 00:35:59.200
+500 error
+
+00:35:59.200 --> 00:36:09.370
+and so if I go to slash broken let
+me clear this boom I get a 500 error
+
+00:36:09.370 --> 00:36:10.480
+so the
+
+00:36:10.480 --> 00:36:13.720
+500 error not only is a 500 error
+but there is a response involved in
+
+00:36:13.720 --> 00:36:13.880
+there
+
+00:36:13.880 --> 00:36:19.820
+right and so there's some HTML that
+comes back with all that stuff and
+
+00:36:19.820 --> 00:36:26.020
+so there we go I'm sure you have
+questions but you can look at all this
+
+00:36:26.020 --> 00:36:26.480
+code and
+
+00:36:26.480 --> 00:36:33.520
+you can figure it all out and enjoy
+it so again this is about the mini
+
+00:36:33.520 --> 00:36:34.120
+Django
+
+00:36:34.120 --> 00:36:38.800
+web server like the smallest
+approximately Django web server that I
+
+00:36:38.800 --> 00:36:41.850
+could build so that you can read
+and even play with it put print
+
+00:36:41.850 --> 00:36:42.320
+statements
+
+00:36:42.320 --> 00:37:00.840
+in and again this is part of my
+Django for everybody class cheers

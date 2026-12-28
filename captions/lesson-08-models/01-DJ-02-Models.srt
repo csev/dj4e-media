@@ -1,1981 +1,2113 @@
 1
-00:00:00,000 --> 00:00:03,880
-- Hello and welcome to our
-lecture on simple Django models.
+00:00:00,000 --> 00:00:01,595
+>> Hello, and welcome to our lecture
 
 2
-00:00:03,880 --> 00:00:06,760
-Now, as you've seen
-in previous lectures,
+00:00:01,595 --> 00:00:04,475
+on Simple Django Models.
 
 3
-00:00:06,760 --> 00:00:08,960
+00:00:04,475 --> 00:00:06,870
+As you've seen in previous lectures,
+
+4
+00:00:06,870 --> 00:00:09,050
 we talked about SQL,
 Structured Query Language,
 
-4
-00:00:08,960 --> 00:00:10,480
+5
+00:00:09,050 --> 00:00:10,530
 and that's how we talk to databases,
 
-5
-00:00:10,480 --> 00:00:13,240
-and it's beautiful because
-it allows portability
-
 6
-00:00:13,240 --> 00:00:15,680
-up to a point across databases,
+00:00:10,530 --> 00:00:12,430
+and it's beautiful because it allows
 
 7
-00:00:15,680 --> 00:00:19,360
-and we talked about all
-the create table stuff,
+00:00:12,430 --> 00:00:15,635
+portability up to a
+point across databases.
 
 8
-00:00:19,360 --> 00:00:22,680
-and so this is just a bit
-of review where, you know,
+00:00:15,635 --> 00:00:19,450
+And we talked about all
+the create table stuff,
 
 9
-00:00:22,680 --> 00:00:26,720
-we can type these commands
-to SQLite, we run SQLite,
+00:00:19,450 --> 00:00:21,770
+and so this is just a bit of review
 
 10
-00:00:26,720 --> 00:00:28,760
-we run a create table statement,
+00:00:21,770 --> 00:00:25,175
+where we can type these
+commands to SQLite.
 
 11
-00:00:28,760 --> 00:00:31,600
-and, you know, we do it and
-just say .tables that we go,
+00:00:25,175 --> 00:00:26,650
+We run SQLite,
 
 12
-00:00:31,600 --> 00:00:33,040
-we can ask kind of schema users,
+00:00:26,650 --> 00:00:28,670
+we run a create Table statement,
 
 13
-00:00:33,040 --> 00:00:36,200
-we did all this in
-a previous lecture,
+00:00:28,670 --> 00:00:31,530
+and we do it to say
+".tables" that we go.
 
 14
-00:00:36,200 --> 00:00:39,280
-and so that's basically
-how SQL works,
+00:00:31,530 --> 00:00:33,140
+We can ask ".schema users".
 
 15
-00:00:39,280 --> 00:00:43,920
-and here's a series of SQL
-commands from a previous lecture,
+00:00:33,140 --> 00:00:36,370
+We did all this in
+a previous lecture.
 
 16
-00:00:43,920 --> 00:00:47,320
-just kind of as review,
-it's pretty simple, crud.
+00:00:36,370 --> 00:00:40,450
+And so that's basically
+how SQL works.
 
 17
-00:00:47,320 --> 00:00:50,680
-Now, one of the problems is,
-as I mentioned,
+00:00:40,450 --> 00:00:42,870
+And here's a series of SQL commands
 
 18
-00:00:50,680 --> 00:00:54,000
-is that different databases
-like Postgres and MySQL
+00:00:42,870 --> 00:00:45,505
+from a previous lecture,
+just as review.
 
 19
-00:00:54,000 --> 00:00:57,480
-do all this stuff identical,
-but then some more subtle things
+00:00:45,505 --> 00:00:47,380
+It's pretty simple, CRUD.
 
 20
-00:00:57,480 --> 00:01:00,680
-like how foreign keys work,
-which we'll learn in a bit,
+00:00:47,380 --> 00:00:50,530
+One of the problems, as I mentioned,
 
 21
-00:01:00,680 --> 00:01:05,040
-or how they do limits,
-like pulling, like,
+00:00:50,530 --> 00:00:52,710
+is that different databases like
 
 22
-00:01:05,040 --> 00:01:09,040
-25, next 25, next 25,
-that's a little bit different,
+00:00:52,710 --> 00:00:55,510
+Postgres and MySQL do
+all this stuff identical.
 
 23
-00:01:09,040 --> 00:01:11,240
-and so if you wanna
-build an application
+00:00:55,510 --> 00:00:57,470
+But then some more subtle things
 
 24
-00:01:11,240 --> 00:01:14,240
-that talks across more
-than one database,
+00:00:57,470 --> 00:00:59,130
+like how foreign keys work,
 
 25
-00:01:14,240 --> 00:01:18,000
-you gotta think a little bit,
-and one solution to this,
+00:00:59,130 --> 00:01:00,780
+which we'll learn in a bit,
 
 26
-00:01:18,000 --> 00:01:22,120
-also to kind of limit the
-fancy SQL you have to learn,
+00:01:00,780 --> 00:01:03,630
+or how they do limits,
 
 27
-00:01:22,120 --> 00:01:26,000
-I like to say that, you know,
+00:01:03,630 --> 00:01:05,650
+like pulling like 25,
 
 28
-00:01:26,000 --> 00:01:29,920
+00:01:05,650 --> 00:01:07,070
+next 25, next 25.
+
+29
+00:01:07,070 --> 00:01:08,645
+That's a little bit different.
+
+30
+00:01:08,645 --> 00:01:10,400
+And so if you want to build
+
+31
+00:01:10,400 --> 00:01:14,340
+an application that talks
+across more than one database,
+
+32
+00:01:14,340 --> 00:01:15,900
+you got to think a little bit.
+
+33
+00:01:15,900 --> 00:01:17,925
+And one solution to this,
+
+34
+00:01:17,925 --> 00:01:22,140
+also to limit the fancy
+SQL you have to learn,
+
+35
+00:01:22,140 --> 00:01:24,340
+I like to say that
+
+36
+00:01:24,800 --> 00:01:29,850
 you can learn the first 60%
 of SQL in about three hours,
 
-29
-00:01:29,920 --> 00:01:33,920
-and the last 40% is
-literally a lifetime,
-
-30
-00:01:33,920 --> 00:01:38,520
-I mean, and so it's,
-advanced SQL is difficult to do,
-
-31
-00:01:38,520 --> 00:01:42,520
-it's really hard to teach
-a class in advanced SQL,
-
-32
-00:01:42,520 --> 00:01:44,480
-I can teach you advanced features,
-
-33
-00:01:44,480 --> 00:01:46,320
-but then there are so many features
-
-34
-00:01:46,320 --> 00:01:48,120
-that you just can't
-learn in a class,
-
-35
-00:01:48,120 --> 00:01:49,800
-because which database you're using,
-
-36
-00:01:49,800 --> 00:01:52,600
-they're different
-for every database.
-
 37
-00:01:52,600 --> 00:01:56,240
-So one thing that's happened
-in the past decade or so
+00:01:29,850 --> 00:01:33,935
+and the last 40% is
+literally a lifetime.
 
 38
-00:01:56,240 --> 00:01:59,960
-is the emergence of what's
-called object relational mappers,
+00:01:33,935 --> 00:01:38,870
+So advanced SQL is difficult to do.
 
 39
-00:01:59,960 --> 00:02:03,400
-and that is to, you have
-the physical database layer,
+00:01:39,230 --> 00:01:42,530
+It's really hard to teach
+a class in advanced SQL.
 
 40
-00:02:03,400 --> 00:02:05,800
-and then you have SQL,
-which is an abstraction,
+00:01:42,530 --> 00:01:44,250
+I can teach you advanced features,
 
 41
-00:02:05,800 --> 00:02:07,960
-it's a imperfect abstraction,
+00:01:44,250 --> 00:01:46,930
+but then there are so many
+features that you just
 
 42
-00:02:07,960 --> 00:02:09,920
-and then Django builds
-another abstraction
+00:01:46,930 --> 00:01:48,110
+can't learn in a class
 
 43
-00:02:09,920 --> 00:02:12,000
-on top of that called
-object relational mappers,
+00:01:48,110 --> 00:01:49,670
+because which database you're using,
 
 44
-00:02:12,000 --> 00:02:15,240
-so we just create a Python object,
+00:01:49,670 --> 00:01:51,860
+and they're different
+for every database.
 
 45
-00:02:15,240 --> 00:02:17,360
-and we ask that to be
-placed in the table,
+00:01:51,860 --> 00:01:55,950
+So one things that's happened
+in the past decade or
 
 46
-00:02:17,360 --> 00:02:20,800
-now the object may have a name,
-an email address,
+00:01:55,950 --> 00:01:57,330
+so is the emergence of
 
 47
-00:02:20,800 --> 00:02:23,640
-and you know,
-a birthday or something in it,
+00:01:57,330 --> 00:01:59,665
+what's called
+object-relational mappers.
 
 48
-00:02:23,640 --> 00:02:25,920
-it can have all kinds
-of data in that object,
+00:01:59,665 --> 00:02:03,370
+And that is you have the
+physical database layer,
 
 49
-00:02:25,920 --> 00:02:29,200
-and then that maps into a
-name and an email address,
+00:02:03,370 --> 00:02:05,710
+and then you have SQL,
+which is an abstraction.
 
 50
-00:02:29,200 --> 00:02:30,560
-and we have to tell it like,
+00:02:05,710 --> 00:02:07,705
+It's a imperfect abstraction.
 
 51
-00:02:30,560 --> 00:02:32,240
-do we want this to be indexed,
+00:02:07,705 --> 00:02:09,970
+And then Django builds
+another abstraction
 
 52
-00:02:32,240 --> 00:02:33,320
-and all these other kinds of things,
+00:02:09,970 --> 00:02:12,030
+on top of that called
+object-relational mappers.
 
 53
-00:02:33,320 --> 00:02:35,200
-we communicate through the ORM,
+00:02:12,030 --> 00:02:15,190
+So we just create Python object,
 
 54
-00:02:35,200 --> 00:02:37,160
-so we leave the ORM alone.
+00:02:15,190 --> 00:02:17,230
+and we ask that to be
+placed on the table.
 
 55
-00:02:37,160 --> 00:02:40,320
-Now in Django,
-as we get more advanced,
+00:02:17,230 --> 00:02:19,150
+The object may have a name and
 
 56
-00:02:40,320 --> 00:02:42,240
-you can also sort of bypass the ORM,
+00:02:19,150 --> 00:02:23,570
+an email address and a
+birthday or something in it.
 
 57
-00:02:42,240 --> 00:02:46,320
-because the way the objects
-are mapped into the tables
+00:02:23,570 --> 00:02:25,890
+It can have all kinds
+of data in that object,
 
 58
-00:02:46,320 --> 00:02:50,440
-is predictable, the names of
-the columns is predictable,
+00:02:25,890 --> 00:02:28,070
+and then that maps into a name and
 
 59
-00:02:50,440 --> 00:02:54,720
-and so it's kind of like,
-it's a shortcut for,
+00:02:28,070 --> 00:02:30,310
+an email address and we
+have to tell it like,
 
 60
-00:02:54,720 --> 00:02:58,320
-I like to think it's like the
-80% of the most common things
+00:02:30,310 --> 00:02:32,180
+do we want this to be indexed?
 
 61
-00:02:58,320 --> 00:02:59,760
-you do with a database
-are easily done
+00:02:32,180 --> 00:02:33,370
+And all these other kinds of things,
 
 62
-00:02:59,760 --> 00:03:03,720
-with an object relational model,
-but object ORM,
+00:02:33,370 --> 00:02:35,210
+we communicate through the ORM.
 
 63
-00:03:03,720 --> 00:03:08,720
-but ultimately, once you get
-to the more advanced things,
+00:02:35,210 --> 00:02:37,195
+So we leave the ORM alone.
 
 64
-00:03:08,720 --> 00:03:11,040
-you tend to not be able
-to do that with an ORM,
+00:02:37,195 --> 00:02:39,930
+In Django, as we get more advanced,
 
 65
-00:03:11,040 --> 00:03:14,080
-you get to the point
-where writing the SQL
+00:02:39,930 --> 00:02:43,750
+you can also bypass
+the ORM because the way
 
 66
-00:03:14,080 --> 00:03:15,400
-is easier than using the ORM,
+00:02:43,750 --> 00:02:47,620
+the objects are mapped into
+the tables is predictable.
 
 67
-00:03:15,400 --> 00:03:17,920
-but for about 80%, writing ORM code
+00:02:47,620 --> 00:02:50,105
+The names of the
+columns is predictable.
 
 68
-00:03:17,920 --> 00:03:20,560
-is way easier than writing the SQL.
+00:02:50,105 --> 00:02:54,280
+And so it's like
+it's a shortcut for,
 
 69
-00:03:20,560 --> 00:03:23,640
+00:02:54,280 --> 00:02:55,800
+I like to think it's like
+
+70
+00:02:55,800 --> 00:02:58,660
+the 80% of the most
+common things you do with
+
+71
+00:02:58,660 --> 00:02:59,920
+a database are easily done with
+
+72
+00:02:59,920 --> 00:03:04,600
+an object-relational model, ORM.
+
+73
+00:03:04,840 --> 00:03:08,800
+But ultimately, once you get
+to the more advanced things,
+
+74
+00:03:08,800 --> 00:03:11,600
+you tend to not be able
+to do that with an ORM.
+
+75
+00:03:11,600 --> 00:03:14,140
+You get to the point
+where writing the SQL
+
+76
+00:03:14,140 --> 00:03:15,480
+is easier than using the ORM.
+
+77
+00:03:15,480 --> 00:03:16,720
+But for about 80%,
+
+78
+00:03:16,720 --> 00:03:20,695
+writing ORM code is way
+easier than writing the SQL.
+
+79
+00:03:20,695 --> 00:03:23,690
 The other thing that ORM
 does is it allows you
 
-70
-00:03:23,640 --> 00:03:26,800
+80
+00:03:23,690 --> 00:03:26,850
 to have multiple databases,
 
-71
-00:03:26,800 --> 00:03:31,120
-because the ORM code
-inside of Django
-
-72
-00:03:31,120 --> 00:03:35,560
-knows the difference between SQLite,
-Postgres, and MySQL,
-
-73
-00:03:35,560 --> 00:03:38,800
-and so you could actually
-start an application
-
-74
-00:03:38,800 --> 00:03:40,880
-that uses SQLite during
-all your development,
-
-75
-00:03:40,880 --> 00:03:42,200
-and then when you're
-devoted to production,
-
-76
-00:03:42,200 --> 00:03:43,320
-you just go like, you know what,
-
-77
-00:03:43,320 --> 00:03:46,080
-let's just use MySQL
-or Postgres instead,
-
-78
-00:03:46,080 --> 00:03:47,240
-and that's quite cool.
-
-79
-00:03:48,320 --> 00:03:51,200
-I find them limiting,
-and so I want you to know
-
-80
-00:03:51,200 --> 00:03:54,360
-both how to use objects
-and how to use SQL,
-
 81
-00:03:54,360 --> 00:03:56,560
-but understand that most
-of what you're going to do
+00:03:26,850 --> 00:03:30,140
+because the ORM code inside of
 
 82
-00:03:56,560 --> 00:03:58,320
-is to use the object
-relational mapping,
+00:03:30,140 --> 00:03:32,070
+Django knows the difference
 
 83
-00:03:58,320 --> 00:04:03,320
-and we get a lot of power with this.
+00:03:32,070 --> 00:03:35,230
+between SQLite, Postgres and MySQL.
 
 84
-00:04:03,320 --> 00:04:07,240
-So if we look at sort of
-the way we communicate
+00:03:35,230 --> 00:03:37,590
+And so you could actually started
 
 85
-00:04:07,240 --> 00:04:09,800
-to the database,
-or the way we define the database,
+00:03:37,590 --> 00:03:39,350
+an application that uses
 
 86
-00:04:09,800 --> 00:04:13,320
-in SQL, we create a table,
+00:03:39,350 --> 00:03:40,830
+SQLite during all your development.
 
 87
-00:04:13,320 --> 00:04:16,720
-and that right there is portable,
+00:03:40,830 --> 00:03:42,230
+And then when you've
+devoted to production,
 
 88
-00:04:16,720 --> 00:04:18,480
-but once you start
-doing things like adding
+00:03:42,230 --> 00:03:43,270
+you just go like, you know what?
 
 89
-00:04:18,480 --> 00:04:20,120
-auto increment columns
-and things like that,
+00:03:43,270 --> 00:03:45,810
+Let's just use MySQL
+or Postgres instead.
 
 90
-00:04:20,120 --> 00:04:23,880
-it stops being portable,
-and so that's the way we do it,
+00:03:45,810 --> 00:03:49,630
+And that's quite cool.
+I find them limiting,
 
 91
-00:04:23,880 --> 00:04:26,800
-but in Django,
-the way we do this is we have a file
+00:03:49,630 --> 00:03:51,710
+and so I want you to know both how
 
 92
-00:04:26,800 --> 00:04:31,800
-called models.py,
-and it's in the application folder,
+00:03:51,710 --> 00:03:54,150
+to use objects and how to use SQL,
 
 93
-00:04:31,800 --> 00:04:34,640
-and then we are going to
-use object orientation,
+00:03:54,150 --> 00:03:56,230
+but understand that most
+of what you're going
 
 94
-00:04:34,640 --> 00:04:37,840
-so we're gonna, from Django.db,
-that's a package,
+00:03:56,230 --> 00:03:58,370
+to do is to use the
+object-relational mapping,
 
 95
-00:04:37,840 --> 00:04:42,640
-we're gonna import models,
-and models is now a class,
+00:03:58,370 --> 00:04:03,735
+and we get a lot of power with this.
 
 96
-00:04:42,640 --> 00:04:45,360
-and we're gonna create
-a class called user.
+00:04:03,735 --> 00:04:06,410
+So if we look at the way we
 
 97
-00:04:46,320 --> 00:04:49,560
-This is going to be equivalent
-to the name of the table,
+00:04:06,410 --> 00:04:08,070
+communicate to the database or
 
 98
-00:04:49,560 --> 00:04:53,640
-and we're going, in the definition,
+00:04:08,070 --> 00:04:10,350
+the way we define the database.
 
 99
-00:04:53,640 --> 00:04:55,960
-we're gonna extend models.model,
+00:04:10,350 --> 00:04:13,170
+In SQL, we create a table,
 
 100
-00:04:55,960 --> 00:04:59,080
-and so there's a lot of,
-this is called extending,
+00:04:13,170 --> 00:04:16,750
+and that right there is portable.
 
 101
-00:04:59,080 --> 00:05:02,960
-it's called inheritance,
-we're gonna get a lot of features
+00:04:16,750 --> 00:04:18,170
+But once you start doing things like
 
 102
-00:05:02,960 --> 00:05:05,720
-and functionality, excuse me,
+00:04:18,170 --> 00:04:20,130
+adding autoincrement columns
+and things like that,
 
 103
-00:05:05,720 --> 00:05:10,760
-we're gonna get a lot of
-features and functionality
+00:04:20,130 --> 00:04:21,990
+it stops being portable.
 
 104
-00:05:10,760 --> 00:05:14,320
-from this code,
-so there's probably 20,000 lines
+00:04:21,990 --> 00:04:23,910
+And so that's the way we do it.
 
 105
-00:05:14,320 --> 00:05:17,080
-of fancy code that we didn't
-write that we're using
+00:04:23,910 --> 00:04:25,210
+But in Django,
 
 106
-00:05:17,080 --> 00:05:19,640
-by extending models.model,
-we're getting all that.
+00:04:25,210 --> 00:04:28,540
+the way we do this is we
+have a file called models.py,
 
 107
-00:05:19,640 --> 00:05:22,800
-And then within here,
-we create a couple of attributes
+00:04:28,540 --> 00:04:31,770
+and it's in the application folder,
 
 108
-00:05:22,800 --> 00:05:25,240
-that basically says give
-me a character field,
+00:04:31,770 --> 00:04:34,650
+and then we are going to
+use object orientation.
 
 109
-00:05:25,240 --> 00:05:29,520
-models is a class, char field
-is a method within that class,
+00:04:34,650 --> 00:04:37,850
+So from django.db, that's a package.
 
 110
-00:05:29,520 --> 00:05:32,920
-max length equals 128,
-and that gives us the name.
+00:04:37,850 --> 00:04:40,090
+We're going to import models,
 
 111
-00:05:32,920 --> 00:05:35,840
-These two things are equivalent,
-and what happens is,
+00:04:40,090 --> 00:04:42,550
+and models is now a class.
 
 112
-00:05:35,840 --> 00:05:37,880
-is when we build this,
-and we do what's called
+00:04:42,550 --> 00:04:45,825
+And we're going to create
+a class called user.
 
 113
-00:05:37,880 --> 00:05:41,200
-run on migration, then Django
-will make this table for us,
+00:04:45,825 --> 00:04:49,490
+This is going to be equivalent
+to the name of the table.
 
 114
-00:05:41,200 --> 00:05:44,280
-but then we have this
-abstraction that we can use
+00:04:49,490 --> 00:04:56,800
+And the definition,
+we're going to extend models.model.
 
 115
-00:05:44,280 --> 00:05:45,440
-to talk to it.
+00:04:56,800 --> 00:04:59,050
+This is called extending.
 
 116
-00:05:45,440 --> 00:05:49,520
-So this is called a migration,
-and so you have to be
+00:04:59,050 --> 00:05:00,870
+It's called inheritance.
 
 117
-00:05:49,520 --> 00:05:54,040
-in the projects folder,
-and so once you create a migration
+00:05:00,870 --> 00:05:03,110
+We're going to get a
+lot of features and
 
 118
-00:05:54,040 --> 00:05:58,840
-inside of your Django application,
-then you go up
+00:05:03,110 --> 00:05:11,550
+functionality from this code.
 
 119
-00:05:58,840 --> 00:06:02,080
-into the Django project,
-and you say python3 manage.py,
+00:05:11,550 --> 00:05:14,070
+So there's probably 20,000
 
 120
-00:06:02,080 --> 00:06:05,920
-now manage.py is kind
-of like the thing
+00:05:14,070 --> 00:05:15,510
+lines of fancy code that we
 
 121
-00:06:05,920 --> 00:06:08,920
-that starts everything, so
-makemigrations is actually creating
+00:05:15,510 --> 00:05:17,030
+didn't write that we're using.
 
 122
-00:06:08,920 --> 00:06:12,440
-files, 'cause the
-idea with migrations
+00:05:17,030 --> 00:05:20,010
+By extending models.model,
+we're getting all that.
 
 123
-00:06:12,440 --> 00:06:15,480
-is that you would
-debug your migrations
+00:05:20,010 --> 00:05:22,170
+And then within here,
+we create a couple
 
 124
-00:06:15,480 --> 00:06:18,720
-on your development environment,
-and then once you know,
+00:05:22,170 --> 00:05:23,730
+of attributes that basically says,
 
 125
-00:06:18,720 --> 00:06:20,720
-you would move them to production.
+00:05:23,730 --> 00:05:25,110
+give me a character field.
 
 126
-00:06:20,720 --> 00:06:22,960
+00:05:25,110 --> 00:05:27,150
+Models is a class. Char field
+
+127
+00:05:27,150 --> 00:05:29,370
+is a method within that class.
+
+128
+00:05:29,370 --> 00:05:31,070
+Max length equals 128,
+
+129
+00:05:31,070 --> 00:05:32,830
+and that gives us the name.
+
+130
+00:05:32,830 --> 00:05:34,710
+These two things are equivalent.
+
+131
+00:05:34,710 --> 00:05:36,550
+And what happens is when we build
+
+132
+00:05:36,550 --> 00:05:38,910
+this and we do what's
+called run a migration,
+
+133
+00:05:38,910 --> 00:05:41,210
+then Django will make
+this table for us,
+
+134
+00:05:41,210 --> 00:05:43,030
+but then we have this abstraction
+
+135
+00:05:43,030 --> 00:05:46,245
+that we can use to talk to it.
+
+136
+00:05:46,245 --> 00:05:48,520
+So this is called a migration,
+
+137
+00:05:48,520 --> 00:05:51,280
+and so you have to be
+in the project's folder.
+
+138
+00:05:51,280 --> 00:05:53,840
+And so once you create a migration
+
+139
+00:05:53,840 --> 00:05:57,560
+inside of your Django application,
+
+140
+00:05:57,560 --> 00:05:59,940
+then you go up into
+the Django project
+
+141
+00:05:59,940 --> 00:06:02,265
+and you say, python3 manage.py.
+
+142
+00:06:02,265 --> 00:06:07,100
+Managed.py is like the thing
+that starts everything.
+
+143
+00:06:07,100 --> 00:06:10,635
+So makemigrations is
+actually creating files,
+
+144
+00:06:10,635 --> 00:06:13,480
+because the idea with
+migrations is that you would
+
+145
+00:06:13,480 --> 00:06:17,600
+debug your migrations on
+your development environment.
+
+146
+00:06:17,600 --> 00:06:18,775
+And then once you know,
+
+147
+00:06:18,775 --> 00:06:20,485
+you would move them to production.
+
+148
+00:06:20,485 --> 00:06:23,010
 So you'd make the migrations
 in development environment,
 
-127
-00:06:22,960 --> 00:06:24,880
-you'd get them right,
-and then you'd check them
+149
+00:06:23,010 --> 00:06:24,410
+you get them right, and then you'd
 
-128
-00:06:24,880 --> 00:06:27,640
-into GitHub perhaps,
-and then in production,
+150
+00:06:24,410 --> 00:06:26,355
+check them into GitHub, perhaps.
 
-129
-00:06:27,640 --> 00:06:30,080
+151
+00:06:26,355 --> 00:06:27,690
+And then in production,
+
+152
+00:06:27,690 --> 00:06:29,935
 you would pull your
 migrations out of GitHub,
 
-130
-00:06:30,080 --> 00:06:31,360
-and then they'll migrate.
+153
+00:06:29,935 --> 00:06:31,370
+and then they migrate.
 
-131
-00:06:31,360 --> 00:06:35,600
-So the make migrations,
-the makemigrations bit,
+154
+00:06:31,370 --> 00:06:35,700
+So the makemigrations bit,
 
-132
-00:06:35,600 --> 00:06:39,600
+155
+00:06:35,700 --> 00:06:39,310
 that is creating a set
 of migration scripts,
 
-133
-00:06:39,600 --> 00:06:41,400
+156
+00:06:39,310 --> 00:06:41,390
 and you can see that
 it's making these files,
 
-134
-00:06:41,400 --> 00:06:43,520
+157
+00:06:41,390 --> 00:06:42,970
 and they're actual files,
-and you can go find those files,
+and you can go find
 
-135
-00:06:43,520 --> 00:06:46,840
-like 001 initial py,
-and then the migrate
+158
+00:06:42,970 --> 00:06:45,420
+those files, like 0001_initial.py.
 
-136
-00:06:46,840 --> 00:06:50,360
-is reading the migrations,
-and then actually changing
+159
+00:06:45,420 --> 00:06:48,700
+And then the migrate is
+reading the migrations,
 
-137
-00:06:50,360 --> 00:06:51,600
-the database.
+160
+00:06:48,700 --> 00:06:51,380
+and then actually
+changing the database.
 
-138
-00:06:51,600 --> 00:06:53,800
-So that's the one
-where you might be able
+161
+00:06:51,380 --> 00:06:53,040
+So that's the one where
 
-139
-00:06:53,800 --> 00:06:56,280
-to make a migration,
-and it doesn't matter
+162
+00:06:53,040 --> 00:06:54,970
+you might be able
+to make a migration.
 
-140
-00:06:56,280 --> 00:06:58,640
-what database you're gonna use,
-could be your development
+163
+00:06:54,970 --> 00:06:57,440
+And it doesn't matter what
+database you're going to use,
 
-141
-00:06:58,640 --> 00:07:01,600
-in SQLite and production in MySQL.
+164
+00:06:57,440 --> 00:06:58,740
+could be your development in
 
-142
-00:07:01,600 --> 00:07:04,440
-You would do migrate
-in both of those,
+165
+00:06:58,740 --> 00:07:01,240
+SQLite and production in MySQL.
 
-143
-00:07:04,440 --> 00:07:07,280
-and in your development,
-it would make an SQLite database,
+166
+00:07:01,240 --> 00:07:04,380
+You would migrate in both of those.
 
-144
-00:07:07,280 --> 00:07:09,440
-and in your production,
-it would make a MySQL database,
+167
+00:07:04,380 --> 00:07:05,620
+And in your development,
 
-145
-00:07:09,440 --> 00:07:12,840
-so put the tables in, and the
-SQL might even be quite subtle,
+168
+00:07:05,620 --> 00:07:07,300
+it would make an SQLite database.
 
-146
-00:07:12,840 --> 00:07:15,960
-and it will be subtly different
-between them, but you don't care.
+169
+00:07:07,300 --> 00:07:09,500
+In your production,
+it would make MySQL database.
 
-147
-00:07:15,960 --> 00:07:19,840
+170
+00:07:09,500 --> 00:07:10,500
+I put the tables in.
+
+171
+00:07:10,500 --> 00:07:12,700
+And the SQL might
+even be quite subtle,
+
+172
+00:07:12,700 --> 00:07:13,920
+and it will be subtly
+
+173
+00:07:13,920 --> 00:07:15,880
+different between them,
+but you don't care.
+
+174
+00:07:15,880 --> 00:07:19,800
 So migrate is the act of
 creating the database.
 
-148
-00:07:19,840 --> 00:07:22,280
-Now, in our development
-environments,
-
-149
-00:07:22,280 --> 00:07:26,320
-we're gonna be creating
-a file called db.sqlite3,
-
-150
-00:07:26,320 --> 00:07:29,240
-and so if you get all messed up,
-you don't have to remake
-
-151
-00:07:29,240 --> 00:07:31,080
-your migrations,
-they're just sitting there kind of
-
-152
-00:07:31,080 --> 00:07:33,960
-as part of your source code,
-and you can like get rid
-
-153
-00:07:33,960 --> 00:07:37,360
-of the db.sqlite3 file,
-and then run the migrations again,
-
-154
-00:07:37,360 --> 00:07:39,600
-if you get kinda messed up.
-
-155
-00:07:39,600 --> 00:07:43,520
-So the makemigrations reads this,
-and creates these
-
-156
-00:07:43,520 --> 00:07:45,200
-other little files,
-you can take a look at them,
-
-157
-00:07:45,200 --> 00:07:47,400
-they're kind of like
-Django's internal files,
-
-158
-00:07:47,400 --> 00:07:49,680
-they're Python, it's just
-you're not gonna write them
-
-159
-00:07:49,680 --> 00:07:54,680
-by yourself, but then the
-migrate reads the 001initial.py,
-
-160
-00:07:54,680 --> 00:07:57,600
-and then actually
-creates SQL commands,
-
-161
-00:07:57,600 --> 00:08:00,460
-and runs those SQL commands for us.
-
-162
-00:08:00,460 --> 00:08:03,640
-And so if we jump,
-after we've done this,
-
-163
-00:08:03,640 --> 00:08:07,600
-we see this file db.sqlite3,
-and we can jump in,
-
-164
-00:08:07,600 --> 00:08:10,200
-and take a look, again,
-you have to be in the right folder,
-
-165
-00:08:10,200 --> 00:08:12,740
-so you'd be in the Django_projects,
-
-166
-00:08:12,740 --> 00:08:15,180
-and then the folder of the project,
-
-167
-00:08:15,180 --> 00:08:17,320
-but there'd be a file
-called db.sqlite3,
-
-168
-00:08:17,320 --> 00:08:22,200
-go into a Linux command line,
-type sqlite3, db.sqlite3,
-
-169
-00:08:22,200 --> 00:08:24,480
-and you will find a
-whole bunch of things.
-
-170
-00:08:24,480 --> 00:08:26,820
-And when you go into sqlite
-and you type .tables,
-
-171
-00:08:26,820 --> 00:08:29,960
-you will see that Django
-has a bunch of migrations
-
-172
-00:08:29,960 --> 00:08:33,880
-that are all there from the
-sessions and stuff we're gonna
-
-173
-00:08:33,880 --> 00:08:36,680
-learn how to use later,
-authorization, et cetera, et cetera,
-
-174
-00:08:36,680 --> 00:08:39,880
-but then the particular
-data model that you created,
-
 175
-00:08:39,880 --> 00:08:42,760
-which is a user data model,
-there's a table in there
+00:07:19,800 --> 00:07:22,200
+In our development environments,
 
 176
-00:08:42,760 --> 00:08:47,400
-for that, and if we use the
-schema command of sqlite3,
+00:07:22,200 --> 00:07:25,895
+we're going to be creating
+a file called db.sqlite3.
 
 177
-00:08:47,400 --> 00:08:49,160
-and we say, hey,
-what is in that user model
+00:07:25,895 --> 00:07:28,180
+And so if you get all messed up,
 
 178
-00:08:49,160 --> 00:08:53,320
-underscore user table,
-and it's a create statement, right?
+00:07:28,180 --> 00:07:29,980
+you don't have to
+remake your migrations.
 
 179
-00:08:53,320 --> 00:08:55,520
-And so this is the
-actual create statement
+00:07:29,980 --> 00:07:32,600
+They're just sitting there
+as part of your source code.
 
 180
-00:08:55,520 --> 00:09:00,520
-that the Django sent to
-sqlite to create the table.
+00:07:32,600 --> 00:07:34,105
+And you can get rid of the
 
 181
-00:09:00,520 --> 00:09:03,640
-And I was talking about some of
-these things are quite predictable.
+00:07:34,105 --> 00:07:37,230
+db.sqlite3 file and then
+run the migrations again,
 
 182
-00:09:03,640 --> 00:09:05,320
-The name of the column
-is quite predictable,
+00:07:37,230 --> 00:07:39,180
+if you get messed up.
 
 183
-00:09:05,320 --> 00:09:06,920
-ID, name, email, et cetera.
+00:07:39,180 --> 00:07:42,200
+So the makemigrations reads
 
 184
-00:09:06,920 --> 00:09:09,200
-It asks the ID field
-for you automatically,
+00:07:42,200 --> 00:07:45,200
+this and creates these other little
+files. You can take a look at them.
 
 185
-00:09:09,200 --> 00:09:11,240
-and most of it's portable,
-like this part here
+00:07:45,200 --> 00:07:47,380
+They're like Django's
+internal files.
 
 186
-00:09:11,240 --> 00:09:14,000
-is quite portable,
-but this ID statement here,
+00:07:47,380 --> 00:07:48,460
+They're Python.
 
 187
-00:09:14,000 --> 00:09:16,680
-primary key auto increment,
-turns out that if you're
+00:07:48,460 --> 00:07:51,200
+It's just you're not going
+to write them by yourself,
 
 188
-00:09:16,680 --> 00:09:20,360
-in MySQL or Oracle or
-Postgres or sqlite,
+00:07:51,200 --> 00:07:54,290
+but then the migrate
+reads the 0001_initial.py,
 
 189
-00:09:20,360 --> 00:09:22,840
-that's a little different,
-but literally,
+00:07:54,290 --> 00:07:56,600
+and then actually creates
 
 190
-00:09:22,840 --> 00:09:24,200
-the migrate takes care of all that,
+00:07:56,600 --> 00:08:00,840
+SQL commands and runs
+those SQL commands for us.
 
 191
-00:09:24,200 --> 00:09:26,320
-because the migrate
-knows that thing,
+00:08:00,840 --> 00:08:03,540
+And so if we jump
+after we've done this,
 
 192
-00:09:26,320 --> 00:09:28,800
-and as MySQL changes,
-that particular syntax
+00:08:03,540 --> 00:08:06,140
+we see this file db.sqlite3,
 
 193
-00:09:28,800 --> 00:09:32,000
-doesn't change very much,
-but as MySQL changes,
+00:08:06,140 --> 00:08:08,320
+and we can jump in and take a look.
 
 194
-00:09:32,000 --> 00:09:36,000
-then the Django stuff changes,
-and it all kind of works out.
+00:08:08,320 --> 00:08:10,140
+Again, you have to be
+in the right folder,
 
 195
-00:09:36,000 --> 00:09:38,560
-And so you can sort
-of run these commands
+00:08:10,140 --> 00:08:13,095
+so you'd be in the Django_projects,
 
 196
-00:09:38,560 --> 00:09:40,360
-and then sneak back
-into the database,
+00:08:13,095 --> 00:08:15,100
+and then the folder of the project.
 
 197
-00:09:40,360 --> 00:09:41,480
-and you can see what they've done,
+00:08:15,100 --> 00:08:17,350
+But there'd be a file
+called db.sqlite3.
 
 198
-00:09:41,480 --> 00:09:44,380
-but it's all very predictable.
+00:08:17,350 --> 00:08:20,355
+Go into Linux command line,
+type sqlite3,
 
 199
-00:09:44,380 --> 00:09:50,140
-I'm gonna spill my
-coffee on my computer.
+00:08:20,355 --> 00:08:24,300
+db.sqlite3, and you will
+find a whole bunch of things.
 
 200
-00:09:51,040 --> 00:09:55,000
-So, you can also talk,
-you're talking at the low level
+00:08:24,300 --> 00:08:26,940
+When you go into SQLite
+and you type ".tables",
 
 201
-00:09:55,000 --> 00:09:56,360
-when you're running
-the sqlite command,
+00:08:26,940 --> 00:08:28,740
+you will see that
+Django has a bunch of
 
 202
-00:09:56,360 --> 00:09:57,840
-but you can also be in that folder,
+00:08:28,740 --> 00:08:31,000
+migrations that are all
 
 203
-00:09:57,840 --> 00:10:02,000
-same folder that has
-db.sqlite and manage.py,
+00:08:31,000 --> 00:08:33,740
+there from the sessions
+and stuff we're
 
 204
-00:10:02,000 --> 00:10:04,280
-and then you can start
-what's called the shell.
+00:08:33,740 --> 00:08:36,605
+going to learn how to use later,
+authorization, etc.
 
 205
-00:10:04,280 --> 00:10:06,160
+00:08:36,605 --> 00:08:39,840
+But then the particular
+data model that you created,
+
+206
+00:08:39,840 --> 00:08:41,480
+which is a user data model,
+
+207
+00:08:41,480 --> 00:08:43,440
+there's a table in there for that.
+
+208
+00:08:43,440 --> 00:08:47,620
+And if we use the schema
+command of SQLite3 and we say,
+
+209
+00:08:47,620 --> 00:08:50,575
+"Hey, what is in that
+user model_user table?"
+
+210
+00:08:50,575 --> 00:08:53,065
+And you see Create statement.
+
+211
+00:08:53,065 --> 00:08:56,320
+And so this is the actual
+Create statement that
+
+212
+00:08:56,320 --> 00:09:00,320
+the Django sent to SQLite
+to create the table.
+
+213
+00:09:00,320 --> 00:09:02,180
+And I was talking about some
+
+214
+00:09:02,180 --> 00:09:03,700
+of these things are
+quite predictable.
+
+215
+00:09:03,700 --> 00:09:05,345
+The name of the column
+is quite predictable.
+
+216
+00:09:05,345 --> 00:09:06,940
+ID, name, email, etc.
+
+217
+00:09:06,940 --> 00:09:09,040
+It asks the ID field
+for you automatically.
+
+218
+00:09:09,040 --> 00:09:10,620
+And most of it's portable, like
+
+219
+00:09:10,620 --> 00:09:12,060
+this part here is quite portable.
+
+220
+00:09:12,060 --> 00:09:15,405
+But this ID statement here,
+primary key autoincrement.
+
+221
+00:09:15,405 --> 00:09:17,570
+Turns out that if you're MySQL,
+
+222
+00:09:17,570 --> 00:09:19,610
+or Oracle, or Postgres,
+
+223
+00:09:19,610 --> 00:09:21,500
+or SQLite, that's
+a little different.
+
+224
+00:09:21,500 --> 00:09:24,280
+But literally,
+the migrate takes care of all that,
+
+225
+00:09:24,280 --> 00:09:26,160
+because the migrate
+knows that thing.
+
+226
+00:09:26,160 --> 00:09:27,820
+And as MySQL changes,
+
+227
+00:09:27,820 --> 00:09:30,080
+that particular syntax
+doesn't change very much.
+
+228
+00:09:30,080 --> 00:09:31,860
+But as MySQL changes,
+
+229
+00:09:31,860 --> 00:09:33,840
+then the Django stuff changes,
+
+230
+00:09:33,840 --> 00:09:35,540
+and it all works out.
+
+231
+00:09:35,540 --> 00:09:37,855
+And so you can run
+
+232
+00:09:37,855 --> 00:09:40,340
+these commands and then
+sneak back into the database,
+
+233
+00:09:40,340 --> 00:09:41,480
+and you can see what they've done.
+
+234
+00:09:41,480 --> 00:09:45,000
+But it's all very predictable.
+
+235
+00:09:45,690 --> 00:09:50,495
+I'm going to spill my
+coffee on my computer.
+
+236
+00:09:50,495 --> 00:09:54,310
+So you're talking at
+
+237
+00:09:54,310 --> 00:09:56,400
+the low level when you're
+running SQLite command,
+
+238
+00:09:56,400 --> 00:09:57,790
+but you can also be in that folder,
+
+239
+00:09:57,790 --> 00:10:02,015
+same folder that has
+db.sqlite and manage.py.
+
+240
+00:10:02,015 --> 00:10:04,070
+And then you can start
+what's called the shell.
+
+241
+00:10:04,070 --> 00:10:06,110
 So this is different
 than the Linux shell,
 
-206
-00:10:06,160 --> 00:10:08,040
-and you see the prompt
-change from dollar sign
+242
+00:10:06,110 --> 00:10:07,350
+and you see the prompt change from
 
-207
-00:10:08,040 --> 00:10:13,040
-to three chevrons, and it's not
-the same as the Python shell
+243
+00:10:07,350 --> 00:10:10,850
+dollar sign to three Chevrons.
 
-208
-00:10:13,040 --> 00:10:16,480
+244
+00:10:10,850 --> 00:10:14,220
+And it's not the same
+as the Python shell,
+
+245
+00:10:14,220 --> 00:10:16,600
 although it is the same
-as the Python shell
+as the Python shell with
 
-209
-00:10:16,480 --> 00:10:19,120
-with a whole bunch of Django
+246
+00:10:16,600 --> 00:10:19,310
+a whole bunch of Django
 libraries that are pre-mounted.
 
-210
-00:10:19,120 --> 00:10:23,040
-Okay, and so if you just say
-Python 3, you'll get this,
+247
+00:10:19,310 --> 00:10:23,240
+And so if you just say Python3,
+you'll get this.
 
-211
-00:10:23,040 --> 00:10:26,560
-but this next command
-that is from user model,
+248
+00:10:23,240 --> 00:10:24,860
+But this next command that
 
-212
-00:10:26,560 --> 00:10:28,880
-models, import user, that will fail
+249
+00:10:24,860 --> 00:10:27,620
+is from usermodel.models
+import user,
 
-213
-00:10:28,880 --> 00:10:31,480
-unless you let manage.py
-start your shell,
+250
+00:10:27,620 --> 00:10:31,350
+that will fail unless you let
+manage.py start your shell.
 
-214
-00:10:31,480 --> 00:10:34,320
-because again,
-it loads a bunch of objects
+251
+00:10:31,350 --> 00:10:33,120
+Because, again, it loads a bunch
 
-215
-00:10:34,320 --> 00:10:36,480
-and classes into your space,
+252
+00:10:33,120 --> 00:10:36,160
+of objects and classes
+into your space,
 
-216
-00:10:36,480 --> 00:10:39,040
-and then all of a sudden
-user model.models works,
+253
+00:10:36,160 --> 00:10:38,280
+and then all of a
+sudden usermodel.models
 
-217
-00:10:39,040 --> 00:10:41,640
-users there, et cetera, okay?
+254
+00:10:38,280 --> 00:10:41,290
+works, users there, etc.
 
-218
-00:10:41,640 --> 00:10:46,640
-So this is pulling from your
-models.py file that you built,
+255
+00:10:41,290 --> 00:10:43,940
+So this is pulling from
 
-219
-00:10:47,800 --> 00:10:50,880
-and so user model is
-the application name,
+256
+00:10:43,940 --> 00:10:47,540
+your models.py file that you built.
 
-220
-00:10:50,880 --> 00:10:53,160
-and models is the models.py file,
+257
+00:10:47,540 --> 00:10:50,860
+So user model is
+the application name
 
-221
-00:10:53,160 --> 00:10:56,400
-we import the user model,
-which is in this case a class,
+258
+00:10:50,860 --> 00:10:53,160
+and models is the models.py file.
 
-222
-00:10:56,400 --> 00:11:01,000
-user is a class, and we're
-going to do a constructor call,
+259
+00:10:53,160 --> 00:10:54,380
+We import the user model,
 
-223
-00:11:01,000 --> 00:11:03,320
-and so we're gonna say
+260
+00:10:54,380 --> 00:10:56,420
+which is, in this case, a class.
+
+261
+00:10:56,420 --> 00:10:58,240
+User is a class,
+
+262
+00:10:58,240 --> 00:11:00,880
+and we're going to do
+a constructor call.
+
+263
+00:11:00,880 --> 00:11:03,140
+So we're going to say,
 let's make a new user,
 
-224
-00:11:03,320 --> 00:11:07,160
+264
+00:11:03,140 --> 00:11:06,780
 set the name to Kristen and
-the email to that email,
+the email to that email.
 
-225
-00:11:07,160 --> 00:11:09,840
-and this actually has not
-done anything in the database,
+265
+00:11:06,780 --> 00:11:09,800
+And this actually has not
+done anything in the database.
 
-226
-00:11:09,840 --> 00:11:13,960
-this creates in effect
-just a Python variable,
+266
+00:11:09,800 --> 00:11:11,400
+This creates, in effect,
 
-227
-00:11:13,960 --> 00:11:16,740
-and then to force it to read
-written to the database,
+267
+00:11:11,400 --> 00:11:13,540
+just a Python variable.
 
-228
-00:11:16,740 --> 00:11:19,600
-we call u.save,
-and so save is a method
+268
+00:11:13,540 --> 00:11:15,700
+And then to force it
+to be rewritten to
 
-229
-00:11:19,600 --> 00:11:22,680
-on this new user object,
-capital user,
+269
+00:11:15,700 --> 00:11:18,060
+the database, we call u.save.
 
-230
-00:11:22,680 --> 00:11:26,720
-capital user is a class,
-we're using a constructor
+270
+00:11:18,060 --> 00:11:21,470
+And so save is a method
+on this new user object.
 
-231
-00:11:26,720 --> 00:11:30,000
-to construct from the class
+271
+00:11:21,470 --> 00:11:24,805
+User is a class.
+
+272
+00:11:24,805 --> 00:11:28,290
+We're using a constructor
+to construct from the class,
+
+273
+00:11:28,290 --> 00:11:29,910
 an actual instance, an object,
 
-232
-00:11:30,000 --> 00:11:32,320
-and then we get that into u,
+274
+00:11:29,910 --> 00:11:31,210
+and then we get that into U,
+
+275
+00:11:31,210 --> 00:11:33,290
 the instance object,
+and then that object
 
-233
-00:11:32,320 --> 00:11:35,720
-and then that object sits in
-our memory until we say save,
+276
+00:11:33,290 --> 00:11:35,670
+sits in our memory
+until we say save,
 
-234
-00:11:35,720 --> 00:11:38,080
+277
+00:11:35,670 --> 00:11:38,010
 and then it also pushes
 it back to the database.
 
-235
-00:11:38,080 --> 00:11:40,080
-Now one of the things
+278
+00:11:38,010 --> 00:11:39,890
+One of the things
 that the save does,
 
-236
-00:11:40,080 --> 00:11:44,480
-it assigns and affect a
-serial number or a row ID,
+279
+00:11:39,890 --> 00:11:41,530
+it assigns, in effect,
 
-237
-00:11:44,480 --> 00:11:46,760
-so if you look at these they
-start pretty predictably
+280
+00:11:41,530 --> 00:11:44,250
+a serial number or a row ID.
 
-238
-00:11:46,760 --> 00:11:48,480
-at one, two, three, four, five,
+281
+00:11:44,250 --> 00:11:46,110
+If you look at these,
+they start pretty
 
-239
-00:11:48,480 --> 00:11:50,120
-but if you're getting a
-bunch of things coming in
+282
+00:11:46,110 --> 00:11:48,065
+predictably at 1, 2, 3, 4, 5.
 
-240
-00:11:50,120 --> 00:11:52,980
-from a bunch of places,
-then the database just assigns
+283
+00:11:48,065 --> 00:11:49,410
+But if you're getting a bunch of
 
-241
-00:11:52,980 --> 00:11:57,700
-each object, each row,
+284
+00:11:49,410 --> 00:11:50,970
+things coming in from
+a bunch of places,
+
+285
+00:11:50,970 --> 00:11:54,990
+then the database just
+assigns each object, each row,
+
+286
+00:11:54,990 --> 00:11:57,410
 and that's part of that whole
 
-242
-00:11:57,700 --> 00:12:00,280
-auto increment thing,
-come on, go back up,
+287
+00:11:59,750 --> 00:12:02,560
+autoincrement thing that says,
 
-243
-00:12:00,280 --> 00:12:03,600
-this whole auto increment
-thing that says hey database,
+288
+00:12:02,560 --> 00:12:05,160
+"Hey, database,
+I'm going to put records in.
 
-244
-00:12:03,600 --> 00:12:05,560
-I'm gonna put your records in,
+289
+00:12:05,160 --> 00:12:06,840
+I'm going to give you
+the name of the email,
 
-245
-00:12:05,560 --> 00:12:07,140
-I'm gonna give you the
-name and the email,
+290
+00:12:06,840 --> 00:12:08,360
+and you come up with a number.
 
-246
-00:12:07,140 --> 00:12:10,120
-and you come up with a number,
-but then when you're done,
+291
+00:12:08,360 --> 00:12:10,320
+But then when you're done, I want
 
-247
-00:12:10,120 --> 00:12:12,600
-I want you to tell me
-what the number is,
+292
+00:12:10,320 --> 00:12:12,440
+you to tell me what the number is."
 
-248
-00:12:12,600 --> 00:12:16,060
-this is how you get that number,
-by saying oh, print u.id,
+293
+00:12:12,440 --> 00:12:15,270
+And this is how you get that number,
+by saying, Oh, print(u.id).
 
-249
-00:12:16,060 --> 00:12:18,760
-now if you printed u.id
+294
+00:12:15,270 --> 00:12:17,400
+If you printed u.id
+
+295
+00:12:17,400 --> 00:12:19,820
 before you did the save,
+it wouldn't exist.
 
-250
-00:12:18,760 --> 00:12:21,640
-it wouldn't exist,
-and then print u.email,
+296
+00:12:19,820 --> 00:12:21,900
+And then print(u.email). You can
 
-251
-00:12:21,640 --> 00:12:24,320
-you can see this email is
-just the data we put in,
+297
+00:12:21,900 --> 00:12:24,280
+see this email is just
+the data we put in.
 
-252
-00:12:24,320 --> 00:12:29,320
-but now this is not
-only in your u variable,
+298
+00:12:24,280 --> 00:12:29,400
+But now this is not
+only in your U variable,
 
-253
-00:12:29,320 --> 00:12:32,040
+299
+00:12:29,400 --> 00:12:31,570
 but it's also in the
-database as well, okay?
+database as well.
 
-254
-00:12:32,040 --> 00:12:39,040
-Now, we can dig a little
-bit into how this object
+300
+00:12:31,570 --> 00:12:37,870
+We can dig a little bit
 
-255
-00:12:39,380 --> 00:12:43,360
-relational mapping is working,
-and so if you're in the middle
+301
+00:12:37,870 --> 00:12:41,050
+into how this object-relational
+mapping is working.
 
-256
-00:12:43,360 --> 00:12:45,440
+302
+00:12:41,050 --> 00:12:43,370
+And so if you're in the middle,
+
+303
+00:12:43,370 --> 00:12:45,290
 you're doing things like
 that last statement,
 
-257
-00:12:45,440 --> 00:12:49,300
-you can from Django
-DB import connection,
-
-258
-00:12:49,300 --> 00:12:52,200
-and then ask connection.queries,
-and then what it does
-
-259
-00:12:52,200 --> 00:12:54,560
-is it just shows you a
-little bit of debug data,
-
-260
-00:12:54,560 --> 00:12:57,080
-and what it did, how it started,
-
-261
-00:12:57,080 --> 00:12:58,840
-the fact that it ran
-an insert statement,
-
-262
-00:12:58,840 --> 00:13:01,000
-and again, this looks
-kind of familiar,
-
-263
-00:13:01,000 --> 00:13:04,940
-it's making up SQL for you,
-for that insert,
-
-264
-00:13:04,940 --> 00:13:07,720
-the save statement, right,
-that save statement there,
-
-265
-00:13:07,720 --> 00:13:10,120
-it's making that insert for you,
-
-266
-00:13:10,120 --> 00:13:13,560
-and then you can actually
-see what it's doing, right?
-
-267
-00:13:13,560 --> 00:13:17,040
-And so this save, you know,
-set up a thing and save it,
-
-268
-00:13:17,040 --> 00:13:18,880
-you don't need to know
-insert into or whatever,
-
-269
-00:13:18,880 --> 00:13:21,760
-'cause the object relational
-model does it for you, right?
-
-270
-00:13:21,760 --> 00:13:23,680
-And this is kind of
-what we did before,
-
-271
-00:13:23,680 --> 00:13:26,340
-insert into capital users by hand.
-
-272
-00:13:26,340 --> 00:13:30,920
-And so again, you will find
-this ORM is gonna save you
-
-273
-00:13:30,920 --> 00:13:33,240
-a whole bunch of time
-for 80% of the things
-
-274
-00:13:33,240 --> 00:13:34,760
-that you do with the database.
-
-275
-00:13:35,660 --> 00:13:38,440
-And so you can do
-basic CRUD operations
-
-276
-00:13:38,440 --> 00:13:40,740
-with this object relational mapper.
-
-277
-00:13:40,740 --> 00:13:44,040
-The save is the insert.
-
-278
-00:13:44,040 --> 00:13:49,040
-You can select is basically
-user object values,
-
-279
-00:13:49,040 --> 00:13:53,240
-that's like select star,
-so give me all of the objects.
-
-280
-00:13:53,240 --> 00:13:56,660
-A where clause is
-user objects filter,
-
-281
-00:13:56,660 --> 00:13:58,120
-and there's your where clause.
-
-282
-00:13:58,120 --> 00:13:59,920
-This is a, email's a column name,
-
-283
-00:13:59,920 --> 00:14:03,120
-and csev@umich.edu is
-a value in that column.
-
-284
-00:14:03,120 --> 00:14:05,140
-Values is actually go get 'em,
-
-285
-00:14:05,140 --> 00:14:07,520
-so you can create kind of a query,
-
-286
-00:14:07,520 --> 00:14:09,440
-so if you don't put values on,
-
-287
-00:14:09,440 --> 00:14:12,280
-you get sort of a query
-that's not yet executed,
-
-288
-00:14:12,280 --> 00:14:14,860
-and then values says,
-go do it, do it now.
-
-289
-00:14:14,860 --> 00:14:22,200
-So you can do a different,
-
-290
-00:14:22,200 --> 00:14:23,840
-you can delete something
-where you save,
-
-291
-00:14:23,840 --> 00:14:25,600
-and so this is a little
-different syntax,
-
-292
-00:14:25,600 --> 00:14:28,140
-this is kind of a
-selector that says,
-
-293
-00:14:28,140 --> 00:14:29,840
-these are the variables to select,
-
-294
-00:14:29,840 --> 00:14:32,640
-and .delete says,
-I mean the rows to select,
-
-295
-00:14:32,640 --> 00:14:34,640
-and then delete those rows.
-
-296
-00:14:34,640 --> 00:14:36,120
-Values says, retrieve the rows,
-
-297
-00:14:36,120 --> 00:14:38,160
-delete says, get rid of the rows,
-
-298
-00:14:38,160 --> 00:14:40,440
-and then you can, again,
-the same kind of thing,
-
-299
-00:14:40,440 --> 00:14:41,720
-this is kind of like a where clause,
-
-300
-00:14:41,720 --> 00:14:45,760
-user objects filter email
-equals csev@umich.edu.update,
-
-301
-00:14:45,760 --> 00:14:48,480
-and then change this
-column in a way,
-
-302
-00:14:48,480 --> 00:14:51,520
-and you can go retrieve
-all the values,
-
-303
-00:14:51,520 --> 00:14:55,120
-and there are things that
-correspond to lots of the SQL,
-
 304
-00:14:55,120 --> 00:14:58,800
-like give me all these values,
-order by email,
+00:12:45,290 --> 00:12:47,655
+you can, from
 
 305
-00:14:58,800 --> 00:14:59,840
-et cetera, et cetera, et cetera.
+00:12:47,655 --> 00:12:49,310
+Django.db import connection
 
 306
-00:14:59,840 --> 00:15:04,440
-So it's kind of a
-one-to-one mapping,
+00:12:49,310 --> 00:12:51,270
+and then ask connection.queries.
 
 307
-00:15:04,440 --> 00:15:08,600
-and you will, again,
-you're gonna do a lot of programming
+00:12:51,270 --> 00:12:52,770
+And then what it
+does is it just shows
 
 308
-00:15:08,600 --> 00:15:11,880
-using this ORM in Django,
+00:12:52,770 --> 00:12:54,380
+you a little bit of debug data,
 
 309
-00:15:11,880 --> 00:15:14,440
-and every once in a while
-you'll sneak down to SQL,
+00:12:54,380 --> 00:12:56,710
+and what it did, how it started,
 
 310
-00:15:14,440 --> 00:15:18,200
-and that's why I sort of
-teach you the SQL first,
+00:12:56,710 --> 00:12:58,650
+the fact that it ran
+an Insert statement.
 
 311
-00:15:18,200 --> 00:15:20,600
-and there's lots and lots of fields
+00:12:58,650 --> 00:13:00,770
+And again, this looks familiar.
 
 312
-00:15:20,600 --> 00:15:23,440
-that might not
-actually be represented
+00:13:00,770 --> 00:13:03,695
+It's making up SQL for you,
 
 313
-00:15:23,440 --> 00:15:26,720
-exactly the same
-way in the database.
+00:13:03,695 --> 00:13:05,590
+for that insert.save
 
 314
-00:15:26,720 --> 00:15:28,960
-So for example, an email field,
+00:13:05,590 --> 00:13:07,510
+statement, that save
+statement there.
 
 315
-00:15:28,960 --> 00:15:31,480
-databases commonly
-don't have email fields,
+00:13:07,510 --> 00:13:09,890
+It's making that Insert for you,
 
 316
-00:15:31,480 --> 00:15:33,160
-there might be some
-databases that have emails,
+00:13:09,890 --> 00:13:13,245
+and then you can actually
+see what it's doing.
 
 317
-00:15:33,160 --> 00:15:34,640
-and others that don't,
+00:13:13,245 --> 00:13:15,340
+And so this save,
 
 318
-00:15:34,640 --> 00:15:36,360
-but because the object
-relational mapper
+00:13:15,340 --> 00:13:17,000
+set up a thing and save it.
 
 319
-00:15:36,360 --> 00:15:38,760
-is a layer between
-you and the database,
+00:13:17,000 --> 00:13:19,220
+You don't need to know
+Insert into or whatever,
 
 320
-00:15:38,760 --> 00:15:41,400
-and you say I'd like this
-to be an email field,
+00:13:19,220 --> 00:13:21,735
+because object-relational
+model does it for you.
 
 321
-00:15:41,400 --> 00:15:43,200
-then it can add rules and stuff,
+00:13:21,735 --> 00:13:23,420
+And this is what we did before,
 
 322
-00:15:43,200 --> 00:15:46,840
-like validity checking,
-et cetera, to say, you know what,
+00:13:23,420 --> 00:13:26,840
+Insert into Users by hand.
 
 323
-00:15:46,840 --> 00:15:48,600
-that doesn't look
-like an email address,
+00:13:26,840 --> 00:13:30,900
+Again, you'll find this
+ORM is going to save you
 
 324
-00:15:48,600 --> 00:15:50,200
-and so there's all of these things,
+00:13:30,900 --> 00:13:32,120
+a whole bunch of time for
 
 325
-00:15:50,200 --> 00:15:52,000
-and these are very useful,
+00:13:32,120 --> 00:13:35,040
+80% of the things that
+you do with the database.
 
 326
-00:15:52,000 --> 00:15:55,240
-and later we'll talk
-about connecting tables,
+00:13:35,040 --> 00:13:37,040
+And so you can do
 
 327
-00:15:55,240 --> 00:15:56,800
-and we'll use things
-like foreign keys,
+00:13:37,040 --> 00:13:41,140
+basic CRUD operations with
+this object-relational mapper.
 
 328
-00:15:56,800 --> 00:15:59,480
-and many-to-many fields,
-and one-to-one fields,
+00:13:41,140 --> 00:13:43,740
+The save is the Insert.
 
 329
-00:15:59,480 --> 00:16:02,400
-and those are more,
-those are less about the data,
+00:13:43,740 --> 00:13:45,900
+You can Select,
 
 330
-00:16:02,400 --> 00:16:04,560
-and more about the
-connections between tables,
+00:13:45,900 --> 00:13:49,440
+is basically user object values.
 
 331
-00:16:04,560 --> 00:16:08,240
-which we'll talk in coming up soon.
+00:13:49,440 --> 00:13:51,050
+That's like Select "Star",
 
 332
-00:16:08,240 --> 00:16:11,480
-And so just to give you
-sort of a bit of a sense
+00:13:51,050 --> 00:13:52,935
+so give me all of the objects.
 
 333
-00:16:11,480 --> 00:16:16,080
-of where you're at,
-this is our application, right,
+00:13:52,935 --> 00:13:56,600
+A Where clause is user,
+objects, filter.
 
 334
-00:16:16,080 --> 00:16:17,800
-and so we have a browser
-on the left-hand side
+00:13:56,600 --> 00:13:58,325
+And there's your Where clause.
 
 335
-00:16:17,800 --> 00:16:19,560
-with a user doing some clicking.
+00:13:58,325 --> 00:13:59,930
+Email is a column name,
 
 336
-00:16:19,560 --> 00:16:23,920
-By now you may have
-created a urls.py file,
+00:13:59,930 --> 00:14:02,990
+and the csev@umich.edu is
+a value in that column.
 
 337
-00:16:23,920 --> 00:16:27,320
-and that takes the syntax
-of the get request,
+00:14:02,990 --> 00:14:05,060
+Values is actually go get them.
 
 338
-00:16:27,320 --> 00:16:29,880
-slash this, slash that,
-slash whatever,
+00:14:05,060 --> 00:14:07,240
+So you can create a query.
 
 339
-00:16:29,880 --> 00:16:31,760
-and routes it to a particular view
+00:14:07,240 --> 00:14:09,200
+So if you don't put values on,
 
 340
-00:16:31,760 --> 00:16:34,040
-coming from the views.py file.
+00:14:09,200 --> 00:14:12,060
+you get a query that's
+not yet executed,
 
 341
-00:16:34,040 --> 00:16:36,640
+00:14:12,060 --> 00:14:15,580
+and then values says,
+go do it. Do it now.
+
+342
+00:14:19,760 --> 00:14:23,280
+So you can delete something.
+
+343
+00:14:23,280 --> 00:14:25,600
+And so this is a little
+different syntax.
+
+344
+00:14:25,600 --> 00:14:28,060
+This is a selector that says,
+
+345
+00:14:28,060 --> 00:14:29,830
+these are the variables to select.
+
+346
+00:14:29,830 --> 00:14:32,620
+And ".delete" says
+the rows to select,
+
+347
+00:14:32,620 --> 00:14:34,480
+and then delete those rows.
+
+348
+00:14:34,480 --> 00:14:35,990
+Value says retrieve the rows.
+
+349
+00:14:35,990 --> 00:14:37,900
+Delete says, get rid of the rows.
+
+350
+00:14:37,900 --> 00:14:40,500
+And then you can,
+again, the same thing.
+
+351
+00:14:40,500 --> 00:14:41,690
+This is like a Where clause.
+
+352
+00:14:41,690 --> 00:14:45,780
+User.objects.filter(email='csev@umich.edu').update,
+
+353
+00:14:45,780 --> 00:14:48,150
+and then change this
+column in a way.
+
+354
+00:14:48,150 --> 00:14:51,300
+And you can go retrieve
+all the values.
+
+355
+00:14:51,300 --> 00:14:53,420
+And there are things that correspond
+
+356
+00:14:53,420 --> 00:14:55,760
+to lots of the SQL like,
+
+357
+00:14:55,760 --> 00:14:57,320
+give me all these values,
+
+358
+00:14:57,320 --> 00:14:59,615
+order by email, etc.
+
+359
+00:14:59,615 --> 00:15:04,410
+So it's a one-to-one mapping,
+
+360
+00:15:04,410 --> 00:15:07,940
+and again, you're
+going to do a lot of
+
+361
+00:15:07,940 --> 00:15:11,805
+programming using
+this ORM in Django.
+
+362
+00:15:11,805 --> 00:15:13,140
+And every once in a while,
+
+363
+00:15:13,140 --> 00:15:14,450
+you'll sneak down to SQL.
+
+364
+00:15:14,450 --> 00:15:17,720
+And that's why I teach
+you the SQL first.
+
+365
+00:15:17,720 --> 00:15:19,920
+And there's lots and lots of
+
+366
+00:15:19,920 --> 00:15:22,180
+fields that might not actually
+
+367
+00:15:22,180 --> 00:15:26,840
+be represented exactly the
+same way in the database.
+
+368
+00:15:26,840 --> 00:15:28,940
+So for example, an email field.
+
+369
+00:15:28,940 --> 00:15:31,600
+Databases commonly
+don't have email fields.
+
+370
+00:15:31,600 --> 00:15:32,760
+There might be some databases that
+
+371
+00:15:32,760 --> 00:15:34,430
+have emails, and others don't.
+
+372
+00:15:34,430 --> 00:15:36,700
+But because the
+object-relational mapper is
+
+373
+00:15:36,700 --> 00:15:39,300
+a layer between you and
+the database, and you say,
+
+374
+00:15:39,300 --> 00:15:41,240
+I'd like this to be an email field,
+
+375
+00:15:41,240 --> 00:15:45,120
+then it can add rules and
+stuff like validity checking,
+
+376
+00:15:45,120 --> 00:15:46,660
+etc, to say, you know what?
+
+377
+00:15:46,660 --> 00:15:48,520
+That doesn't look
+like an email address.
+
+378
+00:15:48,520 --> 00:15:50,200
+And so there's all of these things,
+
+379
+00:15:50,200 --> 00:15:52,355
+and these are very useful.
+
+380
+00:15:52,355 --> 00:15:55,190
+And later we'll talk
+about connecting tables,
+
+381
+00:15:55,190 --> 00:15:56,890
+and we'll use things
+like ForeignKeys and
+
+382
+00:15:56,890 --> 00:15:59,535
+ManyToManyFields and OneToOneFields,
+
+383
+00:15:59,535 --> 00:16:01,570
+and those are less about
+
+384
+00:16:01,570 --> 00:16:04,590
+the data and more about the
+connections between tables,
+
+385
+00:16:04,590 --> 00:16:07,725
+which we'll talk in coming up soon.
+
+386
+00:16:07,725 --> 00:16:09,475
+And so just to give you
+
+387
+00:16:09,475 --> 00:16:12,460
+a bit of a sense of where you're at,
+
+388
+00:16:12,460 --> 00:16:15,890
+this is our application.
+
+389
+00:16:15,890 --> 00:16:17,040
+And so we have a browser on
+
+390
+00:16:17,040 --> 00:16:20,040
+the left-hand side with the
+user doing some clicking.
+
+391
+00:16:20,040 --> 00:16:23,685
+By now, you may have
+created a urls.py file,
+
+392
+00:16:23,685 --> 00:16:27,360
+and that takes the syntax
+of the gap request,
+
+393
+00:16:27,360 --> 00:16:28,780
+slash this, slash that,
+
+394
+00:16:28,780 --> 00:16:30,860
+slash whatever, and routes it to
+
+395
+00:16:30,860 --> 00:16:34,100
+a particular view coming
+from the views.py file.
+
+396
+00:16:34,100 --> 00:16:36,040
 You may or may not
 have made one of those.
 
-342
-00:16:36,640 --> 00:16:39,240
+397
+00:16:36,040 --> 00:16:39,580
 Templates and forms
-help produce output,
+help produce output.
 
-343
-00:16:39,240 --> 00:16:42,480
-but the models are our interaction
+398
+00:16:39,580 --> 00:16:41,840
+But the models are
 
-344
-00:16:42,480 --> 00:16:44,080
-between us and the database,
+399
+00:16:41,840 --> 00:16:44,100
+interaction between
+us and the database.
 
-345
-00:16:44,080 --> 00:16:46,800
-and so the actual code
-we write in Django
+400
+00:16:44,100 --> 00:16:45,980
+And so the actual code we write in
 
-346
-00:16:46,800 --> 00:16:49,760
-can talk through the
-models to the database,
+401
+00:16:45,980 --> 00:16:49,440
+Django can talk through
+the models to the database,
 
-347
-00:16:49,760 --> 00:16:51,000
+402
+00:16:49,440 --> 00:16:51,060
 which you may not have done yet,
 
-348
-00:16:51,000 --> 00:16:53,840
-but this shell is talking
-through the Django models
+403
+00:16:51,060 --> 00:16:52,800
+but this shell is talking through
 
-349
-00:16:53,840 --> 00:16:55,400
-to the database as well,
+404
+00:16:52,800 --> 00:16:55,320
+the Django models to
+the database as well.
 
-350
-00:16:55,400 --> 00:16:58,160
-and if you're starting to
+405
+00:16:55,320 --> 00:16:58,040
+And if you're starting to
 use the admin user interface,
 
-351
-00:16:58,160 --> 00:17:00,840
-the admin user interface
-talks to the database
+406
+00:16:58,040 --> 00:17:00,240
+the admin user interface talks
 
-352
-00:17:00,840 --> 00:17:03,920
-to the models, and it's
-informed by the kind of things
+407
+00:17:00,240 --> 00:17:02,020
+to the database through the models.
 
-353
-00:17:03,920 --> 00:17:06,000
+408
+00:17:02,020 --> 00:17:06,025
+And it's informed by the things
 that you add to admin.py.
 
-354
-00:17:06,000 --> 00:17:08,280
+409
+00:17:06,025 --> 00:17:08,280
 If you want to use the
 Django admin interface
 
-355
-00:17:08,280 --> 00:17:11,040
+410
+00:17:08,280 --> 00:17:10,880
 and have your model
 shown a particular way,
 
-356
-00:17:11,040 --> 00:17:12,120
+411
+00:17:10,880 --> 00:17:12,220
 it's got a bunch of defaults,
 
-357
-00:17:12,120 --> 00:17:14,160
+412
+00:17:12,220 --> 00:17:14,260
 but often you want to
 override those defaults,
 
-358
-00:17:14,160 --> 00:17:15,720
-and so that's what you put in,
+413
+00:17:14,260 --> 00:17:15,740
+and so that's what you put in.
 
-359
-00:17:15,720 --> 00:17:19,360
-and the model.py file
+414
+00:17:15,740 --> 00:17:17,540
+And the model.py file
+
+415
+00:17:17,540 --> 00:17:20,480
 informs this connection
-
-360
-00:17:19,360 --> 00:17:22,160
 between the database,
-and it also sort of informs
 
-361
-00:17:22,160 --> 00:17:25,240
-the kind of code you
-write here in a view code,
+416
+00:17:20,480 --> 00:17:23,360
+and it also informs
+the code you write
 
-362
-00:17:25,240 --> 00:17:27,560
-in Python or in the Python shell.
+417
+00:17:23,360 --> 00:17:27,400
+here in a view code in Python
+or in the Python shell.
 
-363
-00:17:27,560 --> 00:17:31,160
-That's kind of the Django shell,
-which is a Python shell
+418
+00:17:27,400 --> 00:17:30,020
+That's the Django shell which is
 
-364
-00:17:31,160 --> 00:17:34,480
-with all that stuff added to it.
+419
+00:17:30,020 --> 00:17:34,140
+a Python shell with all
+that stuff added to it.
 
-365
-00:17:34,480 --> 00:17:37,000
-Okay, so this model.py is critical
+420
+00:17:34,140 --> 00:17:37,820
+So this model.py is
+critical to defining
 
-366
-00:17:37,000 --> 00:17:40,640
-to defining our relationship
-between all of our Python code
+421
+00:17:37,820 --> 00:17:39,560
+our relationship between all of
 
-367
-00:17:40,640 --> 00:17:44,840
-and the admin user interface
-and the actual database,
+422
+00:17:39,560 --> 00:17:42,495
+our Python code and the
+end view user interface,
 
-368
-00:17:44,840 --> 00:17:49,840
-and so you'll see a recorded demo
+423
+00:17:42,495 --> 00:17:44,740
+and the actual database.
 
-369
-00:17:49,840 --> 00:17:51,720
-where I go through a
-bunch of those things,
+424
+00:17:44,740 --> 00:17:49,100
+And so you'll see
 
-370
-00:17:51,720 --> 00:17:52,880
-which I kind of just showed you.
+425
+00:17:49,100 --> 00:17:50,280
+a recorded demo where
 
-371
-00:17:52,880 --> 00:17:55,320
+426
+00:17:50,280 --> 00:17:51,720
+I go through a bunch
+of those things,
+
+427
+00:17:51,720 --> 00:17:53,020
+which I just showed you.
+
+428
+00:17:53,020 --> 00:17:55,340
 It's just actually
 doing it in a demo form,
 
-372
-00:17:55,320 --> 00:17:57,520
-but it's all mostly in this lecture.
+429
+00:17:55,340 --> 00:17:57,390
+but it's mostly in this lecture.
 
-373
-00:17:57,520 --> 00:18:01,120
-And so the Django model
-is Django's version
+430
+00:17:57,390 --> 00:17:59,940
+And so the Django model is
 
-374
-00:18:01,120 --> 00:18:03,480
-of an object-relational mapper.
+431
+00:17:59,940 --> 00:18:03,040
+Django's version of an
+object-relational mapper.
 
-375
-00:18:03,480 --> 00:18:06,560
+432
+00:18:03,040 --> 00:18:06,480
 You can write Python
 code after a while,
 
-376
-00:18:06,560 --> 00:18:09,480
-especially if you have an IDE
+433
+00:18:06,480 --> 00:18:09,800
+especially if you
+have an IDE that can
 
-377
-00:18:09,480 --> 00:18:11,840
-that can show you what
-objects have and stuff.
+434
+00:18:09,800 --> 00:18:11,160
+show you what objects have and
 
-378
-00:18:11,840 --> 00:18:13,480
-You tender, it's a
-lot easier to write,
+435
+00:18:11,160 --> 00:18:13,420
+stuff. It's a lot easier to write.
 
-379
-00:18:13,480 --> 00:18:15,960
-whereas SQL,
+436
+00:18:13,420 --> 00:18:16,240
+Whereas SQL,
 you have to know it and write it.
 
-380
-00:18:15,960 --> 00:18:19,360
+437
+00:18:16,240 --> 00:18:18,900
 You gain database portability.
 
-381
-00:18:19,360 --> 00:18:20,840
-You can create these migrations
+438
+00:18:18,900 --> 00:18:21,760
+You can create these
+migrations to both build
 
-382
-00:18:20,840 --> 00:18:23,680
-to both build your initial
-schema in your database
+439
+00:18:21,760 --> 00:18:23,760
+your initial schema
+in your database and
 
-383
-00:18:23,680 --> 00:18:26,440
-and then evolve that schema
-as your application evolves.
+440
+00:18:23,760 --> 00:18:26,300
+then evolve that schema as
+your application involves.
 
-384
-00:18:26,440 --> 00:18:28,080
+441
+00:18:26,300 --> 00:18:28,040
 That's one of the
 more valuable things.
 
-385
-00:18:28,080 --> 00:18:30,480
+442
+00:18:28,040 --> 00:18:30,240
 If you're building straight up SQL,
 
-386
-00:18:30,480 --> 00:18:32,360
-going from version
-one of your database
+443
+00:18:30,240 --> 00:18:31,700
+going from like version 1
 
-387
-00:18:32,360 --> 00:18:33,640
-to version two of your database
+444
+00:18:31,700 --> 00:18:33,000
+of your database to version 2 of
 
-388
-00:18:33,640 --> 00:18:36,320
-is kind of frustrating
-and difficult.
+445
+00:18:33,000 --> 00:18:37,060
+your database is
+frustrating and difficult.
 
-389
-00:18:36,320 --> 00:18:40,240
-Sometime migrating and
-evolving a database
+446
+00:18:37,150 --> 00:18:40,390
+Sometimes migrating and
+evolving a database is
 
-390
-00:18:40,240 --> 00:18:42,080
-is harder than actually
-writing the SQL code
+447
+00:18:40,390 --> 00:18:43,070
+harder than actually writing
+SGL code in the first place.
 
-391
-00:18:42,080 --> 00:18:43,400
-in the first place.
-
-392
-00:18:43,400 --> 00:18:44,920
+448
+00:18:43,070 --> 00:18:44,890
 And Django gives you
-right out of the box
+right out of the box.
 
-393
-00:18:44,920 --> 00:18:47,080
-this really cool
+449
+00:18:44,890 --> 00:18:46,990
+That's really cool
 administrator interface.
 
-394
-00:18:47,080 --> 00:18:52,000
-The models.py and
-admin.py when forms that.
+450
+00:18:46,990 --> 00:18:51,625
+Models and models.pi and
+Admin Pi informs that.
 
-395
-00:18:52,000 --> 00:18:53,880
-And later we're gonna
-have all this automatic
+451
+00:18:51,625 --> 00:18:53,010
+And later we're going to have
 
-396
-00:18:53,880 --> 00:18:56,600
-form generation and so
-what we're doing here
+452
+00:18:53,010 --> 00:18:54,610
+all this automatic form generation.
 
-397
-00:18:56,600 --> 00:18:58,520
-is it seems like we put
-like three lines of code
+453
+00:18:54,610 --> 00:18:56,810
+And so what we're doing here is it
 
-398
-00:18:58,520 --> 00:19:01,160
-into some file and then a
-whole bunch of magic happens.
+454
+00:18:56,810 --> 00:18:59,270
+seems like we put three
+lines of code into some file,
 
-399
-00:19:01,160 --> 00:19:03,080
+455
+00:18:59,270 --> 00:19:01,190
+and then a whole bunch
+of magic happens.
+
+456
+00:19:01,190 --> 00:19:03,050
 And that's really how Django works.
 
-400
-00:19:03,080 --> 00:19:05,560
-And the idea is that
-way you as the developer
+457
+00:19:03,050 --> 00:19:04,510
+And the idea is that way,
 
-401
-00:19:05,560 --> 00:19:08,440
-can focus on the
-columns of your database
+458
+00:19:04,510 --> 00:19:05,710
+you as the developer,
 
-402
-00:19:08,440 --> 00:19:10,040
-and the forms that you wanna put up
+459
+00:19:05,710 --> 00:19:07,650
+can focus on the columns of
 
-403
-00:19:10,040 --> 00:19:13,800
-and spend less and less time
-sort of manually building
+460
+00:19:07,650 --> 00:19:09,970
+your database and forms
+that you want to put up
 
-404
-00:19:13,800 --> 00:19:18,360
-HTML that's very sort of brittle
+461
+00:19:09,970 --> 00:19:13,195
+and spend less and
+less time manually
 
-405
-00:19:18,360 --> 00:19:21,240
-and SQL that's less
-brittle but still brittle.
+462
+00:19:13,195 --> 00:19:18,380
+building HTML that's very brittle,
 
-406
-00:19:21,240 --> 00:19:24,280
-And so that's the idea
-and so it's a little hard
+463
+00:19:18,380 --> 00:19:21,130
+and SQL that's less brittle,
+but still brittle.
 
-407
-00:19:24,280 --> 00:19:27,160
-when you're getting started
-because you're like just
+464
+00:19:21,130 --> 00:19:23,145
+And so that's the idea. And so
 
-408
-00:19:27,160 --> 00:19:28,880
-the amount of code
-you write is so small
+465
+00:19:23,145 --> 00:19:25,415
+it's a little hard when
+you're getting started,
 
-409
-00:19:28,880 --> 00:19:32,360
-and the amount of what that
-accomplishes is so great.
+466
+00:19:25,415 --> 00:19:28,420
+because the amount of
+code you write is so
 
-410
-00:19:32,360 --> 00:19:35,920
-But after a while when you get all
-these little tiny pieces figured out
+467
+00:19:28,420 --> 00:19:33,000
+small and what that accomplishes
+is so great. But after a while,
 
-411
-00:19:35,920 --> 00:19:37,360
-then all of a sudden
-you're like okay
+468
+00:19:33,000 --> 00:19:35,560
+when you get all these little
+tiny pieces figured out,
 
-412
-00:19:37,360 --> 00:19:39,480
-now I wanna solve that
-end user's problem
+469
+00:19:35,560 --> 00:19:37,400
+then all of a sudden,
+you're like, okay,
 
-413
-00:19:39,480 --> 00:19:41,440
-and you can spend all your
-time solving that problem
+470
+00:19:37,400 --> 00:19:39,440
+now I want to solve
+that end user's problem,
 
-414
-00:19:41,440 --> 00:19:43,000
-rather than just making databases
+471
+00:19:39,440 --> 00:19:40,500
+and you can spend all your time
 
-415
-00:19:43,000 --> 00:19:44,280
+472
+00:19:40,500 --> 00:19:41,680
+solving that problem rather
+
+473
+00:19:41,680 --> 00:19:45,040
+than just making databases
 and those kinds of things.
 
-416
-00:19:44,280 --> 00:19:49,060
-So see you in the
-next lecture. Cheers.
-
-417
-00:19:49,060 --> 00:19:51,640
-(upbeat music)
+474
+00:19:46,240 --> 00:19:49,720
+See you in the next lecture. Cheers.

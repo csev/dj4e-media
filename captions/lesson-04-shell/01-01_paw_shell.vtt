@@ -1,1423 +1,1460 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.000
-(upbeat jazz music)
+00:00:09.110 --> 00:00:12.435
+>> [MUSIC] Hello,
+and welcome to Django for Everybody.
 
-00:00:03.000 --> 00:00:12.440
-Hello, and welcome to
-Django for Everybody.
-
-00:00:12.440 --> 00:00:14.800
-Today we're gonna talk
+00:00:12.435 --> 00:00:14.740
+Today we're going to talk
 about using the shell.
 
-00:00:14.800 --> 00:00:16.680
+00:00:14.740 --> 00:00:16.640
 It's one of the early
 assignments in the class,
 
-00:00:16.680 --> 00:00:19.600
-and I just kinda wanna
-walk you through things.
+00:00:16.640 --> 00:00:19.010
+and I just want to walk
+you through things.
 
-00:00:19.600 --> 00:00:20.640
+00:00:19.010 --> 00:00:21.540
 Now you might ask yourself,
+why are we using
 
-00:00:20.640 --> 00:00:23.880
-why are we using this old-fashioned
+00:00:21.540 --> 00:00:23.860
+this old-fashioned
 command line interface?
 
-00:00:23.880 --> 00:00:26.160
-Everything that I do is
-pointing quick, clicky,
+00:00:23.860 --> 00:00:25.720
+Everything I do is pointing, quick,
 
-00:00:26.160 --> 00:00:28.280
-or I just move my
+00:00:25.720 --> 00:00:28.200
+clicky, or I just move my
 finger and things work.
 
-00:00:28.280 --> 00:00:30.600
+00:00:28.200 --> 00:00:29.740
 And the answer is yes,
-for end users,
 
-00:00:30.600 --> 00:00:32.560
-we try to make things
-as easy as possible,
+00:00:29.740 --> 00:00:32.560
+for end users, we try to make
+things as easy as possible,
 
-00:00:32.560 --> 00:00:36.720
-but there's always a server
-behind that kind of cool stuff
+00:00:32.560 --> 00:00:34.960
+but there's always a server behind
 
-00:00:36.720 --> 00:00:37.840
+00:00:34.960 --> 00:00:37.760
+that cluel stuff
 that you're building.
 
-00:00:37.840 --> 00:00:40.760
-And that server, 99% of the time,
+00:00:37.760 --> 00:00:40.280
+And that server 99% of
 
-00:00:40.760 --> 00:00:43.160
-doesn't have a clicky
-graphical user interface,
+00:00:40.280 --> 00:00:43.140
+the time doesn't have a clicky
+graphical user interface.
 
-00:00:43.160 --> 00:00:46.320
-it has a command line interface,
-a textual interface,
+00:00:43.140 --> 00:00:44.700
+It has a command line interface,
 
-00:00:46.320 --> 00:00:48.360
-where it gives you a prompt, you
-type some stuff and you hit enter,
+00:00:44.700 --> 00:00:47.120
+a textual interface where
+it gives you a prompt,
 
-00:00:48.360 --> 00:00:50.440
-you type some more
-stuff and you hit enter.
+00:00:47.120 --> 00:00:48.420
+you type some stuff
+and you hit "Enter",
 
-00:00:50.440 --> 00:00:55.440
-And Linux is by far the
-most popular server system
+00:00:48.420 --> 00:00:50.540
+you type some more stuff
+and you hit "Enter".
 
-00:00:55.440 --> 00:00:56.560
-on the planet.
+00:00:50.540 --> 00:00:52.780
+And Linux is by far
 
-00:00:56.560 --> 00:01:00.040
+00:00:52.780 --> 00:00:56.520
+the most popular server
+system on the planet.
+
+00:00:56.520 --> 00:00:59.420
 And so if you're
 anywhere near the server,
 
-00:01:00.040 --> 00:01:02.960
-it doesn't hurt to understand
-a little bit how this works.
+00:00:59.420 --> 00:01:01.060
+it doesn't hurt to
 
-00:01:02.960 --> 00:01:04.560
+00:01:01.060 --> 00:01:02.780
+understand a little
+bit how this works.
+
+00:01:02.780 --> 00:01:04.340
 You don't have to be a wizard,
 
-00:01:04.560 --> 00:01:06.320
+00:01:04.340 --> 00:01:06.440
 but the whole idea
-of this assignment
+of this assignment is
 
-00:01:06.320 --> 00:01:09.400
-is to give you some sense
-of what you're dealing with
+00:01:06.440 --> 00:01:08.620
+to give you some sense
+of what you're dealing
 
-00:01:09.400 --> 00:01:12.840
-and weird things that might happen
+00:01:08.620 --> 00:01:11.020
+with and weird things that
 
-00:01:12.840 --> 00:01:14.880
-while you're using
-this command line.
+00:01:11.020 --> 00:01:15.500
+might happen while you're using this
+command line. So we're going to use
 
-00:01:14.880 --> 00:01:17.480
-So we're gonna use PythonAnywhere
-as we do in the class,
+00:01:15.500 --> 00:01:17.400
+PythonAnywhere as
+we do in the class.
 
-00:01:17.480 --> 00:01:21.320
-but the concept of the shell
+00:01:17.400 --> 00:01:19.280
+But the concept of the shell
+
+00:01:19.280 --> 00:01:21.260
 and the Linux user interface,
 
-00:01:21.320 --> 00:01:23.680
+00:01:21.260 --> 00:01:23.320
 that's universal across servers.
 
-00:01:23.680 --> 00:01:25.480
+00:01:23.320 --> 00:01:25.320
 PythonAnywhere just
 gives you a free one.
 
-00:01:25.480 --> 00:01:28.120
-Otherwise, you'd get one
-from Amazon or Google
+00:01:25.320 --> 00:01:27.140
+Otherwise you'd get
+one from Amazon or
 
-00:01:28.120 --> 00:01:30.040
-or Windows Azure.
+00:01:27.140 --> 00:01:29.700
+Google or Windows Azure.
 
-00:01:30.040 --> 00:01:32.320
+00:01:29.700 --> 00:01:32.420
 So here you are,
 you're logged into PythonAnywhere.
 
-00:01:32.320 --> 00:01:35.360
-You go into the consoles tab
-and you can start a new console
+00:01:32.420 --> 00:01:33.720
+You go into the Consoles tab
 
-00:01:35.360 --> 00:01:39.280
-and the console, you can just run
-Python interactively if you want.
+00:01:33.720 --> 00:01:35.260
+and you can start a new console.
 
-00:01:39.280 --> 00:01:41.240
+00:01:35.260 --> 00:01:36.420
+In the console,
+
+00:01:36.420 --> 00:01:39.000
+you can just run Python
+interactively if you want.
+
+00:01:39.000 --> 00:01:41.260
 You can run a MySQL
-shell that connects
+shell that connects to
 
-00:01:41.240 --> 00:01:43.760
-to your MySQL database,
+00:01:41.260 --> 00:01:43.520
+your MySQL database,
 which we'll have later.
 
-00:01:43.760 --> 00:01:46.760
-I prefer to not use
-any of these things
+00:01:43.520 --> 00:01:46.000
+I prefer to not use any of
 
-00:01:46.760 --> 00:01:49.080
-except the bash shell.
+00:01:46.000 --> 00:01:49.670
+these things except the Bash shell.
 
-00:01:49.080 --> 00:01:52.720
-The bash is just, there's variations
+00:01:50.570 --> 00:01:54.280
+There's variations in
+the Linux user interface,
 
-00:01:52.720 --> 00:01:54.560
-in the Linux user interface
+00:01:54.280 --> 00:01:56.160
+and Bash is just one of them.
 
-00:01:54.560 --> 00:01:56.360
-and bash is just one of them.
+00:01:56.160 --> 00:01:57.960
+And so you may not use Bash.
 
-00:01:56.360 --> 00:01:57.960
-And so you may not use bash.
-
-00:01:57.960 --> 00:02:01.440
-You may use the SH
+00:01:57.960 --> 00:02:01.450
+You may use the sh
 or something else,
 
-00:02:01.440 --> 00:02:04.280
-but they all kind of
-have common things
+00:02:01.450 --> 00:02:02.830
+but they all have
 
-00:02:04.280 --> 00:02:06.360
-with little tiny subtle differences.
+00:02:02.830 --> 00:02:06.260
+common things with little
+tiny subtle differences.
 
-00:02:06.360 --> 00:02:08.040
-So I'm gonna start a bash shell
+00:02:06.260 --> 00:02:07.850
+So I'm going to start a Bash shell,
 
-00:02:08.040 --> 00:02:09.600
-and it's gonna take
-a little bit here
+00:02:07.850 --> 00:02:10.995
+and it's going to take
+a little bit here to go,
 
-00:02:09.600 --> 00:02:13.440
-to go do its little thing here.
+00:02:10.995 --> 00:02:14.650
+do its little thing here,
+and it's setting things up.
 
-00:02:13.440 --> 00:02:14.720
-And it's setting things up.
+00:02:14.650 --> 00:02:16.150
+Part of this is that there are
 
-00:02:14.720 --> 00:02:17.280
-Part of this is that there
-are hundreds of thousands
+00:02:16.150 --> 00:02:17.810
+hundreds of thousands
+of people using
 
-00:02:17.280 --> 00:02:18.600
-of people using PythonAnywhere
+00:02:17.810 --> 00:02:19.410
+PythonAnywhere and it has to build
 
-00:02:18.600 --> 00:02:21.400
-and it has to build
-your own interface.
+00:02:19.410 --> 00:02:21.410
+you your own interface.
 
-00:02:21.400 --> 00:02:24.440
-Now, the dollar sign
-prompt is traditionally
+00:02:21.410 --> 00:02:23.830
+Now, the dollar sign prompt is
 
-00:02:24.440 --> 00:02:26.920
-the prompt that says
-it's waiting for input.
+00:02:23.830 --> 00:02:25.110
+traditionally the prompt that
 
-00:02:26.920 --> 00:02:31.040
+00:02:25.110 --> 00:02:27.450
+says it's waiting for input.
+
+00:02:27.450 --> 00:02:30.970
 So I can type a command
-and then I can hit enter
+and then I can hit "Enter".
 
-00:02:31.040 --> 00:02:33.960
-and it says that is
-not a good command.
+00:02:30.970 --> 00:02:35.330
+And it says that is not a
+good command. There is a help.
 
-00:02:33.960 --> 00:02:35.440
-There is a help.
+00:02:35.330 --> 00:02:39.900
+It's called "man" ls that tells you,
 
-00:02:35.440 --> 00:02:40.000
-It's called man ls that tells you,
-
-00:02:40.000 --> 00:02:43.320
+00:02:39.900 --> 00:02:41.190
 so that's the ls command,
-like what is in the ls command?
 
-00:02:43.320 --> 00:02:44.920
+00:02:41.190 --> 00:02:43.080
+what is in the ls command?
+
+00:02:43.080 --> 00:02:44.860
 And then it goes into a page.
 
-00:02:44.920 --> 00:02:47.040
-Now you'll notice that
+00:02:44.860 --> 00:02:46.940
+Now, you'll notice that
 we're not scrolling here.
 
-00:02:47.040 --> 00:02:50.400
-It pauses at the bottom
-and I'm gonna hit the Q key
+00:02:46.940 --> 00:02:48.760
+It pauses at the bottom,
 
-00:02:50.400 --> 00:02:51.920
-to get out of that.
+00:02:48.760 --> 00:02:51.540
+and I'm going to hit the
+Q key to get out of that.
 
-00:02:51.920 --> 00:02:53.760
-So man is kind of like your help
+00:02:51.540 --> 00:02:53.720
+So man is your help.
 
-00:02:53.760 --> 00:02:55.840
-and man stands for manual.
+00:02:53.720 --> 00:02:55.520
+And man stands for manual.
 
-00:02:55.840 --> 00:02:58.520
+00:02:55.520 --> 00:02:57.740
 Back in the days when
-you had big books, right?
+you had big books,
 
-00:02:58.520 --> 00:03:00.240
-You had these big books
-that were the manuals
+00:02:57.740 --> 00:02:59.720
+you had these big books that were
 
-00:03:00.240 --> 00:03:02.600
-that you would reach up on
-your shelf and open it up.
+00:02:59.720 --> 00:03:00.800
+the manuals that you would reach
 
-00:03:02.600 --> 00:03:05.920
+00:03:00.800 --> 00:03:02.400
+up on your shelf and open it up.
+
+00:03:02.400 --> 00:03:05.580
 This is an online version
 of a great big book.
 
-00:03:05.920 --> 00:03:08.640
+00:03:05.580 --> 00:03:07.280
 So the first thing in
+
+00:03:07.280 --> 00:03:08.600
 this class in particular
 
-00:03:08.640 --> 00:03:10.440
-that you have to learn how to do
+00:03:08.600 --> 00:03:10.240
+that you have to learn how to do,
 
-00:03:10.440 --> 00:03:12.780
+00:03:10.240 --> 00:03:12.520
 and there's a whole
 assignment to set up
 
-00:03:12.780 --> 00:03:17.080
+00:03:12.520 --> 00:03:17.340
 your Django environment with
 the right version of Python.
 
-00:03:17.080 --> 00:03:18.720
-The rest of these,
-many of these commands
+00:03:17.340 --> 00:03:20.160
+Many of these commands
+would work without that.
 
-00:03:18.720 --> 00:03:21.720
-would work without that,
-but here on PythonAnywhere,
+00:03:20.160 --> 00:03:21.800
+But here on PythonAnywhere,
 
-00:03:21.720 --> 00:03:23.840
-we tend to build that and
-that's a separate assignment
+00:03:21.800 --> 00:03:22.980
+we tend to build that, and that's
 
-00:03:23.840 --> 00:03:26.200
-where you set that up and
-the prompt you see changes
+00:03:22.980 --> 00:03:24.640
+a separate assignment
+where you set that up.
 
-00:03:26.200 --> 00:03:28.820
-to say you're working in a
-Python virtual environment.
+00:03:24.640 --> 00:03:26.460
+And the prompt you
+see changes to say,
 
-00:03:28.820 --> 00:03:31.080
-The first thing you
-wanna do to verify
+00:03:26.460 --> 00:03:28.675
+you're working in a Python
+virtual environment.
 
-00:03:31.080 --> 00:03:33.720
-that things are working
-well is check the version
+00:03:28.675 --> 00:03:30.070
+The first thing you want to do
 
-00:03:33.720 --> 00:03:36.960
-by typing Python dash dash version
+00:03:30.070 --> 00:03:32.250
+to verify that things
+are working well is
 
-00:03:36.960 --> 00:03:38.920
+00:03:32.250 --> 00:03:36.590
+check the version by typing
+python dash dash version,
+
+00:03:36.590 --> 00:03:38.750
 and that tells you
 what version of Python.
 
-00:03:38.920 --> 00:03:40.540
+00:03:38.750 --> 00:03:40.490
 At this point, you should be using
 
-00:03:40.540 --> 00:03:43.760
+00:03:40.490 --> 00:03:43.490
 a relatively high version of Python,
 
-00:03:43.760 --> 00:03:46.020
-Python say 3.8 or later,
+00:03:43.490 --> 00:03:46.490
+Python 3.8 or later,
 
-00:03:46.020 --> 00:03:50.680
+00:03:46.490 --> 00:03:50.655
 and then a relatively
 recent Django version.
 
-00:03:50.680 --> 00:03:53.840
+00:03:50.655 --> 00:03:53.395
 So let's talk about
 some shell commands.
 
-00:03:53.840 --> 00:03:56.040
+00:03:53.395 --> 00:03:56.050
 So the first shell command is ls,
 
-00:03:56.040 --> 00:03:57.800
-I showed you the man page for that,
+00:03:56.050 --> 00:03:57.670
+I showed you the man page for that.
 
-00:03:57.800 --> 00:03:59.840
-and that lists the current files
+00:03:57.670 --> 00:03:59.730
+And that lists the current files
 
-00:03:59.840 --> 00:04:02.680
-in the current working directory.
+00:03:59.730 --> 00:04:02.640
+in the current working directory,
 
-00:04:02.680 --> 00:04:05.160
-Ls minus l lists them
-with some detail,
+00:04:02.640 --> 00:04:05.110
+ls-l lists them with some detail,
 
-00:04:05.160 --> 00:04:07.880
+00:04:05.110 --> 00:04:06.350
 including the size and
-the last modification date
 
-00:04:07.880 --> 00:04:09.600
+00:04:06.350 --> 00:04:09.580
+last modification date
 and the owner of the file.
 
-00:04:09.600 --> 00:04:12.440
+00:04:09.580 --> 00:04:12.430
 And that little drwx
 stuff on the left,
 
-00:04:12.440 --> 00:04:14.440
+00:04:12.430 --> 00:04:14.190
 well, that's the permissions.
 
-00:04:14.440 --> 00:04:17.880
-And there is rwx, rwx, rwx,
+00:04:14.190 --> 00:04:17.850
+And there is rwxrwxrwx,
 
-00:04:17.880 --> 00:04:21.960
+00:04:17.850 --> 00:04:21.410
 and one is the permission
 that the owner would have,
 
-00:04:21.960 --> 00:04:23.200
+00:04:21.410 --> 00:04:23.130
 fellow members of their group,
 
-00:04:23.200 --> 00:04:25.200
+00:04:23.130 --> 00:04:25.175
 and then anyone,
 including anonymous users.
 
-00:04:25.200 --> 00:04:27.600
-And so you notice that
-we have more permission,
+00:04:25.175 --> 00:04:28.030
+So you notice that we have
 
-00:04:27.600 --> 00:04:32.600
-we have lots more
-permissions than others.
+00:04:28.030 --> 00:04:32.090
+lots more permissions than others.
 
-00:04:32.600 --> 00:04:37.780
-So the next command is pwd,
-pwd, print working directory.
+00:04:32.090 --> 00:04:38.215
+So the next top command is pwd,
+print working directory.
 
-00:04:37.780 --> 00:04:42.880
-And so what happens is Unix,
-Linux is a multi-user system
+00:04:38.215 --> 00:04:41.670
+And so what happens is Unix/Linux is
 
-00:04:42.880 --> 00:04:45.240
-and our account name is dj4e.
+00:04:41.670 --> 00:04:45.240
+a multiuser system and
+our account name is DJ4E,
 
-00:04:45.240 --> 00:04:48.400
-And so /home is where all
+00:04:45.240 --> 00:04:48.190
+and so /home is where all
 the home directories are,
 
-00:04:48.400 --> 00:04:50.960
-and home dj4e is the home directory
+00:04:48.190 --> 00:04:50.950
+and /home/dj4e is the home directory
 
-00:04:50.960 --> 00:04:53.480
-for the user named dj4e.
+00:04:50.950 --> 00:04:53.485
+for their user named DJ4E.
 
-00:04:53.480 --> 00:04:56.200
+00:04:53.485 --> 00:04:56.110
 So cd is change directory.
 
-00:04:56.200 --> 00:04:58.900
+00:04:56.110 --> 00:04:58.590
 Now, if you type cd by itself,
 
-00:04:58.900 --> 00:05:01.840
+00:04:58.590 --> 00:05:01.300
 you go back to your home directory.
 
-00:05:01.840 --> 00:05:04.200
-So if I go cd space Django project,
+00:05:01.300 --> 00:05:04.280
+So if I go cd space django_project.
 
-00:05:04.200 --> 00:05:05.840
-oh, and this is another thing.
+00:05:04.280 --> 00:05:05.530
+This is another thing.
 
-00:05:05.840 --> 00:05:07.680
+00:05:05.530 --> 00:05:07.710
 There is what's called
 command line completion.
 
-00:05:07.680 --> 00:05:10.080
-So I know that I'm typing a
-directory here that exists,
+00:05:07.710 --> 00:05:09.270
+So I know that I'm
+typing a directory
 
-00:05:10.080 --> 00:05:13.920
-djan tab underscore tab,
+00:05:09.270 --> 00:05:10.900
+here that exists, djan,
 
-00:05:13.920 --> 00:05:15.880
-and then I don't have
+00:05:10.900 --> 00:05:13.300
+Tab, Underscore,
+
+00:05:13.300 --> 00:05:15.790
+Tab, then I don't have
 to know all the names.
 
-00:05:15.880 --> 00:05:18.440
-You see that Django projects
+00:05:15.790 --> 00:05:18.390
+You see that Django Projects
 is one of my folders.
 
-00:05:18.440 --> 00:05:22.520
+00:05:18.390 --> 00:05:22.450
 And if it's unique,
 it completes it for it.
 
-00:05:22.520 --> 00:05:25.300
-So as I'm typing,
-if I need to complete a file name
+00:05:22.450 --> 00:05:23.620
+So I'm hyping,
 
-00:05:25.300 --> 00:05:27.480
-or a folder name,
-I can use the tab key.
+00:05:23.620 --> 00:05:26.090
+if I need to complete a
+file name or a folder name,
 
-00:05:27.480 --> 00:05:31.320
+00:05:26.090 --> 00:05:27.930
+I can use the Tab key.
+
+00:05:27.930 --> 00:05:30.015
 The other thing about this,
+
+00:05:30.015 --> 00:05:31.450
 if I do a pwd,
 
-00:05:31.320 --> 00:05:34.680
+00:05:31.450 --> 00:05:34.600
 you can see now I'm in
-home dj4e Django projects,
+/home/dj4e/django_projects,
 
-00:05:34.680 --> 00:05:36.160
-and it's given me a context, right?
+00:05:34.600 --> 00:05:36.170
+and it's giving me a context.
 
-00:05:36.160 --> 00:05:37.320
+00:05:36.170 --> 00:05:37.310
 I'm still in my home directory,
 
-00:05:37.320 --> 00:05:39.720
-but now I'm going down into folders
+00:05:37.310 --> 00:05:38.790
+but now I'm going down into
 
-00:05:39.720 --> 00:05:42.280
-and directories and files.
+00:05:38.790 --> 00:05:41.710
+folders and directories and files.
 
-00:05:42.280 --> 00:05:44.360
-Now, if I type the command cd,
+00:05:41.710 --> 00:05:44.590
+Now, if I type the command CD,
 
-00:05:44.360 --> 00:05:47.160
-it will go back to
-my home directory,
+00:05:44.590 --> 00:05:47.690
+it will go back to my home
+directory because now I'm
 
-00:05:47.160 --> 00:05:49.760
-'cause now I'm down
-in a subdirectory,
+00:05:47.690 --> 00:05:50.590
+down in a subdirectory
+and I do a PW,
 
-00:05:49.760 --> 00:05:52.960
-and I do a pwd, and you see
-I'm back in my home directory.
+00:05:50.590 --> 00:05:52.710
+and you see I'm back
+in my home directory.
 
-00:05:52.960 --> 00:05:56.200
+00:05:52.710 --> 00:05:55.630
 Here's another trick that
 I really want you to learn.
 
-00:05:56.200 --> 00:05:57.880
-Up arrow, you can scroll.
+00:05:55.630 --> 00:05:58.430
+Up arrow. I'm up arrow,
 
-00:05:57.880 --> 00:06:00.880
-I'm up arrow, down arrow,
-up arrow, up arrow, up arrow.
+00:05:58.430 --> 00:06:00.770
+down arrow, up arrow,
+up arrow, up arrow.
 
-00:06:00.880 --> 00:06:04.480
-I can scroll up to a previous
-command and then hit enter,
+00:06:00.770 --> 00:06:03.090
+I can scroll up to a
+previous command and
 
-00:06:04.480 --> 00:06:06.120
-and then run it again.
+00:06:03.090 --> 00:06:05.730
+then hit Enter and
+then run it again.
 
-00:06:06.120 --> 00:06:09.000
-This will save you a
-bunch of time, okay?
+00:06:05.730 --> 00:06:08.225
+This will save you a bunch of time.
 
-00:06:09.000 --> 00:06:10.800
+00:06:08.225 --> 00:06:11.650
 So I'm sitting in this folder.
+So let's go back and take
 
-00:06:10.800 --> 00:06:13.340
-So let's go back and take a look
-at the other things I wanna cover.
+00:06:11.650 --> 00:06:14.050
+a look at the other
+things I want to cover.
 
-00:06:13.340 --> 00:06:19.380
-You can use the tilde
-on a cd command,
+00:06:14.660 --> 00:06:18.995
+You can use the tiled
+on a CD command.
 
-00:06:19.380 --> 00:06:21.360
-and you'll see that
-it's showing this tilde
+00:06:18.995 --> 00:06:21.100
+You'll see that it's
+showing this tiled
 
-00:06:21.360 --> 00:06:25.840
+00:06:21.100 --> 00:06:22.420
 in the current prompt,
-cd tilde slash django_projects
 
-00:06:25.840 --> 00:06:28.240
-, and that will go all
-the way up to the home
+00:06:22.420 --> 00:06:26.615
+cd tiled /jango_projects,
 
-00:06:28.240 --> 00:06:29.600
-directory and then
-work its way down.
+00:06:26.615 --> 00:06:27.940
+and that will go all the way up to
 
-00:06:29.600 --> 00:06:31.340
-So if you're like, where am I?
+00:06:27.940 --> 00:06:29.580
+the home directory and
+then work its way down.
 
-00:06:31.340 --> 00:06:33.540
-You can say, go to tilde slash,
+00:06:29.580 --> 00:06:31.060
+If you're like, Where am I,
 
-00:06:33.540 --> 00:06:36.700
-and then you know what
-that folder name is.
+00:06:31.060 --> 00:06:33.440
+you can say go to tiled slash,
 
-00:06:39.140 --> 00:06:41.560
-Let's see, do I have any
-files here I can remove?
+00:06:33.440 --> 00:06:39.500
+and then you know what that
+folder name is. Let's see.
 
-00:06:41.560 --> 00:06:43.820
-Let's go back into my
-home directory, do an ls,
+00:06:39.500 --> 00:06:41.280
+Do I have any files
+here I can remove?
 
-00:06:43.820 --> 00:06:45.120
-and see some files.
+00:06:41.280 --> 00:06:43.080
+Let's go back into
+my home directory,
 
-00:06:45.120 --> 00:06:47.960
-DB.zap, let's just get rid of it.
+00:06:43.080 --> 00:06:45.400
+do an ls and see some files.
 
-00:06:47.960 --> 00:06:49.800
-Rm db.zap.
+00:06:45.400 --> 00:06:47.935
+Db.zap. Let's just get rid of it,
 
-00:06:49.800 --> 00:06:53.420
-Boop, it's gone.
+00:06:47.935 --> 00:06:54.020
+rm db.zap. Boop, it's gone.
 
-00:06:53.420 --> 00:06:57.240
-Now we didn't put it in the
-trashcan, we removed it.
+00:06:54.020 --> 00:06:56.280
+Now we didn't put
+it in the trash can,
 
-00:06:57.240 --> 00:07:00.180
-It does it, so you'll notice
-that db.zap is no longer
+00:06:56.280 --> 00:06:57.780
+we removed it. It does it.
 
-00:07:00.180 --> 00:07:01.900
-in my list of files.
+00:06:57.780 --> 00:06:59.600
+So you'll notice that db.zap is
 
-00:07:01.900 --> 00:07:06.620
+00:06:59.600 --> 00:07:02.640
+no longer in my list of files.
+
+00:07:03.360 --> 00:07:06.220
 So be careful with the rm command,
 
-00:07:06.620 --> 00:07:08.740
+00:07:06.220 --> 00:07:09.610
 but it's quite powerful and useful.
 
-00:07:09.560 --> 00:07:12.480
-(clears throat)
+00:07:11.660 --> 00:07:17.990
+This grep command,
+grep searches all the files.
 
-00:07:12.480 --> 00:07:17.480
-So this grep command,
-grep searches all the files,
-
-00:07:17.480 --> 00:07:21.600
-so if you look, I've got lots
+00:07:17.990 --> 00:07:21.410
+If you look, I've got lots
 and lots and lots of files.
 
-00:07:21.600 --> 00:07:26.600
-And so I'm going to say grep
-minus r, that means recursive,
+00:07:21.410 --> 00:07:25.910
+I'm going to say, grep minus r,
 
-00:07:26.600 --> 00:07:31.440
-for a string autoscreatestar
+00:07:25.910 --> 00:07:27.730
+that means recursive for a string,
+
+00:07:27.730 --> 00:07:31.410
+I always create star
 in all my files.
 
-00:07:31.440 --> 00:07:33.720
-Now I got a lot of files here,
-so this is gonna be
+00:07:31.410 --> 00:07:32.950
+Now, I got a lot of files here,
 
-00:07:33.720 --> 00:07:37.000
-a long grep, but sometimes,
-and it works from the current
+00:07:32.950 --> 00:07:34.810
+so this is going to be a long grep.
 
-00:07:37.000 --> 00:07:40.280
-working directory,
-let me go into cd jengo projects.
+00:07:34.810 --> 00:07:36.550
+But sometimes it works
 
-00:07:40.280 --> 00:07:47.440
+00:07:36.550 --> 00:07:37.790
+from the current working directory.
+
+00:07:37.790 --> 00:07:41.050
+Let me go into cd django projects.
+
+00:07:41.440 --> 00:07:45.110
 And then let's go into,
-let's see if, no, let's go into my
 
-00:07:47.440 --> 00:07:52.200
-ads, chucklist, I think it
-might be called chucklist, yeah.
+00:07:47.990 --> 00:07:52.310
+I think it might be
+called Checklist.
 
-00:07:52.200 --> 00:07:54.960
-So this is one of my,
-you know, later we'll get this,
+00:07:53.010 --> 00:07:55.140
+Later, we'll get this. But I'm
 
-00:07:54.960 --> 00:07:57.720
-but I'm gonna run this grep command,
-and it's gonna find
+00:07:55.140 --> 00:07:56.480
+going to run this grep command,
 
-00:07:57.720 --> 00:08:02.720
-every example in every file
-in this folder and below,
+00:07:56.480 --> 00:07:59.540
+and it's going to find every example
 
-00:08:04.120 --> 00:08:07.440
-where the string
+00:07:59.540 --> 00:08:03.545
+in every file in this
+folder and below.
+
+00:08:03.545 --> 00:08:07.390
+Where the string
 autos_create exists.
 
-00:08:07.440 --> 00:08:10.920
-So that means grep minus
-r means recursively,
+00:08:07.390 --> 00:08:10.230
+So that means grep minus r means
 
-00:08:10.920 --> 00:08:14.400
-go deep and down the tree,
-autos_create is whatever
+00:08:10.230 --> 00:08:12.645
+recursively go in down the tree.
 
-00:08:14.400 --> 00:08:17.920
-string you wanna put in,
-and then star means all the files,
+00:08:12.645 --> 00:08:15.650
+Autos_create is whatever
+string you want to put in.
 
-00:08:17.920 --> 00:08:20.600
+00:08:15.650 --> 00:08:17.790
+And then star means all the files,
+
+00:08:17.790 --> 00:08:20.210
 but then it recursively
 goes through all the files.
 
-00:08:20.600 --> 00:08:23.240
+00:08:20.210 --> 00:08:22.990
 And so you will see,
-oh, I didn't have that.
+Oh, I didn't have that.
 
-00:08:23.240 --> 00:08:28.240
-Let's see, autoscreatestar,
-let's look for the word,
+00:08:22.990 --> 00:08:26.830
+Let's see. Autos create.
 
-00:08:28.240 --> 00:08:31.160
-I don't know, model.
-
-00:08:31.160 --> 00:08:35.000
+00:08:26.830 --> 00:08:31.280
 Let's look for the word model
+
+00:08:31.660 --> 00:08:35.860
 in all of these files and below.
+Oh, so there you go.
 
-00:08:35.000 --> 00:08:36.160
-So there you go.
-
-00:08:36.160 --> 00:08:40.480
+00:08:35.860 --> 00:08:40.420
 So now I can see that
-this is the file.
+this is the files.
 
-00:08:40.480 --> 00:08:43.400
-Some of these files
-like pycache are junk,
+00:08:40.420 --> 00:08:45.100
+Some of these files like
+pycache or junk, but let's see.
 
-00:08:43.400 --> 00:08:46.080
-but, you know, let's see,
-where have I got a model
+00:08:45.100 --> 00:08:47.590
+Wherever got a model
+in my file right there.
 
-00:08:46.080 --> 00:08:48.240
-in my file, right there.
+00:08:47.590 --> 00:08:52.980
+Adds four. It shows me the
+file name and the string.
 
-00:08:48.240 --> 00:08:51.320
-Ads for, so there's this,
-it shows me the file name
+00:08:52.980 --> 00:08:55.100
+Usually what you're
+looking for is maybe
 
-00:08:51.320 --> 00:08:54.840
-and the string,
-and usually what you're looking for
+00:08:55.100 --> 00:08:56.280
+a typographical error that
 
-00:08:54.840 --> 00:08:56.720
-is maybe a typographical
-error that you've seen
+00:08:56.280 --> 00:08:57.960
+you've seen in an error message.
 
-00:08:56.720 --> 00:08:58.240
-in an error message.
+00:08:57.960 --> 00:08:59.820
+So that's the shell interface.
 
-00:08:58.240 --> 00:09:00.200
-So that's the shell
-interface, and again,
+00:08:59.820 --> 00:09:01.060
+Again, part of what
+I'm going to want to
 
-00:09:00.200 --> 00:09:02.880
-part of what I wanna show
-you is for you to know
+00:09:01.060 --> 00:09:02.400
+show you is for you to
 
-00:09:02.880 --> 00:09:04.320
-when you're talking to the shell,
+00:09:02.400 --> 00:09:03.680
+know when you're talking to
 
-00:09:04.320 --> 00:09:06.080
-'cause you're not always
-talking to the shell.
+00:09:03.680 --> 00:09:05.880
+the shell because you're not
+always talking to the shell.
 
-00:09:06.080 --> 00:09:07.640
-If it ends in a dollar sign prompt,
+00:09:05.880 --> 00:09:07.640
+If it ends in dollar sign prompt,
 
-00:09:07.640 --> 00:09:09.120
+00:09:07.640 --> 00:09:09.100
 usually you're talking to the shell.
 
-00:09:09.120 --> 00:09:10.960
-So let's take a look at
-what it might look like
+00:09:09.100 --> 00:09:10.520
+Let's take a look at what it might
 
-00:09:10.960 --> 00:09:13.240
-in different situations.
+00:09:10.520 --> 00:09:12.780
+look like in different situations.
 
-00:09:13.240 --> 00:09:16.080
-So sometimes you just
-run Python interactively,
+00:09:12.780 --> 00:09:16.000
+Sometimes you just run
+Python interactively.
 
-00:09:16.080 --> 00:09:17.440
-and if you've taken a Python course,
+00:09:16.000 --> 00:09:17.420
+And if you've taken a Python course,
 
-00:09:17.440 --> 00:09:21.560
-this is the REPL,
-the re-evaluate something loop.
+00:09:17.420 --> 00:09:19.300
+this is the repel,
 
-00:09:21.560 --> 00:09:24.560
-So you just type Python,
+00:09:19.300 --> 00:09:22.150
+the read evaluate something loop.
 
-00:09:24.560 --> 00:09:26.160
+00:09:22.150 --> 00:09:24.340
+So you just type Python
+
+00:09:24.340 --> 00:09:26.180
 and it's running
 Python interactively.
 
-00:09:26.160 --> 00:09:29.040
-Now you're still sitting
-in a prompt, okay?
+00:09:26.180 --> 00:09:28.710
+Now, you're still
+sitting at a prompt.
 
-00:09:30.240 --> 00:09:32.320
+00:09:29.240 --> 00:09:32.260
 And so now that's
 not the same thing.
 
-00:09:32.320 --> 00:09:33.800
-That's not Linux talking to you,
+00:09:32.260 --> 00:09:33.780
+That's not Linux talking to you.
 
-00:09:33.800 --> 00:09:35.200
-that's Python talking to you.
+00:09:33.780 --> 00:09:35.260
+That's Python talking to you.
 
-00:09:35.200 --> 00:09:37.240
+00:09:35.260 --> 00:09:37.200
 You're running the
 command Python on Linux,
 
-00:09:37.240 --> 00:09:39.720
+00:09:37.200 --> 00:09:39.500
 and that Python command
 is asking for input.
 
-00:09:39.720 --> 00:09:41.920
+00:09:39.500 --> 00:09:42.725
 So it expects you to type Python.
 
-00:09:41.920 --> 00:09:45.560
-Hello world, of course we're
-gonna type hello world,
+00:09:42.725 --> 00:09:45.280
+Of course we're going
+to type Hello World.
 
-00:09:45.560 --> 00:09:49.880
-and that reads the Python,
+00:09:45.280 --> 00:09:47.100
+And that reads the Python,
+
+00:09:47.100 --> 00:09:49.440
 parses it, and then executes it.
 
-00:09:49.880 --> 00:09:52.160
-Now if you're in
+00:09:49.440 --> 00:09:52.140
+Now, if you're in
 this and you type ls,
 
-00:09:52.160 --> 00:09:54.640
-it's like I don't know what to do,
+00:09:52.140 --> 00:09:53.500
+it's like, I don't know what to do,
+
+00:09:53.500 --> 00:09:54.565
 I have no idea.
 
-00:09:54.640 --> 00:09:56.840
-PWD, I have no idea
-what you're doing,
+00:09:54.565 --> 00:09:56.240
+pwd, I have no idea
 
-00:09:56.840 --> 00:09:58.440
-'cause you're not in the shell.
+00:09:56.240 --> 00:09:58.200
+what you're doing because
+you're not in the shelf.
 
-00:09:58.440 --> 00:10:00.040
+00:09:58.200 --> 00:09:59.720
 So students come to me and go like,
 
-00:10:00.040 --> 00:10:03.080
-I keep typing PWD and it's
-giving me name errors.
+00:09:59.720 --> 00:10:01.240
+I keep typing PWD,
 
-00:10:03.080 --> 00:10:06.080
-Like, well, that's 'cause you're
+00:10:01.240 --> 00:10:03.170
+and it's giving me name errors.
+
+00:10:03.170 --> 00:10:05.820
+Well, that's because you're
 in Python, not in the shell.
 
-00:10:06.080 --> 00:10:08.440
+00:10:05.820 --> 00:10:08.030
 So you have to know how to exit.
 
-00:10:08.440 --> 00:10:11.760
-And you do that with quit,
-open paren, close paren, enter.
+00:10:08.030 --> 00:10:10.115
+You do that with quit open parenth,
 
-00:10:11.760 --> 00:10:15.160
-And now you're back to the
-happy little dollar sign prompt,
+00:10:10.115 --> 00:10:11.800
+close parenth, Enter.
 
-00:10:15.160 --> 00:10:17.960
-and now you can say PWD
-and it will work, right?
+00:10:11.800 --> 00:10:15.160
+Now you're back to the happy
+little dollar sign prompt.
 
-00:10:17.960 --> 00:10:21.960
-So part of it is recognizing
-what you're interacting with
+00:10:15.160 --> 00:10:17.760
+Now you can say pwd,
+and it will work.
 
-00:10:21.960 --> 00:10:24.720
-based on what the
-prompt looks like, okay?
+00:10:17.760 --> 00:10:20.480
+Part of it is
+recognizing what you're
 
-00:10:24.720 --> 00:10:26.800
-So that's the Python interface.
+00:10:20.480 --> 00:10:24.220
+interacting with based on
+what the prompt looks like.
 
-00:10:26.800 --> 00:10:31.800
-Now, if you end up with a more
-than one line Python statement
+00:10:24.220 --> 00:10:26.440
+That's the Python interface.
 
-00:10:31.800 --> 00:10:36.200
-that the three chevrons prompts
-turns into a dot, dot, dot,
+00:10:26.440 --> 00:10:28.780
+Now, if you end up with
 
-00:10:36.200 --> 00:10:37.520
-and let me show you how that works.
+00:10:28.780 --> 00:10:33.160
+a more than one line
+Python statement,
 
-00:10:37.520 --> 00:10:41.680
-So I'm gonna run Python again,
+00:10:33.160 --> 00:10:36.200
+three Chevron's prompts
+turns into a dot dot dot.
+
+00:10:36.200 --> 00:10:37.760
+Let me show you that works. So I'm
+
+00:10:37.760 --> 00:10:38.920
+going to run Python again.
+
+00:10:38.920 --> 00:10:41.280
 I'm just cursoring up Python,
 
-00:10:41.680 --> 00:10:46.680
+00:10:41.280 --> 00:10:47.460
 and I can say for i
-in range five, colon.
+in range(5), colon.
 
-00:10:46.680 --> 00:10:50.760
-Now you see that the prompt is
-turned into a dot, dot, dot,
+00:10:47.460 --> 00:10:48.980
+Now, you'll see that the prompt has
 
-00:10:50.760 --> 00:10:52.960
-and I have to do an indent,
-of course, one, two, three,
+00:10:48.980 --> 00:10:50.540
+turned into a dot dot dot.
 
-00:10:52.960 --> 00:10:57.960
-four, five, print i,
-and it's still thinking
+00:10:50.540 --> 00:10:52.660
+I have to do it in dent
+of course, one, two,
 
-00:10:57.960 --> 00:10:59.240
-that I'm in this for loop.
+00:10:52.660 --> 00:10:55.700
+three, four, five, print I.
 
-00:10:59.240 --> 00:11:01.880
-And so it's saying, are you still
-doing more stuff in the for loop?
+00:10:55.700 --> 00:10:59.240
+And it's still thinking
+that I'm in this four loop.
 
-00:11:01.880 --> 00:11:03.240
+00:10:59.240 --> 00:11:00.420
+And so it's saying, Are you still
+
+00:11:00.420 --> 00:11:01.680
+doing more stuff in the four loop?
+
+00:11:01.680 --> 00:11:03.320
 I could put another
-line in this for loop.
+line in this four loop.
 
-00:11:03.240 --> 00:11:07.440
+00:11:03.320 --> 00:11:08.010
 I could say print second line.
 
-00:11:07.440 --> 00:11:11.480
+00:11:08.010 --> 00:11:11.430
 And then I can hit
 the enter and say,
 
-00:11:11.480 --> 00:11:12.760
-I'm done with the for loop.
+00:11:11.430 --> 00:11:12.830
+I'm done with the four loop.
 
-00:11:12.760 --> 00:11:15.080
-And then we'll actually
-read the for loop,
+00:11:12.830 --> 00:11:14.130
+Then we'll actually read
 
-00:11:15.080 --> 00:11:17.280
-run the for loop,
-execute it five times
+00:11:14.130 --> 00:11:16.070
+the four loop, run the four loop,
 
-00:11:17.280 --> 00:11:19.440
-with i being zero,
-one, two, three, four,
+00:11:16.070 --> 00:11:18.570
+execute it five times with
+I being zero, one, two,
 
-00:11:19.440 --> 00:11:21.560
+00:11:18.570 --> 00:11:21.310
+three, four,
 but the body loop has two things.
 
-00:11:21.560 --> 00:11:24.040
-And then when it's done with
-this sort of continuation,
+00:11:21.310 --> 00:11:23.950
+And then when it's done
+with this continuation,
 
-00:11:24.040 --> 00:11:27.080
-dot, dot, dot is like,
-I need more, I'm not done yet.
+00:11:23.950 --> 00:11:26.290
+dot dot dot is like, I need more.
 
-00:11:27.080 --> 00:11:29.400
-Whatever you typed,
-it's not finished.
+00:11:26.290 --> 00:11:29.070
+I'm not done yet. Whatever
+you typed, it's not finished.
 
-00:11:29.400 --> 00:11:31.960
+00:11:29.070 --> 00:11:31.890
 Now I'm back to the
-standard Chevron prompt,
+standard shell prompt
 
-00:11:31.960 --> 00:11:33.720
-at which case I would type quit.
+00:11:31.890 --> 00:11:34.235
+at which case, I would type Quit.
 
-00:11:33.720 --> 00:11:37.440
+00:11:34.235 --> 00:11:36.750
 And now I'm back to
-the shell prompt, see?
+the shell prompt.
 
-00:11:37.440 --> 00:11:38.760
-The whole idea is to
-be able to record,
+00:11:36.750 --> 00:11:39.230
+See? The whole idea is
+to be able to recognize,
 
-00:11:38.760 --> 00:11:41.320
-it's like, don't get
-lost because it's asking,
+00:11:39.230 --> 00:11:43.850
+don't get lost because you're
+talking to the wrong thing.
 
-00:11:41.320 --> 00:11:42.960
-you're talking to the wrong thing.
+00:11:43.850 --> 00:11:46.410
+So that's one thing.
 
-00:11:42.960 --> 00:11:46.360
-Okay, so that's one thing.
-
-00:11:46.360 --> 00:11:50.560
+00:11:46.410 --> 00:11:50.510
 Now, later we'll have you
-talking to your database,
+talking to your database.
 
-00:11:50.560 --> 00:11:53.000
-and SQLite is one of the
+00:11:50.510 --> 00:11:53.030
+And SQLite is one of the
 databases that we use.
 
-00:11:53.000 --> 00:11:57.600
-And so we can, I'm gonna go
-back into my home directory,
+00:11:53.030 --> 00:11:57.485
+And so I'm going to go back
+into my home directory,
 
-00:11:57.600 --> 00:12:01.360
-cd pwd ls.
+00:11:57.485 --> 00:12:00.950
+cd, pwd, ls.
 
-00:12:01.360 --> 00:12:04.000
-And so we see this file db.sqlite3,
+00:12:00.950 --> 00:12:04.090
+And so we see this file db.sqlite3.
 
-00:12:04.000 --> 00:12:06.640
-that is where SQLite
+00:12:04.090 --> 00:12:06.670
+That is where SQLite
 stores its data.
 
-00:12:06.640 --> 00:12:08.200
-So the command is SQLite3,
+00:12:06.670 --> 00:12:07.935
+So the command is
 
-00:12:08.200 --> 00:12:12.480
-and then you give it as a parameter,
+00:12:07.935 --> 00:12:12.470
+sqlite3 and then you
+give it as a parameter,
 
-00:12:12.480 --> 00:12:16.480
-the name of the file,
-db.sqlite3, right?
+00:12:12.470 --> 00:12:15.910
+the name of the file, db.sqlite3.
 
-00:12:16.480 --> 00:12:18.360
-So that's gonna read that.
+00:12:15.910 --> 00:12:19.310
+That's going to read
+that and now you see
 
-00:12:18.360 --> 00:12:23.280
-And now you see the prompt has
-changed SQLite greater than.
+00:12:19.310 --> 00:12:23.010
+the prompt is changed
+to SQLite greater than.
 
-00:12:23.280 --> 00:12:26.360
-And that's because
-I can't say ls here.
+00:12:23.010 --> 00:12:25.955
+That's because I can't say ls here.
 
-00:12:26.360 --> 00:12:27.560
-It's like, what do you mean?
+00:12:25.955 --> 00:12:27.480
+It's like, What do you mean?
 
-00:12:27.560 --> 00:12:29.720
+00:12:27.480 --> 00:12:29.600
 This also shows the
 continuation prompt,
 
-00:12:29.720 --> 00:12:32.200
-because it expects commands to stop.
+00:12:29.600 --> 00:12:31.980
+because it expects commands to stop
 
-00:12:32.200 --> 00:12:37.200
-What is happening to me?
+00:12:31.980 --> 00:12:36.915
+what is happening to me.
 
-00:12:37.200 --> 00:12:39.680
+00:12:36.915 --> 00:12:39.660
 It just stays in this dot,
-dot, dot arrow.
+dot, dot, arrow,
 
-00:12:39.680 --> 00:12:44.680
-And that's because all SQL
-commands end in semicolon.
+00:12:39.660 --> 00:12:45.200
+and that's because all SQL
+commands and semicolon.
 
-00:12:44.680 --> 00:12:47.560
+00:12:45.200 --> 00:12:47.640
 And so it's just like,
 I haven't seen a semicolon yet,
 
-00:12:47.560 --> 00:12:49.240
+00:12:47.640 --> 00:12:49.000
 so you must still be typing.
 
-00:12:49.240 --> 00:12:53.240
-Now it's like, oh, you just,
-not only did you do some,
+00:12:49.000 --> 00:12:52.640
+Now, it's like, Oh,
+you just not only did you do.
 
-00:12:53.240 --> 00:12:56.120
+00:12:52.640 --> 00:12:54.500
 I finally got a semicolon,
+
+00:12:54.500 --> 00:12:58.340
 but it's still terrible SQL,
+structure query language.
 
-00:12:56.120 --> 00:12:58.280
-structured query language, okay?
+00:12:58.580 --> 00:13:01.610
+So this SQL or the dot,
 
-00:12:58.280 --> 00:13:03.640
-So this SQLite or the dot,
-dot, dot arrow, right?
+00:13:01.610 --> 00:13:03.450
+dot, dot, arrow,
 
-00:13:03.640 --> 00:13:06.960
-That is SQLite or the
-SQLite continuation,
+00:13:03.450 --> 00:13:05.370
+that is sqlite or
 
-00:13:06.960 --> 00:13:09.840
-'cause that's what we're dealing
-with with the dot, dot, dot.
+00:13:05.370 --> 00:13:07.050
+the sqlite continuation because
 
-00:13:09.840 --> 00:13:11.320
-And a lot of students get confused
+00:13:07.050 --> 00:13:09.510
+that's what we're dealing
+with dot, dot, dot.
 
-00:13:11.320 --> 00:13:13.840
-when they see that dot,
-dot, dot arrow,
+00:13:09.510 --> 00:13:10.870
+A lot of students get
 
-00:13:13.840 --> 00:13:15.600
-and then I'm like,
-just type a semicolon.
+00:13:10.870 --> 00:13:12.210
+confused when they
+see that dot, dot,
 
-00:13:15.600 --> 00:13:17.880
-They're like, yeah,
-I was just trying to get it to stop
+00:13:12.210 --> 00:13:14.370
+dot arrow, and I'm like,
 
-00:13:17.880 --> 00:13:21.000
-asking me stuff, okay?
+00:13:14.370 --> 00:13:16.150
+just type a semi colon,
+and they're like, Yeah,
 
-00:13:21.000 --> 00:13:23.320
-But, so that's not what you type.
+00:13:16.150 --> 00:13:19.930
+I was just trying to get
+it to stop asking me stuff.
 
-00:13:23.320 --> 00:13:25.640
+00:13:20.090 --> 00:13:22.990
+But that's not what you type.
+
+00:13:22.990 --> 00:13:25.530
 What we are going to
 type is a command.
 
-00:13:25.640 --> 00:13:27.760
+00:13:25.530 --> 00:13:27.410
 There's two kinds of commands.
 
-00:13:27.760 --> 00:13:30.560
+00:13:27.410 --> 00:13:30.570
 Dot tables is one kind of command.
 
-00:13:30.560 --> 00:13:32.200
-The commands that start with dot
+00:13:30.570 --> 00:13:33.410
+The commands that start with
+dot are actually commands
 
-00:13:32.200 --> 00:13:37.200
-are actually commands
+00:13:33.410 --> 00:13:37.140
 to SQLite to itself.
 
-00:13:37.200 --> 00:13:40.760
+00:13:37.140 --> 00:13:38.560
 And that dot table says,
-what tables are in this database?
 
-00:13:40.760 --> 00:13:45.160
+00:13:38.560 --> 00:13:41.240
+What tables are in this database?
+
+00:13:41.240 --> 00:13:44.620
 Oh, and this one
 doesn't have any tables.
 
-00:13:45.160 --> 00:13:46.440
-So I'm gonna get out of this one
+00:13:44.620 --> 00:13:46.160
+So I'm going to get out of
 
-00:13:46.440 --> 00:13:48.280
-and go into a database
-that has tables,
+00:13:46.160 --> 00:13:47.360
+this one and go into a database
 
-00:13:48.280 --> 00:13:50.320
-'cause this is the one
-in my home directory.
+00:13:47.360 --> 00:13:48.600
+that has tables because this
 
-00:13:50.320 --> 00:13:53.840
-And so I'm gonna say dot
-quit to get out of this.
+00:13:48.600 --> 00:13:50.280
+is the one in my home directory.
 
-00:13:53.840 --> 00:13:56.040
+00:13:50.280 --> 00:13:53.400
+And so I'm going to say,
+dot quit, get out of this.
+
+00:13:53.400 --> 00:13:54.980
 Ah, how do I get out, right?
-You'll notice I even had it.
 
-00:13:56.040 --> 00:13:58.080
-I don't even remember what this is.
+00:13:54.980 --> 00:13:56.180
+You'll notice I even had I
 
-00:13:58.080 --> 00:14:00.340
-So I'm gonna go into
-Django projects.
+00:13:56.180 --> 00:13:57.680
+don't even remember what this is.
 
-00:14:00.340 --> 00:14:03.160
-I'm gonna go into my site,
+00:13:57.680 --> 00:14:00.760
+So I'm going to go
+into django_projects.
 
-00:14:03.160 --> 00:14:05.400
+00:14:00.760 --> 00:14:02.835
+I'm going to go into mysite,
+
+00:14:02.835 --> 00:14:04.620
 which is the place you're
-gonna be working on doing LS,
+going to be working.
 
-00:14:05.400 --> 00:14:08.360
-and you'll see that I got
-a dbusqlite here as well.
+00:14:04.620 --> 00:14:06.120
+I do an ls, and you'll see that I
 
-00:14:08.360 --> 00:14:11.720
+00:14:06.120 --> 00:14:08.000
+got a dsqlite here as well.
+
+00:14:08.000 --> 00:14:11.660
 It's a different one because
 it is just a different one.
 
-00:14:11.720 --> 00:14:12.840
+00:14:11.660 --> 00:14:13.500
 I had one in my home directory,
+now I got one,
 
-00:14:12.840 --> 00:14:16.080
-now I got one two folders down
-in Django projects, my site.
+00:14:13.500 --> 00:14:16.980
+two folders down in
+django_projects, mysite.
 
-00:14:16.080 --> 00:14:22.280
-I keep hitting tab
-and then db.sqlite.
+00:14:18.190 --> 00:14:22.055
+Keeping tab and the db.sqlite.
 
-00:14:22.280 --> 00:14:24.320
-Now I'm gonna say dot tables,
+00:14:22.055 --> 00:14:24.145
+Now I'm going to say.tables,
 
-00:14:24.320 --> 00:14:25.760
-and I'm gonna have
+00:14:24.145 --> 00:14:25.800
+and I'm going to have
 a bunch of tables.
 
-00:14:25.760 --> 00:14:28.600
-Look at that,
+00:14:25.800 --> 00:14:28.420
+Look at that.
 I got a whole bunch of tables.
 
-00:14:28.600 --> 00:14:30.920
-And this is not exactly your code,
-this is my code.
+00:14:28.420 --> 00:14:30.180
+And this is not exactly your code.
 
-00:14:30.920 --> 00:14:33.120
-This is later in the semester.
+00:14:30.180 --> 00:14:32.675
+This is my code.
+This is later in this semester.
 
-00:14:33.120 --> 00:14:38.120
-But I can say select star from
-polls to underscore choice.
+00:14:32.675 --> 00:14:41.210
+But I can say,
+select star from plls2_choice.
 
-00:14:41.960 --> 00:14:44.680
-Now that is an SQL command,
+00:14:41.210 --> 00:14:43.300
+Now, that is an SQL command,
+
+00:14:43.300 --> 00:14:44.540
 and you'll learn about that later.
 
-00:14:44.680 --> 00:14:46.160
-It does end in a semicolon.
+00:14:44.540 --> 00:14:46.680
+It does end in a semicolon and
 
-00:14:46.160 --> 00:14:49.080
-It's got select as one of
-the things I could type,
+00:14:46.680 --> 00:14:50.420
+select is one of the things
+I could type update, delete.
 
-00:14:49.080 --> 00:14:50.840
-update, delete.
-
-00:14:50.840 --> 00:14:53.400
+00:14:50.420 --> 00:14:54.005
 We'll learn a bit of SQL
 as the course progresses.
 
-00:14:53.400 --> 00:14:56.860
+00:14:54.005 --> 00:14:56.750
 Oh, I didn't type it right.
 
-00:14:56.860 --> 00:14:58.440
-But watch, I'm gonna
+00:14:56.750 --> 00:14:58.390
+But watch. I'm going to
 use the up arrow key.
 
-00:14:58.440 --> 00:15:02.360
-Up arrow, back, back, back,
-back, back, back, back, back.
+00:14:58.390 --> 00:14:59.790
+Up arrow, back,
 
-00:15:02.360 --> 00:15:05.620
-Oh, for polls, two choice, boom.
+00:14:59.790 --> 00:15:01.910
+back, back, back, back,
+back, back, back, back.
 
-00:15:05.620 --> 00:15:07.360
+00:15:01.910 --> 00:15:05.270
+Oh, for plls2 choice, boom.
+
+00:15:05.270 --> 00:15:07.270
 So that's the two lines
 that are in there.
 
-00:15:07.360 --> 00:15:11.000
-And again, later you will
-understand what that is.
+00:15:07.270 --> 00:15:11.070
+And again, later,
+you will understand what that is.
 
-00:15:11.000 --> 00:15:12.840
+00:15:11.070 --> 00:15:12.910
 And then to get out of this,
-I type dot quit,
+I type.quit,
 
-00:15:12.840 --> 00:15:14.180
+00:15:12.910 --> 00:15:16.385
 which is different than the Python,
+which is (quit).
 
-00:15:14.180 --> 00:15:16.540
-which is quit, open,
-paren, close, paren.
+00:15:16.385 --> 00:15:17.870
+So you got to remember that if
 
-00:15:16.540 --> 00:15:19.400
-So you gotta remember that if
+00:15:17.870 --> 00:15:19.670
 you're in one of these things,
 
-00:15:19.400 --> 00:15:23.300
+00:15:19.670 --> 00:15:23.150
 you got to get out of that.
 
-00:15:23.300 --> 00:15:27.520
-Okay, so that's another thing.
+00:15:23.690 --> 00:15:26.850
+So that's another thing.
 
-00:15:27.520 --> 00:15:29.400
+00:15:26.850 --> 00:15:30.730
 And there is the Django shell.
-
-00:15:29.400 --> 00:15:31.040
 And we'll use that later.
 
-00:15:31.040 --> 00:15:34.320
+00:15:30.730 --> 00:15:33.450
 And you can say,
-and so this has to work in a folder
+and so this has to work in
 
-00:15:34.320 --> 00:15:39.640
-that has the file manage.py in it.
+00:15:33.450 --> 00:15:39.650
+a folder that has the
+file manage.py in it,
 
-00:15:39.640 --> 00:15:42.120
-And that's basically
+00:15:39.650 --> 00:15:41.850
+and that's basically
 a Python project.
 
-00:15:42.120 --> 00:15:44.240
-And you have to run the manage.py.
+00:15:41.850 --> 00:15:47.970
+And you have to run the Python
 
-00:15:44.240 --> 00:15:51.080
-Python manage.py,
-that says run the manage.py file.
+00:15:47.970 --> 00:15:50.830
+manage.py that says
+Run the manage.py file,
 
-00:15:51.080 --> 00:15:53.760
-And then I'm gonna give it
-another command called shell.
+00:15:50.830 --> 00:15:52.030
+and then I'm going to give it
 
-00:15:53.760 --> 00:15:55.760
-So that says load up manage.py
+00:15:52.030 --> 00:15:53.510
+another command called Shell.
 
-00:15:55.760 --> 00:15:58.720
-and then drop me
-into a Django shell.
+00:15:53.510 --> 00:15:55.850
+So that says load up manage.py and
 
-00:15:58.720 --> 00:16:01.960
+00:15:55.850 --> 00:15:58.370
+then drop me into a Django shell.
+
+00:15:58.370 --> 00:16:01.715
 So you'll do a lot of things
-that say Python manage.py,
+to say Python manage.py,
 
-00:16:01.960 --> 00:16:04.220
-and like Python manage.py check,
+00:16:01.715 --> 00:16:04.245
+and Python manage.py check,
 
-00:16:04.220 --> 00:16:06.240
+00:16:04.245 --> 00:16:06.710
 which we check to see if
-there's something broken
+there's something broken in
 
-00:16:06.240 --> 00:16:10.200
-in our configuration for this
-application, for this project.
+00:16:06.710 --> 00:16:10.070
+configuration for this
+application for this project.
 
-00:16:10.200 --> 00:16:12.680
-And the answer is, oh,
+00:16:10.070 --> 00:16:12.410
+And the answer is, Oh,
 you're not broken, so that's good.
 
-00:16:12.680 --> 00:16:13.660
-But I wanna show you the shell
+00:16:12.410 --> 00:16:14.690
+But I want to show you the shell
+because I'm trying to show you
 
-00:16:13.660 --> 00:16:15.520
-because I'm trying to
-show you user interfaces
+00:16:14.690 --> 00:16:16.190
+user interfaces that you might get
 
-00:16:15.520 --> 00:16:19.240
-that you might get stuck into
-and how to get out of those.
+00:16:16.190 --> 00:16:18.770
+stuck into and how
+to get out of those.
 
-00:16:19.240 --> 00:16:23.320
-So now you notice that it looks
-exactly like the Python shell
+00:16:18.770 --> 00:16:21.130
+So now you notice that it
 
-00:16:23.320 --> 00:16:25.640
+00:16:21.130 --> 00:16:23.230
+looks exactly like the Python shell,
+
+00:16:23.230 --> 00:16:25.170
 and I can type Python commands.
 
-00:16:25.640 --> 00:16:27.520
-And you might say, okay,
+00:16:25.170 --> 00:16:27.350
+And you might say, Okay,
 what's the difference?
 
-00:16:27.520 --> 00:16:30.280
-I can type print hello world,
-and it says hello world.
+00:16:27.350 --> 00:16:29.630
+I can type Print Hello World,
+and it says,
 
-00:16:30.280 --> 00:16:33.000
-I can say quit, open,
-paren, close, paren.
+00:16:29.630 --> 00:16:32.695
+Hello World, I can say (quit).
 
-00:16:33.000 --> 00:16:36.200
+00:16:32.695 --> 00:16:36.370
 But what's happened is
-Python has run manage.py
+Python has run manage.py and
 
-00:16:36.200 --> 00:16:38.600
-and loaded your entire
+00:16:36.370 --> 00:16:38.490
+loaded your entire
 Django application
 
-00:16:38.600 --> 00:16:41.040
+00:16:38.490 --> 00:16:40.770
 into this Python instance.
 
-00:16:41.040 --> 00:16:43.240
+00:16:40.770 --> 00:16:42.910
 And so there are commands like,
 
-00:16:43.240 --> 00:16:44.940
-and let me find a command here.
+00:16:42.910 --> 00:16:45.550
+let me find a command here.
 
-00:16:44.940 --> 00:16:53.300
-Now this is a Python statement.
+00:16:50.430 --> 00:16:53.950
+Now, this is a Python statement.
 
-00:16:53.300 --> 00:16:57.660
-Now I think I gotta change this
+00:16:55.230 --> 00:16:57.570
+Now, I think I got to change this
 
-00:16:57.660 --> 00:16:59.360
+00:16:57.570 --> 00:16:59.310
 in this particular
-thing to be poles too.
+thing to be polls too.
 
-00:16:59.360 --> 00:17:00.860
-For yours, it'll be poles.
+00:16:59.310 --> 00:17:01.535
+For yours, it'll be polls.
 
-00:17:00.860 --> 00:17:03.460
-Yeah, so that ran a Python,
+00:17:01.535 --> 00:17:04.330
+That ran a Python, but it imported
 
-00:17:03.460 --> 00:17:06.700
-but it imported a bunch of
-code from my models.py file.
+00:17:04.330 --> 00:17:06.650
+a bunch of code from
+my models.py file,
 
-00:17:06.700 --> 00:17:09.160
-Again, later in the course, okay.
+00:17:06.650 --> 00:17:08.850
+again, later in the course.
 
-00:17:09.160 --> 00:17:14.160
-And then I can run a command
-to create an in-memory model
+00:17:08.850 --> 00:17:12.310
+Then I can run a command to create
 
-00:17:14.160 --> 00:17:17.100
-to create a brand new
+00:17:12.310 --> 00:17:14.530
+an in memory model to
+
+00:17:14.530 --> 00:17:17.510
+create a brand new
 question in this model.
 
-00:17:17.100 --> 00:17:20.720
+00:17:17.510 --> 00:17:20.650
 Oops, I didn't mean to do the quit.
 
-00:17:20.720 --> 00:17:24.360
-And so that actually,
-I mean, we can print q
+00:17:20.650 --> 00:17:26.435
+Actually, we can print
+Q to see what's in Q.
 
-00:17:24.360 --> 00:17:25.640
-to see what's in q.
+00:17:26.435 --> 00:17:28.670
+It's a question, and it's got
 
-00:17:25.640 --> 00:17:28.260
-Yeah, it's a question,
+00:17:28.670 --> 00:17:30.790
+the text of Hello World in.
+We could save it.
 
-00:17:28.260 --> 00:17:30.960
-and it's got the text to hello
-world in, we could save it.
+00:17:30.790 --> 00:17:32.690
+And so there are
+things you can do in
 
-00:17:30.960 --> 00:17:34.360
-And so there are things you
-can do in the Django shell
+00:17:32.690 --> 00:17:35.790
+the Django Shell that you
+can't do in the Python Shell,
 
-00:17:34.360 --> 00:17:35.720
-that you can't do
-in the Python shell,
+00:17:35.790 --> 00:17:37.210
+but it's a Python Shell plus
 
-00:17:35.720 --> 00:17:36.960
-but it's a Python shell
+00:17:37.210 --> 00:17:39.410
+a bunch of pre loaded Django stuff.
 
-00:17:36.960 --> 00:17:39.760
-plus a bunch of
-preloaded Django stuff.
-
-00:17:39.760 --> 00:17:42.640
+00:17:39.410 --> 00:17:42.130
 So you might have a
 continuation line,
 
-00:17:42.640 --> 00:17:46.360
-but then you leave by quit,
-open paren, close paren.
+00:17:42.130 --> 00:17:45.685
+but then you leave by (quit).
 
-00:17:46.360 --> 00:17:49.240
+00:17:45.685 --> 00:17:47.950
 And now we're back to
+
+00:17:47.950 --> 00:17:49.250
 the Linux command prompt
 
-00:17:49.240 --> 00:17:51.320
-because there's a dollar sign there.
+00:17:49.250 --> 00:17:51.155
+because there's the
+dollar sign sign there.
 
-00:17:51.320 --> 00:17:56.000
-ls -l pwd, all that
-Linux stuff is working.
+00:17:51.155 --> 00:17:53.705
+Ls-l, pwd,
 
-00:17:56.000 --> 00:17:58.560
+00:17:53.705 --> 00:17:55.990
+all that Linux stuff is working.
+
+00:17:55.990 --> 00:17:58.490
 And so that's basically
 my quick introduction.
 
-00:17:58.560 --> 00:18:01.320
+00:17:58.490 --> 00:18:01.190
 Again, you'll learn
 all this as we go.
 
-00:18:01.320 --> 00:18:03.040
+00:18:01.190 --> 00:18:03.795
 There's a lot more to it.
 
-00:18:03.040 --> 00:18:06.680
+00:18:03.795 --> 00:18:06.400
 And we'll give you
 each of these commands.
 
-00:18:06.680 --> 00:18:08.980
+00:18:06.400 --> 00:18:08.580
 You'll have whole sets
 of commands to do.
 
-00:18:08.980 --> 00:18:10.880
+00:18:08.580 --> 00:18:10.840
 And I just wanted
 you at this beginning
 
-00:18:10.880 --> 00:18:13.980
-to get a kind of a
-picture of what's going on
+00:18:10.840 --> 00:18:12.900
+to get a picture of
 
-00:18:13.980 --> 00:18:17.800
-in the command line interface,
-okay? Cheers.
-
-00:18:17.800 --> 00:18:20.380
-(upbeat music)
+00:18:12.900 --> 00:18:18.180
+what's going on in the command
+line interface. Cheers.

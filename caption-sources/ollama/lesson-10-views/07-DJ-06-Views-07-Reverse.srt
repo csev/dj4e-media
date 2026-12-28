@@ -1,0 +1,1359 @@
+1
+00:00:00,000 --> 00:00:02,460
+So now we're gonna take a
+quick look at URL mapping
+
+2
+00:00:02,460 --> 00:00:04,220
+and URL reversing.
+
+3
+00:00:04,220 --> 00:00:06,780
+This has to do with
+basically routing,
+
+4
+00:00:06,780 --> 00:00:10,100
+and it really allows
+us to generate links
+
+5
+00:00:10,100 --> 00:00:11,500
+from one page to another.
+
+6
+00:00:11,500 --> 00:00:12,800
+So we're in the middle of a page,
+
+7
+00:00:12,800 --> 00:00:14,760
+and we wanna make a link
+to a different page.
+
+8
+00:00:14,760 --> 00:00:17,260
+We gotta figure out what
+the string of that is.
+
+9
+00:00:17,260 --> 00:00:21,100
+So again, we're sitting here
+in the middle of our code,
+
+10
+00:00:21,100 --> 00:00:23,820
+we're in the views,
+and this URL mapping
+
+11
+00:00:23,820 --> 00:00:27,660
+is basically a set of
+functions that allow us
+
+12
+00:00:27,660 --> 00:00:30,240
+to read the urls.py, and in a way,
+
+13
+00:00:30,240 --> 00:00:31,820
+if all these functions didn't exist
+
+14
+00:00:31,820 --> 00:00:34,020
+that allowed us to read urls.py,
+
+15
+00:00:34,020 --> 00:00:35,820
+we would write a bunch
+of functions to do that,
+
+16
+00:00:35,820 --> 00:00:37,700
+and so these are just
+now part of Django,
+
+17
+00:00:37,700 --> 00:00:40,860
+and so often these
+are used in the view.
+
+18
+00:00:40,860 --> 00:00:41,900
+Sometimes they're actually used
+
+19
+00:00:41,900 --> 00:00:44,400
+right inside urls.py to come up.
+
+20
+00:00:44,400 --> 00:00:47,280
+So it's like,
+if you know the name of a view,
+
+21
+00:00:47,280 --> 00:00:48,940
+what would be the URL
+to get to that view?
+
+22
+00:00:48,940 --> 00:00:51,100
+And sometimes views have just a URL,
+
+23
+00:00:51,100 --> 00:00:53,380
+and sometimes they're
+a URL plus a parameter,
+
+24
+00:00:53,380 --> 00:00:55,180
+and that's all set up here.
+
+25
+00:00:55,180 --> 00:00:59,140
+And so it's like,
+give me a link to a view, please.
+
+26
+00:00:59,140 --> 00:01:02,020
+And then Django
+looks in the urls.py,
+
+27
+00:01:02,020 --> 00:01:03,980
+potentially across the applications,
+
+28
+00:01:03,980 --> 00:01:05,380
+and gives you that string.
+
+29
+00:01:05,380 --> 00:01:07,880
+And it's just to avoid
+hard-coding the strings.
+
+30
+00:01:07,880 --> 00:01:09,980
+It's really the idea.
+
+31
+00:01:09,980 --> 00:01:11,500
+And so this is just
+a common problem.
+
+32
+00:01:11,500 --> 00:01:14,440
+This is the documentation
+right from the Django website.
+
+33
+00:01:14,440 --> 00:01:15,780
+You don't wanna
+hard-code these things.
+
+34
+00:01:15,780 --> 00:01:19,700
+You actually can, but then
+if you rename an application,
+
+35
+00:01:19,700 --> 00:01:21,660
+the whole idea is you
+could make a Django project
+
+36
+00:01:21,660 --> 00:01:24,140
+that had four or five applications,
+
+37
+00:01:24,140 --> 00:01:25,260
+and then you could
+reuse some of those
+
+38
+00:01:25,260 --> 00:01:26,340
+in a different Django project
+
+39
+00:01:26,340 --> 00:01:27,540
+and add some more applications.
+
+40
+00:01:27,540 --> 00:01:30,140
+So you don't want these applications
+
+41
+00:01:30,140 --> 00:01:33,740
+to have too many
+hard-coded decisions.
+
+42
+00:01:33,740 --> 00:01:36,700
+And it might be easier to
+hard-code some of these things,
+
+43
+00:01:36,700 --> 00:01:41,100
+but it is actually, in the long run,
+
+44
+00:01:41,100 --> 00:01:42,900
+much easier from a
+maintenance perspective.
+
+45
+00:01:42,900 --> 00:01:45,300
+And so it's just a,
+it's better maintenance.
+
+46
+00:01:45,300 --> 00:01:47,940
+It's another don't repeat yourself,
+
+47
+00:01:47,940 --> 00:01:50,740
+or doing a table lookup rather
+than hard-coding strings.
+
+48
+00:01:50,740 --> 00:01:53,660
+It also lets you hunt
+around in your code
+
+49
+00:01:53,660 --> 00:01:55,260
+to see where it is
+that you're talking
+
+50
+00:01:55,260 --> 00:01:56,620
+to that other application,
+
+51
+00:01:56,620 --> 00:01:58,060
+'cause we're gonna
+do login eventually.
+
+52
+00:01:58,060 --> 00:01:59,380
+And login is another place.
+
+53
+00:01:59,380 --> 00:02:00,900
+It's not in our application,
+
+54
+00:02:00,900 --> 00:02:03,620
+but our application is gonna
+have to generate login URLs
+
+55
+00:02:03,620 --> 00:02:05,180
+by asking the login application,
+
+56
+00:02:05,180 --> 00:02:07,220
+hey, what's the URL to log in?
+
+57
+00:02:07,220 --> 00:02:08,660
+What's the URL to log out?
+
+58
+00:02:08,660 --> 00:02:11,380
+And that's where we'll
+mostly start doing this.
+
+59
+00:02:11,380 --> 00:02:12,500
+So I wanna talk about it now,
+
+60
+00:02:12,500 --> 00:02:14,340
+so when we get to login and log out,
+
+61
+00:02:14,340 --> 00:02:16,380
+you'll have that make
+more sense to you.
+
+62
+00:02:16,380 --> 00:02:17,860
+And it also is some of the stuff
+
+63
+00:02:17,860 --> 00:02:20,440
+that you're doing
+from the tutorials.
+
+64
+00:02:21,660 --> 00:02:23,820
+You're putting these
+reverse lookup things in,
+
+65
+00:02:23,820 --> 00:02:25,260
+and you may or may not
+know what they are.
+
+66
+00:02:25,260 --> 00:02:27,400
+And my goal here is to
+give you a little sense
+
+67
+00:02:27,400 --> 00:02:29,640
+of what really they're there for.
+
+68
+00:02:29,640 --> 00:02:31,580
+So let's take a look at an example.
+
+69
+00:02:31,580 --> 00:02:34,020
+So here we have our URLs.py.
+
+70
+00:02:34,020 --> 00:02:36,560
+And most of it, I mean,
+this is the application route,
+
+71
+00:02:36,560 --> 00:02:37,780
+so if you're looking in the samples,
+
+72
+00:02:37,780 --> 00:02:39,300
+it's in the route application.
+
+73
+00:02:39,300 --> 00:02:41,860
+The main thing that we've
+added is some names.
+
+74
+00:02:41,860 --> 00:02:45,060
+Names are here to
+look up these paths.
+
+75
+00:02:45,060 --> 00:02:47,420
+We don't really wanna look
+it up by this path mapping,
+
+76
+00:02:47,420 --> 00:02:49,020
+'cause that could actually change.
+
+77
+00:02:49,020 --> 00:02:53,380
+So we're basically saying
+this view in your views.py,
+
+78
+00:02:53,380 --> 00:02:56,220
+second view,
+is gonna be referenceable
+
+79
+00:02:56,220 --> 00:02:57,820
+by this second dash view.
+
+80
+00:02:57,820 --> 00:03:00,580
+I named them differently
+very much on purpose.
+
+81
+00:03:00,580 --> 00:03:04,740
+So here's what happens if you
+just go to the route/route,
+
+82
+00:03:04,740 --> 00:03:09,740
+the name of my application,
+it pulls up this main/html.
+
+83
+00:03:09,740 --> 00:03:11,340
+And so the first
+thing I wanna show you
+
+84
+00:03:11,340 --> 00:03:13,980
+is what a hard-coded URL looks like.
+
+85
+00:03:13,980 --> 00:03:16,620
+Now we know that blah, blah, blah,
+
+86
+00:03:16,620 --> 00:03:20,620
+samples/route/second is
+gonna go to that second view,
+
+87
+00:03:20,620 --> 00:03:22,220
+'cause the application's
+name is route
+
+88
+00:03:22,220 --> 00:03:24,300
+and the view name is second.
+
+89
+00:03:24,300 --> 00:03:25,620
+And that's good.
+
+90
+00:03:25,620 --> 00:03:27,580
+That will work,
+it's not gonna break,
+
+91
+00:03:27,580 --> 00:03:29,260
+but this is where
+you lose flexibility
+
+92
+00:03:29,260 --> 00:03:31,240
+as you try to recombine applications
+
+93
+00:03:31,240 --> 00:03:32,980
+from one into the other.
+
+94
+00:03:32,980 --> 00:03:37,100
+And so in a sense,
+what we're asking to do here
+
+95
+00:03:37,100 --> 00:03:39,980
+is we're going to instead
+use this URL utility.
+
+96
+00:03:39,980 --> 00:03:44,600
+And so in our template,
+we use curly brace percent,
+
+97
+00:03:44,600 --> 00:03:46,700
+and then we're running a utility
+
+98
+00:03:46,700 --> 00:03:49,820
+that's been plugged
+into the template system
+
+99
+00:03:49,820 --> 00:03:53,020
+that is like when we're
+running the URL function,
+
+100
+00:03:53,020 --> 00:03:55,420
+as it were, and we're
+gonna pass a string to it,
+
+101
+00:03:55,420 --> 00:03:58,220
+and that is within
+the route application,
+
+102
+00:03:58,220 --> 00:03:59,820
+the view that is named second view.
+
+103
+00:03:59,820 --> 00:04:03,980
+So that goes into this file,
+the route/route/urls.py,
+
+104
+00:04:03,980 --> 00:04:06,560
+read down the views until
+it finds second view,
+
+105
+00:04:06,560 --> 00:04:11,560
+and then it reverse-generates
+the path that works for that.
+
+106
+00:04:11,560 --> 00:04:14,580
+Now in this case, these two
+strings are gonna be the same,
+
+107
+00:04:14,580 --> 00:04:18,780
+and yes, that looks a little uglier,
+
+108
+00:04:18,780 --> 00:04:21,240
+but the key is that we
+can make changes here,
+
+109
+00:04:21,240 --> 00:04:24,660
+and this will not,
+the top one, route/second,
+
+110
+00:04:24,660 --> 00:04:26,180
+will not reflect the changes,
+
+111
+00:04:26,180 --> 00:04:27,600
+but if we're looking it up by name,
+
+112
+00:04:27,600 --> 00:04:29,500
+we can do all kinds of crazy things
+
+113
+00:04:29,500 --> 00:04:32,500
+and remap stuff quite naturally.
+
+114
+00:04:32,500 --> 00:04:35,180
+And so again,
+it's just this URL command,
+
+115
+00:04:35,180 --> 00:04:39,500
+the name of the view,
+the application, colon the view.
+
+116
+00:04:39,500 --> 00:04:42,400
+So this is what it looks like
+when it's all said and done.
+
+117
+00:04:42,400 --> 00:04:44,040
+There's no parameters to this.
+
+118
+00:04:44,040 --> 00:04:45,780
+So if you take a look at this,
+
+119
+00:04:45,780 --> 00:04:49,440
+this route/second view ends
+up under this hard-coded,
+
+120
+00:04:49,440 --> 00:04:51,780
+the route/second view,
+the hard-coded ones,
+
+121
+00:04:51,780 --> 00:04:54,340
+ends up under the string
+in the URL output,
+
+122
+00:04:54,340 --> 00:04:55,600
+I mean the page output.
+
+123
+00:04:55,600 --> 00:05:00,740
+We just see the,
+it's /route/first is the thing
+
+124
+00:05:00,740 --> 00:05:03,640
+that comes out from
+running the code URL
+
+125
+00:05:03,640 --> 00:05:05,560
+and passing route
+colon first view in,
+
+126
+00:05:05,560 --> 00:05:07,020
+so that's what it looks up.
+
+127
+00:05:07,020 --> 00:05:11,500
+And we can make a link,
+this is now an href,
+
+128
+00:05:11,500 --> 00:05:16,220
+and the actual path is
+sitting there in the href.
+
+129
+00:05:16,220 --> 00:05:18,820
+So now we're going
+to see how we do this
+
+130
+00:05:18,820 --> 00:05:20,900
+when we're going from one
+application to another.
+
+131
+00:05:20,900 --> 00:05:24,220
+So an application we're
+gonna look at in just a bit
+
+132
+00:05:24,220 --> 00:05:25,900
+is this thing called
+the generic views,
+
+133
+00:05:25,900 --> 00:05:28,020
+it's application called gview.
+
+134
+00:05:28,020 --> 00:05:30,140
+And we wanna make a link
+to that application,
+
+135
+00:05:30,140 --> 00:05:31,900
+and we know that
+there are two views.
+
+136
+00:05:31,900 --> 00:05:34,100
+There's a list view
+and a detail view.
+
+137
+00:05:34,100 --> 00:05:38,860
+And all we have to do is go
+take a look at the urls.py,
+
+138
+00:05:38,860 --> 00:05:41,300
+and we know that
+it's an application,
+
+139
+00:05:41,300 --> 00:05:43,740
+it's an application gview,
+and there's a,
+
+140
+00:05:43,740 --> 00:05:46,020
+this view has a name and
+that view has a name.
+
+141
+00:05:46,020 --> 00:05:49,780
+The view that is all the
+cats has got a name of cats,
+
+142
+00:05:49,780 --> 00:05:53,060
+and the view for a
+single cat is cat.
+
+143
+00:05:53,060 --> 00:05:56,580
+But the cat one takes a parameter,
+it's an integer number,
+
+144
+00:05:56,580 --> 00:05:59,780
+which is cat number 42 or whatever.
+
+145
+00:05:59,780 --> 00:06:02,820
+And so we're sitting here
+in the route application,
+
+146
+00:06:02,820 --> 00:06:05,500
+route application, main.html,
+
+147
+00:06:05,500 --> 00:06:08,220
+and we can now go create a URL
+
+148
+00:06:08,220 --> 00:06:11,580
+that actually is pointing
+to another application
+
+149
+00:06:11,580 --> 00:06:13,900
+and a view within that
+other application.
+
+150
+00:06:13,900 --> 00:06:16,660
+So this is a URL for gview cats,
+
+151
+00:06:16,660 --> 00:06:18,260
+and that'll just look it up.
+
+152
+00:06:18,260 --> 00:06:21,420
+So now we don't even have to
+know what the URL patterns are
+
+153
+00:06:21,420 --> 00:06:24,140
+inside of gview/cats.
+
+154
+00:06:24,140 --> 00:06:28,340
+Now, we can look at gview cat,
+which is this URL,
+
+155
+00:06:28,340 --> 00:06:30,100
+but you'll notice that
+this has a parameter,
+
+156
+00:06:30,100 --> 00:06:32,260
+and so we actually have
+to add a second parameter,
+
+157
+00:06:32,260 --> 00:06:33,980
+which is that 42 number.
+
+158
+00:06:33,980 --> 00:06:35,740
+And so this will generate the URL
+
+159
+00:06:35,740 --> 00:06:38,620
+straight to the detail
+page for a single cat.
+
+160
+00:06:38,620 --> 00:06:41,980
+Now, there's a lot of
+nice stuff about this.
+
+161
+00:06:41,980 --> 00:06:44,220
+So for example, if you omit this,
+
+162
+00:06:44,220 --> 00:06:47,180
+it's going to look this
+gview cat up and find it
+
+163
+00:06:47,180 --> 00:06:49,140
+and say, you know what,
+I'm supposed to have an integer,
+
+164
+00:06:49,140 --> 00:06:52,340
+and it'll blow up on you,
+right, if you get that wrong.
+
+165
+00:06:52,340 --> 00:06:55,860
+Or if you put a 42 on this one,
+on the gview cats,
+
+166
+00:06:55,860 --> 00:06:57,740
+you're not supposed to
+have a number on that.
+
+167
+00:06:57,740 --> 00:06:59,860
+But gview cat,
+you are supposed to have a number.
+
+168
+00:06:59,860 --> 00:07:03,340
+So this is one of the nice
+things about this reverse URL
+
+169
+00:07:03,340 --> 00:07:07,060
+lookup in that we can,
+there's some error checking
+
+170
+00:07:07,060 --> 00:07:10,220
+that goes on, 'cause if it
+could just blow up silently,
+
+171
+00:07:10,220 --> 00:07:12,340
+and in many ways,
+when the code blows up silently,
+
+172
+00:07:12,340 --> 00:07:15,460
+it's worse than blowing up
+in a spectacular fashion,
+
+173
+00:07:15,460 --> 00:07:17,940
+'cause if it blows up in
+a spectacular fashion,
+
+174
+00:07:17,940 --> 00:07:19,020
+you can fix it.
+
+175
+00:07:19,020 --> 00:07:22,700
+So this is what it looks like.
+
+176
+00:07:22,700 --> 00:07:26,860
+So this gview cats
+URL and gview cat 42,
+
+177
+00:07:26,860 --> 00:07:28,660
+this one that actually
+is the detail page
+
+178
+00:07:28,660 --> 00:07:32,740
+that demands a parameter,
+it constructs that just fine.
+
+179
+00:07:33,740 --> 00:07:35,020
+Okay?
+
+180
+00:07:35,020 --> 00:07:38,340
+So that's going from
+the route application
+
+181
+00:07:38,340 --> 00:07:42,820
+to the gview application.
+
+182
+00:07:42,820 --> 00:07:46,620
+Now, you can also,
+this is kind of subtle,
+
+183
+00:07:46,620 --> 00:07:49,420
+and we will need it when
+we start doing social login
+
+184
+00:07:49,420 --> 00:07:50,580
+using GitHub.
+
+185
+00:07:50,580 --> 00:07:53,580
+So I'll just mention it,
+'cause we're deep in it right now.
+
+186
+00:07:53,580 --> 00:07:58,380
+And so basically,
+this is actually the overall
+
+187
+00:07:58,380 --> 00:08:00,940
+dj4e samples URLs.py, and that's the one
+
+188
+00:08:00,940 --> 00:08:02,500
+that's pulling all
+the URLs together,
+
+189
+00:08:02,500 --> 00:08:05,460
+kind of in the same
+folder as settings.py.
+
+190
+00:08:05,460 --> 00:08:08,580
+And so you're pulling
+in a bunch of URLs,
+
+191
+00:08:08,580 --> 00:08:11,380
+and these live in an
+application of their own name,
+
+192
+00:08:11,380 --> 00:08:15,540
+but we can actually give them a
+name of our own to reference them.
+
+193
+00:08:15,540 --> 00:08:18,220
+So you can actually name them,
+you can reference them
+
+194
+00:08:18,220 --> 00:08:20,180
+with the name they
+were already given
+
+195
+00:08:20,180 --> 00:08:22,340
+by the application
+that we're talking to,
+
+196
+00:08:22,340 --> 00:08:23,460
+or we can say, you know what,
+
+197
+00:08:23,460 --> 00:08:27,020
+I'm gonna call these social colon,
+or nsroute colon.
+
+198
+00:08:27,020 --> 00:08:29,180
+So if we take this route application
+
+199
+00:08:29,180 --> 00:08:32,780
+and include all those URLs,
+and we're gonna use
+
+200
+00:08:32,780 --> 00:08:36,420
+a namespace of nsroute,
+you still can say route colon,
+
+201
+00:08:36,420 --> 00:08:38,340
+or you can also say nsroute.
+
+202
+00:08:38,340 --> 00:08:40,780
+And so you can see that
+in this example, right?
+
+203
+00:08:40,780 --> 00:08:43,300
+We can go to the
+second view of route,
+
+204
+00:08:43,300 --> 00:08:45,660
+or we can go to the
+second view of ns.
+
+205
+00:08:45,660 --> 00:08:48,620
+And so there's route,
+route is one way in,
+
+206
+00:08:48,620 --> 00:08:50,780
+but nsroute is our own way in,
+
+207
+00:08:50,780 --> 00:08:53,180
+in case we somewhere have
+an application named route
+
+208
+00:08:53,180 --> 00:08:54,020
+or something like that.
+
+209
+00:08:54,020 --> 00:08:58,900
+And so this allows for a
+second way to access these URLs
+
+210
+00:08:58,900 --> 00:09:00,700
+using a namespace.
+
+211
+00:09:00,700 --> 00:09:05,700
+And it's not in the urls.py
+in each application.
+
+212
+00:09:05,700 --> 00:09:09,380
+It is in the urls.py
+for the Django project.
+
+213
+00:09:09,380 --> 00:09:12,500
+So I just finished showing
+you all that in the templates,
+
+214
+00:09:12,500 --> 00:09:14,100
+but we can also do this in Python.
+
+215
+00:09:14,100 --> 00:09:16,820
+And we'll find that
+sometimes in like models.py
+
+216
+00:09:16,820 --> 00:09:20,180
+or views.py,
+or even sometimes in admin.py,
+
+217
+00:09:20,180 --> 00:09:22,980
+we'll need to sort of
+be able to find a view
+
+218
+00:09:22,980 --> 00:09:25,540
+in the same or another application
+
+219
+00:09:25,540 --> 00:09:28,060
+and automatically construct it.
+
+220
+00:09:28,060 --> 00:09:31,340
+Sometimes in the forms.py, we're gonna do it as well.
+
+221
+00:09:31,340 --> 00:09:35,580
+And so this, you tend to call
+this reverse or reverse lazy
+
+222
+00:09:35,580 --> 00:09:36,580
+to look these things up.
+
+223
+00:09:36,580 --> 00:09:39,940
+And the URL feature
+inside of the template
+
+224
+00:09:39,940 --> 00:09:43,460
+is pretty much just calling
+this reverse lazy automatically
+
+225
+00:09:43,460 --> 00:09:45,580
+'cause the parameters
+are kind of the same.
+
+226
+00:09:45,580 --> 00:09:47,380
+So we'll just,
+I just wanna show you how to do
+
+227
+00:09:47,380 --> 00:09:50,420
+some of those things that I
+just showed you in templates,
+
+228
+00:09:50,420 --> 00:09:54,860
+how you can do them
+in Python as well.
+
+229
+00:09:54,860 --> 00:09:56,020
+So here's the one in templates.
+
+230
+00:09:56,020 --> 00:09:58,460
+We just have this little
+plugin to a template
+
+231
+00:09:58,460 --> 00:09:59,940
+called the URL plugin.
+
+232
+00:09:59,940 --> 00:10:03,380
+It takes one parameter and
+looks up in the urls.py
+
+233
+00:10:03,380 --> 00:10:06,460
+of the first application,
+the URL name, first view.
+
+234
+00:10:06,460 --> 00:10:08,360
+Maybe there's parameters,
+in this case there's not,
+
+235
+00:10:08,360 --> 00:10:13,360
+and then it generates a path
+to that /route/first, right?
+
+236
+00:10:13,360 --> 00:10:16,180
+And so that's how you do it.
+
+237
+00:10:16,180 --> 00:10:19,220
+It's really under the covers
+calling this reverse lazy.
+
+238
+00:10:19,220 --> 00:10:21,500
+And so these reverse
+and reverse lazy
+
+239
+00:10:21,500 --> 00:10:26,500
+are from the Django.urls library.
+
+240
+00:10:26,500 --> 00:10:31,620
+And so in this view, there's
+nothing tricky about this view.
+
+241
+00:10:31,620 --> 00:10:32,900
+It's just a class-based view.
+
+242
+00:10:32,900 --> 00:10:35,900
+We have a get method,
+we pass in all the request stuff.
+
+243
+00:10:35,900 --> 00:10:37,740
+But basically we can
+call reverse lazy
+
+244
+00:10:37,740 --> 00:10:41,020
+and pass it the exact same string,
+this exact same string,
+
+245
+00:10:41,020 --> 00:10:43,480
+which is go into the
+gview application,
+
+246
+00:10:43,480 --> 00:10:45,880
+work your way down
+until you find the cats,
+
+247
+00:10:45,880 --> 00:10:47,580
+or go into the gview application,
+
+248
+00:10:47,580 --> 00:10:49,580
+go in and find the one for dogs,
+
+249
+00:10:49,580 --> 00:10:52,700
+or, in this case,
+this is the dog btail,
+
+250
+00:10:52,700 --> 00:10:55,300
+and it requires a number,
+and so this gview dog,
+
+251
+00:10:55,300 --> 00:10:59,100
+go find that one,
+and then the second parameter is 42,
+
+252
+00:10:59,100 --> 00:11:00,860
+so make me one for that.
+
+253
+00:11:00,860 --> 00:11:05,420
+And in Python, u, u2,
+and u3 are all just strings,
+
+254
+00:11:05,420 --> 00:11:08,100
+which I'm passing in
+through some context
+
+255
+00:11:08,100 --> 00:11:10,360
+under the variables x1, x2, and x3.
+
+256
+00:11:10,360 --> 00:11:13,560
+They're really lousy
+choices of variable names,
+
+257
+00:11:13,560 --> 00:11:15,020
+but I do that sometimes to point out
+
+258
+00:11:15,020 --> 00:11:16,380
+that they're arbitrary
+and capricious,
+
+259
+00:11:16,380 --> 00:11:18,100
+and all they have to do is match.
+
+260
+00:11:18,100 --> 00:11:21,660
+And so then like the x1
+matches in this substitution,
+
+261
+00:11:21,660 --> 00:11:23,420
+now we're just doing
+string substitutions,
+
+262
+00:11:23,420 --> 00:11:25,980
+which is different
+than calling the URL,
+
+263
+00:11:25,980 --> 00:11:27,900
+but it's still just
+a bunch of strings.
+
+264
+00:11:27,900 --> 00:11:31,140
+You called reverse lazy
+in your Python code,
+
+265
+00:11:31,140 --> 00:11:33,540
+and now you're just
+pulling that string into,
+
+266
+00:11:33,540 --> 00:11:34,980
+with double curly braces.
+
+267
+00:11:34,980 --> 00:11:40,220
+And so this is how
+it ultimately works.
+
+268
+00:11:40,220 --> 00:11:41,820
+We can, you know, we get these,
+
+269
+00:11:41,820 --> 00:11:43,880
+we're just showing how
+this output turns out,
+
+270
+00:11:43,880 --> 00:11:47,420
+where we go reverse lazy
+for gview cats, gview dogs,
+
+271
+00:11:47,420 --> 00:11:49,820
+or gview dog with an argument of 42.
+
+272
+00:11:49,820 --> 00:11:52,100
+We pass it in, we replace it,
+
+273
+00:11:52,100 --> 00:11:54,420
+and so this is how it
+prints out gview cats,
+
+274
+00:11:54,420 --> 00:11:58,340
+slash gview dogs,
+slash gview dog 42.
+
+275
+00:11:58,340 --> 00:12:02,320
+And so that's how that
+reversing works in Python.
+
+276
+00:12:02,320 --> 00:12:04,460
+And you'll see that
+certain situations,
+
+277
+00:12:04,460 --> 00:12:06,500
+whether you're like in a model,
+sometimes you're in a model,
+
+278
+00:12:06,500 --> 00:12:08,920
+it's very common in a model
+to wanna put something
+
+279
+00:12:08,920 --> 00:12:10,680
+about the reverse in it.
+
+280
+00:12:10,680 --> 00:12:15,680
+And the reverse lazy says delay
+until later to look it up.
+
+281
+00:12:15,740 --> 00:12:20,220
+So up next, we're gonna
+put this all together,
+
+282
+00:12:20,220 --> 00:12:23,460
+and ultimately start writing
+using the generic views,
+
+283
+00:12:23,460 --> 00:12:25,920
+because we're gonna look at
+list pages and detail pages,
+
+284
+00:12:25,920 --> 00:12:27,900
+and in time we're gonna
+look about delete pages
+
+285
+00:12:27,900 --> 00:12:29,100
+and update pages.
+
+286
+00:12:29,100 --> 00:12:31,340
+And Django has these
+wonderful features
+
+287
+00:12:31,340 --> 00:12:36,140
+that make it work really
+simply with very little code.
+
+288
+00:12:36,140 --> 00:12:37,300
+Well, we wanna talk about it,
+
+289
+00:12:37,300 --> 00:12:40,380
+because sometimes the
+less code you write,
+
+290
+00:12:40,380 --> 00:12:41,980
+the harder it is to understand.
+
+291
+00:12:41,980 --> 00:12:44,560
+(upbeat music)
+
+292
+00:12:45,740 --> 00:12:48,320
+(upbeat music)

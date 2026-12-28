@@ -1,0 +1,579 @@
+1
+00:00:00,000 --> 00:00:03,440
+I mentioned that JavaScript
+owns the document object model.
+
+2
+00:00:03,440 --> 00:00:06,000
+The document object
+model is what we see
+
+3
+00:00:06,000 --> 00:00:07,560
+when we're looking at the browser.
+
+4
+00:00:07,560 --> 00:00:08,840
+Our browser parses the HTML,
+
+5
+00:00:08,840 --> 00:00:10,400
+sometimes our JavaScript writes it,
+
+6
+00:00:10,400 --> 00:00:12,760
+and then creates this object,
+
+7
+00:00:12,760 --> 00:00:14,640
+we call the document object model,
+
+8
+00:00:14,640 --> 00:00:16,760
+which is then displayed to
+the user through a window.
+
+9
+00:00:16,760 --> 00:00:19,460
+A window is the subset of
+the document object model.
+
+10
+00:00:19,460 --> 00:00:22,420
+In whatever JavaScript we write,
+
+11
+00:00:22,420 --> 00:00:25,240
+we can read, manipulate,
+and update the DOM.
+
+12
+00:00:25,240 --> 00:00:26,920
+And as soon as the DOM is updated,
+
+13
+00:00:26,920 --> 00:00:30,120
+the user sees the updates
+through the window.
+
+14
+00:00:30,120 --> 00:00:32,520
+And we can also just
+go into the debugger
+
+15
+00:00:32,520 --> 00:00:36,280
+and directly manipulate
+the document object model.
+
+16
+00:00:36,280 --> 00:00:38,600
+So if we go back to the 01 noscript,
+
+17
+00:00:38,600 --> 00:00:40,440
+there's no JavaScript in here.
+
+18
+00:00:40,440 --> 00:00:44,120
+So you just go, it shows you
+a header and a paragraph,
+
+19
+00:00:44,120 --> 00:00:45,660
+and that's the
+document object model.
+
+20
+00:00:45,660 --> 00:00:48,960
+But you'll note that if you
+go into Inspect Element,
+
+21
+00:00:48,960 --> 00:00:51,340
+and then go into that paragraph tag,
+
+22
+00:00:51,340 --> 00:00:53,780
+you can change and
+add the word cool.
+
+23
+00:00:55,360 --> 00:00:57,960
+In a sense, the debugger
+is JavaScript, right?
+
+24
+00:00:57,960 --> 00:01:00,520
+And you can actually
+type JavaScript commands
+
+25
+00:01:00,520 --> 00:01:02,720
+into the debugger if
+you do the right thing.
+
+26
+00:01:02,720 --> 00:01:06,920
+But the debugger is owning
+
+27
+00:01:06,920 --> 00:01:08,460
+the document object model as well.
+
+28
+00:01:08,460 --> 00:01:11,160
+And so you simply can change
+the document object model.
+
+29
+00:01:11,160 --> 00:01:14,460
+And literally, it changes the UI,
+
+30
+00:01:14,460 --> 00:01:16,640
+but truly the document
+object model changes.
+
+31
+00:01:16,640 --> 00:01:17,960
+So you can take a,
+
+32
+00:01:17,960 --> 00:01:20,120
+you can even change the kind
+of a tag you're dealing with.
+
+33
+00:01:20,120 --> 00:01:21,720
+You could turn this
+into an anchor tag.
+
+34
+00:01:21,720 --> 00:01:23,200
+You could add some hrefs.
+
+35
+00:01:23,200 --> 00:01:26,320
+You can change the
+document object model.
+
+36
+00:01:26,320 --> 00:01:31,200
+You're displayed, it just,
+you change it and you see it.
+
+37
+00:01:31,200 --> 00:01:33,720
+Now, I mentioned this
+thing called the window.
+
+38
+00:01:33,720 --> 00:01:36,980
+There are two sort of
+foundational objects
+
+39
+00:01:36,980 --> 00:01:38,320
+in JavaScript in the browser.
+
+40
+00:01:38,320 --> 00:01:42,320
+There's the dom,
+and the dom is an abstraction.
+
+41
+00:01:42,320 --> 00:01:46,540
+It is a structured hierarchy
+of tags, we call them elements.
+
+42
+00:01:46,540 --> 00:01:50,120
+The window is how we see it.
+
+43
+00:01:50,120 --> 00:01:53,000
+So you can think of this picture
+that I've been showing you
+
+44
+00:01:53,000 --> 00:01:55,920
+with parsing the response,
+running some JavaScript
+
+45
+00:01:55,920 --> 00:01:58,560
+and tweaking the
+document object model
+
+46
+00:01:58,560 --> 00:02:01,000
+and showing it to the user.
+
+47
+00:02:01,000 --> 00:02:02,700
+And if you change the
+document object model,
+
+48
+00:02:02,700 --> 00:02:03,960
+it's immediately updated.
+
+49
+00:02:03,960 --> 00:02:07,440
+On the left, that's a kind
+of an oversimplification
+
+50
+00:02:07,440 --> 00:02:12,120
+because the way we actually
+view the document object model
+
+51
+00:02:12,120 --> 00:02:14,360
+is through the window.
+
+52
+00:02:14,360 --> 00:02:16,320
+The window is what's on your screen.
+
+53
+00:02:16,320 --> 00:02:20,160
+And probably the most easy
+way to demonstrate this
+
+54
+00:02:20,160 --> 00:02:22,600
+is to understand that
+the document object model
+
+55
+00:02:22,600 --> 00:02:26,240
+could be very large and the
+window could be very small.
+
+56
+00:02:26,240 --> 00:02:28,200
+And the document object
+model doesn't change
+
+57
+00:02:28,200 --> 00:02:31,160
+and you can resize the
+window back and forth.
+
+58
+00:02:31,160 --> 00:02:33,440
+So sometimes you see scroll bars.
+
+59
+00:02:33,440 --> 00:02:38,000
+The scroll bar is not a notion
+in the document object model,
+
+60
+00:02:38,000 --> 00:02:39,720
+it's a notion in the window.
+
+61
+00:02:39,720 --> 00:02:41,500
+The window has a certain height,
+
+62
+00:02:41,500 --> 00:02:44,880
+the document object model
+may or may not completely fit
+
+63
+00:02:44,880 --> 00:02:48,320
+in the window and that has
+to do with the window height
+
+64
+00:02:48,320 --> 00:02:50,320
+and so scroll bars.
+
+65
+00:02:50,320 --> 00:02:55,280
+And so for example,
+if you look at 06height.html,
+
+66
+00:02:55,280 --> 00:02:58,160
+all it does is puts out the header,
+puts out the paragraph
+
+67
+00:02:58,160 --> 00:03:02,000
+and then prints out window
+height and window width,
+
+68
+00:03:02,000 --> 00:03:04,500
+window.innerHeight
+and window.innerWidth.
+
+69
+00:03:04,500 --> 00:03:09,360
+These are the height of the window,
+
+70
+00:03:09,360 --> 00:03:10,640
+not the document object model,
+
+71
+00:03:10,640 --> 00:03:12,800
+but the window through
+which we're viewing it.
+
+72
+00:03:12,800 --> 00:03:16,440
+And so if you show this page
+with the debugger turned on
+
+73
+00:03:16,440 --> 00:03:19,160
+with a really tiny window,
+
+74
+00:03:19,160 --> 00:03:21,300
+it says that the height is 116.
+
+75
+00:03:21,300 --> 00:03:23,100
+If you make the window
+bigger and hit reload,
+
+76
+00:03:23,100 --> 00:03:25,000
+it says the height's 256.
+
+77
+00:03:25,000 --> 00:03:29,600
+So in JavaScript, we can ask
+questions about the window
+
+78
+00:03:29,600 --> 00:03:30,920
+and we can do things to the window.
+
+79
+00:03:30,920 --> 00:03:33,040
+One thing we could do is we
+could scroll it up and down
+
+80
+00:03:33,040 --> 00:03:35,800
+and that's actually a common
+thing to do in JavaScript.
+
+81
+00:03:35,800 --> 00:03:37,480
+If you have a big
+document object model
+
+82
+00:03:37,480 --> 00:03:40,120
+and you got a scroll window
+and you wanna show the user
+
+83
+00:03:40,120 --> 00:03:42,940
+a particular thing
+like go to bottom,
+
+84
+00:03:42,940 --> 00:03:46,420
+JavaScript can scroll the
+window down to the bottom
+
+85
+00:03:46,420 --> 00:03:50,200
+or up or down,
+I don't get those right very well,
+
+86
+00:03:50,200 --> 00:03:53,560
+but we can control the window.
+
+87
+00:03:53,560 --> 00:03:56,120
+In this case, we're simply
+asking it how tall you are
+
+88
+00:03:56,120 --> 00:03:58,560
+and how wide you are,
+but we can also control it.
+
+89
+00:03:58,560 --> 00:04:04,040
+And so if we take a look now
+and we make 07scroll.htm,
+
+90
+00:04:04,040 --> 00:04:07,320
+we can see that we have nine
+paragraphs and a header.
+
+91
+00:04:07,320 --> 00:04:09,280
+That is the actual content.
+
+92
+00:04:09,280 --> 00:04:13,960
+And if we have a tall window,
+we can see the whole document.
+
+93
+00:04:13,960 --> 00:04:15,660
+But if we make the window smaller,
+
+94
+00:04:15,660 --> 00:04:19,240
+then we can only see a subset
+of the document object model.
+
+95
+00:04:19,240 --> 00:04:21,520
+So the window height changes.
+
+96
+00:04:21,520 --> 00:04:23,200
+And if you look,
+you now have a scroll bar.
+
+97
+00:04:23,200 --> 00:04:24,480
+And what does the scroll bar do?
+
+98
+00:04:24,480 --> 00:04:27,400
+Well, it just takes and moves
+the document object model
+
+99
+00:04:27,400 --> 00:04:28,580
+up and down.
+
+100
+00:04:28,580 --> 00:04:31,160
+Well, it moves the part
+of the document object,
+
+101
+00:04:31,160 --> 00:04:33,760
+our view to the document
+object model up and down.
+
+102
+00:04:33,760 --> 00:04:36,300
+But if you're doing an inspect
+element in some browsers,
+
+103
+00:04:36,300 --> 00:04:38,680
+you will see that it's telling us
+
+104
+00:04:38,680 --> 00:04:40,720
+with little kind of annotations
+
+105
+00:04:40,720 --> 00:04:43,680
+that the body is being
+scrolled right now.
+
+106
+00:04:43,680 --> 00:04:47,000
+And up through paragraph
+four is overflowed
+
+107
+00:04:47,000 --> 00:04:50,800
+off the screen up and paragraph
+seven, eight, and nine
+
+108
+00:04:50,800 --> 00:04:53,120
+have overflowed and they've
+gone off the screen below.
+
+109
+00:04:53,120 --> 00:04:55,880
+Now, if you play with
+this and you resize it
+
+110
+00:04:55,880 --> 00:04:57,640
+and refresh it and
+resize it and refresh it,
+
+111
+00:04:57,640 --> 00:04:59,880
+you'll see this whole,
+I mean, you don't,
+
+112
+00:04:59,880 --> 00:05:01,480
+on the left, the whole thing shows
+
+113
+00:05:01,480 --> 00:05:04,980
+and so body is not indicated
+as the scrollable element.
+
+114
+00:05:04,980 --> 00:05:09,000
+And the headers not
+overflow, et cetera.
+
+115
+00:05:09,000 --> 00:05:10,320
+So you can play with this,
+
+116
+00:05:10,320 --> 00:05:12,480
+but play with it with
+different sizes, refresh it,
+
+117
+00:05:12,480 --> 00:05:15,160
+and then inspect element
+and watch how the scroll,
+
+118
+00:05:15,160 --> 00:05:17,680
+the overflow, and the scroll bar,
+
+119
+00:05:17,680 --> 00:05:19,160
+and in this case,
+I'm not printing out height,
+
+120
+00:05:19,160 --> 00:05:20,920
+but you would be
+seeing that the height
+
+121
+00:05:20,920 --> 00:05:22,680
+would actually change.
+
+122
+00:05:22,680 --> 00:05:25,320
+So one of the things
+that we're gonna do next
+
+123
+00:05:25,320 --> 00:05:28,520
+is we're gonna modify
+the document object model
+
+124
+00:05:28,520 --> 00:05:29,580
+in JavaScript.
+
+125
+00:05:29,580 --> 00:05:32,160
+(upbeat music)

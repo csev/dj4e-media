@@ -1,0 +1,917 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.680
+Hello, and welcome to another screen
+recording for Django for Everybody.
+
+00:00:05.680 --> 00:00:10.480
+In this one, we're going to
+play with the Bootstrap menu.
+
+00:00:10.480 --> 00:00:12.360
+So what's a Bootstrap menu?
+
+00:00:12.360 --> 00:00:16.270
+A Bootstrap menu is a common bit
+that's going to be on a whole
+
+00:00:16.270 --> 00:00:18.160
+different set of pages.
+
+00:00:18.160 --> 00:00:22.430
+So in this particular menu, we're
+going to have like a page one, a page
+
+00:00:22.430 --> 00:00:23.580
+two, a page three
+
+00:00:23.580 --> 00:00:28.120
+inside of a dropdown, and then we
+have kind of like a login dropdown.
+
+00:00:28.120 --> 00:00:32.300
+If I'm already logged in, I'll log
+out, and then it switches when I'm
+
+00:00:32.300 --> 00:00:37.120
+logged in. When I'm logged in,
+it shows my Gravatar.
+
+00:00:37.120 --> 00:00:47.780
+When I want to log in, I'll log in
+at csev dj4e-42, exclamation, come
+
+00:00:47.780 --> 00:00:54.120
+on. Actually, I think-- let's
+call this dj3, I think will work.
+
+00:00:54.120 --> 00:00:55.120
+Yeah.
+
+00:00:55.120 --> 00:00:58.970
+So that shows a little picture based
+on your email address, and so I'll
+
+00:00:58.970 --> 00:01:01.520
+show you how all these things work.
+
+00:01:01.520 --> 00:01:03.440
+But again, we're
+talking multiple pages.
+
+00:01:03.440 --> 00:01:09.650
+Now, the couple things you'll see
+is we are changing the highlight of
+
+00:01:09.650 --> 00:01:11.140
+this, and so if
+
+00:01:11.140 --> 00:01:16.640
+I was to do a view source, these
+are completely different pages.
+
+00:01:16.640 --> 00:01:24.730
+And what you see is on the highlighted
+one, page two is the highlighted
+
+00:01:24.730 --> 00:01:25.240
+one.
+
+00:01:25.240 --> 00:01:31.340
+I have a list tag for page one, and
+then a list tag class equals active
+
+00:01:31.340 --> 00:01:32.760
+for page two,
+
+00:01:32.760 --> 00:01:34.960
+and that's what makes
+this highlighted.
+
+00:01:34.960 --> 00:01:36.620
+So these are different pages.
+
+00:01:36.620 --> 00:01:40.150
+So in this menu, we have to know
+what current page we're on, so we can
+
+00:01:40.150 --> 00:01:41.320
+look at the request
+
+00:01:41.320 --> 00:01:42.320
+path.
+
+00:01:42.320 --> 00:01:46.380
+It's page two, so we know to
+put active on the page two one.
+
+00:01:46.380 --> 00:01:50.960
+So there'll be some logic
+inside this navigation bar.
+
+00:01:50.960 --> 00:01:55.020
+So let's take a look
+at some of the code.
+
+00:01:55.020 --> 00:01:58.940
+So I'm really going to
+do this all in templates.
+
+00:01:58.940 --> 00:02:04.597
+So you see I'm using template view
+in the urls.py, and I just have--
+
+00:02:04.597 --> 00:02:04.930
+I've
+
+00:02:04.930 --> 00:02:05.480
+got three
+
+00:02:05.480 --> 00:02:12.000
+pages that are all going to render the menu, main menu/mainmenu.html.
+
+00:02:12.000 --> 00:02:15.230
+And so there's nothing in the views
+of any importance, because I just
+
+00:02:15.230 --> 00:02:16.360
+got template view.
+
+00:02:16.360 --> 00:02:18.040
+that I'm using.
+
+00:02:18.040 --> 00:02:23.160
+So let's take a quick
+look at the actual menu.
+
+00:02:23.160 --> 00:02:27.130
+So it's really quite simple, because
+one of the things you're going to
+
+00:02:27.130 --> 00:02:27.840
+do is you're going
+
+00:02:27.840 --> 00:02:32.000
+to have these pages and lots of
+them, so you don't want all of this
+
+00:02:32.000 --> 00:02:33.320
+HTML that's needed
+
+00:02:33.320 --> 00:02:36.940
+for this header sitting
+in every one of the pages.
+
+00:02:36.940 --> 00:02:42.370
+So we will use the extends mechanism
+in a template to say, oh, let's go
+
+00:02:42.370 --> 00:02:44.560
+and grab basemenu.html
+
+00:02:44.560 --> 00:02:46.000
+and start with that.
+
+00:02:46.000 --> 00:02:48.320
+So we've been working
+with base bootstrap.
+
+00:02:48.320 --> 00:02:52.720
+And bootstrap uses all kinds of pages,
+but it doesn't have a menu, and
+
+00:02:52.720 --> 00:02:53.720
+it has areas that
+
+00:02:53.720 --> 00:02:54.720
+you can replace.
+
+00:02:54.720 --> 00:02:57.870
+We've been working with base bootstrap
+for a while, but now we want to
+
+00:02:57.870 --> 00:02:58.600
+do the menu.
+
+00:02:58.600 --> 00:03:02.768
+So what we're going to see is,
+instead of extending base bootstrap,
+
+00:03:02.768 --> 00:03:03.080
+we're
+
+00:03:03.080 --> 00:03:04.160
+going to extend
+
+00:03:04.160 --> 00:03:05.160
+base menu.
+
+00:03:05.160 --> 00:03:09.120
+And that's our own local file.
+
+00:03:09.120 --> 00:03:12.560
+So you'll note that base
+menu extends base bootstrap.
+
+00:03:12.560 --> 00:03:16.320
+And this is the same base bootstrap
+we've been using all along.
+
+00:03:16.320 --> 00:03:20.480
+And what it basically does, this app
+tags-- we'll talk about that in a
+
+00:03:20.480 --> 00:03:22.480
+second. That's how
+the Gravatar works.
+
+00:03:22.480 --> 00:03:26.200
+It is going to override
+this navbar block.
+
+00:03:26.200 --> 00:03:28.880
+And you'll see that this
+goes all the way down.
+
+00:03:28.880 --> 00:03:32.160
+That's just one big nav tag.
+
+00:03:32.160 --> 00:03:37.780
+And so the navbar comes in right
+here, right after we say div class
+
+00:03:37.780 --> 00:03:39.520
+equals container.
+
+00:03:39.520 --> 00:03:44.240
+And then we have this welcome, we
+have these flash messages, area for
+
+00:03:44.240 --> 00:03:45.440
+flash alerts.
+
+00:03:45.440 --> 00:03:49.030
+Those are the messages that say,
+congratulations, you added a file,
+
+00:03:49.030 --> 00:03:50.720
+congratulations, you deleted
+
+00:03:50.720 --> 00:03:51.720
+a file.
+
+00:03:51.720 --> 00:03:56.600
+And then the block content, and
+then the end of this container div.
+
+00:03:56.600 --> 00:04:02.600
+So block content is what
+we're going to override here.
+
+00:04:02.600 --> 00:04:09.080
+And a block navbar is what
+we're overriding in menu.
+
+00:04:09.080 --> 00:04:11.680
+So block navbar is
+being overwritten.
+
+00:04:11.680 --> 00:04:15.710
+So we have one template that extends
+another template that extends
+
+00:04:15.710 --> 00:04:16.640
+another template.
+
+00:04:16.640 --> 00:04:21.010
+And so we're, just like any kind of
+object-oriented, we're specializing
+
+00:04:21.010 --> 00:04:22.480
+and further specializing
+
+00:04:22.480 --> 00:04:23.640
+and further specializing.
+
+00:04:23.640 --> 00:04:26.840
+So bootstrap can be used
+with or without a menu.
+
+00:04:26.840 --> 00:04:35.200
+But then once we add the menu to base
+bootstrap, then we have base menu.
+
+00:04:35.200 --> 00:04:39.680
+So this is the top part of the page,
+and every page simply extends base
+
+00:04:39.680 --> 00:04:41.040
+menu, and then puts
+
+00:04:41.040 --> 00:04:42.440
+whatever content it is.
+
+00:04:42.440 --> 00:04:46.000
+It says just,
+I would like a menu here.
+
+00:04:46.000 --> 00:04:52.320
+So let's take a look at the menu.
+
+00:04:52.320 --> 00:04:56.360
+So the first thing you do is you go,
+I'm using bootstrap.
+
+00:04:56.360 --> 00:05:00.370
+So if you go read up on bootstrap,
+it'll tell you this is how you make
+
+00:05:00.370 --> 00:05:01.480
+a menu, and it tells
+
+00:05:01.480 --> 00:05:05.960
+you how to use the nav tag, and what
+classes to put on the nav tag, how
+
+00:05:05.960 --> 00:05:07.360
+the container works,
+
+00:05:07.360 --> 00:05:11.680
+and the header, and the brand,
+and all these little classes.
+
+00:05:11.680 --> 00:05:14.640
+I didn't make this up.
+
+00:05:14.640 --> 00:05:16.000
+This is what bootstrap said.
+
+00:05:16.000 --> 00:05:20.480
+This is how bootstrap makes it pretty
+and dark and curvy little things,
+
+00:05:20.480 --> 00:05:23.580
+and they all line up nice,
+et cetera, et cetera.
+
+00:05:23.580 --> 00:05:25.780
+So I had to read that.
+
+00:05:25.780 --> 00:05:30.620
+And so this pretty much is taken
+straight from some sample code, except
+
+00:05:30.620 --> 00:05:31.680
+for one little
+
+00:05:31.680 --> 00:05:36.320
+thing, and that is the mechanism
+by which I, on different pages, can
+
+00:05:36.320 --> 00:05:37.520
+highlight which
+
+00:05:37.520 --> 00:05:43.420
+page I'm on, which is a very common,
+something you want to do in menus.
+
+00:05:43.420 --> 00:05:49.460
+And so we have a UL tag, and the
+UL tag is this list of things, and
+
+00:05:49.460 --> 00:05:51.080
+then you have an
+
+00:05:51.080 --> 00:05:56.700
+LI, and what we're doing here,
+this is a weird little bit of Django
+
+00:05:56.700 --> 00:05:58.200
+template language.
+
+00:05:58.200 --> 00:06:03.270
+We are causing the URL function to
+be called with a parameter of menu
+
+00:06:03.270 --> 00:06:04.720
+colon main to give
+
+00:06:04.720 --> 00:06:06.860
+us a path.
+
+00:06:06.860 --> 00:06:09.800
+So boop, right?
+
+00:06:09.800 --> 00:06:12.040
+Menu colon main is slash menu.
+
+00:06:12.040 --> 00:06:17.080
+If you look at URLs, it's menu colon
+main is this view, and it's the
+
+00:06:17.080 --> 00:06:18.360
+path that's just
+
+00:06:18.360 --> 00:06:20.880
+slash menu.
+
+00:06:20.880 --> 00:06:25.550
+And so this is like an assignment
+statement in the Django template
+
+00:06:25.550 --> 00:06:27.420
+language, and it leaves
+
+00:06:27.420 --> 00:06:30.280
+the value in x, y, z.
+
+00:06:30.280 --> 00:06:32.740
+And now what I'm going to do is I'm
+going to put an if statement in,
+
+00:06:32.740 --> 00:06:33.520
+and all these if
+
+00:06:33.520 --> 00:06:36.271
+statements have been multi-lined,
+but you don't have to make a
+
+00:06:36.271 --> 00:06:36.760
+multi-line.
+
+00:06:36.760 --> 00:06:39.000
+That is an if statement.
+
+00:06:39.000 --> 00:06:43.690
+If request.getFullPath is equal
+to x, y, z, the variable I just
+
+00:06:43.690 --> 00:06:45.640
+computed, then emit class
+
+00:06:45.640 --> 00:06:46.640
+equals active.
+
+00:06:46.640 --> 00:06:48.900
+Otherwise, emit nothing.
+
+00:06:48.900 --> 00:06:53.560
+So again, now if we take a look at
+the source code, review the source
+
+00:06:53.560 --> 00:06:54.900
+of this, view the
+
+00:06:54.900 --> 00:07:00.700
+source of the menu, and we scroll
+down, we will see that the home has a
+
+00:07:00.700 --> 00:07:02.160
+class of active,
+
+00:07:02.160 --> 00:07:04.760
+and the other ones do not
+have a class of active.
+
+00:07:04.760 --> 00:07:08.550
+And that's why home has this little
+extra dark box, just to give a
+
+00:07:08.550 --> 00:07:09.720
+little clue to our
+
+00:07:09.720 --> 00:07:12.560
+user that that's the one
+that we're working with.
+
+00:07:12.560 --> 00:07:17.150
+And so this little pattern is repeated
+over and over to see if we're on
+
+00:07:17.150 --> 00:07:18.240
+page one, if we're
+
+00:07:18.240 --> 00:07:22.720
+on page two, and then we do the
+construct the dropdown, and the
+
+00:07:22.720 --> 00:07:24.720
+dropdown is just, again,
+
+00:07:24.720 --> 00:07:28.040
+this comes straight from
+the bootstrap, right?
+
+00:07:28.040 --> 00:07:32.590
+And so we have the dropdown, we have
+another URL, we have a little page
+
+00:07:32.590 --> 00:07:33.920
+three link here,
+
+00:07:33.920 --> 00:07:38.570
+and it shows up, and this is just
+the text to make a cool dropdown,
+
+00:07:38.570 --> 00:07:41.720
+okay? And that's just bootstrap.
+
+00:07:41.720 --> 00:07:47.420
+Now we have a left, we have a list
+that is the left side of the nav bar,
+
+00:07:47.420 --> 00:07:48.600
+and now we're
+
+00:07:48.600 --> 00:07:54.220
+starting on the right side of the
+nav bar, which is also an unnumbered
+
+00:07:54.220 --> 00:07:57.240
+list. So this is cool.
+
+00:07:57.240 --> 00:07:59.460
+So we basically have two versions.
+
+00:07:59.460 --> 00:08:03.510
+One is if the user is authenticated,
+and then else if the user is not
+
+00:08:03.510 --> 00:08:04.760
+authenticated.
+
+00:08:04.760 --> 00:08:07.230
+So if the user is not authenticated,
+let's go ahead and log out here,
+
+00:08:07.230 --> 00:08:07.840
+if the user is
+
+00:08:07.840 --> 00:08:13.030
+not authenticated, we are just going
+to calculate a URL to the login
+
+00:08:13.030 --> 00:08:14.640
+page, which is slash account
+
+00:08:14.640 --> 00:08:20.480
+slash login, pass a next to say,
+come back here, right?
+
+00:08:20.480 --> 00:08:23.360
+Now come back to the main menu.
+
+00:08:23.360 --> 00:08:28.980
+So if you go to login, it will say
+next equals, and it's come back here,
+
+00:08:28.980 --> 00:08:33.560
+right? And so you construct
+that and you pass that login in.
+
+00:08:33.560 --> 00:08:37.190
+So I can do DJ4E, and I can log in, and it will come back to the
+
+00:08:37.190 --> 00:08:38.660
+main menu, even though
+
+00:08:38.660 --> 00:08:42.080
+I clicked on it over here, okay?
+
+00:08:42.080 --> 00:08:49.080
+But now we're in this page, and in
+this case, user.isAuthenticated is
+
+00:08:49.080 --> 00:08:55.620
+true. So we're going to construct
+a dropdown, and then this shows the
+
+00:08:55.620 --> 00:08:57.160
+dropdown and takes the
+
+00:08:57.160 --> 00:09:05.590
+dropdown out, and in the dropdown,
+we're going to say log out, but in
+
+00:09:05.590 --> 00:09:07.920
+the page, right?
+
+00:09:07.920 --> 00:09:11.470
+So this is the dropdown menu, so
+that's the menu within the dropdown
+
+00:09:11.470 --> 00:09:12.500
+that we turn on and
+
+00:09:12.500 --> 00:09:18.540
+off with a carrot,
+but here's the Gravatar.
+
+00:09:18.540 --> 00:09:26.630
+So this is an image tag, source
+equals, and then we have, oops, oops,
+
+00:09:26.630 --> 00:09:28.520
+oops, undo that.
+
+00:09:28.520 --> 00:09:33.310
+Then we have a double curly brace
+user piped through Gravatar with a
+
+00:09:33.310 --> 00:09:35.600
+size of 60, 60 pixel
+
+00:09:35.600 --> 00:09:38.640
+Gravatar, okay?
+
+00:09:38.640 --> 00:09:42.200
+So that is making this little image.
+
+00:09:42.200 --> 00:09:48.136
+So if we do, let's do a quick
+inspect on that image, inspect, okay,
+
+00:09:48.136 --> 00:09:48.580
+let's
+
+00:09:48.580 --> 00:09:50.040
+do resource.
+
+00:09:50.040 --> 00:09:58.080
+This image is
+www.gravatar.com/avatar/this-long-thing, okay?
+
+00:09:58.080 --> 00:10:02.890
+And if you go read on avatar,
+Gravatar is a service, it's actually a
+
+00:10:02.890 --> 00:10:04.080
+Google service
+
+00:10:04.080 --> 00:10:08.830
+that you register your email, and
+this here is a hash of your email,
+
+00:10:08.830 --> 00:10:10.280
+and then that looks
+
+00:10:10.280 --> 00:10:13.120
+up and then gives you
+back this little URL.
+
+00:10:13.120 --> 00:10:17.990
+So if I was to take this URL right
+here, oh, don't do that, just, yeah,
+
+00:10:17.990 --> 00:10:20.520
+that's what I want,
+
+00:10:20.520 --> 00:10:27.220
+take this URL, put it HTTPS colon
+slash slash, it shows a little tiny
+
+00:10:27.220 --> 00:10:29.800
+picture of me, right?
+
+00:10:29.800 --> 00:10:33.020
+It shows a little tiny picture of
+me, but the question is how did this
+
+00:10:33.020 --> 00:10:33.960
+get generated?
+
+00:10:33.960 --> 00:10:39.020
+It got generated by passing the user
+object, which is the same as user.is
+
+00:10:39.020 --> 00:10:40.240
+authenticated,
+
+00:10:40.240 --> 00:10:46.520
+except I'm piping it through a tag
+that I invented called Gravatar.
+
+00:10:46.520 --> 00:10:50.440
+And again, this is code that is going
+to run just kind of like this URL
+
+00:10:50.440 --> 00:10:51.920
+code or whoever,
+
+00:10:51.920 --> 00:10:55.240
+whatever these things are, right?
+
+00:10:55.240 --> 00:11:00.430
+So what we have is we have a thing
+where we've loaded these app tags,
+
+00:11:00.430 --> 00:11:01.200
+okay?
+
+00:11:01.200 --> 00:11:06.820
+And so app tags are tags that we as
+developers can create, and then we
+
+00:11:06.820 --> 00:11:08.400
+can do things in it.
+
+00:11:08.400 --> 00:11:11.680
+So here's what's in app tags.
+
+00:11:11.680 --> 00:11:14.760
+So this is how you make a Gravatar.
+
+00:11:14.760 --> 00:11:18.670
+You take the user's email, you strip
+it, throw away any white space,
+
+00:11:18.670 --> 00:11:20.060
+you convert it to lower
+
+00:11:20.060 --> 00:11:25.674
+case, you encode it in UTF-8,
+and then you use the MD5, which is a
+
+00:11:25.674 --> 00:11:26.270
+hashing
+
+00:11:26.270 --> 00:11:27.360
+function,
+
+00:11:27.360 --> 00:11:33.360
+and make a hex digest, and that hex
+digest, this is an MD5, this long
+
+00:11:33.360 --> 00:11:37.800
+ugly string 2D0A2F51,
+
+00:11:37.800 --> 00:11:43.400
+that is a one-way hash
+of the email address.
+
+00:11:43.400 --> 00:11:49.030
+And if you go put that in to a thing,
+then if you know it, you can't
+
+00:11:49.030 --> 00:11:51.000
+figure out a person's
+
+00:11:51.000 --> 00:11:55.260
+email address from their Gravatar,
+but you can from an email address
+
+00:11:55.260 --> 00:11:56.320
+figure out what
+
+00:11:56.320 --> 00:11:57.320
+the Gravatar is.
+
+00:11:57.320 --> 00:12:00.560
+So this is not actually revealing
+the person's email address.
+
+00:12:00.560 --> 00:12:05.360
+So that's why we're using a one-way
+hash, an MD5 of the email address.
+
+00:12:05.360 --> 00:12:11.530
+And then I just construct the URL,
+put the hash in the right place, put
+
+00:12:11.530 --> 00:12:13.000
+the size, that
+
+00:12:13.000 --> 00:12:19.600
+60 parameter, if you take a look,
+where are we at?
+
+00:12:19.600 --> 00:12:25.220
+This colon 60 is the second parameter
+to this code we wrote, so that 60
+
+00:12:25.220 --> 00:12:26.560
+is size, so that's
+
+00:12:26.560 --> 00:12:31.640
+why it says 60 right there,
+S equals 60 right there.
+
+00:12:31.640 --> 00:12:37.800
+And then I'm going to use the format,
+and I'll put the hash in and the
+
+00:12:37.800 --> 00:12:39.240
+size in and return
+
+00:12:39.240 --> 00:12:44.860
+that as a string, and that goes
+all the way back here, and then
+
+00:12:44.860 --> 00:12:46.880
+replaces this double curly
+
+00:12:46.880 --> 00:12:47.880
+brace.
+
+00:12:47.880 --> 00:12:51.940
+So all those double curly braces and
+piping, that's just code somebody
+
+00:12:51.940 --> 00:12:53.120
+wrote, and in this
+
+00:12:53.120 --> 00:12:57.830
+case the Gravatar code is code that
+I wrote, and we wrote, or you could
+
+00:12:57.830 --> 00:12:59.560
+write, and it produces
+
+00:12:59.560 --> 00:13:00.560
+this URL.
+
+00:13:00.560 --> 00:13:04.890
+So it's a convenient way to put
+that URL in there, and it's really
+
+00:13:04.890 --> 00:13:06.240
+pretty, and it works
+
+00:13:06.240 --> 00:13:07.920
+out very cool.
+
+00:13:07.920 --> 00:13:18.560
+So you write this code, and it's in
+home, template tags, app tags dot
+
+00:13:18.560 --> 00:13:20.720
+py, and then you
+
+00:13:20.720 --> 00:13:25.940
+basically have to load it in
+your menu, where are we at?
+
+00:13:25.940 --> 00:13:31.360
+You have to go get app tags,
+and away you go.
+
+00:13:31.360 --> 00:13:36.130
+So that sums up how you can make a
+nice bootstrap menu and put it on
+
+00:13:36.130 --> 00:13:38.640
+your page through an extension
+
+00:13:38.640 --> 00:13:41.240
+menu, an extension mechanism.
+
+00:13:41.240 --> 00:13:44.320
+So we're going to extend it,
+and then boom, you make a page.
+
+00:13:44.320 --> 00:13:48.000
+Then you extend it again,
+and that puts it on the next page.
+
+00:13:48.000 --> 00:13:52.610
+So it's pretty easy, it's pretty
+straightforward, there's a lot of HTML,
+
+00:13:52.610 --> 00:13:53.840
+but luckily I hand
+
+00:13:53.840 --> 00:13:57.800
+that to you in the DJ4E Samples, and you're not going to have to
+
+00:13:57.800 --> 00:13:59.240
+modify that, it'll pretty
+
+00:13:59.240 --> 00:14:00.760
+much just work.
+
+00:14:00.760 --> 00:14:05.130
+You'll change what's in the menu,
+you'll be like putting different
+
+00:14:05.130 --> 00:14:06.200
+things in as the
+
+00:14:06.200 --> 00:14:10.270
+links and stuff, so you'll be working
+with this, but in general most of
+
+00:14:10.270 --> 00:14:11.160
+the hard work
+
+00:14:11.160 --> 00:14:16.290
+is done, and as always, you can take a look at DJ4E Samples, just
+
+00:14:16.290 --> 00:14:17.680
+like we always do
+
+00:14:17.680 --> 00:14:18.680
+for inspiration.
+
+00:14:18.680 --> 00:14:20.880
+So I hope you found
+this helpful, cheers.

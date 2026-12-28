@@ -1,0 +1,1256 @@
+1
+00:00:00,000 --> 00:00:03,520
+Welcome to another walkthrough
+for Django for Everybody.
+
+2
+00:00:03,520 --> 00:00:07,080
+In this particular walkthrough, we
+are going to walk through the JSON
+
+3
+00:00:07,080 --> 00:00:11,240
+sample code. It's an application of
+fetch and AJAX and setTimeout, and
+
+4
+00:00:11,240 --> 00:00:15,040
+it brings a lot of these JavaScript
+in the browser ideas all together
+
+5
+00:00:15,040 --> 00:00:17,560
+in one simple example.
+
+6
+00:00:17,560 --> 00:00:21,080
+So the idea is we are doing
+something that's asynchronous.
+
+7
+00:00:21,080 --> 00:00:26,680
+We're simulating two people
+logged into the same system and
+
+8
+00:00:28,800 --> 00:00:32,080
+wanting to see the messages
+from one screen to another.
+
+9
+00:00:32,080 --> 00:00:34,520
+So let's second message.
+
+10
+00:00:34,520 --> 00:00:35,640
+So this is one user.
+
+11
+00:00:35,640 --> 00:00:47,120
+So the whole page re-displays and
+we saw the spinner come up there.
+
+12
+00:00:47,120 --> 00:00:50,080
+And so if we come back and we
+just go over to this other screen,
+
+13
+00:00:50,080 --> 00:00:52,920
+second message shows up.
+
+14
+00:00:52,920 --> 00:00:54,240
+And so we didn't do
+anything on this screen.
+
+15
+00:00:54,240 --> 00:00:55,920
+We didn't refresh the screen.
+
+16
+00:00:55,920 --> 00:00:58,640
+And so some asynchronous
+thing is happening.
+
+17
+00:00:58,640 --> 00:01:03,680
+And so let's just take a
+look at the developer tools.
+
+18
+00:01:03,680 --> 00:01:05,080
+Let's take a look at the network.
+
+19
+00:01:05,080 --> 00:01:11,040
+And so what's happening
+is there's a timer.
+
+20
+00:01:11,040 --> 00:01:13,360
+And it's requesting this chat.
+
+21
+00:01:13,360 --> 00:01:15,600
+And in this chat,
+there is some JSON.
+
+22
+00:01:15,600 --> 00:01:20,520
+If we take a look at the response,
+we get an array of these messages,
+
+23
+00:01:20,520 --> 00:01:21,520
+right?
+
+24
+00:01:21,520 --> 00:01:25,040
+Arrays are not really good style
+of JSON, so I apologize for that.
+
+25
+00:01:25,040 --> 00:01:26,960
+So there's a timer that's running.
+
+26
+00:01:26,960 --> 00:01:33,800
+And so this is just getting the, it
+looks like about every five seconds.
+
+27
+00:01:33,800 --> 00:01:37,000
+And so if I go on, I'll just
+say third message over here.
+
+28
+00:01:37,000 --> 00:01:42,400
+So what happens here is I'm
+doing a full post redirect.
+
+29
+00:01:42,400 --> 00:01:46,080
+I'm posting and it's gonna do a post
+redirect and then a re-display and
+
+30
+00:01:46,080 --> 00:01:47,680
+it takes two seconds.
+
+31
+00:01:47,680 --> 00:01:49,240
+We'll see that in a second.
+
+32
+00:01:49,240 --> 00:01:50,680
+But then we have the third message.
+
+33
+00:01:50,680 --> 00:01:53,520
+But over here,
+third message merely appears.
+
+34
+00:01:53,520 --> 00:01:57,520
+And so it's doing it about every
+five seconds, which this is a polling
+
+35
+00:01:57,520 --> 00:01:57,680
+pattern,
+
+36
+00:01:57,680 --> 00:02:01,280
+which is a really bad user network
+resources, a really bad user server
+
+37
+00:02:01,280 --> 00:02:03,200
+resources, so don't use
+the polling pattern.
+
+38
+00:02:03,200 --> 00:02:07,040
+But it's the way I can show
+you this, the simplest, okay?
+
+39
+00:02:07,040 --> 00:02:12,200
+And so let's take a look
+at how this is working.
+
+40
+00:02:12,200 --> 00:02:14,560
+So let's start with urls.py.
+
+41
+00:02:14,560 --> 00:02:17,640
+I've got the talk page,
+which is this main page.
+
+42
+00:02:17,640 --> 00:02:22,400
+And then I've got a JSON page,
+a JSON endpoint called messages.
+
+43
+00:02:22,400 --> 00:02:24,920
+And then I've got a little thing
+so that the spinner shows up.
+
+44
+00:02:24,920 --> 00:02:26,680
+That's nothing fancy.
+
+45
+00:02:26,680 --> 00:02:33,720
+So the main, we've got a get request,
+which simply renders this page.
+
+46
+00:02:33,720 --> 00:02:36,480
+And let's take a look at talk.html.
+
+47
+00:02:36,480 --> 00:02:41,680
+So we've got a form for the chat,
+we got a CSRF token, and
+
+48
+00:02:41,680 --> 00:02:45,000
+we got this div that
+starts with the spinner.
+
+49
+00:02:45,000 --> 00:02:48,120
+And so if I come here
+and I just hit refresh,
+
+50
+00:02:48,120 --> 00:02:50,680
+you will see for a moment
+that the spinner shows up.
+
+51
+00:02:50,680 --> 00:02:53,980
+So this is the code that came
+from the server, is this spinner.
+
+52
+00:02:53,980 --> 00:02:59,200
+And then what we're going to do is
+we're going to update this, right?
+
+53
+00:02:59,200 --> 00:03:02,120
+And then replace this text.
+
+54
+00:03:02,120 --> 00:03:06,640
+And that's what we're going to do,
+is replace it by the JSON.
+
+55
+00:03:06,640 --> 00:03:09,200
+And then over and over and over,
+we're going to delete this.
+
+56
+00:03:09,200 --> 00:03:12,560
+You're not even seeing it because
+it deletes this whole thing and
+
+57
+00:03:12,560 --> 00:03:15,320
+then it responds to it.
+
+58
+00:03:15,320 --> 00:03:20,120
+And then what we also have is let's
+take a look at the chat messages.
+
+59
+00:03:20,680 --> 00:03:24,040
+And so let's look at the raw data.
+
+60
+00:03:24,040 --> 00:03:28,560
+And this is an array
+of message and time.
+
+61
+00:03:28,560 --> 00:03:32,520
+And so it's using this thing called,
+let's take a look here.
+
+62
+00:03:32,520 --> 00:03:36,560
+It's using this thing called, where
+is it, where, natural time, right?
+
+63
+00:03:36,560 --> 00:03:39,960
+Using natural time to
+make this one minute ago.
+
+64
+00:03:39,960 --> 00:03:43,600
+And so if we take a
+look at this messages,
+
+65
+00:03:43,600 --> 00:03:51,480
+we can, let's take a look at the
+browser tools, web developer tools.
+
+66
+00:03:51,480 --> 00:03:54,080
+Network tab,
+let me hit refresh here.
+
+67
+00:03:54,080 --> 00:03:59,480
+So we can see that this is got a,
+it's JSON, 125 characters.
+
+68
+00:03:59,480 --> 00:04:02,560
+The response is JSON,
+we can see the raw version of it.
+
+69
+00:04:02,560 --> 00:04:06,820
+So that's just us hitting
+the JSON endpoint by hand.
+
+70
+00:04:06,820 --> 00:04:11,520
+So if we look at what goes on in
+the JSON endpoint, we are going to,
+
+71
+00:04:13,040 --> 00:04:15,880
+this is just a cleanup message,
+so you can kind of ignore this.
+
+72
+00:04:15,880 --> 00:04:20,250
+I'm going to get the most ten recent
+messages ordered by the created at
+
+73
+00:04:20,250 --> 00:04:20,880
+time.
+
+74
+00:04:20,880 --> 00:04:23,580
+And then I'm going to loop through
+those messages that I got from the
+
+75
+00:04:23,580 --> 00:04:29,080
+data model. I guess I could
+take a look at the model.
+
+76
+00:04:29,080 --> 00:04:31,000
+I got a simple data model here.
+
+77
+00:04:31,000 --> 00:04:37,650
+I got the owner, user key, created
+at, updated at, and text, so not
+
+78
+00:04:37,650 --> 00:04:38,960
+much to it.
+
+79
+00:04:38,960 --> 00:04:40,760
+But I'm going to
+create these results.
+
+80
+00:04:40,760 --> 00:04:43,680
+And I want to escape the
+text in the back end.
+
+81
+00:04:43,680 --> 00:04:46,220
+Remember to do HTML entities,
+because I don't want to do it in the
+
+82
+00:04:46,220 --> 00:04:46,560
+front end,
+
+83
+00:04:46,560 --> 00:04:49,320
+because that will make my front
+end code a little too complex.
+
+84
+00:04:49,320 --> 00:04:51,320
+So I'm just going to
+escape it in the back end.
+
+85
+00:04:51,320 --> 00:04:52,920
+I would not say that
+that's a good idea.
+
+86
+00:04:52,920 --> 00:04:57,000
+And so all I'm going to do is I'm
+going to make, I'm going to escape
+
+87
+00:04:57,000 --> 00:04:57,480
+the message
+
+88
+00:04:57,480 --> 00:05:01,160
+text, and then I'm going to take
+the natural, make a natural time of
+
+89
+00:05:01,160 --> 00:05:02,200
+the created at.
+
+90
+00:05:02,200 --> 00:05:06,640
+And then I'm going to append it, and
+I'm going to return JSON response,
+
+91
+00:05:06,640 --> 00:05:10,630
+safe equals false, and that has to
+do with letting certain things go
+
+92
+00:05:10,630 --> 00:05:13,240
+through. But this
+is taking an array.
+
+93
+00:05:13,240 --> 00:05:16,680
+Now I would, it is not best practice,
+it's actually bad practice to
+
+94
+00:05:16,680 --> 00:05:17,840
+return an array,
+
+95
+00:05:17,840 --> 00:05:20,560
+but we're going to keep
+this as simple as possible.
+
+96
+00:05:20,560 --> 00:05:25,560
+And this is, we're just going to
+the model and getting the most ten
+
+97
+00:05:25,560 --> 00:05:26,520
+recent messages,
+
+98
+00:05:26,520 --> 00:05:30,270
+and then sort of creating an array
+of the kind of stuff we want to hand
+
+99
+00:05:30,270 --> 00:05:30,800
+back.
+
+100
+00:05:30,800 --> 00:05:35,480
+And so this message is, JSON is not
+just give me the data in the model,
+
+101
+00:05:35,480 --> 00:05:39,280
+it's often give me the data,
+take the data from the model,
+
+102
+00:05:39,280 --> 00:05:43,160
+do some augmentation to it, make it
+pretty, make it ready for display,
+
+103
+00:05:43,160 --> 00:05:48,440
+and then hand that back
+as the JSON response.
+
+104
+00:05:48,440 --> 00:05:51,160
+And so that's the JSON response.
+
+105
+00:05:51,160 --> 00:05:55,960
+And then if we take a look, how does
+that JSON response turn into this
+
+106
+00:05:55,960 --> 00:06:01,760
+text? Well, if we take a look here,
+we are fetching
+
+107
+00:06:03,240 --> 00:06:10,520
+that messages URL and we're using
+the promises, not async/await.
+
+108
+00:06:10,520 --> 00:06:14,400
+We're doing,
+we're pulling the response back and
+
+109
+00:06:14,400 --> 00:06:20,020
+then we are taking the JSON
+post-parsing of the JSON, and we console
+
+110
+00:06:20,020 --> 00:06:21,000
+log that.
+
+111
+00:06:21,000 --> 00:06:26,560
+Let's view, let's do look at the
+browser tools here, web developer
+
+112
+00:06:26,560 --> 00:06:27,240
+tools.
+
+113
+00:06:27,240 --> 00:06:31,020
+Let's look at the console and you
+see that it says I'm requesting the
+
+114
+00:06:31,020 --> 00:06:32,040
+JSON,
+
+115
+00:06:32,040 --> 00:06:37,160
+requesting the JSON,
+and then once the first and
+
+116
+00:06:37,160 --> 00:06:40,960
+second promise resolves,
+I have this thing I call rows.
+
+117
+00:06:40,960 --> 00:06:44,040
+And then I console log it,
+and it's really just an array.
+
+118
+00:06:44,040 --> 00:06:48,960
+It is an array with all of these
+messages in it, and by this point in
+
+119
+00:06:48,960 --> 00:06:49,400
+time,
+
+120
+00:06:49,400 --> 00:06:57,560
+by this point in my code, that is
+a JavaScript array, not a string.
+
+121
+00:06:57,560 --> 00:07:02,810
+Right, the thing that causes it to
+go from a string to a JavaScript
+
+122
+00:07:02,810 --> 00:07:07,720
+array is response JSON, it says
+parse the response as JSON and
+
+123
+00:07:07,720 --> 00:07:11,600
+give me back the object that
+results from that, okay?
+
+124
+00:07:11,600 --> 00:07:17,480
+And so, at this point, we've
+seen this kind of pattern before,
+
+125
+00:07:17,480 --> 00:07:20,080
+and we get the JSON data.
+
+126
+00:07:20,080 --> 00:07:24,240
+Now, what we're going to do is we
+are going to now do document object
+
+127
+00:07:24,240 --> 00:07:29,320
+modification, DOM modification, so
+the first thing we're going to do is
+
+128
+00:07:29,320 --> 00:07:30,760
+wipe out.
+
+129
+00:07:30,760 --> 00:07:36,580
+See this, this chat content.div,
+we're going to set its inner HTML to
+
+130
+00:07:36,580 --> 00:07:36,960
+nothing,
+
+131
+00:07:36,960 --> 00:07:41,930
+which actually deletes that spinner,
+so that's where the spinner is
+
+132
+00:07:41,930 --> 00:07:47,840
+there, and then the spinner vanishes
+and is replaced by that text, okay?
+
+133
+00:07:47,840 --> 00:07:49,760
+So the thing that came from the
+server, as a matter of fact,
+
+134
+00:07:49,760 --> 00:07:55,360
+if I do a view source here, this is
+a good example of where the source
+
+135
+00:07:55,360 --> 00:07:58,040
+and the document object
+model are not the same thing.
+
+136
+00:07:58,040 --> 00:08:02,240
+The source that came from the
+server includes this spinner.
+
+137
+00:08:02,240 --> 00:08:04,840
+But if I come back and I
+do an inspect element here,
+
+138
+00:08:04,840 --> 00:08:13,080
+you see that chat content
+doesn't have a spinner.
+
+139
+00:08:13,080 --> 00:08:16,920
+Now, this is because the document
+object model is being changed by the
+
+140
+00:08:16,920 --> 00:08:20,200
+JavaScript, and the first thing it
+does is throws away the spinner.
+
+141
+00:08:20,200 --> 00:08:25,500
+And again, JavaScript owns the
+document object model, so it can delete
+
+142
+00:08:25,500 --> 00:08:25,960
+stuff,
+
+143
+00:08:25,960 --> 00:08:29,720
+it can change stuff, and so you
+sort of saw that highlight happen,
+
+144
+00:08:29,720 --> 00:08:33,080
+where it sort of, this stuff
+comes and goes every five seconds.
+
+145
+00:08:33,080 --> 00:08:36,360
+It wipes it all out, and then it
+builds it again, but it happens so
+
+146
+00:08:36,360 --> 00:08:39,520
+quickly, we don't notice it
+as long as it's not changing.
+
+147
+00:08:39,520 --> 00:08:41,960
+And again, I'm not telling you this,
+
+148
+00:08:41,960 --> 00:08:44,360
+like pulling every five seconds
+is a great way to do it.
+
+149
+00:08:44,360 --> 00:08:47,570
+It's the quickest way to do it,
+but it is not a great way to do it,
+
+150
+00:08:47,570 --> 00:08:49,680
+okay? There are many
+other things, and
+
+151
+00:08:49,680 --> 00:08:51,800
+you can take an advanced
+JavaScript class to learn that.
+
+152
+00:08:51,800 --> 00:08:55,960
+But, so we're starting here,
+we wipe out the content, and
+
+153
+00:08:55,960 --> 00:08:59,680
+then we just loop through rows,
+which is an array, it's got a length,
+
+154
+00:08:59,680 --> 00:09:03,720
+we loop through it, and we're
+going to take getElementById,
+
+155
+00:09:03,720 --> 00:09:09,240
+chatContent, innerHTML, and we're
+going to append this string.
+
+156
+00:09:09,240 --> 00:09:13,440
+We're going to print a p tag,
+we're going to append the message,
+
+157
+00:09:13,440 --> 00:09:18,360
+we're going to append a br, two
+non-blank spaces, and then the time, and
+
+158
+00:09:18,360 --> 00:09:22,289
+then a /p, and strangely enough,
+if you take a look at this in
+
+159
+00:09:22,289 --> 00:09:23,240
+inspectElement,
+
+160
+00:09:23,240 --> 00:09:28,800
+okay, it keeps vanishing.
+
+161
+00:09:28,800 --> 00:09:33,480
+But here you go, you inspect, argh,
+this is coming from my JavaScript.
+
+162
+00:09:33,480 --> 00:09:35,400
+I'm building all that stuff, right?
+
+163
+00:09:35,400 --> 00:09:40,720
+And it wipes out every five seconds,
+because that's just how it works.
+
+164
+00:09:40,720 --> 00:09:44,880
+Okay, so you see that it's going to
+wipe out, and then regenerate it,
+
+165
+00:09:44,880 --> 00:09:47,840
+but if you look above,
+it doesn't even flash, right?
+
+166
+00:09:47,840 --> 00:09:54,910
+Okay, so then, all we've got to do,
+and we can put a little catch in
+
+167
+00:09:54,910 --> 00:09:57,640
+here. Hey, let's make a mistake
+and see what happens here.
+
+168
+00:09:57,640 --> 00:10:03,720
+Let's see if I can put something
+in this views, let's mess this up.
+
+169
+00:10:03,720 --> 00:10:07,860
+And watch it blow up,
+so you see, it blew up.
+
+170
+00:10:07,860 --> 00:10:12,780
+So that was when this catch just
+blew up and alerted the error.
+
+171
+00:10:12,780 --> 00:10:17,870
+And when you write code, please put
+this catch in, at least alert the
+
+172
+00:10:17,870 --> 00:10:20,800
+error. And the key thing is,
+is what error did we do?
+
+173
+00:10:20,800 --> 00:10:23,040
+We just like totally
+screwed up the view, right?
+
+174
+00:10:23,040 --> 00:10:28,340
+And let me show you one more thing,
+I'll keep this broken for the
+
+175
+00:10:28,340 --> 00:10:29,240
+moment.
+
+176
+00:10:29,240 --> 00:10:32,640
+Let's just hit refresh, and let's
+go into network, and hit refresh.
+
+177
+00:10:32,640 --> 00:10:37,240
+And now it's going to hit it,
+and you're going to get a 500.
+
+178
+00:10:37,240 --> 00:10:39,760
+If you've got this catch,
+it tells you something.
+
+179
+00:10:39,760 --> 00:10:44,440
+But to figure out what's really wrong,
+like where's the bug in my code?
+
+180
+00:10:44,440 --> 00:10:46,600
+You have to come in here and
+you have to look at it, and
+
+181
+00:10:46,600 --> 00:10:48,680
+then you have to
+look at the response.
+
+182
+00:10:48,680 --> 00:10:56,000
+And then you have to move this guy
+up, and you say at line 31 in get,
+
+183
+00:10:56,000 --> 00:11:01,760
+in views.py, xjson, look at that,
+it's line 31, I'm on line 31.
+
+184
+00:11:01,760 --> 00:11:04,800
+So the point is,
+is if you don't put this alert in,
+
+185
+00:11:04,800 --> 00:11:07,360
+you don't even know
+something went wrong.
+
+186
+00:11:07,360 --> 00:11:10,080
+And that alert is sitting
+right here in the catch.
+
+187
+00:11:10,080 --> 00:11:14,080
+So, and again, you don't have to
+make this super beautiful, right?
+
+188
+00:11:14,080 --> 00:11:18,440
+Just this is a good enough alert,
+because it's not supposed to happen.
+
+189
+00:11:18,440 --> 00:11:21,040
+I mean, it only happens when I
+have a bug in my server code.
+
+190
+00:11:21,040 --> 00:11:25,410
+So now I've taken a bug in my server
+code out, and I refresh it, and
+
+191
+00:11:25,410 --> 00:11:31,000
+away it goes. So this chat,
+this catch here is cheap,
+
+192
+00:11:31,000 --> 00:11:36,300
+cheap insurance that basically says,
+it doesn't just silently fail,
+
+193
+00:11:36,300 --> 00:11:36,480
+right?
+
+194
+00:11:36,480 --> 00:11:41,440
+If I just made this a console, let's
+make this a console log, right?
+
+195
+00:11:41,440 --> 00:11:49,880
+And you're just crude, let's go on
+console, let's clear it, let's hit
+
+196
+00:11:49,880 --> 00:11:52,880
+refresh. Wait, and I gotta
+put the error back in, sorry.
+
+197
+00:11:52,880 --> 00:11:57,600
+Okay, so it's working, it's working.
+
+198
+00:11:57,600 --> 00:11:59,960
+Okay, it's blowing up,
+I got a console log.
+
+199
+00:11:59,960 --> 00:12:07,280
+But the problem is, is that if you're
+not looking at the console log and
+
+200
+00:12:07,280 --> 00:12:14,250
+you just have this bug in there
+and you say, happy days, or nothing
+
+201
+00:12:14,250 --> 00:12:15,680
+works.
+
+202
+00:12:15,680 --> 00:12:23,640
+And now all we see
+forever is the spinner,
+
+203
+00:12:23,640 --> 00:12:28,480
+because the Ajax
+request is not working.
+
+204
+00:12:28,480 --> 00:12:33,390
+And if you have the cleverness to
+turn on web developer tools and see
+
+205
+00:12:33,390 --> 00:12:37,960
+this and go like, that sounds funky
+there, and then you go to network.
+
+206
+00:12:37,960 --> 00:12:42,600
+And well, we gotta hit refresh
+because the JavaScript set timeout,
+
+207
+00:12:42,600 --> 00:12:45,760
+we haven't talked about set timeout,
+we'll talk about that in a second.
+
+208
+00:12:45,760 --> 00:12:49,360
+When this blows up, you see the 500,
+and then you have to have the
+
+209
+00:12:49,360 --> 00:12:53,800
+presence of mind to go in here and
+look at the response and go like,
+
+210
+00:12:53,800 --> 00:12:57,000
+that's why the spinner is just
+sitting there and not working.
+
+211
+00:12:58,760 --> 00:13:02,840
+Okay, so let me go ahead and
+fix this once and for all and
+
+212
+00:13:02,840 --> 00:13:05,000
+talk about how the timeout works.
+
+213
+00:13:05,000 --> 00:13:09,680
+So let's clear the badness, let's
+hit refresh, let's have it work.
+
+214
+00:13:09,680 --> 00:13:12,440
+Come on, there you go,
+let's go into the console.
+
+215
+00:13:12,440 --> 00:13:17,060
+Now, there is one more thing that's
+going on here and there is an event,
+
+216
+00:13:17,060 --> 00:13:20,960
+right? A couple of
+events that are going on.
+
+217
+00:13:20,960 --> 00:13:25,520
+So the first thing that we
+have to do is we have to
+
+218
+00:13:25,520 --> 00:13:30,880
+get this function update message
+called, and so we do that.
+
+219
+00:13:30,880 --> 00:13:35,160
+We define this function
+update message, right?
+
+220
+00:13:35,160 --> 00:13:41,240
+And then at the moment,
+while our DOM is being parsed,
+
+221
+00:13:41,240 --> 00:13:44,200
+coming from the server,
+we're gonna add an event listener.
+
+222
+00:13:44,200 --> 00:13:45,760
+DOM content loaded event listener,
+
+223
+00:13:45,760 --> 00:13:49,240
+which basically waits until
+the whole page is finished.
+
+224
+00:13:49,240 --> 00:13:51,160
+And we're gonna call set timeout,
+we're gonna say,
+
+225
+00:13:51,160 --> 00:13:53,240
+let's run the update
+message function.
+
+226
+00:13:53,240 --> 00:13:57,120
+This is a string, so it's not
+calling the update message.
+
+227
+00:13:57,120 --> 00:13:59,880
+It's in effect registering
+a string to be parsed and
+
+228
+00:13:59,880 --> 00:14:03,940
+executed two seconds later, and
+the second parameter is two seconds
+
+229
+00:14:03,940 --> 00:14:04,520
+later.
+
+230
+00:14:04,520 --> 00:14:09,080
+So you'll see it waits two seconds,
+the spinner waits two seconds, and
+
+231
+00:14:09,080 --> 00:14:11,560
+then it runs this
+function update message.
+
+232
+00:14:11,560 --> 00:14:19,440
+So 1001, 1002, now it runs update
+message, we get the JSON, this code
+
+233
+00:14:19,440 --> 00:14:20,400
+all runs.
+
+234
+00:14:20,400 --> 00:14:23,560
+But then what happens is when it's
+successful, and that's when this
+
+235
+00:14:23,560 --> 00:14:23,960
+second
+
+236
+00:14:23,960 --> 00:14:28,880
+promise is properly fulfilled,
+then it calls update message again.
+
+237
+00:14:28,880 --> 00:14:31,760
+And, don't do that, I don't
+know what just happened there.
+
+238
+00:14:31,760 --> 00:14:35,000
+Undo, undo, undo, undo, undo,
+undo, let's go back to the alert.
+
+239
+00:14:35,000 --> 00:14:42,200
+Okay, so the second promise
+is resolved successfully.
+
+240
+00:14:42,200 --> 00:14:45,150
+And it console logs it, and it
+updates the thing, just like we all
+
+241
+00:14:45,150 --> 00:14:47,820
+talked about. But the last
+thing it does is very important.
+
+242
+00:14:47,820 --> 00:14:52,280
+It says, now run me again for 4,000.
+
+243
+00:14:52,280 --> 00:14:55,880
+You'll note that I don't start
+the timer again if I blow up.
+
+244
+00:14:55,880 --> 00:14:57,360
+Like, what's the point?
+
+245
+00:14:57,360 --> 00:15:01,240
+And that's why if it blows up,
+it doesn't keep trying.
+
+246
+00:15:01,240 --> 00:15:05,240
+I could literally put the set timeout
+down here, but I don't want to.
+
+247
+00:15:05,240 --> 00:15:09,760
+I mean, at some point, this
+catch is exceedingly rare, right?
+
+248
+00:15:09,760 --> 00:15:11,640
+It really means I
+messed up in the server.
+
+249
+00:15:11,640 --> 00:15:12,880
+I messed up in the server.
+
+250
+00:15:12,880 --> 00:15:15,080
+It's not like the world is broken.
+
+251
+00:15:15,080 --> 00:15:19,560
+Now, if the person's network goes
+down, because the network could go
+
+252
+00:15:19,560 --> 00:15:21,880
+down at this point, I could
+lose a connection to the server.
+
+253
+00:15:21,880 --> 00:15:25,680
+And alert will tell me that,
+tell the user that.
+
+254
+00:15:25,680 --> 00:15:28,200
+I cannot retrieve blah,
+blah, blah, blah, blah, blah.
+
+255
+00:15:28,200 --> 00:15:31,160
+Hopefully they get the sense
+that their network is bad.
+
+256
+00:15:31,160 --> 00:15:37,040
+And so, this is a real, as simple
+as I can make it, simple chat.
+
+257
+00:15:37,040 --> 00:15:38,680
+Nothing's best practicing this.
+
+258
+00:15:38,680 --> 00:15:41,120
+I'm using an array for my JSON.
+
+259
+00:15:41,120 --> 00:15:44,520
+I am polling every four seconds.
+
+260
+00:15:44,520 --> 00:15:51,140
+Don't do any of this,
+but it is a very simple, elegant,
+
+261
+00:15:51,140 --> 00:15:55,000
+that brings together a number
+of these asynchronous ideas.
+
+262
+00:15:55,000 --> 00:15:59,680
+And the notion of timers, and the
+notion of fetch, and all those things.
+
+263
+00:15:59,680 --> 00:16:02,480
+And so, it's a good place to start.

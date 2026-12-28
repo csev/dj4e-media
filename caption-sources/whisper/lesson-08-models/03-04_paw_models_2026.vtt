@@ -1,0 +1,1642 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.940
+Hello and welcome to another
+walkthrough for Django for Everybody.
+
+00:00:05.940 --> 00:00:10.560
+In this walkthrough, we're going to
+walk through Django Project Tutorial
+
+00:00:10.560 --> 00:00:11.660
+4, except we're doing
+
+00:00:11.660 --> 00:00:15.580
+it on Python Anywhere, because we
+do everything for this class on
+
+00:00:15.580 --> 00:00:16.900
+Python Anywhere.
+
+00:00:16.900 --> 00:00:23.060
+And so the key thing is, is this
+Django tutorial, this is Tutorial 2,
+
+00:00:23.060 --> 00:00:24.180
+the tutorial from the
+
+00:00:24.180 --> 00:00:28.180
+Django Project website is great,
+but it's generic, right?
+
+00:00:28.180 --> 00:00:31.740
+The tutorial is generic and can be
+used in many situations, including
+
+00:00:31.740 --> 00:00:34.900
+just using your own
+computer to do development.
+
+00:00:34.900 --> 00:00:38.700
+But we have to accomplish
+this on Python Anywhere.
+
+00:00:38.700 --> 00:00:42.310
+And so if you get stuck, don't go
+back to Tutorial 1, because you
+
+00:00:42.310 --> 00:00:43.700
+already finished Tutorial
+
+00:00:43.700 --> 00:00:47.557
+1 based on the instructions I
+gave you on how to do it on Python
+
+00:00:47.557 --> 00:00:48.100
+Anywhere.
+
+00:00:48.100 --> 00:00:52.690
+So I gave you my own instructions
+for the Tutorial 1, but now I'm gonna
+
+00:00:52.690 --> 00:00:53.220
+give you the
+
+00:00:53.220 --> 00:00:58.320
+instructions for Tutorial 2 that
+have to do with Python Anywhere.
+
+00:00:58.320 --> 00:01:01.140
+So I gave you this mapping here.
+
+00:01:01.140 --> 00:01:05.660
+So the tutorial will say something
+like, "Open my site settings.py."
+
+00:01:05.660 --> 00:01:06.660
+Let's go find that.
+
+00:01:06.660 --> 00:01:07.660
+Right?
+
+00:01:07.660 --> 00:01:11.220
+It says, "Open up my
+site settings.py."
+
+00:01:11.220 --> 00:01:14.591
+That's not exactly, it is what you
+do, but where that is on Python
+
+00:01:14.591 --> 00:01:15.000
+Anywhere
+
+00:01:15.000 --> 00:01:20.500
+is important. It's in Django Projects,
+my site, my site settings.py.
+
+00:01:20.500 --> 00:01:22.640
+And they tell you, if they tell you
+to go into Django Tutorial, which
+
+00:01:22.640 --> 00:01:25.740
+is the folder they created,
+we're not gonna do that.
+
+00:01:25.740 --> 00:01:30.124
+We're gonna cd tilde, tilde the
+squiggle is your home directory,
+
+00:01:30.124 --> 00:01:31.700
+django_projects/mysite.
+
+00:01:31.700 --> 00:01:32.860
+Okay?
+
+00:01:32.860 --> 00:01:36.140
+And I'll go through these, but you
+can come back, and if you're typing
+
+00:01:36.140 --> 00:01:37.100
+a command and it
+
+00:01:37.100 --> 00:01:41.160
+doesn't seem to work, you might be
+in the wrong folder, or if you type
+
+00:01:41.160 --> 00:01:42.380
+manage run server,
+
+00:01:42.380 --> 00:01:44.540
+it's gonna blow up, right?
+
+00:01:44.540 --> 00:01:47.500
+And so you wanna do the things.
+
+00:01:47.500 --> 00:01:50.448
+It tells you that you're
+supposed to say, "cd tilde
+
+00:01:50.448 --> 00:01:51.720
+django_projects/mysite
+
+00:01:51.720 --> 00:01:54.020
+python manage py check."
+
+00:01:54.020 --> 00:01:56.700
+And then you reload the web
+application in the web tab.
+
+00:01:56.700 --> 00:02:01.900
+So I'm gonna do all these things and
+try to call out each of the times
+
+00:02:01.900 --> 00:02:03.300
+where we're doing
+
+00:02:03.300 --> 00:02:07.550
+what the tutorial is saying, we're
+just doing it the way it has to be
+
+00:02:07.550 --> 00:02:09.420
+done on Python Anywhere.
+
+00:02:09.420 --> 00:02:13.420
+So armed with the above mapping,
+let's go do the tutorial.
+
+00:02:13.420 --> 00:02:16.460
+Now when you're doing this work,
+it's important to kinda keep track.
+
+00:02:16.460 --> 00:02:20.940
+I like to use lots of tabs
+while I'm doing things.
+
+00:02:20.940 --> 00:02:25.090
+And so I know that this is
+where I'm at in this tutorial 02
+
+00:02:25.090 --> 00:02:26.460
+instructions.
+
+00:02:26.460 --> 00:02:27.900
+These are my instructions.
+
+00:02:27.900 --> 00:02:31.120
+Now over here,
+I've got Django's instructions.
+
+00:02:31.120 --> 00:02:34.220
+And then over here,
+I have my Python Anywhere.
+
+00:02:34.220 --> 00:02:38.400
+So keep tabs open so you
+can move back and forth.
+
+00:02:38.400 --> 00:02:42.950
+If you get stuck, remember, maybe
+even take a screenshot that says this
+
+00:02:42.950 --> 00:02:46.060
+is where I got stuck,
+or right here, or whatever.
+
+00:02:46.060 --> 00:02:47.740
+So know where you got stuck.
+
+00:02:47.740 --> 00:02:50.060
+Or if you're down on this tutorial
+and you're like working on this part
+
+00:02:50.060 --> 00:02:50.840
+right here and that's
+
+00:02:50.840 --> 00:02:54.530
+not working, take a screenshot so
+that you remember what's not working
+
+00:02:54.530 --> 00:02:58.340
+if you're gonna need
+some help, okay.
+
+00:02:58.340 --> 00:03:00.980
+So let's go ahead and go through it.
+
+00:03:00.980 --> 00:03:04.296
+So the cheat sheet, you can always
+come back to the cheat sheet, but
+
+00:03:04.296 --> 00:03:04.540
+we're
+
+00:03:04.540 --> 00:03:07.560
+just going to start
+doing the instructions.
+
+00:03:07.560 --> 00:03:09.060
+So here we go, database setup.
+
+00:03:09.060 --> 00:03:11.500
+We're gonna set up a database.
+
+00:03:11.500 --> 00:03:14.300
+We're gonna open mysitesettings.py.
+
+00:03:14.300 --> 00:03:20.080
+Let's go find where that's at on,
+and this is there from our doing of
+
+00:03:20.080 --> 00:03:21.180
+tutorial one.
+
+00:03:21.180 --> 00:03:24.140
+So you'll see how I'm always
+opening things in new tabs, right?
+
+00:03:24.140 --> 00:03:29.090
+I'm gonna start editing files,
+and you're going to go into Django
+
+00:03:29.090 --> 00:03:30.740
+projects, MySite,
+
+00:03:30.740 --> 00:03:34.820
+and then there's a folder called
+MySite within the MySite folder,
+
+00:03:34.820 --> 00:03:35.260
+MySite,
+
+00:03:35.260 --> 00:03:39.540
+MySite. And then polls is the thing
+that you did to make the little poll
+
+00:03:39.540 --> 00:03:43.500
+application. But for now, it's
+telling you to go into settings.
+
+00:03:43.500 --> 00:03:48.900
+Settings.py is always in Django
+projects, MySite, MySite.
+
+00:03:48.900 --> 00:03:50.900
+So we're in settings.py.
+
+00:03:50.900 --> 00:03:55.860
+So that's how you do
+this thing, right?
+
+00:03:55.860 --> 00:04:00.820
+Open MySite settings.py, it's normal
+Python module, blah, blah, blah.
+
+00:04:00.820 --> 00:04:05.030
+By default, databases configuration
+uses SQLite, and we wanna stay that
+
+00:04:05.030 --> 00:04:09.420
+way. We wanna keep, and so
+don't customize your database.
+
+00:04:09.420 --> 00:04:12.380
+You can go ahead and set
+time zone if you want.
+
+00:04:12.380 --> 00:04:15.060
+I'm not gonna set it,
+you can talk to AI.
+
+00:04:15.060 --> 00:04:18.420
+So also note the installed
+apps at the top of the file.
+
+00:04:18.420 --> 00:04:20.180
+So let's take a look at settings.
+
+00:04:20.180 --> 00:04:21.940
+So you see this installed apps.
+
+00:04:21.940 --> 00:04:26.340
+This is a Python list,
+this code is Python, it gets load.
+
+00:04:26.340 --> 00:04:30.900
+Django loads this program, this
+settings.py when it's loading your
+
+00:04:30.900 --> 00:04:32.140
+application.
+
+00:04:32.140 --> 00:04:36.060
+And this is the list of
+applications that are installed.
+
+00:04:36.060 --> 00:04:37.820
+Now all these Django
+contributes, all these,
+
+00:04:37.820 --> 00:04:40.380
+these are things that came with
+Django, so it's no big deal.
+
+00:04:40.380 --> 00:04:41.980
+But you are gonna be changing this.
+
+00:04:41.980 --> 00:04:44.180
+So keep an eye on this.
+
+00:04:44.180 --> 00:04:46.380
+So we're going through
+the instructions.
+
+00:04:46.380 --> 00:04:50.700
+It's telling you that the admin for
+the mid-site, auth for logging in,
+
+00:04:50.700 --> 00:04:54.300
+content type, session framework,
+messaging framework, static files.
+
+00:04:54.300 --> 00:04:57.100
+So we'll have all that
+stuff that's sitting there.
+
+00:04:57.100 --> 00:05:02.020
+Okay, so these applications need
+at least one database table.
+
+00:05:02.020 --> 00:05:03.900
+So we'll need to
+create the database.
+
+00:05:03.900 --> 00:05:06.300
+To do that, run the
+following command.
+
+00:05:06.300 --> 00:05:10.220
+Okay, that is gonna be confusing.
+
+00:05:10.220 --> 00:05:16.220
+Now if you go back
+and it says, Do this.
+
+00:05:16.220 --> 00:05:19.740
+You're supposed to go into a console
+shell and then type this command.
+
+00:05:19.740 --> 00:05:23.300
+And then type the Python manage,
+I mean eventually type the right
+
+00:05:23.300 --> 00:05:25.580
+command. It's just where
+you typed in my command.
+
+00:05:25.580 --> 00:05:29.580
+So we are going to go here and
+I'm gonna open yet another window.
+
+00:05:29.580 --> 00:05:31.500
+I'm gonna open the consoles.
+
+00:05:31.500 --> 00:05:34.300
+So you played with
+these consoles already.
+
+00:05:34.300 --> 00:05:36.620
+I don't have any bash consoles.
+
+00:05:36.620 --> 00:05:38.620
+So I could reuse one if
+it was already there, but
+
+00:05:38.620 --> 00:05:41.860
+I'm just gonna start a new one.
+
+00:05:41.860 --> 00:05:45.900
+Now the key to these consoles, first
+it always should say your virtual
+
+00:05:45.900 --> 00:05:48.580
+environment,
+maybe it's 6.2 or whatever.
+
+00:05:48.580 --> 00:05:51.100
+But it should always say
+your virtual environment.
+
+00:05:51.100 --> 00:05:55.140
+And you can also always say
+pwcd to where you're at.
+
+00:05:55.140 --> 00:05:58.620
+So if you look, I'm in the working
+directory home/doctor/chuck.
+
+00:05:58.620 --> 00:06:00.638
+If I'm sitting in files, it's
+
+00:06:00.638 --> 00:06:03.980
+home/doctor/chuck/jangle/projects/mysite/mysite.
+
+00:06:03.980 --> 00:06:08.020
+Okay, and so let's go back and
+see what it's telling us to do.
+
+00:06:08.020 --> 00:06:10.140
+Python manage py migrate.
+
+00:06:10.140 --> 00:06:14.620
+Looking here,
+it says cd jango projects/mysite.
+
+00:06:14.620 --> 00:06:19.060
+So that migrate command just
+has to be run in your folder.
+
+00:06:19.060 --> 00:06:21.700
+Part of it is, if you're running
+this on your local computer,
+
+00:06:21.700 --> 00:06:23.220
+there you have one folder.
+
+00:06:23.220 --> 00:06:27.060
+But now you are in a folder
+that is a group of people.
+
+00:06:27.060 --> 00:06:29.420
+So there's other people like Dr.
+Chuck is my account.
+
+00:06:29.420 --> 00:06:31.980
+Your account is home
+something, right?
+
+00:06:31.980 --> 00:06:34.780
+But now we're in the
+my site, my site.
+
+00:06:37.060 --> 00:06:38.900
+Not my site, my site,
+we're in my site.
+
+00:06:38.900 --> 00:06:41.420
+And you'll see that manage.py shows.
+
+00:06:41.420 --> 00:06:45.560
+And if I go here and I go into my
+site, you'll see that manage.py is
+
+00:06:45.560 --> 00:06:46.900
+there as well.
+
+00:06:46.900 --> 00:06:49.380
+Don't open it, don't edit it,
+leave it alone.
+
+00:06:49.380 --> 00:06:52.980
+It was created by Python for us.
+
+00:06:52.980 --> 00:06:54.820
+Okay, so let's see what
+we're supposed to type.
+
+00:06:54.820 --> 00:06:58.140
+We're supposed to type
+python manage py migrate.
+
+00:06:58.140 --> 00:07:01.740
+And this is going to,
+so let me show you something here.
+
+00:07:01.740 --> 00:07:03.740
+So there is a database.
+
+00:07:03.740 --> 00:07:08.420
+Let's see if it's going to work
+or not, python manage py migrate.
+
+00:07:08.420 --> 00:07:13.900
+Yeah, so this is a bunch of database
+tables that are being created for
+
+00:07:13.900 --> 00:07:15.260
+Django itself.
+
+00:07:15.260 --> 00:07:18.580
+Okay, you're going to create
+your own in a little bit.
+
+00:07:18.580 --> 00:07:23.420
+But this python manage py migrate
+says, create all the tables that are
+
+00:07:23.420 --> 00:07:24.860
+needed for
+
+00:07:24.860 --> 00:07:30.660
+in, and it wrote them in
+this file called a dbsqlite3.
+
+00:07:30.660 --> 00:07:35.180
+Create all the tables that are
+needed in that particular database.
+
+00:07:35.180 --> 00:07:37.700
+So you get the idea.
+
+00:07:37.700 --> 00:07:39.220
+It tells you to do something.
+
+00:07:39.220 --> 00:07:41.860
+You kind of check to make
+sure the right way to do it.
+
+00:07:41.860 --> 00:07:43.300
+And then you go ahead and do it.
+
+00:07:43.300 --> 00:07:44.980
+I'll change the order of these.
+
+00:07:44.980 --> 00:07:46.060
+So let's go back here.
+
+00:07:46.060 --> 00:07:50.140
+So migrate looks at
+the installed apps.
+
+00:07:50.140 --> 00:07:56.300
+So it looked at the installed apps.
+
+00:07:58.220 --> 00:08:02.040
+And it said, let's do all the
+migrations for these applications that
+
+00:08:02.040 --> 00:08:05.020
+make up our Django project.
+
+00:08:05.020 --> 00:08:06.300
+I'm going to build
+another one in a second.
+
+00:08:06.300 --> 00:08:09.540
+Come back, Chuck.
+
+00:08:09.540 --> 00:08:14.260
+Okay, so we're going
+to create some models.
+
+00:08:14.260 --> 00:08:17.220
+We're going to create
+our own models.
+
+00:08:17.220 --> 00:08:23.260
+And it says edit the poles
+models.py so it looks like this.
+
+00:08:23.260 --> 00:08:33.900
+Now, this is Python, so you got
+to go into mysite/poles/models.py.
+
+00:08:33.900 --> 00:08:37.460
+So this is an empty thing that
+Django created when it made a stub
+
+00:08:37.460 --> 00:08:37.740
+application,
+
+00:08:37.740 --> 00:08:41.420
+but we're going to put, oops,
+that copy did not work so well.
+
+00:08:41.420 --> 00:08:50.740
+I'm going to copy this, copy, go to
+models.py and paste. There we go.
+
+00:08:52.460 --> 00:08:54.500
+So this is some Python,
+and it's Python.
+
+00:08:54.500 --> 00:08:56.140
+You can make a mistake, right?
+
+00:08:56.140 --> 00:09:03.980
+I can just screw up the indentation
+here, right, and it'll blow up.
+
+00:09:03.980 --> 00:09:06.860
+So you got to write good Python,
+but here it is.
+
+00:09:06.860 --> 00:09:12.060
+So then you're going to
+have to say save, okay, and
+
+00:09:12.060 --> 00:09:14.180
+then tell us what it
+wants us to do here.
+
+00:09:14.180 --> 00:09:20.900
+So it's going to be a question
+table with two columns and
+
+00:09:20.900 --> 00:09:25.720
+a choice table with three columns,
+
+00:09:25.720 --> 00:09:28.710
+one of which is a foreign key
+that points back to a row in the
+
+00:09:28.710 --> 00:09:33.820
+questions. And that's all
+in the SQL part, okay?
+
+00:09:33.820 --> 00:09:37.540
+So we're going to
+activate this model.
+
+00:09:37.540 --> 00:09:43.460
+So we have to tell our Django
+that we have added a poles app,
+
+00:09:43.460 --> 00:09:46.860
+otherwise it will not
+go read models.py.
+
+00:09:46.860 --> 00:09:51.860
+So we're going to take this poles
+apps, poles config and go into my
+
+00:09:51.860 --> 00:10:00.020
+site, settings.py, we're done here,
+my site, my site, settings.py.
+
+00:10:00.020 --> 00:10:11.060
+Go in and add one line to installed
+apps, poles, apps, poles config.
+
+00:10:11.060 --> 00:10:11.980
+Then we're going to save it.
+
+00:10:16.620 --> 00:10:18.680
+Now Django knows how to
+include the poles app.
+
+00:10:18.680 --> 00:10:20.380
+Let's run another command.
+
+00:10:20.380 --> 00:10:24.620
+Now, python manage.py
+make migrations poles.
+
+00:10:24.620 --> 00:10:29.260
+It is important that
+this runs in the folder
+
+00:10:29.260 --> 00:10:37.140
+that has the manage.py in it.
+
+00:10:37.140 --> 00:10:42.340
+So I'd have to cd into
+tild/django/project/mysite.
+
+00:10:42.340 --> 00:10:47.940
+But then I'm in that, and I can say,
+oops, I didn't copy it all right.
+
+00:10:47.940 --> 00:10:49.540
+So let's go back and copy it.
+
+00:10:49.540 --> 00:10:57.620
+Python manage.py,
+make migrations poles.
+
+00:10:57.620 --> 00:11:02.260
+So, and it tells us that's what
+it's supposed to look like.
+
+00:11:02.260 --> 00:11:06.860
+That's what it's
+supposed to look like.
+
+00:11:09.420 --> 00:11:13.180
+And then, so it turns out that there
+are two steps to actually creating
+
+00:11:13.180 --> 00:11:14.180
+the database tables.
+
+00:11:14.180 --> 00:11:18.360
+One is, and I've got a whole
+lecture on this, make migrations.
+
+00:11:18.360 --> 00:11:22.140
+And then the next is migrate,
+which actually creates the database
+
+00:11:22.140 --> 00:11:27.580
+tables. So we'll run this command,
+and it's the migration001.
+
+00:11:27.580 --> 00:11:37.140
+And what it's doing is
+it's going to show the SQL.
+
+00:11:37.140 --> 00:11:41.460
+This is SQL, this is the SQL
+programming language, okay?
+
+00:11:41.460 --> 00:11:47.140
+And so that is looking at the
+migration that we created right here.
+
+00:11:47.140 --> 00:11:49.020
+And it's showing it to us.
+
+00:11:49.020 --> 00:11:58.060
+So this SQL migrate did not
+actually run the migration.
+
+00:11:58.060 --> 00:12:01.740
+It shows us what it's
+going to run, okay?
+
+00:12:01.740 --> 00:12:03.820
+So now we wanna actually
+run the migrate.
+
+00:12:05.380 --> 00:12:12.140
+So migrate knows,
+Migrate knows which ones have run.
+
+00:12:12.140 --> 00:12:16.850
+And it knows that these have already
+run, but we've got a new one in
+
+00:12:16.850 --> 00:12:17.900
+poles.
+
+00:12:17.900 --> 00:12:20.780
+And it's just gonna run
+the migrations for poles.
+
+00:12:20.780 --> 00:12:24.540
+And now it has created
+a database table for us.
+
+00:12:24.540 --> 00:12:25.820
+So there's a poles table now.
+
+00:12:25.820 --> 00:12:31.660
+So the migrate command takes all
+the migrations that haven't been
+
+00:12:31.660 --> 00:12:32.940
+applied.
+
+00:12:32.940 --> 00:12:36.100
+Django tracks which ones
+have been applied, and
+
+00:12:36.100 --> 00:12:38.020
+then runs the new ones
+against the database,
+
+00:12:38.020 --> 00:12:42.580
+keeping the database caught
+up with the migrations.
+
+00:12:42.580 --> 00:12:47.100
+So if you ever change your
+models.py, you have to do two steps.
+
+00:12:47.100 --> 00:12:50.660
+You run Python manage py make
+migrations to make migrations for
+
+00:12:50.660 --> 00:12:53.420
+the changes in models,
+and then you run migrate.
+
+00:12:53.420 --> 00:12:56.500
+Now I'm gonna run these right now
+and you will see that I didn't change
+
+00:12:56.500 --> 00:12:57.220
+models.py.
+
+00:12:57.220 --> 00:13:03.100
+So I'm gonna do make migrations,
+and it says no changes detected.
+
+00:13:03.100 --> 00:13:07.340
+And then I'm going
+to run migrate, oops.
+
+00:13:07.340 --> 00:13:11.900
+Come on, let me highlight.
+
+00:13:11.900 --> 00:13:14.160
+There we go.
+
+00:13:14.160 --> 00:13:18.500
+Migrate, and it's gonna
+say nothing to do.
+
+00:13:18.500 --> 00:13:22.140
+That's okay, that's exactly what we
+would expect it to do at this point.
+
+00:13:22.140 --> 00:13:26.300
+So we're going to play with
+the API in the shell, okay?
+
+00:13:27.900 --> 00:13:33.410
+And so this, if you go back, you can
+check when it's telling you to run
+
+00:13:33.410 --> 00:13:34.740
+the shell.
+
+00:13:34.740 --> 00:13:38.300
+It says make sure you're in the
+console and you're in the right folder.
+
+00:13:38.300 --> 00:13:43.350
+But we are in the right folder,
+so we're just gonna grab manage py
+
+00:13:43.350 --> 00:13:44.180
+shell.
+
+00:13:44.180 --> 00:13:52.110
+Now, this is loading all of Django
+up and giving you an interactive
+
+00:13:52.110 --> 00:13:53.460
+prompt.
+
+00:13:53.460 --> 00:13:57.740
+Now, this prompt is a Python prompt,
+but it also includes all of Django
+
+00:13:57.740 --> 00:13:58.620
+loaded up.
+
+00:13:58.620 --> 00:14:03.860
+So I can say print hello world,
+and it's the three chevron prompt.
+
+00:14:03.860 --> 00:14:10.380
+So this is Python, it's just Python.
+
+00:14:10.380 --> 00:14:15.420
+So what we're doing in
+this is we are playing with
+
+00:14:15.420 --> 00:14:22.082
+the question objects, which were
+auto loaded because they're in
+
+00:14:22.082 --> 00:14:23.140
+manage.py.
+
+00:14:23.140 --> 00:14:28.980
+So if we say question
+objects all, okay?
+
+00:14:28.980 --> 00:14:34.020
+So I will let you do these.
+
+00:14:34.020 --> 00:14:40.140
+I'm gonna edit this out,
+and so you can do this stuff.
+
+00:14:40.140 --> 00:14:44.740
+Follow these instructions.
+
+00:14:44.740 --> 00:14:52.700
+And that's an import because
+we're just running Python.
+
+00:14:53.140 --> 00:15:01.740
+Okay, we're creating
+a new question object.
+
+00:15:01.740 --> 00:15:03.420
+And we're putting it
+in the variable queue.
+
+00:15:03.420 --> 00:15:09.100
+And then we're gonna
+store it in the database.
+
+00:15:09.100 --> 00:15:21.340
+And then we're gonna see that it has
+a row number, an ID, a row number.
+
+00:15:21.340 --> 00:15:24.300
+So that's row number
+one in the database.
+
+00:15:24.300 --> 00:15:33.140
+So we have this variable queue,
+and it has a attribute,
+
+00:15:33.140 --> 00:15:38.420
+object orientation, the question
+text, and the publication date.
+
+00:15:38.420 --> 00:15:48.540
+And then what we can do is we can
+change the value, we can update it.
+
+00:15:48.540 --> 00:15:51.580
+So by taking this variable,
+the queue is the question, and
+
+00:15:51.580 --> 00:15:55.020
+.questionText is an attribute
+within the question.
+
+00:15:55.020 --> 00:15:57.740
+So we can change it.
+
+00:15:57.740 --> 00:16:03.660
+Now we've changed it inside the
+memory of our Python application, but
+
+00:16:03.660 --> 00:16:05.700
+we haven't yet put it
+back into the database.
+
+00:16:05.700 --> 00:16:08.340
+And so we have to type queue.save.
+
+00:16:08.340 --> 00:16:14.560
+Oops.
+
+00:16:16.940 --> 00:16:19.420
+Queue.save to store
+it in the database.
+
+00:16:19.420 --> 00:16:24.780
+Okay, so now that's
+stored in the database.
+
+00:16:24.780 --> 00:16:29.660
+So they want us to make some
+changes to our models.py.
+
+00:16:29.660 --> 00:16:38.940
+So let's go find our models.py,
+my site, polls, models.py.
+
+00:16:38.940 --> 00:16:41.620
+You gotta get used to where
+these little things are.
+
+00:16:41.620 --> 00:16:45.100
+Now this is a little hard part
+of this particular tutorial.
+
+00:16:46.980 --> 00:16:48.660
+Whenever you see dot dot like this,
+
+00:16:48.660 --> 00:16:52.980
+this doesn't mean just copy this
+whole thing and blast it in there.
+
+00:16:52.980 --> 00:16:56.860
+It's just saying add these two
+lines to the question model.
+
+00:16:56.860 --> 00:17:00.820
+And then add these two
+lines to the choice model.
+
+00:17:00.820 --> 00:17:02.700
+So I'm gonna copy
+the whole thing, but
+
+00:17:02.700 --> 00:17:05.540
+I'm not gonna overwrite,
+this is stuff that's working.
+
+00:17:05.540 --> 00:17:11.580
+What it means for you to do is it
+means for you to copy these lines up
+
+00:17:11.580 --> 00:17:17.260
+here. And it means to copy this
+line into the choice model.
+
+00:17:17.260 --> 00:17:20.920
+And I got an indentation error,
+so I gotta fix that.
+
+00:17:20.920 --> 00:17:24.100
+This is Python after all,
+so you gotta follow all these rules.
+
+00:17:24.100 --> 00:17:30.140
+So now we have affected the choice
+model and the questions model.
+
+00:17:30.140 --> 00:17:31.100
+So I'm gonna hit save.
+
+00:17:31.100 --> 00:17:40.100
+And then we've added these because
+the double underscore stir,
+
+00:17:40.100 --> 00:17:44.020
+when you take an object and print
+it, it converts it to a string using
+
+00:17:44.020 --> 00:17:46.020
+this particular built-in method.
+
+00:17:46.020 --> 00:17:49.300
+So you get to decide how
+you want stuff to happen.
+
+00:17:49.300 --> 00:17:59.110
+And you can also add some code to
+this, you can add some methods to
+
+00:17:59.110 --> 00:18:00.420
+your models.
+
+00:18:00.420 --> 00:18:01.740
+So I'm gonna just grab this bit.
+
+00:18:01.740 --> 00:18:04.340
+Remember the dot dot
+dot says add that.
+
+00:18:10.100 --> 00:18:15.140
+So I'm gonna save it,
+oops, gonna save it.
+
+00:18:15.140 --> 00:18:17.100
+Now it's complaining,
+what's it complaining about?
+
+00:18:17.100 --> 00:18:20.380
+Undefined time zone,
+well it told us what to do.
+
+00:18:20.380 --> 00:18:24.620
+You got to import, you got some
+imports you gotta add here.
+
+00:18:24.620 --> 00:18:28.900
+Don't wipe stuff out,
+just keep adding it.
+
+00:18:28.900 --> 00:18:32.660
+So I'll add those imports up here,
+now I'm gonna end up with this one
+
+00:18:32.660 --> 00:18:36.500
+twice. So I'll delete the duplicate,
+and now I'll save it, and
+
+00:18:36.500 --> 00:18:38.100
+the little error message goes away.
+
+00:18:40.100 --> 00:18:47.340
+Okay, so now if you want to start
+a new Python interactive shell,
+
+00:18:47.340 --> 00:18:52.970
+if we go back to our console here,
+we have to say, what do they tell us
+
+00:18:52.970 --> 00:18:54.940
+to say, exit.
+
+00:18:54.940 --> 00:19:05.340
+So now we're out of
+Python and back into bash.
+
+00:19:05.340 --> 00:19:07.460
+And all we're gonna do is
+we're gonna restart the shell.
+
+00:19:07.460 --> 00:19:08.860
+Now I'm gonna hit the up arrow key.
+
+00:19:10.380 --> 00:19:13.820
+Python manage py shell,
+and so I'm back in.
+
+00:19:13.820 --> 00:19:17.380
+So I hit the up arrow key to rerun
+the previous command and then hit
+
+00:19:17.380 --> 00:19:22.340
+enter. Okay, so you'll notice it
+imported a bunch of stuff for us.
+
+00:19:22.340 --> 00:19:25.220
+So let's set up our
+Django application.
+
+00:19:25.220 --> 00:19:30.460
+So let's continue on with
+the question objects all.
+
+00:19:30.460 --> 00:19:36.220
+So there you go,
+there's one question there.
+
+00:19:36.220 --> 00:19:40.180
+But now what's showing is it's
+showing that double underscore stir is
+
+00:19:40.180 --> 00:19:41.780
+showing the right thing.
+
+00:19:41.780 --> 00:19:45.460
+So I'm gonna let you do
+the rest of this yourself.
+
+00:19:45.460 --> 00:19:50.340
+Just do all this, it should work.
+
+00:19:50.340 --> 00:19:55.060
+You gotta add some things,
+you're gonna grab a question and
+
+00:19:55.060 --> 00:19:57.260
+then you're gonna add choices to it.
+
+00:19:57.260 --> 00:20:02.220
+And question choice set, create
+choice text, votes equals zero.
+
+00:20:02.220 --> 00:20:06.820
+And then you're gonna
+save all that stuff, okay?
+
+00:20:06.820 --> 00:20:12.460
+So at the end of this, you're going
+to have to say exit to get out.
+
+00:20:12.460 --> 00:20:17.900
+So dot, dot, dot, do all that work,
+exit to get out and
+
+00:20:17.900 --> 00:20:20.420
+get back to the bash console.
+
+00:20:20.420 --> 00:20:25.040
+So when you see three chevrons and
+you need to get out, go to the bash
+
+00:20:25.040 --> 00:20:27.380
+console. If you wanna go
+back into the shell, you can.
+
+00:20:27.380 --> 00:20:30.060
+You can go in and out of the
+shell as many times as you want.
+
+00:20:32.220 --> 00:20:39.540
+Okay, so the next thing we're gonna
+do is use the Django administrator.
+
+00:20:39.540 --> 00:20:43.420
+And we're gonna type Python
+manage py create super user.
+
+00:20:43.420 --> 00:20:47.540
+And again, you have to be in the
+right folder when you're doing this.
+
+00:20:47.540 --> 00:20:49.660
+Django projects my site.
+
+00:20:49.660 --> 00:20:52.180
+So I'm gonna make a user,
+I'm gonna call admin.
+
+00:20:52.180 --> 00:20:57.940
+The email address doesn't matter.
+
+00:21:02.220 --> 00:21:08.790
+So I gave it a crappy password but
+I don't care, so I'm gonna use it
+
+00:21:08.790 --> 00:21:10.140
+anyway.
+
+00:21:10.140 --> 00:21:14.360
+So now I made a user for the
+administration user interface.
+
+00:21:14.360 --> 00:21:21.300
+Don't use in this,
+don't use any good passwords.
+
+00:21:21.300 --> 00:21:25.380
+By the way, when I'm typing that
+password, it's not echoing, okay?
+
+00:21:25.380 --> 00:21:27.780
+And that's normal, don't freak out.
+
+00:21:27.780 --> 00:21:31.410
+It echoes when you type the username
+and it echoes when you type the
+
+00:21:31.410 --> 00:21:34.620
+email address. But it doesn't echo,
+you just gotta type init, enter.
+
+00:21:34.620 --> 00:21:44.580
+Okay, so here is the thing
+that makes it most complex.
+
+00:21:44.580 --> 00:21:49.060
+Let's see what happens when I
+type Python manage py run server.
+
+00:21:49.060 --> 00:21:53.660
+Yeah, you'll get a
+different error message.
+
+00:21:54.820 --> 00:21:58.380
+I've got this thing that kind of
+patches the manage.py to complain
+
+00:21:58.380 --> 00:22:02.060
+about it. That you're not supposed
+to run server on Python anywhere.
+
+00:22:02.060 --> 00:22:06.300
+You'll get some funky error
+message that will be like ports not
+
+00:22:06.300 --> 00:22:06.980
+available or
+
+00:22:06.980 --> 00:22:10.940
+not in use, says you're supposed
+to run Python manage py check.
+
+00:22:10.940 --> 00:22:16.940
+And if you go look at my thing,
+it says when it says to run Python
+
+00:22:16.940 --> 00:22:22.540
+manage py run server, go into my
+site and type Python manage py check.
+
+00:22:22.540 --> 00:22:28.320
+So check is like checking run server
+checks the configuration and runs
+
+00:22:28.320 --> 00:22:32.580
+the server. You get, all we're
+gonna do is check the configuration.
+
+00:22:32.580 --> 00:22:35.820
+So you wanna say,
+it's working and it looks good.
+
+00:22:35.820 --> 00:22:41.660
+But then you have got to go reload
+your application in the web tab or
+
+00:22:41.660 --> 00:22:43.020
+text editor.
+
+00:22:43.020 --> 00:22:45.620
+So we got this web tab,
+there's this reload.
+
+00:22:45.620 --> 00:22:49.900
+And that tells Python anywhere
+that you have edited the files and
+
+00:22:49.900 --> 00:22:52.860
+it's time to reload
+your application, okay?
+
+00:22:52.860 --> 00:22:56.020
+Now the interesting thing is,
+
+00:22:56.020 --> 00:23:00.020
+is every file that you're editing
+has a reload your application button
+
+00:23:00.020 --> 00:23:02.380
+next to it. And that's
+this button here.
+
+00:23:02.380 --> 00:23:05.580
+This says reload
+drchuckpythonanywhere.com.
+
+00:23:05.580 --> 00:23:08.140
+This takes a while,
+so you gotta wait.
+
+00:23:08.140 --> 00:23:12.380
+And it's like gotta spinny thing
+and it sometimes takes 30 seconds.
+
+00:23:19.900 --> 00:23:49.740
+Now, sometimes it takes too
+long and I wanna do it again.
+
+00:23:49.740 --> 00:23:54.780
+So how come it's not working?
+
+00:23:54.780 --> 00:24:00.020
+So I'm gonna go here and I'm gonna
+say reload drchuckpythonanywhere.com.
+
+00:24:00.020 --> 00:24:06.220
+It should have worked.
+It's up, okay.
+
+00:24:06.220 --> 00:24:12.260
+So I don't know why it's up now,
+just took a little while.
+
+00:24:12.260 --> 00:24:16.340
+Okay, so, and this is
+your actual website.
+
+00:24:16.340 --> 00:24:19.380
+Dr. Chuck, I call it
+youraccount.pythonanywhere.com.
+
+00:24:19.380 --> 00:24:21.020
+And I'm gonna open
+this in a new tab.
+
+00:24:21.020 --> 00:24:24.740
+And this has got your polls.
+
+00:24:24.740 --> 00:24:30.140
+If we go to /polls, you can see your
+tutorial one is still there, right?
+
+00:24:30.140 --> 00:24:36.180
+But if you recall,
+where there's this admin.
+
+00:24:36.180 --> 00:24:43.180
+And that admin is there because
+in the urls.py, my site, my site,
+
+00:24:43.180 --> 00:24:48.060
+urls.py, you basically imported,
+this is part of Django,
+
+00:24:48.060 --> 00:24:50.060
+the administrator user interface.
+
+00:24:50.060 --> 00:24:56.340
+And you mounted that administrator
+user interface at the path /admin.
+
+00:24:56.340 --> 00:24:59.780
+You mounted your polls application
+at the paths polls, and
+
+00:24:59.780 --> 00:25:02.980
+you have the administrator
+user interface, okay?
+
+00:25:02.980 --> 00:25:10.500
+So now I can go to /admin,
+oops, admin.
+
+00:25:10.500 --> 00:25:14.980
+And there we go,
+so let's see what we're doing.
+
+00:25:14.980 --> 00:25:21.020
+So, and it's telling you to go to
+localhost, but that's wrong too.
+
+00:25:21.020 --> 00:25:26.800
+And that's also in open localhost,
+open your account on Python Anywhere
+
+00:25:26.800 --> 00:25:27.140
+Admin.
+
+00:25:27.140 --> 00:25:30.467
+So it's telling, this is the, again,
+the Rosetta stone that's telling
+
+00:25:30.467 --> 00:25:30.660
+you,
+
+00:25:30.660 --> 00:25:33.220
+when it says this,
+you have to do that.
+
+00:25:33.220 --> 00:25:39.580
+Okay, so what the heck did
+I give myself a password?
+
+00:25:39.580 --> 00:25:42.340
+So I called it admin,
+I know what the password is.
+
+00:25:42.340 --> 00:25:46.500
+So I've got to go in here and I've
+got to type the admin account and
+
+00:25:46.500 --> 00:25:55.100
+the password to log in.
+
+00:25:55.100 --> 00:26:04.060
+Okay, so now I am in the
+administration user interface.
+
+00:26:04.060 --> 00:26:07.740
+I can add a user here, we don't
+generally do anything with groups.
+
+00:26:07.740 --> 00:26:12.540
+So now we have logged in to the
+administration user interface.
+
+00:26:12.540 --> 00:26:14.540
+So we see we've got
+groups and users.
+
+00:26:14.540 --> 00:26:19.060
+Now what we want to do is take the
+database tables that we just created,
+
+00:26:19.060 --> 00:26:21.060
+the question and the choice, and
+
+00:26:21.060 --> 00:26:24.940
+we want to put this into the
+administration user interface.
+
+00:26:24.940 --> 00:26:29.460
+We want our question and
+choices to appear in there.
+
+00:26:29.460 --> 00:26:31.820
+And this is what it's
+going to tell us how to do.
+
+00:26:31.820 --> 00:26:39.110
+And so you can go and edit the file
+pollsadmin.py and copy all this
+
+00:26:39.110 --> 00:26:50.580
+stuff into my site, pollsadmin.py,
+and we'll save this.
+
+00:26:50.580 --> 00:26:53.620
+And then we'll reload
+our application.
+
+00:26:53.620 --> 00:26:56.060
+Every time you save a file,
+you gotta reload the application.
+
+00:27:02.780 --> 00:27:05.260
+And now you gotta go back
+and reload your website.
+
+00:27:05.260 --> 00:27:08.420
+And now you've got a questions area.
+
+00:27:08.420 --> 00:27:12.340
+And if you go in there, you see the
+one question that you created in
+
+00:27:12.340 --> 00:27:16.380
+the Django shell, you created this
+question and it's sitting there.
+
+00:27:16.380 --> 00:27:20.510
+Now, for the autograder, you're
+going to have to add a question and
+
+00:27:20.510 --> 00:27:21.660
+some choices.
+
+00:27:21.660 --> 00:27:24.600
+And so if you take a look in my
+little autograder, it gives you a
+
+00:27:24.600 --> 00:27:25.300
+little clue.
+
+00:27:25.300 --> 00:27:30.500
+It says, when it tells you to put
+this into my site pollsadmin.py,
+
+00:27:30.500 --> 00:27:34.660
+put this in instead, and it'll
+make your job a lot easier.
+
+00:27:34.660 --> 00:27:37.340
+Because this is registering
+the question model, and
+
+00:27:37.340 --> 00:27:40.460
+we gotta register both the question
+model and the choice model.
+
+00:27:40.460 --> 00:27:44.740
+So I saved it,
+then I'm gonna hit reload.
+
+00:27:44.740 --> 00:27:57.220
+And now I'm gonna go back to
+the admin, let's go to Home.
+
+00:27:57.220 --> 00:28:00.460
+So now you see we've got
+both choices and questions.
+
+00:28:00.460 --> 00:28:04.060
+So you can add a choice, you can
+add a question, you can add a user.
+
+00:28:04.060 --> 00:28:05.680
+I'm gonna let you do
+that all on your own.
+
+00:28:05.680 --> 00:28:11.500
+And so it tells you how to do this,
+and I'm gonna let you do that.
+
+00:28:11.500 --> 00:28:13.780
+The autograder has
+you do some things.
+
+00:28:13.780 --> 00:28:17.540
+So I'll let you do the
+rest of that on your own.
+
+00:28:17.540 --> 00:28:23.860
+So I hope that this has been helpful
+for you to do Django Tutorial 2,
+
+00:28:23.860 --> 00:28:26.620
+but mapping it to Python Anywhere.
+
+00:28:26.620 --> 00:28:30.700
+And that's where this little
+tutorial to Python Anywhere.
+
+00:28:30.700 --> 00:28:35.260
+I'm not gonna give you this
+mapping every assignment, right?
+
+00:28:35.260 --> 00:28:38.060
+Because after a while it
+says Python Managed Py Shell.
+
+00:28:38.060 --> 00:28:41.220
+You should know where to type that,
+or Python Managed Py Run Server.
+
+00:28:41.220 --> 00:28:45.220
+You should know to run Managed Py
+Check and hit the little reload
+
+00:28:45.220 --> 00:28:50.060
+button. And then go hit the
+refresh on your application, okay?
+
+00:28:50.060 --> 00:28:54.140
+So I just kinda did this because
+it's the first one where you've gotta
+
+00:28:54.140 --> 00:28:59.780
+read some content on the Internet,
+and then map it to Python Anywhere.
+
+00:28:59.780 --> 00:29:04.270
+And so part of the skill is learning
+how to do these things on Python
+
+00:29:04.270 --> 00:29:06.700
+Anywhere, okay?
+
+00:29:06.700 --> 00:29:08.220
+I hope this helps, cheers.
+
+00:29:08.220 --> 00:29:18.220
+[MUSIC]

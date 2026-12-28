@@ -1,1535 +1,1561 @@
 1
-00:00:00,000 --> 00:00:04,380
-So up to now, we've mostly just
-talked about how forms work.
+00:00:00,000 --> 00:00:01,580
+>> So up to now, we've mostly just
 
 2
-00:00:04,380 --> 00:00:06,680
+00:00:01,580 --> 00:00:03,960
+talked about how forms work.
+
+3
+00:00:03,960 --> 00:00:06,760
 We've been talking about
 how forms work across
 
-3
-00:00:06,680 --> 00:00:09,260
+4
+00:00:06,760 --> 00:00:08,100
 whatever programming language you're
+
+5
+00:00:08,100 --> 00:00:09,280
 using or framework you're using.
 
-4
-00:00:09,260 --> 00:00:12,480
+6
+00:00:09,280 --> 00:00:12,300
 We've mostly talked about
 how the browsers treat forms,
 
-5
-00:00:12,480 --> 00:00:16,500
-how we generate HTML to make forms,
-how posts work,
-
-6
-00:00:16,500 --> 00:00:21,120
-how refresh works, how post
-redirect works, how csrf works.
-
 7
-00:00:21,120 --> 00:00:23,340
-That's, other than subtle details,
+00:00:12,300 --> 00:00:14,680
+how we generate HTML to make forms,
 
 8
-00:00:23,340 --> 00:00:26,240
+00:00:14,680 --> 00:00:17,800
+how posts work, how refresh works,
+
+9
+00:00:17,800 --> 00:00:21,185
+how post redirect works,
+how CSRF works.
+
+10
+00:00:21,185 --> 00:00:23,250
+Other than subtle details,
+
+11
+00:00:23,250 --> 00:00:26,200
 those are topics that are
 true no matter what you do,
 
-9
-00:00:26,240 --> 00:00:28,520
-no matter what language
-you're writing in
-
-10
-00:00:28,520 --> 00:00:30,120
-or what framework that you're using.
-
-11
-00:00:30,120 --> 00:00:31,760
-Now we're gonna pivot a little bit
-
 12
-00:00:31,760 --> 00:00:35,860
-and talk about how Django
-helps you do all those things
+00:00:26,200 --> 00:00:28,040
+no matter what language
 
 13
-00:00:35,860 --> 00:00:38,740
-that we just got done
-talking about doing.
+00:00:28,040 --> 00:00:29,640
+you're writing in or what
+framework that you're using.
 
 14
-00:00:38,740 --> 00:00:41,560
-So, if you look at this picture,
+00:00:29,640 --> 00:00:31,120
+Now, we're going to pivot
 
 15
-00:00:41,560 --> 00:00:43,720
-if you look at the picture,
-you see that like,
+00:00:31,120 --> 00:00:32,745
+a little bit and talk about how
 
 16
-00:00:43,720 --> 00:00:46,220
-forms are kind of in the
-middle of this picture.
+00:00:32,745 --> 00:00:35,020
+Django helps you do
 
 17
-00:00:46,220 --> 00:00:48,400
+00:00:35,020 --> 00:00:36,260
+all those things that we just
+
+18
+00:00:36,260 --> 00:00:38,120
+got done talking about doing.
+
+19
+00:00:38,120 --> 00:00:40,860
+So if you look at this picture,
+
+20
+00:00:40,860 --> 00:00:43,320
+if you look at the picture,
+you see that
+
+21
+00:00:43,320 --> 00:00:46,080
+forms are in the
+middle of this picture.
+
+22
+00:00:46,080 --> 00:00:48,020
 That's the final piece
 we're filling in.
 
-18
-00:00:48,400 --> 00:00:50,860
-And forms are connected
-a lot of ways.
-
-19
-00:00:50,860 --> 00:00:52,480
-Forms can be connected to models.
-
-20
-00:00:52,480 --> 00:00:55,160
-They're used in the view and
-they're used in templates.
-
-21
-00:00:55,160 --> 00:00:59,680
-And so they're a very powerful
-part and all the things
-
-22
-00:00:59,680 --> 00:01:01,300
-that we've been doing
-as abstractions,
-
 23
-00:01:01,300 --> 00:01:02,960
-where we write a little bit of code
+00:00:48,020 --> 00:00:50,660
+And forms are connected
+in a lot of ways.
 
 24
-00:01:02,960 --> 00:01:05,660
-and find lots of ways
-to reuse that code.
+00:00:50,660 --> 00:00:52,370
+Forms can be connected to models,
 
 25
-00:01:05,660 --> 00:01:07,940
-Or we write some code
-that extends an object
+00:00:52,370 --> 00:00:54,860
+they're used in the view,
+and they're used in templates.
 
 26
-00:01:07,940 --> 00:01:09,240
-and then we add a little bit to it
+00:00:54,860 --> 00:00:57,960
+And so they're a very powerful part.
 
 27
-00:01:09,240 --> 00:01:11,080
-and then we've got some
-very powerful object
+00:00:57,960 --> 00:01:01,160
+And all the things that we've
+been doing is abstractions,
 
 28
-00:01:11,080 --> 00:01:12,740
-when we're all said and done.
+00:01:01,160 --> 00:01:03,060
+where we write a
+little bit of code and
 
 29
-00:01:12,740 --> 00:01:15,360
-And so, that's what we're
-doing here in forms.
+00:01:03,060 --> 00:01:05,360
+find lots of ways
+to reuse that code.
 
 30
-00:01:15,360 --> 00:01:17,040
-And forms can be used in views,
-they can be used
+00:01:05,360 --> 00:01:06,900
+Or we write some code that
 
 31
-00:01:17,040 --> 00:01:20,800
-in templates and they can
-interact even with models.
+00:01:06,900 --> 00:01:08,400
+extends an object and then we add
 
 32
-00:01:20,800 --> 00:01:24,580
-And so it's,
-we're gonna talk a lot about forms.
+00:01:08,400 --> 00:01:09,780
+a little bit to it
+and then we've got
 
 33
-00:01:24,580 --> 00:01:27,600
-There's a lot of like,
-just menial labor
+00:01:09,780 --> 00:01:12,375
+some very powerful object
+when we're all said and done.
 
 34
-00:01:27,600 --> 00:01:29,480
-that just work in in forms.
+00:01:12,375 --> 00:01:15,270
+And so that's what we're
+doing here in forms.
 
 35
-00:01:29,480 --> 00:01:32,760
-And if you really had to build
-all the HTML from scratch,
+00:01:15,270 --> 00:01:16,570
+And forms can be used in views,
 
 36
-00:01:32,760 --> 00:01:35,360
-like I did in some of
-those earlier examples,
+00:01:16,570 --> 00:01:17,890
+they can be used in
+templates, and they
 
 37
-00:01:35,360 --> 00:01:37,640
-it's just really painful.
+00:01:17,890 --> 00:01:20,270
+can interact even with models.
 
 38
-00:01:37,640 --> 00:01:39,160
-And there's other problems too.
+00:01:20,270 --> 00:01:23,990
+And so we're going to
+talk a lot about forms.
 
 39
-00:01:39,160 --> 00:01:42,540
-And that is that, there's just
-a lot of repeating yourself.
+00:01:23,990 --> 00:01:27,550
+There's a lot of just menial labor
 
 40
-00:01:42,540 --> 00:01:45,560
-We kind of want to use like
-object oriented techniques
+00:01:27,550 --> 00:01:29,510
+that just working in forms and
 
 41
-00:01:45,560 --> 00:01:48,860
-and other techniques to
-not repeat ourselves.
+00:01:29,510 --> 00:01:32,030
+if you really had to
+build all the HTML from
 
 42
-00:01:48,860 --> 00:01:53,540
-And it's really easy to put
-a HTML for a crappy form.
+00:01:32,030 --> 00:01:34,950
+scratch like I did in some
+of those earlier examples,
 
 43
-00:01:53,540 --> 00:01:56,020
-Why wouldn't you want
-a beautiful form?
+00:01:34,950 --> 00:01:37,310
+it's just really painful.
 
 44
-00:01:56,020 --> 00:02:00,240
-And so if you write the
-HTML and you write some CSS
+00:01:37,310 --> 00:01:40,025
+And there's other problems
+too and that is that,
 
 45
-00:02:00,240 --> 00:02:02,420
-and you do kind of a
-crappy version of it,
+00:01:40,025 --> 00:01:42,470
+there's just a lot of
+repeating yourself.
 
 46
-00:02:02,420 --> 00:02:06,640
-then you have to fix it
-or hand it to a designer
+00:01:42,470 --> 00:01:44,145
+We want to use
 
 47
-00:02:06,640 --> 00:02:09,600
-and then they have
-to go fix 100 pages.
+00:01:44,145 --> 00:01:46,550
+object-oriented techniques
+and other techniques
 
 48
-00:02:09,600 --> 00:02:11,260
-There are things in Django,
+00:01:46,550 --> 00:01:48,345
+to not repeat ourselves.
 
 49
-00:02:11,260 --> 00:02:13,320
+00:01:48,345 --> 00:01:50,920
+And it's really easy to
+
+50
+00:01:50,920 --> 00:01:53,440
+put the HTML up for a crappy form,
+
+51
+00:01:53,440 --> 00:01:55,705
+but why wouldn't you
+want a beautiful form?
+
+52
+00:01:55,705 --> 00:01:57,700
+And so if you write
+
+53
+00:01:57,700 --> 00:01:59,460
+the HTML and you write
+
+54
+00:01:59,460 --> 00:02:02,100
+some CSS and you do
+crappy version of it,
+
+55
+00:02:02,100 --> 00:02:05,100
+then you have to fix it or hand it
+
+56
+00:02:05,100 --> 00:02:09,080
+to a designer and then they
+have to go fix 100 pages.
+
+57
+00:02:09,080 --> 00:02:11,095
+There are things in Django,
+
+58
+00:02:11,095 --> 00:02:13,340
 crispy forms is something
 we'll talk about later,
 
-50
-00:02:13,320 --> 00:02:16,280
-that just like says, hey,
-I'm using forms in Django,
+59
+00:02:13,340 --> 00:02:14,580
+that just says, hey,
 
-51
-00:02:16,280 --> 00:02:18,120
-wait a second,
-I want them to be pretty now.
+60
+00:02:14,580 --> 00:02:16,180
+I'm using forms in Django.
 
-52
-00:02:18,120 --> 00:02:19,880
-And then you just make them pretty.
+61
+00:02:16,180 --> 00:02:17,460
+Wait a sec. I want them to be
 
-53
-00:02:19,880 --> 00:02:21,440
+62
+00:02:17,460 --> 00:02:19,300
+pretty now and then you
+just make them pretty.
+
+63
+00:02:19,300 --> 00:02:21,420
 And if you want to change
 how they're pretty,
 
-54
-00:02:21,440 --> 00:02:24,380
-you can change how that works.
-
-55
-00:02:24,380 --> 00:02:26,500
-And then you change them
-all at the same time.
-
-56
-00:02:26,500 --> 00:02:28,800
-And so not repeating yourself,
-
-57
-00:02:28,800 --> 00:02:32,220
-being able to like
-lean on utility code,
-
-58
-00:02:32,220 --> 00:02:35,300
-seems like why would we do this?
-
-59
-00:02:35,300 --> 00:02:37,440
-But in complex applications,
-you just fall in love
-
-60
-00:02:37,440 --> 00:02:41,480
-with this idea that you don't
-have to repeat yourself.
-
-61
-00:02:41,480 --> 00:02:43,840
-And even though I've showed
-you some of the things
-
-62
-00:02:43,840 --> 00:02:48,080
-like post, redirect, refresh,
-CSRF, all that stuff,
-
-63
-00:02:48,080 --> 00:02:49,800
-it's even more complex than that,
-
 64
-00:02:49,800 --> 00:02:51,800
-especially when you
-start talking about
+00:02:21,420 --> 00:02:23,635
+you can change how that works
 
 65
-00:02:51,800 --> 00:02:54,100
-pulling data from the database
+00:02:23,635 --> 00:02:26,285
+and then you change them
+all at the same time.
 
 66
-00:02:54,100 --> 00:02:56,300
-and putting it in an edit form
+00:02:26,285 --> 00:02:28,440
+And so not repeating yourself,
 
 67
-00:02:56,300 --> 00:02:58,720
-and then checking to see
-if the data is valid.
+00:02:28,440 --> 00:02:31,540
+being able to lean on utility code,
 
 68
-00:02:58,720 --> 00:03:01,220
-If the data is not valid,
-send back an error form,
+00:02:31,540 --> 00:02:34,840
+seems like why would we do this?
 
 69
-00:03:01,220 --> 00:03:02,920
-give it a chance to resubmit it.
+00:02:34,840 --> 00:02:36,580
+But in complex applications,
 
 70
-00:03:02,920 --> 00:03:05,820
-If they're successful,
-you do a post redirect
+00:02:36,580 --> 00:02:38,460
+you just fall in love with this idea
 
 71
-00:03:05,820 --> 00:03:08,400
-and then you send a
-message in the session.
+00:02:38,460 --> 00:02:40,910
+that you don't have
+to repeat yourself.
 
 72
-00:03:08,400 --> 00:03:09,780
-We've done all that
-in really simple,
+00:02:40,910 --> 00:02:43,000
+And even though I've showed you
 
 73
-00:03:09,780 --> 00:03:11,700
-but if you really look at everything
+00:02:43,000 --> 00:02:45,240
+some of the things
+like post, redirect,
 
 74
-00:03:11,700 --> 00:03:15,480
-that you need to look at,
-it's pretty complex.
+00:02:45,240 --> 00:02:47,920
+refresh, CSRF, all that stuff,
 
 75
-00:03:15,480 --> 00:03:18,280
-And so we're not gonna do all
-this in this first lecture,
+00:02:47,920 --> 00:02:49,660
+it's even more complex than that,
 
 76
-00:03:18,280 --> 00:03:21,560
-but this gives you a sense
-of the kinds of things
+00:02:49,660 --> 00:02:52,080
+especially when you start
+talking about pulling
 
 77
-00:03:21,560 --> 00:03:24,380
-that a create form,
-where you're gonna go like,
+00:02:52,080 --> 00:02:54,960
+data from the database
+and putting it in,
 
 78
-00:03:24,380 --> 00:03:26,660
-you know, new cat,
-and then you got some forms
+00:02:54,960 --> 00:02:56,500
+in an edit form and then
 
 79
-00:03:26,660 --> 00:03:28,680
-to fill out,
-fields to fill out about the cat,
+00:02:56,500 --> 00:02:58,380
+checking to see if
+the data is valid.
 
 80
-00:03:28,680 --> 00:03:30,000
-and then you hit the save.
+00:02:58,380 --> 00:02:59,760
+If the data is not valid,
 
 81
-00:03:30,000 --> 00:03:31,380
-And so if we just go through this,
+00:02:59,760 --> 00:03:00,980
+send back an error form
 
 82
-00:03:31,380 --> 00:03:33,280
-these are the steps you need to do
+00:03:00,980 --> 00:03:02,640
+and give them a
+chance to resubmit it.
 
 83
-00:03:33,280 --> 00:03:36,220
-to insert a cat in your
-cat database, right?
+00:03:02,640 --> 00:03:05,160
+If they're successful, you do post,
 
 84
-00:03:36,220 --> 00:03:39,360
-So your browser initially
-goes and gets a get request,
+00:03:05,160 --> 00:03:08,120
+redirect and then you send
+a message in the session.
 
 85
-00:03:39,360 --> 00:03:42,000
-and then you fill out the empty form
+00:03:08,120 --> 00:03:09,720
+We've done all that
+in really simple.
 
 86
-00:03:42,000 --> 00:03:44,100
-with a bunch of fill
-in the blank fields.
+00:03:09,720 --> 00:03:12,080
+But if you really look at
+everything that you need
 
 87
-00:03:44,100 --> 00:03:46,780
+00:03:12,080 --> 00:03:15,015
+to look at, it's pretty complex.
+
+88
+00:03:15,015 --> 00:03:16,700
+And so we're not going to
+
+89
+00:03:16,700 --> 00:03:18,220
+do all this in this first lecture,
+
+90
+00:03:18,220 --> 00:03:20,420
+but this gives you a sense of
+
+91
+00:03:20,420 --> 00:03:24,245
+the things that a create form
+where you're going to go,
+
+92
+00:03:24,245 --> 00:03:25,855
+new cat and then you got
+
+93
+00:03:25,855 --> 00:03:27,900
+some fields to fill
+
+94
+00:03:27,900 --> 00:03:29,720
+out about the cat and
+then you hit the "Save".
+
+95
+00:03:29,720 --> 00:03:31,180
+And so if we just go through this,
+
+96
+00:03:31,180 --> 00:03:32,960
+these are the steps you need to do
+
+97
+00:03:32,960 --> 00:03:35,740
+to insert a cat in
+your cat database.
+
+98
+00:03:35,740 --> 00:03:39,420
+So your browser initially goes
+and gets a GET request and
+
+99
+00:03:39,420 --> 00:03:41,180
+then you fill out
+
+100
+00:03:41,180 --> 00:03:43,740
+the empty form with a bunch
+of fill in the blank fields.
+
+101
+00:03:43,740 --> 00:03:46,400
 The user can almost cancel
 out of that and get out.
 
-88
-00:03:46,780 --> 00:03:49,580
-The user might enter
-some data and hit post.
-
-89
-00:03:49,580 --> 00:03:51,520
-Now the problem is,
-what if you have some rules
-
-90
-00:03:51,520 --> 00:03:54,380
-about the data,
-such as this is required,
-
-91
-00:03:54,380 --> 00:03:57,520
-that it has to be at least
-five characters, et cetera,
-
-92
-00:03:57,520 --> 00:04:00,860
-you have to then send a
-form back with that data
-
-93
-00:04:00,860 --> 00:04:03,220
-to let them fix it
-and resubmit it again.
-
-94
-00:04:03,220 --> 00:04:04,700
-Or if it's good, you go ahead
-
-95
-00:04:04,700 --> 00:04:06,620
-and store the data in the database,
-
-96
-00:04:06,620 --> 00:04:09,840
-but then we have to put some
-kind of a success message,
-
-97
-00:04:09,840 --> 00:04:11,640
-like in a session or something,
-
-98
-00:04:11,640 --> 00:04:13,880
-and then send a redirect out,
-
-99
-00:04:13,880 --> 00:04:15,760
-and then the browser
-immediately comes back
-
-100
-00:04:15,760 --> 00:04:18,500
-and gets the redirect URL,
-which pulls the message out,
-
-101
-00:04:18,500 --> 00:04:21,100
-sends the page,
-and sends the success.
-
 102
-00:04:21,100 --> 00:04:23,060
-And so we've done parts
-of this already, right?
+00:03:46,400 --> 00:03:49,085
+The user might enter
+some data and hit "Post".
 
 103
-00:04:23,060 --> 00:04:24,620
-We've done parts of this already.
+00:03:49,085 --> 00:03:51,560
+Now, the problem is,
+what if you have some rules
 
 104
-00:04:24,620 --> 00:04:27,160
-The big part we haven't
-done is kind of like
+00:03:51,560 --> 00:03:54,120
+about the data such
+as this is required,
 
 105
-00:04:27,160 --> 00:04:30,460
-this middle part here where
-we're like validating the data
+00:03:54,120 --> 00:03:57,380
+that has to be at least
+five characters, etc,
 
 106
-00:04:30,460 --> 00:04:32,600
-and have this error retry loop
+00:03:57,380 --> 00:03:59,860
+you have to then send in a form back
 
 107
-00:04:32,600 --> 00:04:34,500
-that we put the user
-back in the loop
+00:03:59,860 --> 00:04:02,960
+with that data to let them
+fix it and resubmit it again.
 
 108
-00:04:34,500 --> 00:04:36,940
-and give them another chance.
+00:04:02,960 --> 00:04:04,560
+Or if it's good, you go ahead
 
 109
-00:04:36,940 --> 00:04:38,660
-Now that's the create form.
+00:04:04,560 --> 00:04:06,400
+and store the data in the database,
 
 110
-00:04:38,660 --> 00:04:41,640
-The edit process where you're
-pulling in an existing cat
+00:04:06,400 --> 00:04:09,700
+but then we have to put
+some success message
 
 111
-00:04:41,640 --> 00:04:44,500
-and you're gonna edit their
-fields is even more complex.
+00:04:09,700 --> 00:04:11,340
+like in a session or something
 
 112
-00:04:44,500 --> 00:04:46,500
-You know, you go load up a cat,
+00:04:11,340 --> 00:04:13,660
+and then send a redirect out,
 
 113
-00:04:46,500 --> 00:04:47,900
-but you might have an error page
+00:04:13,660 --> 00:04:15,220
+and then the browser immediately
 
 114
-00:04:47,900 --> 00:04:50,380
-'cause you don't get the,
-you don't get the,
+00:04:15,220 --> 00:04:17,140
+comes back and gets
+the redirect URL,
 
 115
-00:04:50,380 --> 00:04:53,260
-they're looking for a cat that
-didn't exist in our database.
+00:04:17,140 --> 00:04:18,820
+which pulls the message out, sends
 
 116
-00:04:53,260 --> 00:04:54,620
-You send out the form
-with the old data.
+00:04:18,820 --> 00:04:20,825
+the page, and sends the success.
 
 117
-00:04:54,620 --> 00:04:55,780
-They might leave.
+00:04:20,825 --> 00:04:23,790
+So we've done parts of this already.
 
 118
-00:04:55,780 --> 00:04:57,900
-They might edit it.
-They might come back.
+00:04:23,810 --> 00:04:26,605
+The big part we haven't done is
 
 119
-00:04:57,900 --> 00:05:00,380
-They might validate the
-data and get an error.
+00:04:26,605 --> 00:04:30,450
+this middle part here where
+we're validating the data
 
 120
-00:05:00,380 --> 00:05:01,900
-Then they have to fix the data.
+00:04:30,450 --> 00:04:33,030
+and have this error
+retry loop that we put
 
 121
-00:05:01,900 --> 00:05:03,700
-They gotta go around here until,
+00:04:33,030 --> 00:04:36,610
+the user back in the loop
+and give them another chance.
 
 122
-00:05:03,700 --> 00:05:05,380
-okay, we got some valid data,
+00:04:36,610 --> 00:04:38,330
+Now, that's the create form.
 
 123
-00:05:05,380 --> 00:05:07,420
+00:04:38,330 --> 00:04:40,550
+The edit process where
+you're pulling in
+
+124
+00:04:40,550 --> 00:04:42,050
+an existing cat and you're going to
+
+125
+00:04:42,050 --> 00:04:44,115
+edit their fields is
+even more complex.
+
+126
+00:04:44,115 --> 00:04:46,400
+You go load up a cat,
+
+127
+00:04:46,400 --> 00:04:49,300
+but you might have an error
+page because you don't
+
+128
+00:04:49,300 --> 00:04:51,040
+get they're looking for
+
+129
+00:04:51,040 --> 00:04:52,980
+a cat that didn't exist
+on their database.
+
+130
+00:04:52,980 --> 00:04:55,500
+You send out the form with the
+old data, they might leave,
+
+131
+00:04:55,500 --> 00:04:57,760
+they might edit it,
+they might come back,
+
+132
+00:04:57,760 --> 00:05:00,380
+they might validate the
+data and get an error.
+
+133
+00:05:00,380 --> 00:05:01,740
+Then they have to fix the data
+
+134
+00:05:01,740 --> 00:05:02,860
+and they got to go around here
+
+135
+00:05:02,860 --> 00:05:05,380
+until we got some valid data
+
+136
+00:05:05,380 --> 00:05:07,200
 and then you store the
 data in the database,
 
-124
-00:05:07,420 --> 00:05:09,900
-send out a, put a
-message in the session,
+137
+00:05:07,200 --> 00:05:09,680
+send out or put a
+message in a session,
 
-125
-00:05:09,900 --> 00:05:11,980
+138
+00:05:09,680 --> 00:05:11,760
 send out a redirect
-to a success URL,
+to a success URL.
 
-126
-00:05:11,980 --> 00:05:15,500
-and that success URL,
-you put out the message and say yay.
+139
+00:05:11,760 --> 00:05:13,120
+And that success URL,
 
-127
-00:05:15,500 --> 00:05:19,940
-So that's complex too,
-and we're gonna figure that out.
+140
+00:05:13,120 --> 00:05:15,580
+you put out the
+message and say, yay.
 
-128
-00:05:19,940 --> 00:05:22,140
+141
+00:05:15,580 --> 00:05:19,770
+So that's complex too and
+we're going to figure that out.
+
+142
+00:05:19,770 --> 00:05:22,270
 Delete is not as simple
-as you might see,
+as you might see.
 
-129
-00:05:22,140 --> 00:05:24,740
-and the problem with deleting things
+143
+00:05:22,270 --> 00:05:24,490
+The problem with deleting things
 
-130
-00:05:24,740 --> 00:05:27,500
+144
+00:05:24,490 --> 00:05:27,350
 is that you can't delete
-with a get request.
+with a GET request.
 
-131
-00:05:27,500 --> 00:05:29,100
-So usually you have
-to go navigate it
+145
+00:05:27,350 --> 00:05:28,430
+So usually, you have to go
 
-132
-00:05:29,100 --> 00:05:30,800
-like you see a little delete button.
+146
+00:05:28,430 --> 00:05:30,670
+navigate like you see
+a little Delete button,
 
-133
-00:05:30,800 --> 00:05:32,960
-You click on it and you
+147
+00:05:30,670 --> 00:05:32,770
+you click on it and you
 go to a delete page.
 
-134
-00:05:32,960 --> 00:05:35,560
-It's gonna load the data
-that you wanna delete
+148
+00:05:32,770 --> 00:05:34,950
+It's going to load the
+data that you want to
 
-135
-00:05:35,560 --> 00:05:37,140
-so you can build a
-confirmation page.
+149
+00:05:34,950 --> 00:05:37,170
+delete so you can build
+a confirmation page.
 
-136
-00:05:37,140 --> 00:05:40,420
+150
+00:05:37,170 --> 00:05:39,910
 Confirmation pages turn
 out to be really important
 
-137
-00:05:40,420 --> 00:05:43,680
-'cause they're also a tricky
-way to convert a get to a post.
+151
+00:05:39,910 --> 00:05:41,790
+because they're also
+our tricky way to
 
-138
-00:05:43,680 --> 00:05:45,140
+152
+00:05:41,790 --> 00:05:43,770
+convert a GET to a POST.
+
+153
+00:05:43,770 --> 00:05:45,190
 But if they're asking
 for the wrong data,
 
-139
-00:05:45,140 --> 00:05:46,780
+154
+00:05:45,190 --> 00:05:46,550
 we have to send an error message.
 
-140
-00:05:46,780 --> 00:05:49,940
-Otherwise we send a
+155
+00:05:46,550 --> 00:05:49,930
+Otherwise, we send a
 confirmation form that says,
 
-141
-00:05:49,940 --> 00:05:52,100
-are you sure you wanna delete this?
+156
+00:05:49,930 --> 00:05:51,810
+are you sure you
+want to delete this?
 
-142
-00:05:52,100 --> 00:05:55,180
+157
+00:05:51,810 --> 00:05:55,030
 That's both nice for the
 user to give a confirmation,
 
-143
-00:05:55,180 --> 00:05:57,760
+158
+00:05:55,030 --> 00:05:57,615
 but it also then turns
-this into a form,
+this into a form.
 
-144
-00:05:57,760 --> 00:05:59,260
-and of course they can
-leave with a cancel,
+159
+00:05:57,615 --> 00:05:59,210
+And of course,
+they can leave with a Cancel.
 
-145
-00:05:59,260 --> 00:06:02,060
-but if they click on yes,
-that turns into a post,
+160
+00:05:59,210 --> 00:06:00,490
+But if they click on Yes,
 
-146
-00:06:02,060 --> 00:06:03,300
+161
+00:06:00,490 --> 00:06:02,890
+that turns into a POST
 and it has the key.
 
-147
-00:06:03,300 --> 00:06:06,260
-So the first thing it does is
-it has to load the data again
+162
+00:06:02,890 --> 00:06:05,770
+So the first thing it does
+is it has to load the data
 
-148
-00:06:06,260 --> 00:06:09,480
-from the model,
-and then if that data's not there,
+163
+00:06:05,770 --> 00:06:09,330
+again from the model and then
+if that data is not there,
 
-149
-00:06:09,480 --> 00:06:12,340
+164
+00:06:09,330 --> 00:06:12,070
 they got the wrong key,
 then you send an error page out.
 
-150
-00:06:12,340 --> 00:06:14,220
-And if you got the right key
+165
+00:06:12,070 --> 00:06:14,270
+And if you got the right key and
 
-151
-00:06:14,220 --> 00:06:16,600
-and the user has permission
+166
+00:06:14,270 --> 00:06:16,470
+if the user has permission
 to delete the data,
 
-152
-00:06:16,600 --> 00:06:18,780
+167
+00:06:16,470 --> 00:06:19,135
 then you go talk to the model
-and you delete the thing,
+and you delete the thing.
 
-153
-00:06:18,780 --> 00:06:22,380
-right, then you put a
-congratulations on your deletion
+168
+00:06:19,135 --> 00:06:21,590
+And then you put a congratulations
 
-154
-00:06:22,380 --> 00:06:25,660
-in a session or something,
+169
+00:06:21,590 --> 00:06:23,950
+on your deletion in a
+session or something,
+
+170
+00:06:23,950 --> 00:06:25,570
 then go with a redirect
 
-155
-00:06:25,660 --> 00:06:27,700
-'cause you can't respond with a 200,
+171
+00:06:25,570 --> 00:06:27,490
+because you can't
+respond with a 200.
 
-156
-00:06:27,700 --> 00:06:29,580
-get it to respond with a 302,
+172
+00:06:27,490 --> 00:06:29,730
+You got to respond with 302 and
 
-157
-00:06:29,580 --> 00:06:32,860
-and then the browser immediately
-does a get a success URL,
+173
+00:06:29,730 --> 00:06:32,650
+then the browser immediately
+does get a success URL,
 
-158
-00:06:32,860 --> 00:06:34,140
+174
+00:06:32,650 --> 00:06:34,170
 pulls the message out of session,
 
-159
-00:06:34,140 --> 00:06:37,500
+175
+00:06:34,170 --> 00:06:36,990
 makes a success page
 with the message.
 
-160
-00:06:37,500 --> 00:06:39,020
-Now we're gonna cover
-this a bunch of times.
+176
+00:06:36,990 --> 00:06:38,790
+Now, we're going to cover
+this a bunch of time,
 
-161
-00:06:39,020 --> 00:06:41,520
-So you don't have to
-get this the first time,
+177
+00:06:38,790 --> 00:06:41,190
+so you don't have to
+get this the first time.
 
-162
-00:06:41,520 --> 00:06:45,760
-but I just am telling you
+178
+00:06:41,190 --> 00:06:45,440
+But I just am telling you
 that forms are complex.
 
-163
-00:06:45,760 --> 00:06:49,420
-And what's cool is
-Django form objects
+179
+00:06:45,440 --> 00:06:48,515
+And what's cool is Django
 
-164
-00:06:49,420 --> 00:06:52,500
-that we're gonna
-create act like glue.
+180
+00:06:48,515 --> 00:06:52,390
+form objects that we're going
+to create act like glue.
 
-165
-00:06:52,500 --> 00:06:54,380
-They can generate the HTML,
+181
+00:06:52,390 --> 00:06:54,270
+They can generate the HTML.
 
-166
-00:06:54,380 --> 00:06:56,020
-they allow for a
+182
+00:06:54,270 --> 00:06:56,050
+They allow for a
 consistent look and feel,
 
-167
-00:06:56,020 --> 00:06:58,620
+183
+00:06:56,050 --> 00:06:59,270
 and they allow for you to
 change the look and feel.
 
-168
-00:06:58,620 --> 00:07:02,420
-When the post data comes
-back from the browser
+184
+00:06:59,620 --> 00:07:01,900
+When the POST data comes back from
 
-169
-00:07:02,420 --> 00:07:03,660
-in a form that it created,
+185
+00:07:01,900 --> 00:07:03,640
+the browser in a
+form that it created,
 
-170
-00:07:03,660 --> 00:07:05,960
+186
+00:07:03,640 --> 00:07:05,760
 then it puts it all
 in the right spot.
 
-171
-00:07:05,960 --> 00:07:08,420
-It validates the data
-based on a set of rules
-
-172
-00:07:08,420 --> 00:07:10,540
-that you say like this has
-to be this kind of a thing
-
-173
-00:07:10,540 --> 00:07:12,420
-and that kind of a thing
-or a date or a character
-
-174
-00:07:12,420 --> 00:07:14,100
-or an integer or a floating point,
-
-175
-00:07:14,100 --> 00:07:15,740
-whatever it is the rules are,
-
-176
-00:07:15,740 --> 00:07:17,780
-that's all done for you in Django.
-
-177
-00:07:17,780 --> 00:07:19,300
-And if something goes wrong,
-
-178
-00:07:19,300 --> 00:07:20,820
-then it hands you an error form
-
-179
-00:07:20,820 --> 00:07:22,780
-that you can send
-right back to the user.
-
-180
-00:07:22,780 --> 00:07:25,740
-And really greatly,
-and then of course,
-
-181
-00:07:25,740 --> 00:07:27,940
-once it's validated,
-it moves it into a model
-
-182
-00:07:27,940 --> 00:07:30,740
-and then actually can even to
-the database store automatically.
-
-183
-00:07:30,740 --> 00:07:33,460
-So the form is like this glue thing
-
-184
-00:07:33,460 --> 00:07:36,260
-that sort of talks to templates,
-it talks to browsers,
-
-185
-00:07:36,260 --> 00:07:39,420
-it reads data from browsers,
-it's like stuff in.
-
-186
-00:07:39,420 --> 00:07:43,700
-And so in a way,
-the form is like the controller,
-
 187
-00:07:43,700 --> 00:07:48,140
-it's like the view, it just
-makes your views really succinct
+00:07:05,760 --> 00:07:07,760
+It validates the data based on
 
 188
-00:07:48,140 --> 00:07:51,460
-and you're gonna love it
-once you understand it.
+00:07:07,760 --> 00:07:09,680
+a set of rules that you
+say like this has to
 
 189
-00:07:51,460 --> 00:07:54,860
-So here is a simple form.
+00:07:09,680 --> 00:07:11,400
+be this thing and that thing or
 
 190
-00:07:54,860 --> 00:07:58,020
-And so forms live in a
-file called forms.py,
+00:07:11,400 --> 00:07:14,000
+a date or a character or an
+integer or a floating point.
 
 191
-00:07:58,020 --> 00:07:59,460
-not surprisingly.
+00:07:14,000 --> 00:07:15,560
+Whatever it is the rules are,
 
 192
-00:07:59,460 --> 00:08:01,540
-And basically just like them,
+00:07:15,560 --> 00:07:17,260
+that's all done for you in
 
 193
-00:08:01,540 --> 00:08:03,260
-it looks a lot like the models file.
+00:07:17,260 --> 00:07:19,060
+Django and if something goes wrong,
 
 194
-00:08:03,260 --> 00:08:05,220
-And so you're gonna
-see the one thing
+00:07:19,060 --> 00:07:21,460
+then it hands you an error
+form that you can send
 
 195
-00:08:05,220 --> 00:08:06,380
-that forms do differently
+00:07:21,460 --> 00:07:23,940
+right back to the user
+and really greatly.
 
 196
-00:08:06,380 --> 00:08:08,580
-is they can have these
-things called validators.
+00:07:23,940 --> 00:07:26,810
+And then of course,
+once it's validated,
 
 197
-00:08:08,580 --> 00:08:11,300
-Models have rules about
-max length, et cetera,
+00:07:26,810 --> 00:07:28,610
+it moves it into a
+model and then actually
 
 198
-00:08:11,300 --> 00:08:13,300
-but there are even
-more complex validators
+00:07:28,610 --> 00:07:30,760
+can even do the database
+store automatically.
 
 199
-00:08:13,300 --> 00:08:14,820
-and you can even write code
+00:07:30,760 --> 00:07:35,050
+So the form is this glue
+thing that talks to templates,
 
 200
-00:08:14,820 --> 00:08:17,060
-that you have your
-own functions that be,
+00:07:35,050 --> 00:07:36,230
+it talks to browsers,
 
 201
-00:08:17,060 --> 00:08:18,260
-when the form is coming in,
+00:07:36,230 --> 00:07:37,870
+it reads the data from browsers,
 
 202
-00:08:18,260 --> 00:08:19,620
-you're gonna look at this one field
+00:07:37,870 --> 00:07:39,210
+it sticks stuff in.
 
 203
-00:08:19,620 --> 00:08:20,780
-and you're gonna say like,
+00:07:39,210 --> 00:07:41,170
+And so in a way,
 
 204
-00:08:20,780 --> 00:08:22,940
-oh, I wanted two
-uppercase characters
+00:07:41,170 --> 00:07:44,830
+the form is like the controller,
+it's like the view.
 
 205
-00:08:22,940 --> 00:08:24,620
+00:07:44,830 --> 00:07:48,150
+It just makes your
+views really succinct.
+
+206
+00:07:48,150 --> 00:07:51,845
+And so you're going to love
+it once you understand it.
+
+207
+00:07:51,845 --> 00:07:54,715
+So here is a simple form.
+
+208
+00:07:54,715 --> 00:07:56,710
+And so forms live in a file
+
+209
+00:07:56,710 --> 00:07:59,215
+called forms.py not surprisingly.
+
+210
+00:07:59,215 --> 00:08:03,260
+And basically it looks a
+lot like the models file.
+
+211
+00:08:03,260 --> 00:08:05,720
+And so you're going to see
+the one thing that forms
+
+212
+00:08:05,720 --> 00:08:06,980
+do differently is they can have
+
+213
+00:08:06,980 --> 00:08:08,480
+these things called validators.
+
+214
+00:08:08,480 --> 00:08:11,320
+Models have rules
+about max length, etc.
+
+215
+00:08:11,320 --> 00:08:12,720
+But there are even more complex
+
+216
+00:08:12,720 --> 00:08:14,220
+validators and you can even write
+
+217
+00:08:14,220 --> 00:08:15,380
+code that you have
+
+218
+00:08:15,380 --> 00:08:18,180
+your own functions that
+when the form is coming in,
+
+219
+00:08:18,180 --> 00:08:20,255
+you're going to look at this one
+field or you're going to say like,
+
+220
+00:08:20,255 --> 00:08:22,960
+I wanted two uppercase characters
+
+221
+00:08:22,960 --> 00:08:24,680
 followed by three
 lowercase characters.
 
-206
-00:08:24,620 --> 00:08:26,460
+222
+00:08:24,680 --> 00:08:26,340
 Sorry, you didn't do what I said.
 
-207
-00:08:26,460 --> 00:08:27,660
+223
+00:08:26,340 --> 00:08:27,720
 That's what's called a validator.
 
-208
-00:08:27,660 --> 00:08:29,900
-And that's when that
-error page goes back
+224
+00:08:27,720 --> 00:08:30,280
+And that's when that error
+page goes back and it says,
 
-209
-00:08:29,900 --> 00:08:31,860
-and it says, hey,
-you're missing this stuff.
+225
+00:08:30,280 --> 00:08:31,780
+hey, you're missing this stuff.
 
-210
-00:08:31,860 --> 00:08:34,220
+226
+00:08:31,780 --> 00:08:34,020
 And we'll show you how
 the validator stuff works.
 
-211
-00:08:34,220 --> 00:08:36,460
-But basically you
-put in little lines
-
-212
-00:08:36,460 --> 00:08:38,980
-just like you did for the model
-
-213
-00:08:38,980 --> 00:08:42,420
-and you're effectively
-defining a user interface
-
-214
-00:08:42,420 --> 00:08:44,660
-plus a bunch of logic behind it.
-
-215
-00:08:44,660 --> 00:08:45,700
-Now, the one thing I'm not doing
-
-216
-00:08:45,700 --> 00:08:47,900
-in this particular
-section we'll do soon
-
-217
-00:08:47,900 --> 00:08:49,300
-is connecting this to a model.
-
-218
-00:08:49,300 --> 00:08:51,900
-So you could say, wait a sec,
-I'd like to make a form
-
-219
-00:08:51,900 --> 00:08:54,420
-and I will really mostly
-wanna inherit from a model.
-
-220
-00:08:54,420 --> 00:08:56,380
-You can do that,
-but that's not this one.
-
-221
-00:08:56,380 --> 00:08:58,980
-That's coming up in
-the whole next section,
-
-222
-00:08:58,980 --> 00:09:00,540
-but it won't be long.
-
-223
-00:09:00,540 --> 00:09:03,940
-So the form object, right?
-
-224
-00:09:03,940 --> 00:09:06,340
-We're gonna,
-so here's this form we just made.
-
-225
-00:09:06,340 --> 00:09:07,780
-It's got three fields in it.
-
-226
-00:09:07,780 --> 00:09:09,620
-And this is a real simple view.
-
 227
-00:09:09,620 --> 00:09:10,900
-It's not useful.
+00:08:34,020 --> 00:08:35,800
+But basically, you put in
 
 228
-00:09:10,900 --> 00:09:14,140
-It just kinda shows you one
-of the things you can do.
+00:08:35,800 --> 00:08:39,110
+little lines just like
+you did for the model and
 
 229
-00:09:14,140 --> 00:09:15,940
-So make a basic form.
+00:08:39,110 --> 00:08:42,210
+you're effectively
+defining a user interface
 
 230
-00:09:15,940 --> 00:09:19,020
-When the basic form is defined
-as having these three fields
+00:08:42,210 --> 00:08:44,490
+plus a bunch of logic behind it.
 
 231
-00:09:19,020 --> 00:09:22,660
+00:08:44,490 --> 00:08:45,710
+Now, the one thing I'm not doing
+
+232
+00:08:45,710 --> 00:08:46,790
+in this particular section
+
+233
+00:08:46,790 --> 00:08:49,290
+and we'll do soon is
+connecting this to a model.
+
+234
+00:08:49,290 --> 00:08:50,850
+So you could say, wait a sec.
+
+235
+00:08:50,850 --> 00:08:52,210
+I'd like to make a form and I
+
+236
+00:08:52,210 --> 00:08:54,290
+really mostly want to
+inherit from a model.
+
+237
+00:08:54,290 --> 00:08:56,350
+You can do that but
+that's not this one.
+
+238
+00:08:56,350 --> 00:08:57,730
+That's coming up in
+
+239
+00:08:57,730 --> 00:09:00,210
+the whole next section,
+but it won't be long.
+
+240
+00:09:00,210 --> 00:09:02,845
+So the form object.
+
+241
+00:09:02,845 --> 00:09:06,160
+So here's this form we just made,
+
+242
+00:09:06,160 --> 00:09:07,760
+it's got three fields in it.
+
+243
+00:09:07,760 --> 00:09:10,740
+And this is a real simple view.
+It's not useful.
+
+244
+00:09:10,740 --> 00:09:14,000
+It just shows you one of
+the things you can do.
+
+245
+00:09:14,000 --> 00:09:16,000
+So make a BasicForm when
+
+246
+00:09:16,000 --> 00:09:18,820
+the BasicForm is defined as
+having these three fields,
+
+247
+00:09:18,820 --> 00:09:22,460
 and then you say form and
 then call the method as table.
 
-232
-00:09:22,660 --> 00:09:24,980
+248
+00:09:22,460 --> 00:09:24,940
 And so what this produces,
 it's just a dump.
 
-233
-00:09:24,980 --> 00:09:27,980
+249
+00:09:24,940 --> 00:09:27,720
 There's nothing,
-the UI of this looks really ugly,
+the UI of this looks really ugly.
 
-234
-00:09:27,980 --> 00:09:30,460
-but basically it generates
-all this HTML for you,
+250
+00:09:27,720 --> 00:09:30,460
+But basically,
+it generates all this HTML for you,
 
-235
-00:09:30,460 --> 00:09:32,540
-all this HTML, input tags.
+251
+00:09:30,460 --> 00:09:31,680
+all this HTML,
 
-236
-00:09:32,540 --> 00:09:34,500
-And it's, we told it
-to do it as table.
+252
+00:09:31,680 --> 00:09:34,420
+input tags, and we told
+it to do it as table.
 
-237
-00:09:34,500 --> 00:09:36,100
-That's necessarily not
-necessarily the prettiest way
+253
+00:09:34,420 --> 00:09:36,540
+That's necessarily not necessarily
+the prettiest way to do it
 
-238
-00:09:36,100 --> 00:09:39,460
-to do it, but all
-that HTML is generated
-
-239
-00:09:39,460 --> 00:09:40,820
+254
+00:09:36,540 --> 00:09:40,820
+but all that HTML is generated
 from the form utility.
 
-240
-00:09:40,820 --> 00:09:42,700
-So it can send it out as a list.
+255
+00:09:40,820 --> 00:09:42,660
+So it can send it out as a list,
 
-241
-00:09:42,700 --> 00:09:44,300
-You can send it out as paragraphs,
+256
+00:09:42,660 --> 00:09:45,230
+you can send it out
+as paragraphs, etc.
 
-242
-00:09:44,300 --> 00:09:45,540
-et cetera, et cetera, et cetera.
+257
+00:09:45,230 --> 00:09:49,530
+And so this is just
+to show you the dump.
 
-243
-00:09:45,540 --> 00:09:49,620
-And so this is just to
-show you kinda the dump.
-
-244
-00:09:49,620 --> 00:09:51,860
+258
+00:09:49,530 --> 00:09:51,880
 If you go to this URL,
-do a view source on it
+do a view source on it,
 
-245
-00:09:51,860 --> 00:09:53,700
+259
+00:09:51,880 --> 00:09:53,600
 so you see this stuff in here.
 
-246
-00:09:53,700 --> 00:09:56,020
+260
+00:09:53,600 --> 00:09:56,060
 So that you define a form object
 
-247
-00:09:56,020 --> 00:09:58,500
+261
+00:09:56,060 --> 00:09:58,480
 and one of the things you
 can do is make me HTML.
 
-248
-00:09:58,500 --> 00:10:00,340
+262
+00:09:58,480 --> 00:10:00,300
 And this is not a good example.
 
-249
-00:10:00,340 --> 00:10:03,660
+263
+00:10:00,300 --> 00:10:03,420
 We'll come up in a bit
 with a better example.
 
-250
-00:10:03,660 --> 00:10:06,780
+264
+00:10:03,420 --> 00:10:04,740
 The better example, of course,
+
+265
+00:10:04,740 --> 00:10:06,460
 is to use it in a template.
 
-251
-00:10:06,780 --> 00:10:10,020
+266
+00:10:06,460 --> 00:10:09,790
 And so here is a template
 with a simple form in it.
 
-252
-00:10:10,020 --> 00:10:11,700
-We got a form, it's a post.
+267
+00:10:09,790 --> 00:10:11,430
+We got a form. It's a post.
 
-253
-00:10:11,700 --> 00:10:13,100
+268
+00:10:11,430 --> 00:10:13,050
 We got some submit stuff.
 
-254
-00:10:13,100 --> 00:10:17,420
-We got ourselves a cancel,
-you know, button that we put in.
+269
+00:10:13,050 --> 00:10:17,170
+We got ourselves a Cancel
+button that we put in.
 
-255
-00:10:17,420 --> 00:10:19,300
-And we got a CSRF token.
+270
+00:10:17,170 --> 00:10:20,035
+And we got a CSRF token,
+and we're going to use that
 
-256
-00:10:19,300 --> 00:10:21,380
-And we're gonna use
-that form as table.
+271
+00:10:20,035 --> 00:10:21,770
+form.as_table and we're going to
 
-257
-00:10:21,380 --> 00:10:23,180
-And we're gonna surround
-it by a table tag
+272
+00:10:21,770 --> 00:10:23,110
+surround it by a table tag
 
-258
-00:10:23,180 --> 00:10:25,140
+273
+00:10:23,110 --> 00:10:25,450
 so that it looks a lot prettier.
 
-259
-00:10:25,140 --> 00:10:28,180
+274
+00:10:25,450 --> 00:10:28,110
 And so this is a far more
 typical way of doing it.
 
-260
-00:10:28,180 --> 00:10:30,580
+275
+00:10:28,110 --> 00:10:30,110
 That first one was just to dump it.
 
-261
-00:10:30,580 --> 00:10:33,580
-And so this,
-when you do this and you give it,
+276
+00:10:30,110 --> 00:10:33,130
+And so when you do this and
 
-262
-00:10:33,580 --> 00:10:36,700
-you sort of make the
-form in a get request.
+277
+00:10:33,130 --> 00:10:36,730
+you make the form in a get request.
 
-263
-00:10:36,700 --> 00:10:39,860
+278
+00:10:36,730 --> 00:10:39,610
 You make the form and you
-pass it into the context.
+pass it into the context,
 
-264
-00:10:39,860 --> 00:10:43,580
-If you remember, form.as table,
-that's a very, come back.
+279
+00:10:39,610 --> 00:10:42,520
+if you remember, form.as_table.
 
-265
-00:10:43,580 --> 00:10:46,400
-Too far, too far.
+280
+00:10:42,520 --> 00:10:46,765
+Come back. Too far.
 
-266
-00:10:46,400 --> 00:10:49,620
-Form.as table came from the context,
+281
+00:10:46,765 --> 00:10:49,650
+Form.as_table came from a context,
 
-267
-00:10:49,620 --> 00:10:51,460
-came from the passed in variable.
+282
+00:10:49,650 --> 00:10:51,270
+came from the past invariable,
 
-268
-00:10:51,460 --> 00:10:53,700
-And that is right
+283
+00:10:51,270 --> 00:10:53,530
+and that is right
 here and right here.
 
-269
-00:10:53,700 --> 00:10:55,780
+284
+00:10:53,530 --> 00:10:55,530
 And so we make the form object,
 
-270
-00:10:55,780 --> 00:10:57,580
-which has all the fields in it.
+285
+00:10:55,530 --> 00:10:57,350
+which has all the fields in it,
 
-271
-00:10:57,580 --> 00:11:01,020
-And then we pass it into our view,
-our template,
+286
+00:10:57,350 --> 00:10:59,615
+and then we pass it into view,
 
-272
-00:11:01,020 --> 00:11:02,540
-and it renders that.
+287
+00:10:59,615 --> 00:11:02,400
+our template, and it renders that.
 
-273
-00:11:02,540 --> 00:11:05,640
+288
+00:11:02,400 --> 00:11:05,610
 And so then this is what it
 looks like much prettier.
 
-274
-00:11:05,640 --> 00:11:07,340
+289
+00:11:05,610 --> 00:11:07,070
 And if you do a view source of that,
 
-275
-00:11:07,340 --> 00:11:09,500
-if you go to this form create,
+290
+00:11:07,070 --> 00:11:08,990
+if you go to this form create
 
-276
-00:11:09,500 --> 00:11:11,140
+291
+00:11:08,990 --> 00:11:11,530
 and you do a view source on that,
 
-277
-00:11:11,140 --> 00:11:14,860
+292
+00:11:11,880 --> 00:11:14,810
 you'll see it's all
-that same table stuff.
+that same table stuff,
 
-278
-00:11:14,860 --> 00:11:17,540
-You know, it's the same table
+293
+00:11:14,810 --> 00:11:17,100
+it's the same table
 stuff that we had before.
 
-279
-00:11:17,540 --> 00:11:18,880
+294
+00:11:17,100 --> 00:11:18,860
 It's just now wrapped in some stuff
 
-280
-00:11:18,880 --> 00:11:20,020
+295
+00:11:18,860 --> 00:11:20,100
 to make it look a little prettier.
 
-281
-00:11:20,020 --> 00:11:22,140
-We put a submit button,
+296
+00:11:20,100 --> 00:11:21,940
+We put a Submit button,
 it's got a form tag.
 
-282
-00:11:22,140 --> 00:11:23,840
-And then you can actually
-hit the submit button
+297
+00:11:21,940 --> 00:11:23,160
+And then you can actually hit
 
-283
-00:11:23,840 --> 00:11:25,560
-and something actually happens.
+298
+00:11:23,160 --> 00:11:25,240
+the Submit button and
+something actually happens.
 
-284
-00:11:25,560 --> 00:11:27,580
+299
+00:11:25,240 --> 00:11:26,640
 So this is by far
-the more typical way
 
-285
-00:11:27,580 --> 00:11:29,740
-of using the form in a template.
+300
+00:11:26,640 --> 00:11:30,135
+the more typical way of
+using a form in a template.
 
-286
-00:11:29,740 --> 00:11:32,780
+301
+00:11:30,135 --> 00:11:32,730
 So I talked about the create form,
 
-287
-00:11:32,780 --> 00:11:35,220
+302
+00:11:32,730 --> 00:11:35,110
 the update form,
 and the delete form.
 
-288
-00:11:35,220 --> 00:11:38,780
-This is kind of an example
-of how forms can be used.
+303
+00:11:35,110 --> 00:11:39,150
+This is an example of
+how forms can be used.
 
-289
-00:11:38,780 --> 00:11:42,320
-Now, I'm not actually
-talking on the model yet,
+304
+00:11:39,150 --> 00:11:41,410
+Now, I'm not actually talking on
 
-290
-00:11:42,320 --> 00:11:44,060
-we'll do that in a bit.
+305
+00:11:41,410 --> 00:11:43,710
+the model yet.
+We'll do that in a bit.
 
-291
-00:11:44,060 --> 00:11:46,700
-So I'm just gonna pretend
+306
+00:11:43,710 --> 00:11:46,630
+So I'm just going to pretend
 that we have some old data.
 
-292
-00:11:46,700 --> 00:11:49,260
+307
+00:11:46,630 --> 00:11:49,070
 And so this normally
 would come from the model,
 
-293
-00:11:49,260 --> 00:11:51,780
-this old data, title,
-mileage, purchase date,
-
-294
-00:11:51,780 --> 00:11:53,580
-that would come from
-the model normally.
-
-295
-00:11:53,580 --> 00:11:56,140
-But for now,
-we're just gonna like make it up.
-
-296
-00:11:56,140 --> 00:11:58,340
-And so then you
-basically start a form
-
-297
-00:11:58,340 --> 00:12:01,380
-and you pass this old data
-in as the constructor.
-
-298
-00:12:01,380 --> 00:12:03,540
-That's a constructor
-for a basic form
-
-299
-00:12:03,540 --> 00:12:06,840
-from the basic form class,
-pass in old data,
-
-300
-00:12:06,840 --> 00:12:11,740
-and give me back an
-object of type basic form.
-
-301
-00:12:11,740 --> 00:12:13,820
-And I'm gonna have it
-in the variable form,
-
-302
-00:12:13,820 --> 00:12:16,500
-and then I'm gonna
-pass it into context.
-
-303
-00:12:16,500 --> 00:12:18,860
-Now you'll notice I'm using
-the exact same template,
-
-304
-00:12:18,860 --> 00:12:20,960
-the one I showed you before,
-
-305
-00:12:20,960 --> 00:12:23,720
-because that form
-as table understands
-
-306
-00:12:23,720 --> 00:12:25,820
-that sometimes there's
-data in these fields,
-
-307
-00:12:25,820 --> 00:12:27,680
-and it properly puts the data in,
-
 308
-00:12:27,680 --> 00:12:29,460
-it properly escapes the data,
+00:11:49,070 --> 00:11:51,170
+this old data, title, mileage,
 
 309
-00:12:29,460 --> 00:12:31,340
-it understands that
-this is a number,
+00:11:51,170 --> 00:11:53,430
+purchase state, that would
+come from the model normally.
 
 310
-00:12:31,340 --> 00:12:33,380
-it understands that this is a date,
+00:11:53,430 --> 00:11:55,955
+But for now,
+we're just going to make it up.
 
 311
-00:12:33,380 --> 00:12:35,860
-it's got all that stuff
-all figured out, right?
+00:11:55,955 --> 00:11:58,490
+And so then you basically
+start a form and
 
 312
-00:12:35,860 --> 00:12:38,540
-And so this is how it
-works as you just somehow
+00:11:58,490 --> 00:12:01,390
+you pass this old data
+in as the constructor.
 
 313
-00:12:38,540 --> 00:12:41,400
-get your hands on key value
-pairs of the old data,
+00:12:01,390 --> 00:12:03,425
+That's a constructor
+for a basic form.
 
 314
-00:12:41,400 --> 00:12:43,220
-you pass it into the constructor,
+00:12:03,425 --> 00:12:05,150
+From the BasicForm class,
 
 315
-00:12:43,220 --> 00:12:45,460
-and now you render the form,
+00:12:05,150 --> 00:12:06,960
+pass in old data and
 
 316
-00:12:45,460 --> 00:12:47,180
-and the forms library takes care of
+00:12:06,960 --> 00:12:11,630
+give me back an object
+of type BasicForm,
 
 317
-00:12:47,180 --> 00:12:49,900
-putting in all that old data.
+00:12:11,630 --> 00:12:13,630
+and I'm going to have
+it in the variable form,
 
 318
-00:12:49,900 --> 00:12:51,340
-Believe you me, you're probably glad
+00:12:13,630 --> 00:12:16,110
+and then I'm going to
+pass it into context.
 
 319
-00:12:51,340 --> 00:12:53,940
-I'm not showing you
-how to do HTML and code
+00:12:16,110 --> 00:12:18,830
+Now, you'll notice I'm using
+the exact same template,
 
 320
-00:12:53,940 --> 00:12:55,900
-and all these things,
-and when you do encode,
+00:12:18,830 --> 00:12:20,540
+the one I showed you before
 
 321
-00:12:55,900 --> 00:12:57,000
-but this is a little different
+00:12:20,540 --> 00:12:23,880
+because that form.as_table
+understands that
 
 322
-00:12:57,000 --> 00:12:59,660
-'cause it's inside of an attribute.
-You don't wanna know that
+00:12:23,880 --> 00:12:26,540
+sometimes there's data in
+these fields and it properly
 
 323
-00:12:59,660 --> 00:13:02,300
-because you just are
-gonna use form as table,
+00:12:26,540 --> 00:12:29,360
+puts the data in and it
+properly escapes the data.
 
 324
-00:13:02,300 --> 00:13:04,300
-and it's got all the
-rules figured out.
+00:12:29,360 --> 00:12:31,260
+It understands that
+this is a number,
 
 325
-00:13:04,300 --> 00:13:06,540
-And this is hundreds
-of lines of code
+00:12:31,260 --> 00:12:33,220
+it understands that this is a date.
 
 326
-00:13:06,540 --> 00:13:08,540
-that you're not writing.
+00:12:33,220 --> 00:12:35,510
+It's got all that
+stuff all figured out.
 
 327
-00:13:08,540 --> 00:13:11,300
-So up next we're gonna talk
-about the validation part.
+00:12:35,510 --> 00:12:37,800
+And so this is how
+it works is you just
 
 328
-00:13:11,300 --> 00:13:12,600
-So that's actually what happens
+00:12:37,800 --> 00:12:39,180
+somehow get your hands
 
 329
-00:13:12,600 --> 00:13:15,540
-when we receive data
-back from the browser.
+00:12:39,180 --> 00:12:41,320
+on key-value pairs of the old data,
 
 330
-00:13:15,540 --> 00:13:18,120
-(upbeat music)
+00:12:41,320 --> 00:12:43,060
+you pass it into the constructor,
 
 331
-00:13:19,900 --> 00:13:22,480
-(upbeat music)
+00:12:43,060 --> 00:12:45,560
+and now you render the form and
+
+332
+00:12:45,560 --> 00:12:47,120
+the forms library takes care of
+
+333
+00:12:47,120 --> 00:12:49,350
+putting in all that old data.
+
+334
+00:12:49,350 --> 00:12:52,120
+Believe you, me, you're probably
+glad I'm not showing you
+
+335
+00:12:52,120 --> 00:12:54,640
+how to do HTML and code
+and all these things.
+
+336
+00:12:54,640 --> 00:12:55,840
+And when you do code,
+
+337
+00:12:55,840 --> 00:12:56,960
+but this is a little different
+
+338
+00:12:56,960 --> 00:12:58,565
+cause it's inside of an attribute,
+
+339
+00:12:58,565 --> 00:12:59,620
+you don't want to know that
+
+340
+00:12:59,620 --> 00:13:01,130
+because you just are going to use
+
+341
+00:13:01,130 --> 00:13:04,140
+form.as_table and it's got
+all the rules figured out.
+
+342
+00:13:04,140 --> 00:13:05,600
+And this is hundreds of
+
+343
+00:13:05,600 --> 00:13:07,960
+lines of code that
+you're not writing.
+
+344
+00:13:07,960 --> 00:13:11,180
+So next, we're going to talk
+about the validation part.
+
+345
+00:13:11,180 --> 00:13:13,040
+So that's actually
+what happens when we
+
+346
+00:13:13,040 --> 00:13:16,430
+receive data back from
+the browser. [MUSIC]

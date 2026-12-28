@@ -1,0 +1,681 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.700
+So now we're going to do
+more than just console.log
+
+00:00:02.700 --> 00:00:04.700
+so we can see what's
+going on in JavaScript,
+
+00:00:04.700 --> 00:00:05.980
+but we're actually going to do
+
+00:00:05.980 --> 00:00:09.100
+modifying the document
+object model in JavaScript.
+
+00:00:09.100 --> 00:00:12.640
+So recall on the o1noscript.htm
+
+00:00:12.640 --> 00:00:14.500
+that I just used the debugger
+
+00:00:14.500 --> 00:00:17.800
+to modify the document
+object model, right?
+
+00:00:17.800 --> 00:00:19.540
+We modify the document object model,
+
+00:00:19.540 --> 00:00:21.700
+and if it's visible
+through the window,
+
+00:00:21.700 --> 00:00:24.580
+then what we changed
+is instantly changed.
+
+00:00:24.580 --> 00:00:26.620
+So literally we're running
+JavaScript on one end,
+
+00:00:26.620 --> 00:00:28.160
+and the UI just changes.
+
+00:00:28.160 --> 00:00:29.580
+It's like it instantaneously.
+
+00:00:29.580 --> 00:00:32.500
+Although if you make mistakes
+
+00:00:32.500 --> 00:00:34.300
+and you run code that runs too long,
+
+00:00:34.300 --> 00:00:35.700
+those changes will be delayed
+
+00:00:35.700 --> 00:00:38.060
+'cause we have to finish
+the JavaScript code
+
+00:00:38.060 --> 00:00:40.260
+and let the browser
+do the redisplay.
+
+00:00:40.260 --> 00:00:42.380
+But we can change these by hand,
+
+00:00:42.380 --> 00:00:46.060
+but let's just do this instead
+with a trigger. And to trigger it,
+
+00:00:46.060 --> 00:00:48.020
+we have to be able to
+grab bits of the DOM
+
+00:00:48.020 --> 00:00:50.020
+or query the document object model.
+
+00:00:50.020 --> 00:00:52.820
+Let's recall o3event.htm,
+
+00:00:52.820 --> 00:00:54.060
+and all we're showing here
+
+00:00:54.060 --> 00:00:57.100
+is that we can define a
+function in JavaScript,
+
+00:00:57.100 --> 00:00:58.940
+then we can have an onClick method
+
+00:00:58.940 --> 00:01:02.900
+that calls my function after the
+click happens. Again, remember that.
+
+00:01:02.900 --> 00:01:04.420
+Those quotes are important.
+
+00:01:04.420 --> 00:01:07.660
+onClick attribute is a string
+
+00:01:07.660 --> 00:01:10.420
+which is only parsed at the
+moment that you click it,
+
+00:01:10.420 --> 00:01:13.960
+and then func is
+called in that moment.
+
+00:01:13.960 --> 00:01:15.980
+So let's do something a
+little more interesting
+
+00:01:15.980 --> 00:01:17.740
+in that onClick method.
+
+00:01:17.740 --> 00:01:22.140
+So the top part is
+still an ID tag, an H1,
+
+00:01:22.140 --> 00:01:24.060
+except now we put id equals fun,
+
+00:01:24.060 --> 00:01:26.340
+and you can choose anything
+you want for the ID.
+
+00:01:26.340 --> 00:01:28.260
+It's gotta be unique
+across the whole document.
+
+00:01:28.260 --> 00:01:29.620
+Remember CSS.
+
+00:01:29.620 --> 00:01:32.940
+And then it has a bunch
+of attributes and methods.
+
+00:01:32.940 --> 00:01:34.520
+Elements have
+attributes and methods,
+
+00:01:34.520 --> 00:01:37.220
+and one of them is innerHTML.
+
+00:01:37.220 --> 00:01:42.220
+And I simply assign the
+innerHTML to a cool header.
+
+00:01:42.220 --> 00:01:45.420
+And that's how you
+basically see that change.
+
+00:01:45.420 --> 00:01:46.840
+We're changing the element.
+
+00:01:46.840 --> 00:01:50.180
+Now, an important part of
+this is the function ends,
+
+00:01:50.180 --> 00:01:51.660
+so it goes back into the browser,
+
+00:01:51.660 --> 00:01:53.960
+and the browser sees the change
+to the document object model
+
+00:01:53.960 --> 00:01:55.100
+and then displays it.
+
+00:01:55.100 --> 00:01:58.660
+If we did something crazy
+in the last line of my func
+
+00:01:58.660 --> 00:02:03.460
+that did not give the
+thread back to the browser,
+
+00:02:03.460 --> 00:02:04.560
+it might get messed up.
+
+00:02:04.560 --> 00:02:06.700
+But we're gonna just return,
+
+00:02:06.700 --> 00:02:08.700
+we're gonna make our change
+to document object model.
+
+00:02:08.700 --> 00:02:12.380
+This code here, console.log
+let lm equals console.log
+
+00:02:12.380 --> 00:02:14.660
+lm innerHTML, that's really quick.
+
+00:02:14.660 --> 00:02:17.020
+Just in a blink of an eye,
+that code runs,
+
+00:02:17.020 --> 00:02:18.960
+meaning there's nothing slow in it.
+
+00:02:18.960 --> 00:02:20.160
+Everything happens fast.
+
+00:02:20.160 --> 00:02:21.560
+There's nothing to wait for.
+
+00:02:21.560 --> 00:02:22.940
+So everything happens fast.
+
+00:02:22.940 --> 00:02:26.060
+We get the browser back
+to redisplay things.
+
+00:02:26.060 --> 00:02:28.560
+And so you can see
+when you click on it,
+
+00:02:28.560 --> 00:02:30.380
+you can see that it
+says I was clicked.
+
+00:02:30.380 --> 00:02:32.380
+It goes and looks the
+element up and it says,
+
+00:02:32.380 --> 00:02:34.660
+oh, I just found an H1 tag.
+
+00:02:34.660 --> 00:02:38.060
+And then I set its innerHTML
+to be a cool header.
+
+00:02:38.060 --> 00:02:40.700
+I could have appended something
+
+00:02:40.700 --> 00:02:43.500
+'cause I could have read
+innerHTML if I felt like it.
+
+00:02:43.500 --> 00:02:46.620
+But then as soon as that function
+leaves, then it finishes,
+
+00:02:46.620 --> 00:02:48.340
+then the browser takes over
+
+00:02:48.340 --> 00:02:50.540
+and then redisplays the updated DOM.
+
+00:02:50.540 --> 00:02:54.700
+And again, everything that
+we did happens so rapidly
+
+00:02:54.700 --> 00:02:57.100
+that you don't even notice it.
+
+00:02:57.100 --> 00:02:59.480
+So now let's add some
+stuff to the DOM.
+
+00:02:59.480 --> 00:03:04.480
+We can completely build a tag
+and we can add it to the DOM.
+
+00:03:04.480 --> 00:03:06.380
+Everything we've done
+so far is find a tag,
+
+00:03:06.380 --> 00:03:08.300
+mess with it and then put it back.
+
+00:03:08.300 --> 00:03:10.020
+So let's add something to the DOM.
+
+00:03:10.020 --> 00:03:14.280
+This is a little bit
+of a more intricate,
+
+00:03:14.280 --> 00:03:17.500
+but we are going,
+and this is a source code,
+
+00:03:17.500 --> 00:03:21.460
+09-append.htm if you
+wanna go play with it.
+
+00:03:21.460 --> 00:03:24.860
+So we're gonna have a little button,
+an anchor tag,
+
+00:03:24.860 --> 00:03:27.620
+and we're gonna have an add,
+call the add function.
+
+00:03:27.620 --> 00:03:29.860
+And then what you'll
+notice is we have a UL tag
+
+00:03:29.860 --> 00:03:33.420
+and I've got an ID
+of zap on the UL tag
+
+00:03:33.420 --> 00:03:35.740
+and then the first item is li,
+
+00:03:35.740 --> 00:03:37.820
+list item tag and then slash UL.
+
+00:03:37.820 --> 00:03:40.940
+And then in the JavaScript,
+
+00:03:40.940 --> 00:03:44.500
+I create a global variable
+called counter equals one.
+
+00:03:44.500 --> 00:03:46.500
+And then I create a
+function called add
+
+00:03:46.500 --> 00:03:50.020
+and in that function,
+I go create a new create element.
+
+00:03:50.020 --> 00:03:53.820
+Document.createElement
+says make me a new element.
+
+00:03:53.820 --> 00:03:58.300
+I want an element
+of a tag, an li tag.
+
+00:03:58.300 --> 00:03:59.740
+And then I can set things.
+
+00:03:59.740 --> 00:04:01.780
+I can set its class name.
+
+00:04:01.780 --> 00:04:03.540
+I can set its inner HTML.
+
+00:04:03.540 --> 00:04:05.660
+I'm concatenating the
+word the counter is
+
+00:04:05.660 --> 00:04:07.780
+and then I'm
+concatenating the number.
+
+00:04:07.780 --> 00:04:12.780
+And then I'm going to go
+document get element ID zap.
+
+00:04:12.780 --> 00:04:17.340
+Now that is the UL tag. A pen child.
+
+00:04:17.340 --> 00:04:20.060
+So the li tag is a
+child of the UL tag
+
+00:04:20.060 --> 00:04:21.540
+and by saying a pen child, I say,
+
+00:04:21.540 --> 00:04:24.500
+I wanna make a new
+child of this UL tag.
+
+00:04:24.500 --> 00:04:26.340
+And so that's when you click it
+
+00:04:26.340 --> 00:04:29.220
+and then counter goes up by
+one and it's a global variable.
+
+00:04:29.220 --> 00:04:32.380
+So kind of every time we call add,
+that counter goes up.
+
+00:04:32.380 --> 00:04:35.980
+So first item, you click it,
+it says the counter is one.
+
+00:04:35.980 --> 00:04:37.620
+You click it again,
+it adds counter is two.
+
+00:04:37.620 --> 00:04:38.820
+Click it again,
+add counter is three.
+
+00:04:38.820 --> 00:04:40.580
+You can do this as
+many times you like.
+
+00:04:40.580 --> 00:04:43.880
+But the idea of making a new tag
+
+00:04:43.880 --> 00:04:45.700
+that's not connected
+to the document,
+
+00:04:45.700 --> 00:04:48.740
+we make an li tag,
+we set some stuff in it
+
+00:04:48.740 --> 00:04:51.820
+and then we plug it into the
+document with a pen child.
+
+00:04:51.820 --> 00:04:55.220
+If you look at the,
+it starts out with first item
+
+00:04:55.220 --> 00:04:56.620
+and you'll notice, of course,
+
+00:04:56.620 --> 00:05:00.220
+that the more button has an
+event associated with it.
+
+00:05:00.220 --> 00:05:02.440
+We created that event
+with the on click.
+
+00:05:02.440 --> 00:05:05.420
+And then after we click
+it a couple of times,
+
+00:05:05.420 --> 00:05:08.360
+boom, boom, boom,
+it just adds those things.
+
+00:05:08.360 --> 00:05:10.100
+So we can manipulate many things
+
+00:05:10.100 --> 00:05:12.020
+in the document object
+model from JavaScript,
+
+00:05:12.020 --> 00:05:13.820
+including changing the CSS,
+
+00:05:13.820 --> 00:05:17.380
+which means we can alter
+the look of things.
+
+00:05:17.380 --> 00:05:22.380
+And so in this, we've got a
+header tag with an ID of fun.
+
+00:05:22.380 --> 00:05:26.540
+Again, the ID is a way for us
+to grab it in JavaScript, okay?
+
+00:05:26.540 --> 00:05:29.260
+And then we're going to have
+a button with an ID of poof
+
+00:05:29.260 --> 00:05:33.240
+and a button ID of show that
+has the text hide and show.
+
+00:05:33.240 --> 00:05:37.420
+And we're gonna do this
+using add event listener.
+
+00:05:37.420 --> 00:05:39.920
+They are shorter,
+we could use the on click,
+
+00:05:39.920 --> 00:05:41.980
+but I just wanna kind of
+get used to the notion
+
+00:05:41.980 --> 00:05:45.780
+that one of the things you do
+toward the end of your document
+
+00:05:45.780 --> 00:05:47.640
+is you add all the event listeners.
+
+00:05:47.640 --> 00:05:49.480
+So you have all the
+HTML that gets displayed
+
+00:05:49.480 --> 00:05:53.040
+and then after that,
+you add event listeners.
+
+00:05:53.040 --> 00:05:56.500
+And so in that script, we do
+document, get element, ID, show,
+
+00:05:56.500 --> 00:05:58.860
+and then we're gonna
+add an event listener
+
+00:05:58.860 --> 00:06:00.700
+and we're looking
+for the click event.
+
+00:06:00.700 --> 00:06:05.140
+And it says open paren,
+quote, click, quote, comma.
+
+00:06:05.140 --> 00:06:08.660
+And then what I have
+is literally code.
+
+00:06:08.660 --> 00:06:10.660
+And again, first class functions.
+
+00:06:10.660 --> 00:06:13.460
+The function keyword returns code
+
+00:06:13.460 --> 00:06:16.920
+so that we are doing
+the second parameter
+
+00:06:16.920 --> 00:06:19.460
+to add event listener.
+
+00:06:19.460 --> 00:06:20.660
+So we're creating a function,
+
+00:06:20.660 --> 00:06:23.540
+but you'll notice the function
+currently has no parameters
+
+00:06:23.540 --> 00:06:25.420
+and it has no name,
+open curly brace.
+
+00:06:25.420 --> 00:06:28.300
+It's an anonymous function and
+it only has one line of code,
+
+00:06:28.300 --> 00:06:31.360
+document, get element,
+ID, fun, dot style.
+
+00:06:31.360 --> 00:06:33.660
+That's how we get
+our hands on the CSS.
+
+00:06:33.660 --> 00:06:36.580
+Display is a CSS value
+
+00:06:36.580 --> 00:06:38.940
+and we're gonna set it
+to the string block.
+
+00:06:38.940 --> 00:06:41.140
+So that is our show.
+
+00:06:41.140 --> 00:06:43.060
+And we'll see that
+when we do the poof,
+
+00:06:43.060 --> 00:06:44.380
+the add event listener,
+
+00:06:44.380 --> 00:06:46.900
+on the hide button,
+
+00:06:46.900 --> 00:06:50.100
+we're gonna have an event
+listener for clicking.
+
+00:06:50.100 --> 00:06:52.020
+And in this one,
+we're gonna set the display none,
+
+00:06:52.020 --> 00:06:53.340
+which means it's going to hide.
+
+00:06:53.340 --> 00:06:55.040
+So you click on hide.
+
+00:06:55.040 --> 00:06:56.940
+But you'll see a
+slightly different syntax
+
+00:06:56.940 --> 00:06:58.460
+and you'll see the syntax a lot
+
+00:06:58.460 --> 00:07:01.380
+because that early JavaScript,
+
+00:07:01.380 --> 00:07:03.140
+there was only one syntax for this.
+
+00:07:03.140 --> 00:07:05.780
+And now there's sort
+of more clever syntaxes
+
+00:07:05.780 --> 00:07:07.460
+in later versions of JavaScript.
+
+00:07:07.460 --> 00:07:12.460
+And a key thing to remember
+is that this second example
+
+00:07:12.460 --> 00:07:17.620
+for the poof, open paren
+element equals greater than,
+
+00:07:17.620 --> 00:07:19.900
+which is kind of like a right arrow,
+
+00:07:19.900 --> 00:07:22.660
+equals document,
+get element, ID, fun.
+
+00:07:22.660 --> 00:07:26.020
+This is a shortcut
+to define a function,
+
+00:07:26.020 --> 00:07:27.900
+to define a function with no name.
+
+00:07:27.900 --> 00:07:30.140
+And so for all intents and purposes,
+
+00:07:30.140 --> 00:07:33.180
+these two bits of
+code are equivalent.
+
+00:07:34.300 --> 00:07:39.300
+We're saying when there is
+a click on the poof item,
+
+00:07:39.300 --> 00:07:42.660
+we're gonna call this
+function that has no name,
+
+00:07:42.660 --> 00:07:44.420
+but it takes as one
+parameter of the event.
+
+00:07:44.420 --> 00:07:46.980
+The event is a parameter
+to all these little events
+
+00:07:46.980 --> 00:07:50.640
+that the browser sets
+up when it calls us.
+
+00:07:50.640 --> 00:07:52.140
+And then we're not
+gonna use it actually.
+
+00:07:52.140 --> 00:07:54.180
+We just say document,
+get element, ID, fun,
+
+00:07:54.180 --> 00:07:59.140
+style.display equals none,
+which makes it vanish, okay?
+
+00:07:59.140 --> 00:08:02.700
+So if you run this, 13-css.htm,
+
+00:08:02.700 --> 00:08:04.740
+you click on hide,
+the header goes away.
+
+00:08:04.740 --> 00:08:06.440
+You click on show, it comes back.
+
+00:08:06.440 --> 00:08:08.660
+You click on hide, it goes away.
+
+00:08:08.660 --> 00:08:13.660
+And so this is just an example
+of how you can modify CSS.
+
+00:08:13.660 --> 00:08:16.580
+(upbeat music)

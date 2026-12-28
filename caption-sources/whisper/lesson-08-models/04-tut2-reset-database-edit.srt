@@ -1,0 +1,406 @@
+1
+00:00:00,000 --> 00:00:05,340
+Hello and welcome to another
+walkthrough for Django for Everybody.
+
+2
+00:00:05,340 --> 00:00:08,820
+This is kind of a
+supplement to tutorial two.
+
+3
+00:00:08,820 --> 00:00:12,470
+In tutorial two, you're playing with
+models.py, and if you go through
+
+4
+00:00:12,470 --> 00:00:13,500
+the tutorial, they'll
+
+5
+00:00:13,500 --> 00:00:16,830
+have you do a thing, and then
+they'll do another thing, and they're
+
+6
+00:00:16,830 --> 00:00:18,120
+kind of showing you migrations
+
+7
+00:00:18,120 --> 00:00:24,730
+and how the migrations happen, and
+if you get them to have a mistake,
+
+8
+00:00:24,730 --> 00:00:26,460
+you know, if you
+
+9
+00:00:26,460 --> 00:00:31,560
+make a mistake, then you can get
+to the point where you need help or
+
+10
+00:00:31,560 --> 00:00:33,380
+whatever, and sometimes
+
+11
+00:00:33,380 --> 00:00:37,210
+it's easier to just like wipe out
+your database, but if you've added a
+
+12
+00:00:37,210 --> 00:00:38,540
+question or added some
+
+13
+00:00:38,540 --> 00:00:42,620
+choices or built models, you got
+to do all that stuff, but it's
+
+14
+00:00:42,620 --> 00:00:44,240
+sometimes just easier
+
+15
+00:00:44,240 --> 00:00:48,670
+to redo some of those things, so
+I'm going to show you what to do if
+
+16
+00:00:48,670 --> 00:00:50,340
+your model/database
+
+17
+00:00:50,340 --> 00:00:53,880
+gets messed up, and like your manage.py
+make migrations and migrate are
+
+18
+00:00:53,880 --> 00:00:57,020
+not doing what you think or
+they're giving you weird errors.
+
+19
+00:00:57,020 --> 00:01:00,465
+Now if they're getting a syntax
+error, make sure you do a Python
+
+20
+00:01:00,465 --> 00:01:00,950
+manage.py
+
+21
+00:01:00,950 --> 00:01:01,980
+check, right,
+
+22
+00:01:01,980 --> 00:01:05,580
+before you declare that
+your database is messed up.
+
+23
+00:01:05,580 --> 00:01:14,380
+So let me go into my site.
+
+24
+00:01:14,380 --> 00:01:18,980
+So here I am now,
+here's all my files.
+
+25
+00:01:18,980 --> 00:01:24,510
+So just so you, so here I should
+do a, before I declare that the
+
+26
+00:01:24,510 --> 00:01:26,740
+database is a problem,
+
+27
+00:01:26,740 --> 00:01:38,700
+manage.py check, oops, oh I messed
+that up, and I'm in my virtual
+
+28
+00:01:38,700 --> 00:01:43,780
+environment, of course.
+
+29
+00:01:43,780 --> 00:01:48,540
+Okay, so we got no issues now,
+so that's good.
+
+30
+00:01:48,540 --> 00:01:51,950
+So there's, I got a couple of
+commands here, let me explain this,
+
+31
+00:01:51,950 --> 00:01:53,300
+before I'm going to actually
+
+32
+00:01:53,300 --> 00:01:58,540
+delete these, I want to show you
+where the migration, I'll probably
+
+33
+00:01:58,540 --> 00:01:59,880
+show you this.
+
+34
+00:01:59,880 --> 00:02:03,360
+So I have a thing called polls2,
+and I got all the polls running, so
+
+35
+00:02:03,360 --> 00:02:05,740
+this is like in tutorial 2.
+
+36
+00:02:05,740 --> 00:02:10,290
+The migrations are in files with
+this, with a number, and they're
+
+37
+00:02:10,290 --> 00:02:11,780
+Python files, so if
+
+38
+00:02:11,780 --> 00:02:16,540
+you recall, migrations are portable
+representations of what happens in
+
+39
+00:02:16,540 --> 00:02:17,660
+the database.
+
+40
+00:02:17,660 --> 00:02:24,460
+And then the migrate
+creates the file db.sqlite.
+
+41
+00:02:24,460 --> 00:02:28,130
+So you need, if you want to really
+start over, you got to get rid of
+
+42
+00:02:28,130 --> 00:02:29,460
+both the migrations
+
+43
+00:02:29,460 --> 00:02:35,500
+and the db.sqlite file, and then
+you can start completely fresh.
+
+44
+00:02:35,500 --> 00:02:38,810
+If you, I mean, you can sort of do
+parts of them, but I'm like, ah, if
+
+45
+00:02:38,810 --> 00:02:39,860
+you're messed up
+
+46
+00:02:39,860 --> 00:02:43,700
+here in tutorial 2, it's probably
+easier to just get rid of them both.
+
+47
+00:02:43,700 --> 00:02:48,250
+So at this point, my application is
+going to stop working, so I get rid
+
+48
+00:02:48,250 --> 00:02:49,820
+of the migrations,
+
+49
+00:02:49,820 --> 00:02:54,380
+and then I get rid of my database.
+
+50
+00:02:54,380 --> 00:02:57,720
+And so at this point, the only thing
+I got that has to do with anything
+
+51
+00:02:57,720 --> 00:02:58,460
+that has to do
+
+52
+00:02:58,460 --> 00:03:05,480
+with my database is a few models.py
+files, and this is where we are
+
+53
+00:03:05,480 --> 00:03:07,260
+editing our code,
+
+54
+00:03:07,260 --> 00:03:11,220
+and so this polls to models.py, and
+my particular example is the code
+
+55
+00:03:11,220 --> 00:03:13,060
+that's going to be effective,
+
+56
+00:03:13,060 --> 00:03:17,420
+because I've got all the versions
+running at the same time.
+
+57
+00:03:17,420 --> 00:03:19,380
+That's why you're seeing this.
+
+58
+00:03:19,380 --> 00:03:28,200
+So the next thing you do is python3,
+or python manage.py make migrations.
+
+59
+00:03:28,200 --> 00:03:32,130
+So what make migrations is doing
+is it's reading all these models.py
+
+60
+00:03:32,130 --> 00:03:33,620
+files, and it's writing
+
+61
+00:03:33,620 --> 00:03:35,080
+this file.
+
+62
+00:03:35,080 --> 00:03:39,580
+So I got rid of that file, but now
+if I do an ls, you'll see that it's
+
+63
+00:03:39,580 --> 00:03:40,660
+come back.
+
+64
+00:03:40,660 --> 00:03:43,880
+Sometimes you might see an O2, et
+cetera, and then you throw it away,
+
+65
+00:03:43,880 --> 00:03:44,660
+and you make it
+
+66
+00:03:44,660 --> 00:03:51,030
+fresh, and you should only see an
+O1, and then you can say python
+
+67
+00:03:51,030 --> 00:03:53,180
+manage py migrate.
+
+68
+00:03:53,180 --> 00:03:59,280
+And then that-- well, if you'll do
+an ls-- let me Control-C there-- if
+
+69
+00:03:59,280 --> 00:04:00,100
+I do an ls, you'll
+
+70
+00:04:00,100 --> 00:04:06,450
+see that there-- wait a second,
+how come that-- oh, the dbsqlite3 is
+
+71
+00:04:06,450 --> 00:04:07,740
+zero size.
+
+72
+00:04:07,740 --> 00:04:18,780
+So I'm going to do python3-- or
+python manage-- sorry, my mac migrate.
+
+73
+00:04:18,780 --> 00:04:24,110
+So that's reading these files, plus
+a whole bunch of other ones, and
+
+74
+00:04:24,110 --> 00:04:25,820
+actually creating databases.
+
+75
+00:04:25,820 --> 00:04:31,250
+So now if I say ls minus l, my
+dbsqlite3 is back, and I might have to
+
+76
+00:04:31,250 --> 00:04:33,460
+create a super user.
+
+77
+00:04:33,460 --> 00:04:37,550
+If I created a super user account,
+then I'm going to have to create one
+
+78
+00:04:37,550 --> 00:04:38,700
+again, right?
+
+79
+00:04:38,700 --> 00:05:04,100
+And so I'm going to do that,
+dj4e choc.csev@umarsh.edu.
+
+80
+00:05:04,100 --> 00:05:14,700
+I should make my
+passwords easier to type.
+
+81
+00:05:14,700 --> 00:05:17,520
+Now at this point,
+things should start working.
+
+82
+00:05:17,520 --> 00:05:22,730
+But again, if I created any data,
+like a question or something, it was
+
+83
+00:05:22,730 --> 00:05:24,460
+gone. It was gone at that moment.
+
+84
+00:05:24,460 --> 00:05:28,900
+When I got rid of that database,
+dbsqlite3, it is literally gone.
+
+85
+00:05:28,900 --> 00:05:34,260
+So it's gone now, and away we go.
+
+86
+00:05:34,260 --> 00:05:38,050
+And again, this is just if you can't
+seem to make these migrations or
+
+87
+00:05:38,050 --> 00:05:39,140
+migrates work.
+
+88
+00:05:39,140 --> 00:05:41,940
+Back up, start over,
+and then redo some of the work.
+
+89
+00:05:41,940 --> 00:05:46,140
+And that probably will be a good
+way to get things done. Cheers.

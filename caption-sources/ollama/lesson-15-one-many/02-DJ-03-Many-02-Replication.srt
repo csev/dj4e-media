@@ -1,0 +1,934 @@
+1
+00:00:00,000 --> 00:00:04,460
+So now let's design a data model.
+
+2
+00:00:04,460 --> 00:00:07,120
+Usually, you start out
+with a user interface,
+
+3
+00:00:07,120 --> 00:00:09,520
+that if we're gonna
+build an application,
+
+4
+00:00:09,520 --> 00:00:12,000
+you're gonna end up
+with a user interface.
+
+5
+00:00:12,000 --> 00:00:14,240
+In this, I'm not gonna really
+start with a user interface.
+
+6
+00:00:14,240 --> 00:00:16,800
+I'm gonna start with,
+like, a spreadsheet view.
+
+7
+00:00:16,800 --> 00:00:19,840
+And if you've ever done
+something like tried to
+
+8
+00:00:19,840 --> 00:00:21,960
+organize your music
+collection with a spreadsheet,
+
+9
+00:00:21,960 --> 00:00:24,320
+or a video collection
+with a spreadsheet,
+
+10
+00:00:24,320 --> 00:00:27,640
+or, you know,
+you find that spreadsheets
+
+11
+00:00:27,640 --> 00:00:29,680
+are super convenient,
+'cause you can scroll around
+
+12
+00:00:29,680 --> 00:00:32,240
+and do stuff, and, you know,
+you've learned SQL,
+
+13
+00:00:32,240 --> 00:00:35,200
+you know you can go into
+various cells with SQL,
+
+14
+00:00:35,200 --> 00:00:38,280
+rows and columns and update
+and do all this stuff.
+
+15
+00:00:38,280 --> 00:00:40,740
+But you find that, after a while,
+
+16
+00:00:40,740 --> 00:00:43,880
+you start repeating
+yourself in spreadsheets,
+
+17
+00:00:43,880 --> 00:00:45,320
+and you find it's really difficult,
+
+18
+00:00:45,320 --> 00:00:47,400
+because it's really easy
+when you're putting data into
+
+19
+00:00:47,400 --> 00:00:50,040
+copy, paste, copy, paste,
+paste, paste, paste, paste,
+
+20
+00:00:50,040 --> 00:00:51,400
+and put the same stuff in,
+
+21
+00:00:51,400 --> 00:00:53,120
+but then what if
+you wanna change it?
+
+22
+00:00:53,120 --> 00:00:55,160
+And this is where this
+vertical replication,
+
+23
+00:00:55,160 --> 00:00:58,840
+or the replication of data in
+multiple places, is very bad.
+
+24
+00:00:58,840 --> 00:01:02,240
+So here's kind of an exploded
+table view of that same data,
+
+25
+00:01:02,240 --> 00:01:06,520
+and this is, it's okay, this is
+the data that we've gotta do.
+
+26
+00:01:06,520 --> 00:01:10,760
+So if we look at the use
+cases of our application,
+
+27
+00:01:10,760 --> 00:01:13,360
+what we see is there's
+a series of books,
+
+28
+00:01:13,360 --> 00:01:15,520
+like in this course,
+Wisdom of Crowds is a book,
+
+29
+00:01:15,520 --> 00:01:17,400
+Introduction to Networking,
+these are all books
+
+30
+00:01:17,400 --> 00:01:19,800
+coming down here,
+unlocking the clubhouse.
+
+31
+00:01:19,800 --> 00:01:21,720
+So the first column
+is titles of books,
+
+32
+00:01:21,720 --> 00:01:23,880
+and the second column is the ISBN.
+
+33
+00:01:23,880 --> 00:01:25,960
+And then we are sort
+of keeping track,
+
+34
+00:01:25,960 --> 00:01:27,080
+'cause we're a library, you know,
+
+35
+00:01:27,080 --> 00:01:28,680
+so we might have more than one book,
+
+36
+00:01:28,680 --> 00:01:31,440
+and we're gonna call
+those the book instance.
+
+37
+00:01:31,440 --> 00:01:34,120
+So instance one,
+instance two, instance three,
+
+38
+00:01:34,120 --> 00:01:36,720
+each book, each physical,
+actual book,
+
+39
+00:01:36,720 --> 00:01:39,960
+so that you might have no
+physical books actually,
+
+40
+00:01:39,960 --> 00:01:41,360
+or you might have one physical book,
+
+41
+00:01:41,360 --> 00:01:42,440
+or five physical books,
+
+42
+00:01:42,440 --> 00:01:44,720
+and each physical book
+might be checked out,
+
+43
+00:01:44,720 --> 00:01:46,960
+and have a due date,
+and so we have a status.
+
+44
+00:01:46,960 --> 00:01:47,960
+And then we have something like,
+
+45
+00:01:47,960 --> 00:01:50,320
+say the language of the book,
+or the genre of the book,
+
+46
+00:01:50,320 --> 00:01:51,720
+or who wrote the book, right?
+
+47
+00:01:51,720 --> 00:01:54,040
+And so that's kind of our,
+
+48
+00:01:54,040 --> 00:01:58,400
+the data we're going to
+represent in this application.
+
+49
+00:01:59,080 --> 00:02:02,040
+Now, when you're looking at this,
+
+50
+00:02:02,040 --> 00:02:04,120
+the first thing you
+do is you go like,
+
+51
+00:02:04,120 --> 00:02:07,680
+anything where you've got
+vertical replication is a problem.
+
+52
+00:02:07,680 --> 00:02:09,280
+And so you've gotta be careful,
+
+53
+00:02:09,280 --> 00:02:10,840
+so you look for
+vertical replication,
+
+54
+00:02:10,840 --> 00:02:13,000
+and the places that are problematic
+
+55
+00:02:13,000 --> 00:02:15,480
+in this table view
+of all of our data,
+
+56
+00:02:15,480 --> 00:02:18,600
+like the status,
+the language, the genre,
+
+57
+00:02:18,600 --> 00:02:20,600
+you see the word think,
+think, think, think, think.
+
+58
+00:02:20,600 --> 00:02:21,960
+Those are strings, right?
+
+59
+00:02:21,960 --> 00:02:23,280
+They're not numbers.
+
+60
+00:02:23,280 --> 00:02:24,920
+Okay, wisdom of crowds,
+wisdom of crowds,
+
+61
+00:02:24,920 --> 00:02:25,960
+wisdom of crowds.
+
+62
+00:02:25,960 --> 00:02:28,760
+And the problem here
+with wisdom of crowds is
+
+63
+00:02:28,760 --> 00:02:31,120
+that there are three
+instances of the book,
+
+64
+00:02:31,120 --> 00:02:34,760
+but then, because we've
+got this all in one row,
+
+65
+00:02:34,760 --> 00:02:36,920
+I mean one table with
+just a bunch of columns,
+
+66
+00:02:36,920 --> 00:02:38,520
+and not multiple tables,
+
+67
+00:02:38,520 --> 00:02:41,560
+well, we have to replicate
+the name wisdom of crowds
+
+68
+00:02:41,560 --> 00:02:44,640
+three times so that we can
+represent the three instances.
+
+69
+00:02:44,640 --> 00:02:46,400
+The same is true about
+the English language,
+
+70
+00:02:46,400 --> 00:02:49,240
+and the genre,
+and the author name, right?
+
+71
+00:02:49,240 --> 00:02:52,000
+These are the same authors, okay?
+
+72
+00:02:52,000 --> 00:02:54,880
+So this vertical replication
+is your first clue
+
+73
+00:02:54,880 --> 00:02:57,640
+that says that you've got to come up
+
+74
+00:02:57,640 --> 00:03:00,880
+with a smarter data
+model than just this.
+
+75
+00:03:00,880 --> 00:03:03,400
+And so the idea is,
+is you're not allowed
+
+76
+00:03:03,400 --> 00:03:06,600
+to put something like
+the string en, English,
+
+77
+00:03:06,600 --> 00:03:09,080
+in more than once in
+your whole database.
+
+78
+00:03:09,080 --> 00:03:11,400
+So what you have to do is you
+have to split this all out.
+
+79
+00:03:11,400 --> 00:03:13,720
+Somehow, you have to
+remove duplication
+
+80
+00:03:13,720 --> 00:03:16,680
+by making a language table,
+a book table,
+
+81
+00:03:16,680 --> 00:03:18,200
+and an instance table.
+
+82
+00:03:18,200 --> 00:03:19,920
+And so, in the book table,
+
+83
+00:03:19,920 --> 00:03:21,920
+you only put wisdom of crowds once,
+
+84
+00:03:21,920 --> 00:03:23,820
+and you only put the
+English language in once,
+
+85
+00:03:23,820 --> 00:03:25,640
+and Spanish in once.
+
+86
+00:03:25,640 --> 00:03:27,800
+But then the problem is, okay,
+
+87
+00:03:27,800 --> 00:03:29,560
+somehow we've taken this data,
+
+88
+00:03:29,560 --> 00:03:32,780
+moved it from one big,
+long bunch of columns
+
+89
+00:03:32,780 --> 00:03:34,600
+to three tables with
+sets of columns.
+
+90
+00:03:34,600 --> 00:03:37,280
+But we still have to represent
+all the original data
+
+91
+00:03:37,280 --> 00:03:38,440
+that we were working with before.
+
+92
+00:03:38,440 --> 00:03:40,240
+We have to represent all that stuff.
+
+93
+00:03:40,240 --> 00:03:44,460
+And so this is where we have
+to be able to make connections.
+
+94
+00:03:44,460 --> 00:03:47,520
+And this is the essence
+of relational databases,
+
+95
+00:03:47,520 --> 00:03:50,880
+and that is they
+don't replicate data,
+
+96
+00:03:50,880 --> 00:03:53,780
+but they make connections
+from one data item
+
+97
+00:03:53,780 --> 00:03:55,200
+to another data item.
+
+98
+00:03:55,200 --> 00:03:56,720
+And so what we're gonna do here
+
+99
+00:03:56,720 --> 00:03:59,080
+is in the case of
+the wisdom of crowds,
+
+100
+00:03:59,080 --> 00:04:01,860
+we are going to have
+three book instances,
+
+101
+00:04:01,860 --> 00:04:06,860
+but somehow they all point to
+one book in the book table.
+
+102
+00:04:06,860 --> 00:04:08,520
+Right?
+
+103
+00:04:08,520 --> 00:04:11,920
+And so we have two books that
+point to the English language
+
+104
+00:04:11,920 --> 00:04:14,160
+and one points to
+the Spanish language.
+
+105
+00:04:14,160 --> 00:04:17,580
+Now this seems like, wow,
+that wasn't such a big deal,
+
+106
+00:04:17,580 --> 00:04:19,680
+but when you do millions of records,
+it actually matters.
+
+107
+00:04:19,680 --> 00:04:22,120
+It's the string data
+that gets you in trouble
+
+108
+00:04:22,120 --> 00:04:24,960
+and requires far more
+scanning and far more storage.
+
+109
+00:04:24,960 --> 00:04:26,680
+And another thing that happens
+
+110
+00:04:26,680 --> 00:04:29,500
+is when you follow this
+rule of only one copy,
+
+111
+00:04:29,500 --> 00:04:31,280
+well, what if we wanted to turn this
+
+112
+00:04:31,280 --> 00:04:33,600
+to uppercase EN or something?
+
+113
+00:04:33,600 --> 00:04:36,160
+That means as long
+as the data is linked
+
+114
+00:04:36,160 --> 00:04:37,720
+rather than replicated,
+
+115
+00:04:37,720 --> 00:04:40,520
+that means you're only
+changing one copy, okay?
+
+116
+00:04:40,520 --> 00:04:43,760
+So the replication has
+a performance advantage,
+
+117
+00:04:43,760 --> 00:04:45,160
+has a storage advantage,
+
+118
+00:04:45,160 --> 00:04:47,460
+and it has a modifiability advantage
+
+119
+00:04:47,460 --> 00:04:49,480
+when there's only one place.
+
+120
+00:04:49,480 --> 00:04:53,260
+If we mistakenly misspelled
+the title of wisdom of crowds,
+
+121
+00:04:53,260 --> 00:04:55,020
+it's easy, we fix it.
+
+122
+00:04:55,020 --> 00:04:56,480
+It's not in these other tables.
+
+123
+00:04:56,480 --> 00:04:58,880
+Whereas if we misspelled
+the wisdom of crowds here,
+
+124
+00:04:58,880 --> 00:05:00,800
+we have to go find on the top one
+
+125
+00:05:00,800 --> 00:05:03,360
+where it's just all one
+big long spreadsheet,
+
+126
+00:05:03,360 --> 00:05:05,280
+we gotta go and like do
+a search and replace,
+
+127
+00:05:05,280 --> 00:05:08,480
+but what if that's in
+a different column?
+
+128
+00:05:08,480 --> 00:05:12,440
+So the idea of getting to the point
+
+129
+00:05:12,440 --> 00:05:16,180
+where we have unique rows
+and we connect those rows.
+
+130
+00:05:16,180 --> 00:05:19,360
+Now, I haven't told you much
+about how this magically works.
+
+131
+00:05:19,360 --> 00:05:21,640
+I just said we can draw some arrows.
+
+132
+00:05:21,640 --> 00:05:23,480
+And so by drawing those arrows,
+
+133
+00:05:23,480 --> 00:05:25,200
+we gotta show you how
+those arrows get drawn
+
+134
+00:05:25,200 --> 00:05:27,320
+'cause that's really important.
+
+135
+00:05:27,320 --> 00:05:30,240
+So this is how you start
+drawing the picture
+
+136
+00:05:30,240 --> 00:05:31,520
+of your database.
+
+137
+00:05:31,520 --> 00:05:35,180
+And so the kind of
+relationship we're gonna have
+
+138
+00:05:35,180 --> 00:05:37,500
+between tables is
+like a many to one.
+
+139
+00:05:37,500 --> 00:05:39,760
+So when we say many to one,
+
+140
+00:05:39,760 --> 00:05:44,480
+what we're saying is that there
+is one English language entry
+
+141
+00:05:44,480 --> 00:05:47,240
+and then there are many
+books that go to it.
+
+142
+00:05:47,240 --> 00:05:49,160
+So that's a many to
+one relationship.
+
+143
+00:05:49,160 --> 00:05:53,200
+So it could be just one,
+but it's many.
+
+144
+00:05:53,200 --> 00:05:55,640
+And if we look at the
+data model that we see
+
+145
+00:05:55,640 --> 00:06:00,360
+from the Django example from
+the Mozilla Developer Network,
+
+146
+00:06:00,360 --> 00:06:03,400
+we can look at this and
+we can see here, right?
+
+147
+00:06:03,400 --> 00:06:05,900
+This connection
+between the book table
+
+148
+00:06:05,900 --> 00:06:08,880
+and the language table
+has two ends to it
+
+149
+00:06:08,880 --> 00:06:10,960
+and it has a direction to it.
+
+150
+00:06:10,960 --> 00:06:13,680
+And one end says
+zero dot dot asterisk
+
+151
+00:06:13,680 --> 00:06:15,700
+and the other end says one.
+
+152
+00:06:15,700 --> 00:06:20,260
+So this is many,
+zero dot dot asterisk means a number
+
+153
+00:06:20,260 --> 00:06:23,060
+between zero and infinity,
+including zero,
+
+154
+00:06:23,060 --> 00:06:24,640
+which means it's possible for a book
+
+155
+00:06:24,640 --> 00:06:26,600
+not to have a language,
+we call that.
+
+156
+00:06:26,600 --> 00:06:28,840
+We call that null
+in database concept.
+
+157
+00:06:28,840 --> 00:06:31,180
+So there's a book with no language
+
+158
+00:06:31,180 --> 00:06:34,320
+or many books can have one language.
+
+159
+00:06:34,320 --> 00:06:36,960
+So there's one language, English,
+
+160
+00:06:36,960 --> 00:06:39,600
+and there is as many
+books as we want,
+
+161
+00:06:39,600 --> 00:06:41,920
+including potentially
+zero books, right?
+
+162
+00:06:41,920 --> 00:06:45,160
+So we might have a
+language that has no books
+
+163
+00:06:45,160 --> 00:06:47,920
+in our library with that
+language and that's okay.
+
+164
+00:06:47,920 --> 00:06:52,020
+So in this one,
+between book and language,
+
+165
+00:06:52,020 --> 00:06:53,720
+it's okay to have zero.
+
+166
+00:06:53,720 --> 00:06:56,760
+So zero through infinity
+on the book side
+
+167
+00:06:56,760 --> 00:06:59,160
+of the relationship
+and one on the language
+
+168
+00:06:59,160 --> 00:07:00,480
+side of the relationship.
+
+169
+00:07:00,480 --> 00:07:04,160
+If then we look at the relationship
+
+170
+00:07:04,160 --> 00:07:08,680
+between the book and
+the book instance,
+
+171
+00:07:08,680 --> 00:07:10,760
+now remember what the
+book instance purpose is,
+
+172
+00:07:10,760 --> 00:07:13,420
+is to record the fact
+that we have multiple,
+
+173
+00:07:13,420 --> 00:07:16,800
+the actual physical copies
+of the books that we have.
+
+174
+00:07:16,800 --> 00:07:19,000
+And so we might have
+multiple copies.
+
+175
+00:07:19,000 --> 00:07:22,400
+And so if you look at this,
+it's pretty much the same
+
+176
+00:07:22,400 --> 00:07:26,640
+in that there is any
+number of book instances
+
+177
+00:07:26,640 --> 00:07:31,560
+from zero until infinities,
+and you could have a book
+
+178
+00:07:31,560 --> 00:07:34,480
+in your book table for
+which you didn't actually
+
+179
+00:07:34,480 --> 00:07:36,280
+own a physical copy
+and that'd be okay.
+
+180
+00:07:36,280 --> 00:07:38,400
+We would know things
+like what its author was,
+
+181
+00:07:38,400 --> 00:07:41,160
+what its genre was,
+et cetera, and then we would
+
+182
+00:07:41,160 --> 00:07:44,080
+buy a copy of said book
+and we'd add a copy
+
+183
+00:07:44,080 --> 00:07:46,120
+to the instance table,
+and then we'd link that
+
+184
+00:07:46,120 --> 00:07:47,120
+into that book.
+
+185
+00:07:47,120 --> 00:07:50,520
+So again, you can have
+zero book instances,
+
+186
+00:07:50,520 --> 00:07:53,240
+well, zero through
+infinity book instances
+
+187
+00:07:53,240 --> 00:07:56,360
+mapped to a single book entry.
+
+188
+00:07:56,360 --> 00:07:58,840
+Okay, and so this
+little legend, you know,
+
+189
+00:07:58,840 --> 00:08:03,840
+zero to infinity to one
+is how we read this table.
+
+190
+00:08:03,840 --> 00:08:07,440
+And you will see
+database tables that have
+
+191
+00:08:07,440 --> 00:08:09,860
+different syntaxes,
+but they all are capturing
+
+192
+00:08:09,860 --> 00:08:12,320
+the same thing,
+and that's the cardinality
+
+193
+00:08:12,320 --> 00:08:15,040
+or the number of things
+at each end of the arrow.
+
+194
+00:08:15,040 --> 00:08:17,840
+So up next, we're gonna
+show you how to actually
+
+195
+00:08:17,840 --> 00:08:19,960
+physically store this
+information in the database.
+
+196
+00:08:19,960 --> 00:08:21,640
+So far, I've been
+just sort of saying,
+
+197
+00:08:21,640 --> 00:08:24,120
+and there's an arrow,
+but we have to have a way
+
+198
+00:08:24,120 --> 00:08:25,980
+to actually store
+it in the database.
+
+199
+00:08:25,980 --> 00:08:28,560
+(upbeat music)

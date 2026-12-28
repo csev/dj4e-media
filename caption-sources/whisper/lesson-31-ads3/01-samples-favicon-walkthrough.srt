@@ -1,0 +1,361 @@
+1
+00:00:00,000 --> 00:00:04,200
+Hello and welcome to another
+walkthrough for Django for Everybody. In
+
+2
+00:00:04,200 --> 00:00:04,360
+this
+
+3
+00:00:04,360 --> 00:00:08,000
+particular walkthrough we're going
+to play with the favicon. And so the
+
+4
+00:00:08,000 --> 00:00:08,480
+favicon
+
+5
+00:00:08,480 --> 00:00:14,528
+is a special little icon that
+shows up at your root /favicon.ico.
+
+6
+00:00:14,528 --> 00:00:15,180
+There's
+
+7
+00:00:15,180 --> 00:00:18,660
+a whole series of favicons but this
+is sort of the original classic one
+
+8
+00:00:18,660 --> 00:00:19,400
+and you
+
+9
+00:00:19,400 --> 00:00:23,020
+should be able to see it and it's
+also what happens in your bookmarks
+
+10
+00:00:23,020 --> 00:00:23,440
+or your
+
+11
+00:00:23,440 --> 00:00:27,610
+little tabs and so it's kind of a
+fun little way to brand your site.
+
+12
+00:00:27,610 --> 00:00:27,920
+And if
+
+13
+00:00:27,920 --> 00:00:33,208
+you've been grabbing my code you
+have got a favicon sitting here in
+
+14
+00:00:33,208 --> 00:00:33,840
+Django's
+
+15
+00:00:33,840 --> 00:00:41,500
+home static favicon.ico and if you
+look at urls.py down later it adds a
+
+16
+00:00:41,500 --> 00:00:41,840
+path
+
+17
+00:00:41,840 --> 00:00:46,680
+using the static file server and it
+sort of goes to the base directory
+
+18
+00:00:46,680 --> 00:00:47,080
+of the
+
+19
+00:00:47,080 --> 00:00:50,470
+of the Django application and it's
+home static and then if there's a
+
+20
+00:00:50,470 --> 00:00:51,080
+path that
+
+21
+00:00:51,080 --> 00:00:55,400
+matches this is the path that
+matches then this is the file that it
+
+22
+00:00:55,400 --> 00:00:55,840
+looks up
+
+23
+00:00:55,840 --> 00:01:02,480
+and then that serves up the contents
+of that file at favicon.ico. Now
+
+24
+00:01:02,480 --> 00:01:03,480
+what
+
+25
+00:01:03,480 --> 00:01:06,300
+you'll want to probably do is make
+your own favicon. So let's go ahead
+
+26
+00:01:06,300 --> 00:01:06,600
+and make
+
+27
+00:01:06,600 --> 00:01:12,430
+our own favicon. Here is a favicon
+converter and let's go ahead and
+
+28
+00:01:12,430 --> 00:01:12,720
+grab a
+
+29
+00:01:12,720 --> 00:01:21,560
+file. Let's see. Sakiger. Gonna make
+a little Sakiger icon instead and
+
+30
+00:01:21,560 --> 00:01:23,720
+so I did
+
+31
+00:01:23,720 --> 00:01:27,890
+it. It converted it to an icon.
+Let's see what we got here. And I'm
+
+32
+00:01:27,890 --> 00:01:29,240
+going to download a zip
+
+33
+00:01:29,240 --> 00:01:33,440
+file with a bunch of icons and it'll
+go into my downloads. So here it
+
+34
+00:01:33,440 --> 00:01:34,200
+came into
+
+35
+00:01:34,200 --> 00:01:39,310
+my downloads. It's already downloaded
+it and that is an icon. And so an
+
+36
+00:01:39,310 --> 00:01:39,840
+icon is a
+
+37
+00:01:39,840 --> 00:01:45,330
+special kind of an image and so now
+what I'm going to do is I'm going
+
+38
+00:01:45,330 --> 00:01:46,000
+to go into
+
+39
+00:01:46,000 --> 00:01:52,400
+here and I'm going to upload and
+overwrite this with a new file. And so
+
+40
+00:01:52,400 --> 00:01:58,170
+here we're going to upload that
+favicon and I believe it's uploaded
+
+41
+00:01:58,170 --> 00:01:58,280
+right
+
+42
+00:01:58,280 --> 00:02:02,500
+this second. Now here's a weird thing.
+Now I should be able to go here
+
+43
+00:02:02,500 --> 00:02:02,840
+and I
+
+44
+00:02:02,840 --> 00:02:07,400
+should be able to press refresh. I
+don't think reloading my application
+
+45
+00:02:07,400 --> 00:02:07,700
+is going
+
+46
+00:02:07,700 --> 00:02:11,870
+to make much difference at this
+point but icons are heavily cached by
+
+47
+00:02:11,870 --> 00:02:12,000
+the
+
+48
+00:02:12,000 --> 00:02:17,130
+browser. So one thing to do is just
+I didn't mean to start that. Didn't
+
+49
+00:02:17,130 --> 00:02:17,640
+mean to
+
+50
+00:02:17,640 --> 00:02:25,280
+start Camtasia. Sorry didn't mean
+to start that. So I can go here in a
+
+51
+00:02:25,280 --> 00:02:25,360
+different
+
+52
+00:02:25,360 --> 00:02:37,160
+browser and I can see icon or I can
+add a get parameter and then I can
+
+53
+00:02:37,160 --> 00:02:48,080
+see that icon x=3 and now
+I can see the icon. So it
+
+54
+00:03:05,520 --> 00:03:09,040
+so if you come here and you press
+refresh what you'll find is these
+
+55
+00:03:09,040 --> 00:03:09,560
+icons
+
+56
+00:03:09,560 --> 00:03:14,200
+are heavily cached and that's just
+because you don't want to overload
+
+57
+00:03:14,200 --> 00:03:14,520
+the
+
+58
+00:03:14,520 --> 00:03:20,320
+server getting an icon on every page.
+So to really do this right, the
+
+59
+00:03:20,320 --> 00:03:20,520
+way to
+
+60
+00:03:20,520 --> 00:03:24,800
+force the cache, and we've seen
+this like in JSON, you can add a get
+
+61
+00:03:24,800 --> 00:03:25,080
+parameter
+
+62
+00:03:25,080 --> 00:03:30,000
+x=42 and that basically says it's
+going to ignore this and it's just
+
+63
+00:03:30,000 --> 00:03:30,200
+going
+
+64
+00:03:30,200 --> 00:03:34,050
+to get because that's a query
+parameter it's not part of the path and
+
+65
+00:03:34,050 --> 00:03:34,520
+it's going
+
+66
+00:03:34,520 --> 00:03:39,750
+to load the new icon. So it might
+take a while before you're going to
+
+67
+00:03:39,750 --> 00:03:40,400
+see that
+
+68
+00:03:40,400 --> 00:03:44,010
+icon show up and so don't feel too
+bad if you can do this thing where
+
+69
+00:03:44,010 --> 00:03:44,480
+you go
+
+70
+00:03:44,480 --> 00:03:48,180
+directly and you add this question
+mark you should be able to see your
+
+71
+00:03:48,180 --> 00:03:48,760
+brand new
+
+72
+00:03:48,760 --> 00:03:53,210
+icon and then later or maybe if you
+run with a different browser but if
+
+73
+00:03:53,210 --> 00:03:53,480
+you've
+
+74
+00:03:53,480 --> 00:03:56,980
+used a different browser and it's
+got a cached icon away it goes and
+
+75
+00:03:56,980 --> 00:03:57,560
+you can go
+
+76
+00:03:57,560 --> 00:04:01,240
+Google how to clear the favicon on
+my browser and you'll find it's not
+
+77
+00:04:01,240 --> 00:04:01,680
+trivial
+
+78
+00:04:01,680 --> 00:04:05,520
+so this is the way that I do it I
+just add a get parameter and then
+
+79
+00:04:05,520 --> 00:04:06,240
+that does it.
+
+80
+00:04:06,240 --> 00:04:11,960
+So I hope this little favicon
+walkthrough was helpful to you. Cheers!

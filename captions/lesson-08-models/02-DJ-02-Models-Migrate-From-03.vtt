@@ -1,556 +1,708 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.840
-So it's pretty easy to get confused
-when you're first looking at data
+00:00:00.000 --> 00:00:01.600
+>> So it's pretty
+easy to get confused
 
-00:00:02.840 --> 00:00:03.960
-models,
+00:00:01.600 --> 00:00:03.635
+when you're first
+looking at data models,
 
-00:00:03.960 --> 00:00:06.600
+00:00:03.635 --> 00:00:06.540
 migrations, and the database itself.
 
-00:00:06.600 --> 00:00:10.560
-And so I wanna go through this
-in a little bit more detail.
+00:00:06.540 --> 00:00:08.020
+And so I want to go through
 
-00:00:10.560 --> 00:00:16.700
+00:00:08.020 --> 00:00:10.080
+this in a little bit more detail.
+
+00:00:10.080 --> 00:00:16.420
 So the makemigrations is what
-reads the models.py files and
+reads the models.py files,
 
-00:00:16.700 --> 00:00:19.200
-then it creates what
+00:00:16.420 --> 00:00:18.920
+and then it creates what
 are called migrations.
 
-00:00:19.200 --> 00:00:23.160
-And the key thing is this is guided
-by the list of applications and
+00:00:18.920 --> 00:00:21.620
+And the key thing is, this is guided
 
-00:00:23.160 --> 00:00:24.520
-settings.py.
+00:00:21.620 --> 00:00:24.400
+by the list of applications
+in settings.py.
 
-00:00:24.520 --> 00:00:28.080
-So if you make a new thing
-and make a new application and
+00:00:24.400 --> 00:00:25.800
+So if you make a new thing,
 
-00:00:28.080 --> 00:00:31.200
-you edit the models.py file and you
-try to run and make migrations and
+00:00:25.800 --> 00:00:27.690
+and make a new application,
 
-00:00:31.200 --> 00:00:33.800
-it doesn't see anything,
+00:00:27.690 --> 00:00:29.600
+and you edit the models.file,
+
+00:00:29.600 --> 00:00:31.160
+and you try to run a makemigrations,
+
+00:00:31.160 --> 00:00:32.400
+and it doesn't see anything,
+
+00:00:32.400 --> 00:00:33.780
 you're like, what did it just do?
 
-00:00:33.800 --> 00:00:35.680
+00:00:33.780 --> 00:00:35.700
 Well, did you edit your settings.py?
 
-00:00:35.680 --> 00:00:38.640
-Cuz there is a thing called
-installed apps in your settings.py.
+00:00:35.700 --> 00:00:37.580
+Because there is a thing
+called installed apps
 
-00:00:38.640 --> 00:00:43.040
-Now migrations are
+00:00:37.580 --> 00:00:39.340
+in your settings.py.
+
+00:00:39.340 --> 00:00:42.930
+Now, migrations are
 portable across databases.
 
-00:00:43.040 --> 00:00:47.560
-This means that the migration
-is a logical description of what
+00:00:42.930 --> 00:00:45.250
+This means that the migration is
 
-00:00:47.560 --> 00:00:49.280
-the tables should look like.
+00:00:45.250 --> 00:00:47.390
+a logical description of
 
-00:00:49.280 --> 00:00:51.400
-And they're an evolution.
+00:00:47.390 --> 00:00:48.970
+what the tables should look like,
 
-00:00:51.400 --> 00:00:54.640
-What they mean is like the first
-version of this table from the first
+00:00:48.970 --> 00:00:51.135
+and they're an evolution.
 
-00:00:54.640 --> 00:00:58.200
-models.py when the migrations
+00:00:51.135 --> 00:00:52.360
+What they mean is,
+
+00:00:52.360 --> 00:00:54.385
+the first version of
+this table from the
+
+00:00:54.385 --> 00:00:57.820
+first models.py when migrations
 was first run is 001.
 
-00:00:58.200 --> 00:01:02.040
-And then if you change models.py
+00:00:57.820 --> 00:01:00.140
+And then if you change models.py,
+
+00:01:00.140 --> 00:01:01.760
 and you run a migration again,
 
-00:01:02.040 --> 00:01:07.706
-it looks at the changes from the
-migration 001 to models.py and then
+00:01:01.760 --> 00:01:03.740
+it looks at the changes from
 
-00:01:07.706 --> 00:01:08.040
-002.
+00:01:03.740 --> 00:01:07.810
+the migration 001 to
+models.py and then 002.
 
-00:01:08.040 --> 00:01:12.000
-And then 002 is not like wipe
-it all out and start over.
+00:01:07.810 --> 00:01:10.450
+And then 002 is not like,
 
-00:01:12.000 --> 00:01:15.960
-It's like, wait, you just added one
-column, I'll go ahead and add that
+00:01:10.450 --> 00:01:12.670
+wipe it all out and
+start over, it's like,
+
+00:01:12.670 --> 00:01:14.380
+wait, you just added one column,
+
+00:01:14.380 --> 00:01:15.960
+I'll go ahead and add that column.
 
 00:01:15.960 --> 00:01:18.880
-column. But it's not done it
-in a way that's actual SQL.
+But it's not done in a
+way that's actual SQL.
 
-00:01:18.880 --> 00:01:22.000
-So migrations are themselves
-kind of Python like.
+00:01:18.880 --> 00:01:22.590
+So migrations are
+themselves Python like,
 
-00:01:23.160 --> 00:01:26.160
-And they're portable across databases,
-which means that you might on
+00:01:22.590 --> 00:01:24.700
+and they're portable
+across databases,
 
-00:01:26.160 --> 00:01:31.160
-your computer use SQLite and in
-production you might use MySQL.
+00:01:24.700 --> 00:01:25.840
+which means that you might,
 
-00:01:31.160 --> 00:01:33.200
-And the migrations are
-the same for both of them.
+00:01:25.840 --> 00:01:27.420
+on your computer,
 
-00:01:33.200 --> 00:01:35.600
-Cuz they're just saying, here's
-the columns, here's the types,
+00:01:27.420 --> 00:01:29.200
+use SQLite, and in production,
 
-00:01:35.600 --> 00:01:37.320
-here's what they're supposed to be.
+00:01:29.200 --> 00:01:30.910
+you might use MySQL.
 
-00:01:37.320 --> 00:01:42.040
+00:01:30.910 --> 00:01:32.120
+And the migrations are the
+
+00:01:32.120 --> 00:01:33.920
+same for both of them
+because they're just saying,
+
+00:01:33.920 --> 00:01:35.220
+here's the columns, here's
+
+00:01:35.220 --> 00:01:36.980
+the types, here's what
+they're supposed to be.
+
+00:01:36.980 --> 00:01:41.830
 Now, contrast that
 with a migrate command.
 
-00:01:42.040 --> 00:01:45.400
-The migrate command reads
-all the migrations and
+00:01:41.830 --> 00:01:45.125
+The migrate command
+reads all the migrations,
 
-00:01:45.400 --> 00:01:49.800
-then knows what database it's talking
-to and runs the SQL commands to
+00:01:45.125 --> 00:01:47.725
+and then knows what
+database it's talking to,
 
-00:01:49.800 --> 00:01:53.440
-create the necessary tables and/or
+00:01:47.725 --> 00:01:50.210
+and runs the SQL commands to create
+
+00:01:50.210 --> 00:01:53.410
+the necessary tables and/or
 evolve the necessary tables.
 
-00:01:53.440 --> 00:01:56.380
-So it looks and says, here's the
-first migration, here's the second
+00:01:53.410 --> 00:01:55.830
+So it looks and says,
+here's the first migration,
 
-00:01:56.380 --> 00:01:58.160
-migration, here's
-the third migration.
+00:01:55.830 --> 00:01:57.970
+here's the second migration,
+here's the third migration.
 
-00:01:58.160 --> 00:02:01.040
-I'll make the table, I'll change
-the table, I'll change the table,
+00:01:57.970 --> 00:01:59.290
+I'll make the table,
 
-00:02:01.040 --> 00:02:01.800
+00:01:59.290 --> 00:02:00.430
+I'll change the table, I'll
+
+00:02:00.430 --> 00:02:01.850
+change the table,
 I'll change the table.
 
-00:02:01.800 --> 00:02:05.320
-And at the end of all the migration,
-the migrate then goes through all
+00:02:01.850 --> 00:02:04.490
+And at the end, the migrate
 
-00:02:05.320 --> 00:02:10.280
-the migrations and then has a database
-table that reflects the sum total
+00:02:04.490 --> 00:02:06.390
+then goes through all
+the migrations and then
 
-00:02:10.280 --> 00:02:16.600
-of the migrations, which also
-reflects the latest models.py file.
+00:02:06.390 --> 00:02:08.370
+has a database table that
 
-00:02:16.600 --> 00:02:21.000
-So it's a little complex, it has
-to do with database portability and
+00:02:08.370 --> 00:02:11.450
+reflects the sum total
+of the migrations,
 
-00:02:21.000 --> 00:02:25.240
-the fact that we wanna separate
-out the portable parts of this from
+00:02:11.450 --> 00:02:16.345
+which also reflects the
+latest models.py file.
 
-00:02:25.240 --> 00:02:27.360
-the non-portable parts to this.
+00:02:16.345 --> 00:02:19.200
+So it's a little complex.
 
-00:02:27.360 --> 00:02:32.120
-So if you look at the make migrations,
+00:02:19.200 --> 00:02:20.990
+It has to do with
+database portability
+
+00:02:20.990 --> 00:02:22.560
+and the fact that
+we want to separate
+
+00:02:22.560 --> 00:02:24.440
+out the portable parts of
+
+00:02:24.440 --> 00:02:26.920
+this from the non-portable
+parts to this.
+
+00:02:26.920 --> 00:02:29.940
+So if you look at
+the makemigrations,
+
+00:02:29.940 --> 00:02:32.135
 and here's in dj4e-samples,
 
-00:02:32.120 --> 00:02:34.960
-my little sample stuff,
-there's lots of models in there.
+00:02:32.135 --> 00:02:33.280
+my little sample stuff.
 
-00:02:34.960 --> 00:02:37.880
-And if you take a look at all
-the models.py, you see that for
+00:02:33.280 --> 00:02:34.680
+There's lots of models in there.
 
-00:02:37.880 --> 00:02:43.720
-every application in the dj4e-samples
-project, you see a models.py file.
+00:02:34.680 --> 00:02:37.165
+And if you take a look
+at all the models.py,
 
-00:02:43.720 --> 00:02:49.040
-And that's a Python code, that's
-class, book, blah, blah, blah.
+00:02:37.165 --> 00:02:39.220
+you see that for every application
 
-00:02:49.040 --> 00:02:52.960
+00:02:39.220 --> 00:02:41.780
+in the dj4e-samples project,
+
+00:02:41.780 --> 00:02:43.730
+you see a models.py file,
+
+00:02:43.730 --> 00:02:45.480
+and that's a Python code.
+
+00:02:45.480 --> 00:02:48.650
+That's class, book,
+blah, blah, blah.
+
+00:02:48.650 --> 00:02:50.860
 That's very portable, and that's
-how we, in our Python code,
 
-00:02:52.960 --> 00:02:56.540
-in our Django code,
+00:02:50.860 --> 00:02:52.900
+how we in our Python code,
+
+00:02:52.900 --> 00:02:56.220
+in our DJango code,
 see the database model.
 
-00:02:56.540 --> 00:03:00.500
-And when you run the make migration,
-that produces these migrations
+00:02:56.220 --> 00:02:58.490
+And when you run the makemigrations,
 
-00:03:00.500 --> 00:03:05.440
-files. And they're just in like autos,
-migrations, 001 initial.py, etc.
+00:02:58.490 --> 00:03:00.650
+that produces these
+migrations files.
 
-00:03:05.440 --> 00:03:09.640
-And so you see some of the ones I
-have here, there's actually two of
+00:03:00.650 --> 00:03:05.515
+And they're just in
+autos/migrations/0001_initial.py, etc.
 
-00:03:09.640 --> 00:03:14.000
-them. So it sort of made the first
-one, and then I must have changed the
+00:03:05.515 --> 00:03:06.800
+And so you see some of
 
-00:03:14.000 --> 00:03:14.800
-models file.
+00:03:06.800 --> 00:03:09.820
+the ones I have here,
+there's actually two of them.
 
-00:03:14.800 --> 00:03:20.130
-And then I ran makemigrations again,
-and it recorded how that model
+00:03:09.820 --> 00:03:11.700
+So it made the first one,
 
-00:03:20.130 --> 00:03:23.200
-changed from the first version of the
-models file to the second version.
+00:03:11.700 --> 00:03:14.540
+and then I must have
+changed the models file,
 
-00:03:23.200 --> 00:03:26.840
+00:03:14.540 --> 00:03:16.400
+and then I ran makemigrations again,
+
+00:03:16.400 --> 00:03:19.040
+and it recorded how
+
+00:03:19.040 --> 00:03:20.500
+that model changed from
+
+00:03:20.500 --> 00:03:21.720
+the first version of the models
+
+00:03:21.720 --> 00:03:23.870
+file to the second version.
+
+00:03:23.870 --> 00:03:26.500
 You can look at these,
 don't edit them.
 
-00:03:26.840 --> 00:03:29.400
+00:03:26.500 --> 00:03:28.280
 You can check them into GitHub,
-but don't edit these.
 
-00:03:29.400 --> 00:03:33.280
-But take a look, they're a
-very portable representation.
+00:03:28.280 --> 00:03:30.260
+but don't edit these,
+but take a look.
 
-00:03:33.280 --> 00:03:35.960
-They kinda look like
-the models.py file.
+00:03:30.260 --> 00:03:33.240
+They're a very portable
+representation.
 
-00:03:35.960 --> 00:03:37.000
-You're not supposed to change them.
+00:03:33.240 --> 00:03:35.800
+They look like the models.py file.
 
-00:03:37.000 --> 00:03:40.600
-You're supposed to generate
-them with make migrations.
+00:03:35.800 --> 00:03:37.000
+You're not supposed to change them,
 
-00:03:40.600 --> 00:03:42.800
+00:03:37.000 --> 00:03:40.225
+you're supposed to generate
+them with makemigrations.
+
+00:03:40.225 --> 00:03:42.520
 And again, those can go into GitHub.
 
-00:03:42.800 --> 00:03:47.960
+00:03:42.520 --> 00:03:45.540
 Now, the migrate basically
+
+00:03:45.540 --> 00:03:47.635
 reads all those migration files.
 
-00:03:47.960 --> 00:03:51.480
-And not just one, but if there's
-a sequence of migration files,
+00:03:47.635 --> 00:03:49.550
+And not just one,
 
-00:03:51.480 --> 00:03:54.280
+00:03:49.550 --> 00:03:51.510
+but if there's a sequence
+of migration files,
+
+00:03:51.510 --> 00:03:54.030
 it applies them all
 in order as needed.
 
-00:03:54.280 --> 00:03:58.000
-And if the database has the first
-and second migration applied, but
+00:03:54.030 --> 00:03:55.850
+And if the database
 
-00:03:58.000 --> 00:04:00.880
-not the third one, it knows
-that and says, you know what?
+00:03:55.850 --> 00:03:57.890
+has the first and second
+migration applied,
 
-00:04:00.880 --> 00:04:04.030
-I'm gonna just tweak this database
-that already exists, it's already
+00:03:57.890 --> 00:03:59.390
+but not the third one, it
 
-00:04:04.030 --> 00:04:07.160
-running, and then add a column,
-or change the width of a column, or
+00:03:59.390 --> 00:04:00.750
+knows that, and says, you know what?
 
-00:04:07.160 --> 00:04:11.320
-whatever it is that you've asked to
-be done by editing your models.py.
+00:04:00.750 --> 00:04:02.050
+I'm going to just tweak this
 
-00:04:11.320 --> 00:04:14.040
+00:04:02.050 --> 00:04:03.390
+database that already exists,
+
+00:04:03.390 --> 00:04:04.460
+that's already running,
+
+00:04:04.460 --> 00:04:05.750
+and then add a column,
+
+00:04:05.750 --> 00:04:07.100
+or change the width of a column,
+
+00:04:07.100 --> 00:04:08.670
+or whatever it is that
+you've asked to be
+
+00:04:08.670 --> 00:04:11.220
+done by editing your models.py.
+
+00:04:11.220 --> 00:04:13.750
 So when the migrate is done,
 
-00:04:14.040 --> 00:04:17.560
-you then end up with a whole
-bunch of tables in your database.
+00:04:13.750 --> 00:04:15.610
+you then end up with a whole bunch
 
-00:04:17.560 --> 00:04:20.400
-And they're all based on the
-name of the application and
+00:04:15.610 --> 00:04:17.310
+of tables in your database,
 
-00:04:20.400 --> 00:04:23.680
-the name of the model
+00:04:17.310 --> 00:04:20.070
+and they're all based on
+the name of the application
+
+00:04:20.070 --> 00:04:23.370
+and the name the model
 within the application.
 
-00:04:23.680 --> 00:04:29.920
-And so somewhere in here is book one
-book, book one instance, and book
+00:04:23.370 --> 00:04:28.770
+And so somewhere in
+here is bookone_book,
 
-00:04:29.920 --> 00:04:31.960
-one lang. They're all sitting there.
+00:04:28.770 --> 00:04:30.495
+bookone_instance, and bookone_lang.
 
-00:04:31.960 --> 00:04:33.160
+00:04:30.495 --> 00:04:31.760
+They are all sitting there.
+
+00:04:31.760 --> 00:04:33.120
 And so those are all the tables.
 
-00:04:33.160 --> 00:04:36.640
+00:04:33.120 --> 00:04:34.500
 And we took a look at those tables
+
+00:04:34.500 --> 00:04:36.280
 before, but that's the migrate.
 
-00:04:36.640 --> 00:04:40.600
-That goes from all the little
-migrations spread across all the
+00:04:36.280 --> 00:04:39.020
+That goes from all
+the little migrations
 
-00:04:40.600 --> 00:04:41.040
-applications in
+00:04:39.020 --> 00:04:41.850
+spread across all the
+applications in this project,
 
-00:04:41.040 --> 00:04:45.360
-this project, and then puts a
-database together that has all those
+00:04:41.850 --> 00:04:43.620
+and then puts a database
 
-00:04:45.360 --> 00:04:46.120
-things.
+00:04:43.620 --> 00:04:45.760
+together that has all those things.
 
-00:04:46.120 --> 00:04:49.920
-And I keep saying that the migrations
-are all about evolution, right?
+00:04:45.760 --> 00:04:47.880
+And I keep saying
+that the migrations
 
-00:04:49.920 --> 00:04:55.898
-Cuz if you take a look here, you
-see one little table called Django
+00:04:47.880 --> 00:04:50.155
+are all about evolution.
 
-00:04:55.898 --> 00:04:56.880
-Migrations.
+00:04:50.155 --> 00:04:53.440
+Because if you take a look here,
 
-00:04:56.880 --> 00:05:00.480
-And what Django's doing in that
-Django Migrations table is remembering
+00:04:53.440 --> 00:04:56.700
+you see one little table
+called django_migrations,
 
-00:05:00.480 --> 00:05:03.520
-which of those migrations have
-already been applied to this database.
+00:04:56.700 --> 00:04:59.460
+and what Djangos doing in that
+django_migrations table is
 
-00:05:03.520 --> 00:05:05.000
+00:04:59.460 --> 00:05:01.620
+remembering which
+of those migrations
+
+00:05:01.620 --> 00:05:03.380
+have already been
+applied to this database.
+
+00:05:03.380 --> 00:05:04.980
 So as it's going
 through the migrations,
 
-00:05:05.000 --> 00:05:08.360
-it says, here's one that's not
-yet done in this database, so
+00:05:04.980 --> 00:05:08.220
+it says, here's one that's
+not yet done in this database,
 
-00:05:08.360 --> 00:05:10.320
-I gotta tweak the database
-just a little bit.
+00:05:08.220 --> 00:05:10.560
+so I got to tweak the
+database just a little bit,
 
-00:05:10.320 --> 00:05:13.040
-So it remembers the migrations
+00:05:10.560 --> 00:05:13.735
+so it remembers the migrations
 that have been done.
 
-00:05:13.040 --> 00:05:19.040
-It's pretty fascinating, and in
-these little tiny applications,
+00:05:13.735 --> 00:05:15.710
+It's pretty fascinating.
 
-00:05:19.040 --> 00:05:23.440
+00:05:15.710 --> 00:05:18.710
+And in these little
+tiny applications,
+
+00:05:18.710 --> 00:05:22.810
 we don't always need to
 be so clever about that.
 
-00:05:23.440 --> 00:05:27.360
-So sometimes what you wanna do
-is just like, hmm, I'm confused.
+00:05:22.810 --> 00:05:25.900
+So sometimes what you
+want to do is just like,
 
-00:05:27.360 --> 00:05:28.840
-I'm gonna rerun the make migrate.
+00:05:25.900 --> 00:05:28.840
+I'm confused, I'm going to
+rerun the makemigrations.
 
-00:05:28.840 --> 00:05:31.000
-Cuz you're not really running
-production, you're just really doing it
+00:05:28.840 --> 00:05:30.230
+Because you're not really
+running production,
 
-00:05:31.000 --> 00:05:32.080
-over and over again.
+00:05:30.230 --> 00:05:32.020
+you're just really doing
+it over and over again,
 
-00:05:32.080 --> 00:05:34.880
-So you can rerun the make migrate.
+00:05:32.020 --> 00:05:34.725
+so you can rerun the makemigrations.
 
-00:05:34.880 --> 00:05:38.280
+00:05:34.725 --> 00:05:36.110
 And the way you do this is you
+
+00:05:36.110 --> 00:05:38.330
 basically simply delete the file.
 
-00:05:38.280 --> 00:05:40.520
+00:05:38.330 --> 00:05:40.290
 You can delete these files.
 
-00:05:40.520 --> 00:05:43.400
-I would delete all the ones
-that start with 0, right?
+00:05:40.290 --> 00:05:42.885
+I would delete all the
+ones that start with zero.
 
-00:05:43.400 --> 00:05:48.240
-If you're gonna rerun make migrate,
-just rerun makemigrations.
+00:05:42.885 --> 00:05:48.870
+If you're going to
+rerun makemigrations,
 
-00:05:48.240 --> 00:05:53.691
-Delete all the ones that start
-with 0, and this is an application,
+00:05:48.870 --> 00:05:51.670
+delete all the ones
+that start with zero,
 
-00:05:53.691 --> 00:05:54.600
-migrations,
+00:05:51.670 --> 00:05:53.800
+and this is in application,
 
-00:05:54.600 --> 00:05:56.320
-and then get rid of all these.
+00:05:53.800 --> 00:05:56.010
+migrations, and then
+get rid of all these,
 
-00:05:56.320 --> 00:05:59.440
-And then you can rerun the migrate,
-make migrations.
+00:05:56.010 --> 00:05:59.265
+and then you can rerun
+the makemigrations.
 
-00:05:59.440 --> 00:06:02.320
-And it will read your
-models.py file, and
+00:05:59.265 --> 00:06:02.130
+And it will read
+your models.py file,
 
-00:06:02.320 --> 00:06:07.300
-then it will do all of the necessary
-things to recreate the migration
+00:06:02.130 --> 00:06:03.730
+and then it will do all of
 
-00:06:07.300 --> 00:06:10.520
-file. Right,
-now that's not the database.
+00:06:03.730 --> 00:06:08.670
+the necessary things to
+recreate the migration file.
 
-00:06:10.520 --> 00:06:13.680
-That is the instructions on
+00:06:08.670 --> 00:06:10.630
+Now, that's not the database,
+
+00:06:10.630 --> 00:06:13.530
+that is the instructions on
 how to create the database.
 
-00:06:13.680 --> 00:06:15.320
-Okay, so that's how
-you rerun make migrate.
+00:06:13.530 --> 00:06:15.980
+That's how you rerun makemigrations.
 
-00:06:15.320 --> 00:06:17.920
+00:06:15.980 --> 00:06:17.970
 You can run migrate from scratch.
 
-00:06:17.920 --> 00:06:19.360
+00:06:17.970 --> 00:06:19.110
 This is actually easier.
 
-00:06:19.360 --> 00:06:23.560
-So you can kind of wipe out the
-migrations for one application.
+00:06:19.110 --> 00:06:23.510
+So you can wipe out the
+migrations for one application,
 
-00:06:23.560 --> 00:06:26.760
-And I did that,
-just wiped out the book one here.
+00:06:23.510 --> 00:06:26.450
+and I did that,
+just wiped out the bookone here.
 
-00:06:26.760 --> 00:06:28.520
+00:06:26.450 --> 00:06:28.310
 That's what I did and started over.
 
-00:06:28.520 --> 00:06:33.600
-But you can wipe out all the
-migrations and all the database and
+00:06:28.310 --> 00:06:32.330
+But you can wipe out
+all the migrations,
 
-00:06:33.600 --> 00:06:37.490
-everything by just removing the file,
-in this case, cuz we're running
+00:06:32.330 --> 00:06:33.470
+and all the database,
 
-00:06:37.490 --> 00:06:41.720
-SQLite. Just wipe out the file
-rmdb.sqlite, cuz after migrate,
+00:06:33.470 --> 00:06:35.330
+and everything by just removing
 
-00:06:41.720 --> 00:06:44.400
+00:06:35.330 --> 00:06:37.730
+the file in this case
+because we're running SQLite.
+
+00:06:37.730 --> 00:06:39.200
+Just wipe out the file rm
+
+00:06:39.200 --> 00:06:41.690
+db.sqlite because after migrate,
+
+00:06:41.690 --> 00:06:44.070
 that's where everything ends up,
 is in that file.
 
-00:06:44.400 --> 00:06:46.280
+00:06:44.070 --> 00:06:46.110
 So then you wipe
 that out, it's gone.
 
-00:06:46.280 --> 00:06:49.120
-Now you might have created an
-administrator account or something, and
+00:06:46.110 --> 00:06:47.110
+Now, you might have created
 
-00:06:49.120 --> 00:06:50.040
-you're gonna wipe that out too.
+00:06:47.110 --> 00:06:48.670
+an administrator
+account or something,
 
-00:06:50.040 --> 00:06:52.320
-You're gonna wipe the data out,
-you're gonna wipe the tables out.
+00:06:48.670 --> 00:06:50.010
+and you're going to
+wipe that out, too.
 
-00:06:52.320 --> 00:06:53.680
-It's all gone.
+00:06:50.010 --> 00:06:51.050
+You're going to wipe the data out,
 
-00:06:53.680 --> 00:06:54.960
-That's one thing I
-like about SQLite.
+00:06:51.050 --> 00:06:52.370
+you're going to wipe the tables out.
 
-00:06:54.960 --> 00:06:58.160
-You remove this one file
+00:06:52.370 --> 00:06:55.110
+It's all gone. That's one
+thing I like about SQLite.
+
+00:06:55.110 --> 00:06:57.890
+You remove this one file,
 and it's literally all gone.
 
-00:06:58.160 --> 00:07:02.164
-And then you rerun python manage3
-migrate, and it reads all the
+00:06:57.890 --> 00:07:01.025
+And then you rerun
+Python manage migrate,
 
-00:07:02.164 --> 00:07:02.800
-migrations
+00:07:01.025 --> 00:07:03.770
+and it reads all the migrations
+and makes you a nice,
 
-00:07:02.800 --> 00:07:06.200
-and makes you a nice, clean,
-perfect, empty database.
+00:07:03.770 --> 00:07:05.970
+clean, perfect, empty database.
 
-00:07:06.200 --> 00:07:09.960
-So if you're kinda stuck and you're
-not afraid of losing your data,
+00:07:05.970 --> 00:07:07.775
+So if you're stuck,
 
-00:07:09.960 --> 00:07:12.120
+00:07:07.775 --> 00:07:10.000
+and you're not afraid
+of losing your data,
+
+00:07:10.000 --> 00:07:12.120
 which in most of the
 beginning programmers,
 
-00:07:12.120 --> 00:07:15.840
-it's okay to wipe out your SQLite
-thing and run migrate again.
+00:07:12.120 --> 00:07:14.220
+it's okay to wipe
+out your SQLite thing
 
-00:07:15.840 --> 00:07:17.560
+00:07:14.220 --> 00:07:15.640
+and run migrate again.
+
+00:07:15.640 --> 00:07:18.060
 Just go ahead and try it.
+Like I said,
 
-00:07:17.560 --> 00:07:21.520
-Like I said, if you made an admin
-account, well, you gotta make it
+00:07:18.060 --> 00:07:19.900
+if you made it in Mint account,
 
-00:07:21.520 --> 00:07:23.920
-again. But that's the
-worst that you can do, so
+00:07:19.900 --> 00:07:21.680
+well, you got to make it again.
 
-00:07:23.920 --> 00:07:25.960
+00:07:21.680 --> 00:07:23.405
+But that's the worst that you can do
+
+00:07:23.405 --> 00:07:26.660
 at least in these
 beginning applications.
 
-00:07:25.960 --> 00:07:30.380
+00:07:26.660 --> 00:07:28.660
 So now that we've talked about
+
+00:07:28.660 --> 00:07:30.420
 how to come up with a data model,
 
-00:07:30.380 --> 00:07:34.780
-how to encode it in Django model.py,
-how to do migrations, and
+00:07:30.420 --> 00:07:33.090
+how to encode it in
+Django models.py,
 
-00:07:34.780 --> 00:07:37.480
-how to migrate stuff, and how
-to make a database out of it.
+00:07:33.090 --> 00:07:34.500
+how to do migrations,
 
-00:07:37.480 --> 00:07:41.080
-Now we're gonna talk about the kind
-of Python code that you can run
+00:07:34.500 --> 00:07:35.880
+and how to migrate stuff, and
 
-00:07:41.080 --> 00:07:43.400
-to update these models
-in the database.
+00:07:35.880 --> 00:07:37.260
+how to make a database out of it,
 
-00:07:43.400 --> 00:07:53.400
-[MUSIC]
+00:07:37.260 --> 00:07:38.360
+now we're going to talk about the
+
+00:07:38.360 --> 00:07:40.180
+Python code that you can
+
+00:07:40.180 --> 00:07:44.320
+run to update these
+models in the database.

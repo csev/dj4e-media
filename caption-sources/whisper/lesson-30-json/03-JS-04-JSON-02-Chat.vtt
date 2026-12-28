@@ -1,0 +1,550 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.800
+So now we're going to bring all this
+together and we're going to build
+
+00:00:02.800 --> 00:00:05.200
+a simple multi-user chat
+
+00:00:05.200 --> 00:00:10.280
+application that moves data through
+the server using Ajax and JSON. So
+
+00:00:10.280 --> 00:00:11.440
+the idea here is we've
+
+00:00:11.440 --> 00:00:16.060
+got a simple chat and things are
+going to happen. We're going to use
+
+00:00:16.060 --> 00:00:18.640
+two tabs to simulate two users
+
+00:00:18.640 --> 00:00:22.130
+and the idea is whatever you enter
+in the first tab it's going to
+
+00:00:22.130 --> 00:00:24.160
+asynchronously merely appear in
+
+00:00:24.160 --> 00:00:26.940
+the second tab and we're going to
+use polling to do this and we're
+
+00:00:26.940 --> 00:00:28.400
+going to use polling every four
+
+00:00:28.400 --> 00:00:32.440
+seconds which is a very inefficient
+way to do this but for now it's the
+
+00:00:32.440 --> 00:00:34.160
+simplest way I can show you
+
+00:00:34.160 --> 00:00:39.580
+in a hurry what's going on. Every
+four seconds both windows are making
+
+00:00:39.580 --> 00:00:41.840
+a request to this url called
+
+00:00:41.840 --> 00:00:47.700
+messages that is a JSON endpoint
+and they get back an array of the
+
+00:00:47.700 --> 00:00:49.680
+recent messages, both the
+
+00:00:49.680 --> 00:00:54.280
+message text and a little nice time
+indicator like a minute ago or two
+
+00:00:54.280 --> 00:00:55.920
+minutes ago or something like
+
+00:00:55.920 --> 00:00:59.960
+that. So this happens every four
+seconds and that's why this is not at
+
+00:00:59.960 --> 00:01:00.880
+all best practice.
+
+00:01:00.880 --> 00:01:04.920
+Not only is it not best practice for
+that but I'm returning an array in
+
+00:01:04.920 --> 00:01:06.000
+JSON and you're really not
+
+00:01:06.000 --> 00:01:09.170
+supposed to do that. You're supposed
+to return an object even if the
+
+00:01:09.170 --> 00:01:10.480
+main data is an array you want
+
+00:01:10.480 --> 00:01:14.060
+an outer encapsulating object but
+again I'm trying to keep this as
+
+00:01:14.060 --> 00:01:16.240
+simple and short as I possibly can.
+
+00:01:16.240 --> 00:01:19.670
+So if we take a look at the urls.py
+and again I got a nice walkthrough
+
+00:01:19.670 --> 00:01:20.960
+if you want to see this
+
+00:01:20.960 --> 00:01:26.260
+version and walkthrough. I have
+the main view that's talk and then
+
+00:01:26.260 --> 00:01:28.720
+messages is that a JSON view
+
+00:01:28.720 --> 00:01:34.220
+and I have a little spinner that
+you can see when it first starts up
+
+00:01:34.220 --> 00:01:36.240
+and then there's a simple model
+
+00:01:36.240 --> 00:01:39.380
+where we've got some text and who
+typed it in and what time it was
+
+00:01:39.380 --> 00:01:40.400
+created and if there's
+
+00:01:40.400 --> 00:01:43.830
+any updating in this case there's
+no updating but we need the date of
+
+00:01:43.830 --> 00:01:45.040
+the thing so we can say it's
+
+00:01:45.040 --> 00:01:51.540
+two minutes ago and so if you take
+a look at the the views.py the talk
+
+00:01:51.540 --> 00:01:53.760
+main simply shows the main
+
+00:01:53.760 --> 00:01:58.380
+page and then is done and when we
+hit the chat button or post button it
+
+00:01:58.380 --> 00:01:59.920
+comes back to the post
+
+00:01:59.920 --> 00:02:03.940
+and we save the message and then we
+redirect back to ourselves back to
+
+00:02:03.940 --> 00:02:05.920
+the talk. So if you look at
+
+00:02:05.920 --> 00:02:12.140
+the template talk.htm you see we
+have a simple form that's got a text
+
+00:02:12.140 --> 00:02:13.760
+field and a submit button
+
+00:02:13.760 --> 00:02:20.400
+name post and importantly this div
+id chat content that has a spinning
+
+00:02:20.400 --> 00:02:22.560
+gif as its content
+
+00:02:22.560 --> 00:02:25.990
+and you're going to see that we're
+going to delete this and so one of
+
+00:02:25.990 --> 00:02:27.680
+the reasons I make it wait two
+
+00:02:27.680 --> 00:02:31.100
+seconds is that you can see this
+when it comes up and you can see the
+
+00:02:31.100 --> 00:02:32.560
+spinner happening but then
+
+00:02:32.560 --> 00:02:35.620
+once the javascript takes over it
+actually deletes the spinner and
+
+00:02:35.620 --> 00:02:37.600
+replaces it with the messages.
+
+00:02:37.600 --> 00:02:41.910
+So this div is a placeholder for us
+to put the chat content which we're
+
+00:02:41.910 --> 00:02:43.680
+going to put in using
+
+00:02:43.680 --> 00:02:47.730
+javascript and here's the main
+javascript we have a function called
+
+00:02:47.730 --> 00:02:49.840
+update message and it does a
+
+00:02:49.840 --> 00:02:55.340
+fetch and it does a fetch to the
+to the url messages the cache note
+
+00:02:55.340 --> 00:02:57.200
+storage just says every
+
+00:02:57.200 --> 00:03:00.620
+time I ask to fetch it give me a
+new copy of it and then I have a
+
+00:03:00.620 --> 00:03:02.320
+couple of promises the first
+
+00:03:02.320 --> 00:03:06.360
+promise says the response has been
+started and I'd like to retrieve the
+
+00:03:06.360 --> 00:03:08.000
+response and convert it as if
+
+00:03:08.000 --> 00:03:12.370
+it were json data and then the second
+promise takes as its parameters
+
+00:03:12.370 --> 00:03:14.000
+the converted json data
+
+00:03:14.000 --> 00:03:20.240
+meaning the the rows with a z is
+an object which in this case is an
+
+00:03:20.240 --> 00:03:23.760
+array and so we we we basically
+
+00:03:23.760 --> 00:03:28.920
+log that so we can see it then we
+go and say document get lmaid chat
+
+00:03:28.920 --> 00:03:30.400
+content that's that div
+
+00:03:30.400 --> 00:03:35.040
+inner html is nothing that is
+deleting either the previous list of
+
+00:03:35.040 --> 00:03:36.880
+messages or the spinner so we're
+
+00:03:36.880 --> 00:03:40.180
+going to empty it out and then we're
+going to fill it back up so we're
+
+00:03:40.180 --> 00:03:41.920
+going to loop through this
+
+00:03:41.920 --> 00:03:47.690
+set of rows that we got back and
+for each row we're going to append a
+
+00:03:47.690 --> 00:03:49.680
+paragraph tag so plus
+
+00:03:49.680 --> 00:03:53.230
+equals there is appending to the
+current inner html we can just treat
+
+00:03:53.230 --> 00:03:55.040
+this inner html as a variable
+
+00:03:55.040 --> 00:03:58.600
+right we can read it and we can
+write it and plus equals means we're
+
+00:03:58.600 --> 00:04:00.320
+appending to it we append a p
+
+00:04:00.320 --> 00:04:03.750
+tag we append the first part of the
+row which is the message then a br
+
+00:04:03.750 --> 00:04:05.120
+tag and two non-breaking
+
+00:04:05.120 --> 00:04:09.170
+spaces and then the second part
+which is how long ago it was which we
+
+00:04:09.170 --> 00:04:10.720
+generated in the server
+
+00:04:10.720 --> 00:04:14.290
+and then end of a p tag and then
+we set a timeout so that we do this
+
+00:04:14.290 --> 00:04:16.240
+again in four four seconds four
+
+00:04:16.240 --> 00:04:20.450
+thousand milliseconds actually
+and then there's a catch that just
+
+00:04:20.450 --> 00:04:22.320
+alerts now the way this stuff
+
+00:04:22.320 --> 00:04:28.160
+usually works is that um it usually
+works or it blows up badly and so i
+
+00:04:28.160 --> 00:04:29.760
+just have a catch that
+
+00:04:29.760 --> 00:04:33.930
+says here's the error and hopefully
+it doesn't happen very often but
+
+00:04:33.930 --> 00:04:35.440
+maybe you use the error
+
+00:04:35.440 --> 00:04:37.840
+could either be i made a mistake
+in the server and if you're doing
+
+00:04:37.840 --> 00:04:39.200
+software development chances
+
+00:04:39.200 --> 00:04:41.480
+are good that you're going to make
+a mistake in the server and that's a
+
+00:04:41.480 --> 00:04:42.480
+reason to put this alert
+
+00:04:42.480 --> 00:04:45.660
+there in the real world once your
+server code is nice and clean it
+
+00:04:45.660 --> 00:04:47.200
+doesn't have errors in it then
+
+00:04:47.200 --> 00:04:51.240
+they probably lost their network
+connection or your server went down or
+
+00:04:51.240 --> 00:04:51.920
+something like that
+
+00:04:51.920 --> 00:04:56.380
+in the middle of you know every four
+seconds getting this new data and
+
+00:04:56.380 --> 00:04:58.080
+then at the end we
+
+00:04:58.080 --> 00:05:02.120
+have an event listener dom content
+loaded which we've talked about
+
+00:05:02.120 --> 00:05:03.200
+before and we simply have run
+
+00:05:03.200 --> 00:05:08.330
+a function to do a set timeout of
+update message two seconds after the
+
+00:05:08.330 --> 00:05:10.080
+dom content is loaded and
+
+00:05:10.080 --> 00:05:13.610
+that's what these lines tell us to
+do and remember that update message
+
+00:05:13.610 --> 00:05:15.200
+doesn't actually call it right
+
+00:05:15.200 --> 00:05:21.310
+there it's in a string and it
+says after two seconds parse this
+
+00:05:21.310 --> 00:05:22.280
+javascript
+
+00:05:22.280 --> 00:05:23.920
+string and run it
+
+00:05:23.920 --> 00:05:29.320
+and that's what's happening here so
+we take a look at views.py we we're
+
+00:05:29.320 --> 00:05:30.480
+doing a get request
+
+00:05:30.480 --> 00:05:33.820
+and this is the one where we're
+sending a json response we're going to
+
+00:05:33.820 --> 00:05:35.680
+retrieve the messages the
+
+00:05:35.680 --> 00:05:40.370
+most recent 10 messages ordered
+into sending order by created at and
+
+00:05:40.370 --> 00:05:42.320
+then we're going to process it
+
+00:05:42.320 --> 00:05:47.440
+now it's pretty common not to just
+send the objects back we want to do
+
+00:05:47.440 --> 00:05:49.120
+a little processing
+
+00:05:49.120 --> 00:05:53.160
+and so we're sending back the message
+text and then this natural time
+
+00:05:53.160 --> 00:05:54.480
+which is a Django library
+
+00:05:54.480 --> 00:05:58.520
+that makes up this 13 minutes ago
+14 minutes ago we go through the
+
+00:05:58.520 --> 00:06:01.280
+array that is the list of objects
+
+00:06:01.280 --> 00:06:06.280
+that we got from Django's model and
+then we're going to make another
+
+00:06:06.280 --> 00:06:07.680
+one which is the only the
+
+00:06:07.680 --> 00:06:11.720
+pieces we want to give to our front
+end code and then we return a json
+
+00:06:11.720 --> 00:06:13.120
+response with results which
+
+00:06:13.120 --> 00:06:17.230
+is an array which then is serialized
+into an array and it's actually an
+
+00:06:17.230 --> 00:06:18.240
+array of arrays
+
+00:06:18.240 --> 00:06:22.320
+and that is serialized then into an
+array of an arrays and sent back to
+
+00:06:22.320 --> 00:06:24.400
+it and then we go back to
+
+00:06:24.400 --> 00:06:30.820
+the code here if you look there that
+is looping through the data that
+
+00:06:30.820 --> 00:06:33.280
+came back from the messages
+
+00:06:33.280 --> 00:06:38.280
+view in json and so you know again
+that's what happens it's just every
+
+00:06:38.280 --> 00:06:39.680
+four seconds it runs
+
+00:06:39.680 --> 00:06:43.510
+through and retrieves the json clears
+out that div then fills it back
+
+00:06:43.510 --> 00:06:45.360
+up with whatever they are and
+
+00:06:46.080 --> 00:06:50.220
+if nothing changed you don't even
+see a blink it all happens so rapidly
+
+00:06:50.220 --> 00:06:52.480
+partly because it's all
+
+00:06:52.480 --> 00:06:57.530
+done asynchronously and that is that
+we are not actually touching the
+
+00:06:57.530 --> 00:06:59.360
+dom until we've got the data
+
+00:06:59.360 --> 00:07:03.400
+to replace it and then we do it so
+fast and we're done and then we give
+
+00:07:03.400 --> 00:07:05.440
+the browser back the thread
+
+00:07:05.440 --> 00:07:08.580
+and then it redisplays which means
+it's not kind of displaying one
+
+00:07:08.580 --> 00:07:09.360
+piece at a time
+
+00:07:09.920 --> 00:07:15.320
+you are modifying the dom and it
+doesn't update the window until you
+
+00:07:15.320 --> 00:07:17.600
+return from the function
+
+00:07:17.600 --> 00:07:23.690
+so in summary json is very powerful
+these are pretty short lectures
+
+00:07:23.690 --> 00:07:24.640
+actually
+
+00:07:24.640 --> 00:07:29.800
+it is very well supported and performs
+extremely well in many languages
+
+00:07:29.800 --> 00:07:31.680
+i mean it's over 20 years
+
+00:07:31.680 --> 00:07:37.870
+old now and it's every language has
+to be really good at json back in
+
+00:07:37.870 --> 00:07:39.360
+the early days you'd have to
+
+00:07:39.360 --> 00:07:43.400
+go find a json library now it's
+just built in it's built into the
+
+00:07:43.400 --> 00:07:45.040
+browsers it's built into python
+
+00:07:45.040 --> 00:07:49.511
+it's built into php it's built into
+everything and so python and and
+
+00:07:49.511 --> 00:07:49.840
+jango
+
+00:07:49.840 --> 00:07:51.200
+and javascript have
+
+00:07:51.200 --> 00:08:05.120
+excellent support so it's a
+great way to build applications
